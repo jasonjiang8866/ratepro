@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 1,
+  "market": "JP",
+  "slug": "jp-weekly-2026-11-30",
+  "category": "market",
+  "title": "Japan weekly: Tokyo inflation, Tamura's policy views and disaster-loan support",
+  "summary": "23–29 November: Tokyo CPI and a BOJ speech add context; Fukushima authorities request flexible loan support. These do not establish a nationwide mortgage repricing.",
+  "reportDate": "2026-11-30",
+  "edition": "weekly",
+  "eventKey": "jp-weekly-2026-11-23-to-29",
+  "supersedes": null,
+  "effectiveFrom": "2026-11-23",
+  "effectiveUntil": "2026-11-29",
+  "takeaways": [
+    {
+      "text": "Tokyo's November preliminary CPI was released on 27 November: headline +2.8%, excluding fresh food +2.9%, excluding fresh food and energy +2.5% year on year.",
+      "sourceIds": ["tokyo"]
+    },
+    {
+      "text": "Tamura's 26 November remarks express his policy views. Fukushima's 24 November notice requests case-specific support; neither is a universal mortgage-rate offer.",
+      "sourceIds": ["tamura", "relief"]
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Tokyo's regional inflation update",
+      "kind": "fact",
+      "text": "The 27 November release covers Tokyo wards in mid-November, not national November CPI. Headline inflation was 2.8% year on year versus October's 2.7%; excluding fresh food it was 2.9% versus 2.6%; excluding fresh food and energy it was 2.5% versus 2.6%. This weekly synthesis retains the distinction between the reference month and publication date.",
+      "sourceIds": ["tokyo"]
+    },
+    {
+      "heading": "A policymaker's view, not a decision",
+      "kind": "fact",
+      "text": "In his 26 November Yamanashi speech, Tamura argued for moving policy toward neutral more quickly, conditional on underlying inflation and financial conditions. He retained his personal assessment that neutral lies around 2%. This is an individual assessment, not a new Board decision, a promised path or a bank mortgage quote.",
+      "sourceIds": ["tamura"]
+    },
+    {
+      "heading": "Fukushima support is case-specific",
+      "kind": "fact",
+      "text": "The 24 November joint notice concerns snow-related disruption beginning 20 November in disaster-relief areas of Fukushima. Authorities requested flexible responses including simplified lending procedures, prompt financing and consideration of repayment deferrals or changes to existing loan conditions. This is a request to institutions, not automatic debt forgiveness or guaranteed mortgage relief. Affected borrowers need their lender to confirm eligibility, documents and the agreed repayment treatment.",
+      "sourceIds": ["relief"]
+    },
+    {
+      "heading": "Existing mortgage terms still matter",
+      "kind": "analysis",
+      "text": "Mizuho's existing notice links qualifying borrowing by 31 March 2027 to a later July 2027 repayment-rate reset, subject to further prime-rate changes. That illustrates why an initial headline is not the complete variable-rate path. Separate variable, fixed-period and full-term fixed choices. For JPY loans, confirm funding month, LTV, term, insurance, fees/guarantees, discounts, reset and early-repayment provisions. Do not treat a five-year/125% payment rule as a universal interest cap.",
+      "sourceIds": ["mizuho", "mufg"]
+    },
+    {
+      "heading": "Eligibility and verification gaps",
+      "kind": "fact",
+      "text": "MUFG's published course conditions include Japanese nationality or Japanese permanent residence, alongside age, employment, payroll-account and insurance requirements; Singapore PR does not satisfy that Japanese status condition. au's page differentiates November funding by LTV, age and insurance and states a 2.20% administration fee and a surcharge for terms over 35 years. Its 30 November display date is a page as-of date, not evidence of a new launch. SMBC's returned page omitted numerical dynamic rate fields. Full eligibility and charges were not verified for every lender, so no new confirmed promotion is created.",
+      "sourceIds": ["mufg", "au", "smbc"]
+    },
+    {
+      "heading": "Scope and dates",
+      "kind": "fact",
+      "text": "Coverage is 23–29 November in Asia/Tokyo; written 30 November. This synthesises existing short reports rather than recasting them as newly discovered events. Successful source reads have separate UTC checks. Undated pages retain null document dates. Flat35 timed out twice in this run, so its November illustration was not freshly verified or extended into December. Earlier records retain their timestamps. This is reviewed research and does not establish automated bank collection or website publication. Draft prepared at 2026-11-30T02:02:36Z; website publication time is not established.",
+      "sourceIds": ["tokyo", "tamura", "relief"]
+    }
+  ],
+  "sources": [
+    {
+      "id": "tokyo",
+      "publisher": "Statistics Bureau of Japan",
+      "title": "消費者物価指数 東京都区部 2026年11月分（中旬速報値）",
+      "url": "https://www.stat.go.jp/data/cpi/sokuhou/tsuki/pdf/kubu.pdf",
+      "documentDate": "2026-11-27",
+      "checkedAt": "2026-11-30T02:00:25Z"
+    },
+    {
+      "id": "tamura",
+      "publisher": "Bank of Japan",
+      "title": "田村直樹：わが国の経済・物価情勢と金融政策（山梨県、2026年11月26日）",
+      "url": "https://www.boj.or.jp/about/press/koen_2026/data/ko261126a1.pdf",
+      "documentDate": "2026-11-26",
+      "checkedAt": "2026-11-30T02:00:25Z"
+    },
+    {
+      "id": "relief",
+      "publisher": "Fukushima Finance Office / BOJ Fukushima Branch",
+      "title": "令和8年11月20日からの大雪に係る金融上の措置",
+      "url": "https://www.boj.or.jp/about/bcp/fso/fso261124a.pdf",
+      "documentDate": "2026-11-24",
+      "checkedAt": "2026-11-30T02:00:25Z"
+    },
+    {
+      "id": "mizuho",
+      "publisher": "Mizuho Bank",
+      "title": "住宅ローン：変動金利の注意事項",
+      "url": "https://www.mizuhobank.co.jp/loan_housing/index.html",
+      "documentDate": null,
+      "checkedAt": "2026-11-30T02:00:25Z"
+    },
+    {
+      "id": "mufg",
+      "publisher": "MUFG Bank",
+      "title": "住宅ローン金利・ご利用条件",
+      "url": "https://www.bk.mufg.jp/kariru/jutaku/yuuguu/index.html",
+      "documentDate": null,
+      "checkedAt": "2026-11-30T02:00:25Z"
+    },
+    {
+      "id": "au",
+      "publisher": "au Jibun Bank",
+      "title": "住宅ローン：11月借入・適用条件",
+      "url": "https://www.jibunbank.co.jp/products/homeloan/",
+      "documentDate": "2026-11-30",
+      "checkedAt": "2026-11-30T02:00:25Z"
+    },
+    {
+      "id": "smbc",
+      "publisher": "SMBC",
+      "title": "住宅ローン金利",
+      "url": "https://www.smbc.co.jp/kojin/jutaku_loan/kinri/",
+      "documentDate": null,
+      "checkedAt": "2026-11-30T02:00:25Z"
+    }
+  ],
+  "package": null
+}
