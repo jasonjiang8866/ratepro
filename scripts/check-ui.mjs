@@ -157,6 +157,18 @@ try {
     (await page.locator('.offer-card').allTextContents()).every((text) => text.includes('Citi')),
   );
   await page.getByLabel('Property stage', { exact: true }).selectOption('All stages');
+  // Opt-in MAS SORA benchmark illustration & stress-test slider.
+  const soraPanel = page.getByRole('region', { name: 'MAS SORA benchmark' });
+  await soraPanel.waitFor();
+  const soraToggle = soraPanel.getByRole('checkbox', {
+    name: /Illustrate SORA packages with MAS fixing/,
+  });
+  assert.equal(await soraToggle.isChecked(), false, 'MAS SORA illustration starts off by default');
+  await soraToggle.check();
+  await soraPanel.getByRole('slider', { name: /SORA stress test/ }).waitFor();
+  assert.match(await page.locator('.offer-card').first().innerText(), /Illustrative|observed rate/);
+  await fits();
+  await soraToggle.uncheck();
   await page.getByRole('heading', { name: 'Make the numbers real.' }).waitFor();
   // SG uses the same scenario card and ring as JP, with its own currency and limits.
   const sgCalculator = page.getByRole('region', { name: 'SGD repayment calculator' });
