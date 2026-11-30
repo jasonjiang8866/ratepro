@@ -16,6 +16,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -24,8 +25,8 @@ jobs:
       - name: Install PDF text extractor
         run: sudo apt-get update && sudo apt-get install -y --no-install-recommends poppler-utils
       - run: npm test
-      - name: Preserve published observations before refresh
-        run: npm run history:ingest -- --market SG
+      - name: Replay published SG snapshots before refresh
+        run: npm run history:backfill -- --market SG --ref HEAD
       - run: npm run collect
         id: collector
         continue-on-error: true

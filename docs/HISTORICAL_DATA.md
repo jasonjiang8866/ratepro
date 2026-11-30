@@ -117,6 +117,8 @@ at a timestamp fail closed. Product observation counts are not attempt counts.
 npm ci
 # Full clone required; only first-parent snapshots on the chosen published branch.
 npm run history:backfill -- --ref origin/main
+# Replay just the published SG feed through the checked-out revision.
+npm run history:backfill -- --market SG --ref HEAD
 # Preserve already published or manually reviewed snapshots.
 npm run history:ingest
 # After a collection (including all-source failure):
@@ -135,9 +137,13 @@ for review; it does not silently invent a migration. `history:validate` is read-
 `history:build` rebuilds derived JSON. Repeating a no-op ingestion/rebuild leaves
 ledger and analytics bytes unchanged (including the index generation timestamp).
 
-The proposed daily workflows first ingest the published snapshot, run the existing
-collector, ingest its diagnostics regardless of collector outcome, then validate,
-build and commit feeds plus history/analytics together. On all-source failure the
+Before each SG refresh, the workflow checks out full Git history and replays the
+SG feed revisions on the first-parent chain through the checked-out commit.
+Multiple independent Maybank captures can merge between runs. Each capture is
+checked against the snapshot and archived evidence in its own revision. The ledger
+deduplicates existing records by ID. JP starts from its latest published snapshot.
+Both workflows then run their collector, ingest its diagnostics, build and commit
+the feed, ledger and trend data together. On all-source failure the
 latest feed remains unchanged, failure evidence is committed, and the job reports
 failure afterward. No new schedule, service, secret, database, hosting setting or
 paid infrastructure is introduced. A fatal crash with no valid diagnostics fails

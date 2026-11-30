@@ -2,6 +2,7 @@ import { join } from 'node:path';
 import { readFile, unlink } from 'node:fs/promises';
 import {
   AnalyticsIndexSchema,
+  HistoryMarket,
   ChangeEventSchema,
   SeriesSchema,
   type HistoryRecord,
@@ -208,9 +209,10 @@ export async function generateAnalytics(
   records: HistoryRecord[],
   output: string,
   generatedAt = new Date().toISOString(),
+  markets: readonly Market[] = HistoryMarket.options,
 ) {
   const stats = [];
-  for (const market of ['SG', 'JP'] as const) {
+  for (const market of markets) {
     const expected = new Set<string>();
     const write = async (path: string, value: unknown) => {
       expected.add(path);

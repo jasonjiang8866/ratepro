@@ -286,6 +286,60 @@ describe('Git replay and static analytics integration', () => {
       normalizeWith(evidence, body, { ...snapshot, offers: snapshot.offers.slice(1) }),
     ).toHaveLength(0);
   });
+  it('recovers an intermediate same-day Maybank capture when the latest is already ingested', async () => {
+    const repo = await temp();
+    git(repo, 'init', '-b', 'main');
+    git(repo, 'config', 'user.email', 'tests@example.com');
+    git(repo, 'config', 'user.name', 'Tests');
+    await mkdir(join(repo, 'src/lib'), { recursive: true });
+    await mkdir(join(repo, 'public/data'), { recursive: true });
+    await writeFile(join(repo, 'src/lib/schema.ts'), await readFile('src/lib/schema.ts'));
+    // An SG-only replay must not load a JP snapshot or generate JP shards.
+    await writeFile(join(repo, 'public/data/rates-jp.json'), '{}');
+    const path = 'public/data/rates.json';
+    const commits: string[] = [];
+    for (const stamp of ['20261128T095233070Z', '20261128T100225917Z']) {
+      const dir = `docs/captures/maybank/${stamp}`;
+      const receipt = JSON.parse(await readFile(join(dir, 'evidence.json'), 'utf8'));
+      const snapshot = JSON.stringify({
+        version: 1,
+        generatedAt: receipt.observedAt,
+        sources: [{ sourceId: 'maybank', status: 'error', attemptedAt: day2, message: 'timeout' }],
+        offers: receipt.changes.map((c: { after: unknown }) => c.after),
+      });
+      await mkdir(join(repo, dir), { recursive: true });
+      await writeFile(join(repo, dir, 'official.html'), await readFile(join(dir, 'official.html')));
+      await writeFile(
+        join(repo, dir, 'evidence.json'),
+        JSON.stringify({ ...receipt, candidateSha256: bytesDigest(snapshot) }),
+      );
+      await writeFile(join(repo, path), snapshot);
+      git(repo, 'add', '.');
+      git(repo, 'commit', '-qm', stamp);
+      commits.push(git(repo, 'rev-parse', 'HEAD'));
+    }
+    const ledger = await Ledger.open(await temp());
+    await ingestFile(repo, ledger, 'SG', path, 'snapshot', importedAt);
+    const replay = () => backfill(repo, ledger, 'HEAD', importedAt, ['SG']);
+    expect(await replay()).toMatchObject({ snapshots: 2, added: 7, rejected: [] });
+    expect(ledger.records().filter((r) => r.type === 'attempt')).toMatchObject([
+      { status: 'error' },
+    ]);
+    const points = ledger.records().filter((r) => r.type === 'observation');
+    for (const commit of commits)
+      expect(points.filter((r) => r.provenance.commit === commit)).toHaveLength(6);
+    const output = await temp();
+    await generateAnalytics(ledger.records(), output, importedAt, ['SG']);
+    const series = JSON.parse(
+      await readFile(join(output, 'SG/maybank-sora-1m-buc/2026.json'), 'utf8'),
+    );
+    expect(series.points.map((p: { observedAt: string }) => p.observedAt)).toEqual([
+      '2026-11-28T09:52:33.070Z',
+      '2026-11-28T10:02:25.917Z',
+    ]);
+    expect((await files(output)).every((p) => p.startsWith(join(output, 'SG') + '/'))).toBe(true);
+    expect(await replay()).toMatchObject({ added: 0, rejected: [] });
+  });
   it('replays only mainline snapshots, is byte-idempotent, and reports malformed revisions', async () => {
     const repo = await temp(),
       root = join(repo, 'ledger');
