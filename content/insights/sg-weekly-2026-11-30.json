@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "market": "SG",
+  "slug": "sg-weekly-2026-11-30",
+  "category": "market",
+  "title": "Singapore weekly: inflation eases; loan contracts still set the repayment path",
+  "summary": "23–29 November: October inflation slowed. CPF/HDB anchors and published bank terms remain separate from inflation data; no new fully verified promotion is added.",
+  "reportDate": "2026-11-30",
+  "edition": "weekly",
+  "eventKey": "sg-weekly-2026-11-23-to-29",
+  "supersedes": null,
+  "effectiveFrom": "2026-11-23",
+  "effectiveUntil": "2026-11-29",
+  "takeaways": [
+    {
+      "text": "October core inflation was 1.5% year on year and headline inflation 1.9%; the release was published on 23 November.",
+      "sourceIds": ["cpi"]
+    },
+    {
+      "text": "Slower inflation is not evidence of a matching mortgage reset. Confirm the benchmark, spread stages and contractual reset date.",
+      "sourceIds": ["cpi", "uob"]
+    }
+  ],
+  "sections": [
+    {
+      "heading": "The week's release",
+      "kind": "fact",
+      "text": "The 23 November release reports October core inflation at 1.5%, down from 2.0% in September, and headline inflation at 1.9%, down from 2.2%. Services and electricity & gas inflation eased; private transport also contributed to the headline slowdown. Accommodation inflation remained 0.9%. This synthesises the existing October-CPI short report; it is not a second new event.",
+      "sourceIds": ["cpi"]
+    },
+    {
+      "heading": "Existing anchors, not new announcements",
+      "kind": "fact",
+      "text": "For October–December 2026, CPF OA remains 2.50% and the HDB mortgage rate 2.60%. The CPF calculation uses May–July bank-deposit inputs; these do not measure current marginal bank funding costs. The housing statistics page still lists the 23 October Q3 releases: private residential prices rose 1.4% quarter on quarter and HDB resale prices fell 0.1%. Those are older reference data, not changes announced this week.",
+      "sourceIds": ["cpf", "housing"]
+    },
+    {
+      "heading": "Published package context",
+      "kind": "fact",
+      "text": "UOB's indicative completed-residential schedule is 3M compounded SORA +0.70 percentage points in years 1–2, +0.80 in year 3 and +1.00 thereafter. It has a two-year lock-in and SGD250,000 minimum, for new direct-to-bank purchase or refinancing customers. Its Letter of Offer confirms rates and benefits. Maximum loan, complete charges and an availability deadline are not established here. This is existing context, not a new launch or an all-in rate.",
+      "sourceIds": ["uob"]
+    },
+    {
+      "heading": "Rewards and the next dated checkpoint",
+      "kind": "fact",
+      "text": "DBS continues to advertise rewards through 31 December, but complete clawback and qualifying terms have not been established in this review, so no confirmed promotion record is added. SC's previously reported referral-eligibility amendments take effect on 4 December: the referred borrower and co-applicants must meet age, existing-account and prior-redemption conditions. The notice also describes rebate withholding/clawback grounds. These amendments remain upcoming on the report date; they are not a newly discovered announcement.",
+      "sourceIds": ["dbs", "sc"]
+    },
+    {
+      "heading": "Practical interpretation and limits",
+      "kind": "analysis",
+      "text": "Compare the full fixed/floating schedule, fees, subsidy recovery, prepayment costs and eligibility before assessing refinancing. Inflation or US policy changes do not establish simultaneous SG mortgage changes. The MAS statistics read returned an invalid-period message and no usable fixing, so this report makes no numerical SORA or funding-cost trend claim. HDB's news listing returned no usable entries; that is a coverage limitation, not proof of no announcements.",
+      "sourceIds": ["cpi", "uob", "sora", "hdb-news"]
+    },
+    {
+      "heading": "Dates",
+      "kind": "fact",
+      "text": "Coverage is 23–29 November in Asia/Singapore; written 30 November. Sources were re-read for this weekly synthesis at the UTC checks recorded below, without changing earlier articles. CPF's webpage update is 22 September; undated bank pages retain null document dates. The coverage end is historical, not an offer expiry or a website deployment date. Draft prepared at 2026-11-30T02:02:36Z; website publication time is not established.",
+      "sourceIds": ["cpi", "cpf", "uob"]
+    }
+  ],
+  "sources": [
+    {
+      "id": "cpi",
+      "publisher": "MAS / Ministry of Energy, Trade and Industry",
+      "title": "Consumer Price Developments in October 2026",
+      "url": "https://www.mas.gov.sg/-/media/mas-media-library/news/consumer-price-developments/2026/consumer-price-developments-in-october-2026.pdf",
+      "documentDate": "2026-11-23",
+      "checkedAt": "2026-11-30T02:00:25Z"
+    },
+    {
+      "id": "cpf",
+      "publisher": "CPF Board",
+      "title": "How are CPF interest rates determined?",
+      "url": "https://www.cpf.gov.sg/service/article/how-are-cpf-interest-rates-determined",
+      "documentDate": "2026-09-22",
+      "checkedAt": "2026-11-30T02:00:25Z"
+    },
+    {
+      "id": "uob",
+      "publisher": "UOB",
+      "title": "SORA Home Loan Package",
+      "url": "https://www.uob.com.sg/personal/borrow/property-loans/about-sora.page",
+      "documentDate": null,
+      "checkedAt": "2026-11-30T02:00:25Z"
+    },
+    {
+      "id": "sc",
+      "publisher": "Standard Chartered Singapore",
+      "title": "Referral terms amendments effective 4 December 2026",
+      "url": "https://www.sc.com/sg/important-information/amendments-to-mortgage-mgm-terms/",
+      "documentDate": null,
+      "checkedAt": "2026-11-30T02:00:25Z"
+    },
+    {
+      "id": "dbs",
+      "publisher": "DBS",
+      "title": "Home Loan Exclusive Rewards",
+      "url": "https://www.dbs.com.sg/personal/loans/promotion/home-loan-promo",
+      "documentDate": null,
+      "checkedAt": "2026-11-30T02:00:25Z"
+    },
+    {
+      "id": "housing",
+      "publisher": "Singapore Department of Statistics",
+      "title": "Property Price Indices — Latest News & Data",
+      "url": "https://www.singstat.gov.sg/find-data/explore-data-themes/economy-prices/property-price-indices/latest-news-data",
+      "documentDate": null,
+      "checkedAt": "2026-11-30T02:00:25Z"
+    },
+    {
+      "id": "sora",
+      "publisher": "MAS",
+      "title": "Domestic Interest Rates — retrieval limitation",
+      "url": "https://eservices.mas.gov.sg/Statistics/dir/DomesticInterestRates.aspx",
+      "documentDate": null,
+      "checkedAt": "2026-11-30T02:00:25Z"
+    },
+    {
+      "id": "hdb-news",
+      "publisher": "Housing & Development Board",
+      "title": "News — listing retrieval limitation",
+      "url": "https://www.hdb.gov.sg/hdb-pulse/news",
+      "documentDate": null,
+      "checkedAt": "2026-11-30T02:00:25Z"
+    }
+  ],
+  "package": null
+}
