@@ -214,6 +214,11 @@ try {
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.getByRole('link', { name: 'Our sources', exact: true }).click();
   await page.getByRole('heading', { name: 'Follow the information back.' }).waitFor();
+  const sgOpenData = page.getByRole('region', { name: 'Singapore open data downloads and feeds' });
+  await sgOpenData.getByText('Singapore published home loan rates (CSV)').waitFor();
+  assert.equal(await sgOpenData.locator('.open-data-card').count(), 6);
+  assert.equal(await sgOpenData.locator('a[href*="/jp-"]').count(), 0);
+  await fits();
   await page.getByRole('link', { name: 'RatePro home', exact: true }).click();
   await page.getByRole('heading', { name: /A little context/ }).waitFor();
   await page.getByRole('button', { name: 'Use dark theme', exact: true }).click();
@@ -450,6 +455,11 @@ try {
   await fits();
   await page.getByRole('link', { name: 'Our sources', exact: true }).click();
   await page.getByRole('heading', { name: 'Follow Japan’s sources.' }).waitFor();
+  const jpOpenData = page.getByRole('region', { name: 'Japan open data downloads and feeds' });
+  await jpOpenData.getByText('Japan published mortgage rates (CSV)').waitFor();
+  assert.equal(await jpOpenData.locator('.open-data-card').count(), 4);
+  assert.equal(await jpOpenData.locator('a[href*="/sg-"]').count(), 0);
+  await fits();
   assert.equal(await page.locator('.jp-tools a[href*=".sg"]').count(), 0);
   assert.deepEqual(jpRequests, [], 'Japan must not request the Singapore rate feed');
   const offline = await context.newPage();

@@ -1177,6 +1177,187 @@
   gap: 0.75rem 1.5rem;
   margin-top: 1rem;
 }
+.open-data-panel {
+  margin: 2.25rem 0;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+  min-width: 0;
+}
+.open-data-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.75rem 1.25rem;
+  margin-bottom: 1.15rem;
+}
+.open-data-head > div:first-child {
+  flex: 1 1 260px;
+  min-width: 0;
+}
+.open-data-head h2 {
+  margin-top: 0.35rem;
+  margin-bottom: 0.4rem;
+}
+.open-data-meta-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+  align-items: center;
+}
+.open-data-meta-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.84rem;
+}
+.open-data-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 0.9rem;
+  min-width: 0;
+}
+.open-data-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  min-width: 0;
+}
+.open-data-card h3 {
+  margin: 0;
+  font-size: 0.98rem;
+}
+.open-data-card p {
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: var(--muted-foreground);
+  flex: 1;
+}
+.open-data-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+.open-data-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.14rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+.open-data-badge-csv {
+  background: color-mix(in srgb, #0f766e 15%, transparent);
+  color: #115e59;
+}
+.dark .open-data-badge-csv {
+  background: color-mix(in srgb, #14b8a6 20%, transparent);
+  color: #5eead4;
+}
+.open-data-badge-json {
+  background: color-mix(in srgb, #1d4ed8 14%, transparent);
+  color: #1e40af;
+}
+.dark .open-data-badge-json {
+  background: color-mix(in srgb, #60a5fa 20%, transparent);
+  color: #93c5fd;
+}
+.open-data-badge-atom {
+  background: color-mix(in srgb, #b45309 15%, transparent);
+  color: #92400e;
+}
+.dark .open-data-badge-atom {
+  background: color-mix(in srgb, #f59e0b 20%, transparent);
+  color: #fcd34d;
+}
+.open-data-stats {
+  font-size: 0.76rem;
+  color: var(--muted-foreground);
+  font-variant-numeric: tabular-nums;
+}
+.open-data-card-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.4rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--border);
+}
+.open-data-hash {
+  font-size: 0.72rem;
+  color: var(--muted-foreground);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+.open-data-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--primary);
+  text-decoration: none;
+}
+.open-data-action:hover {
+  text-decoration: underline;
+}
+.open-data-snippets {
+  margin-top: 1rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 0.65rem;
+  background: var(--card);
+}
+.open-data-snippets summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.88rem;
+}
+.open-data-code-list {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0.8rem 0;
+}
+.open-data-code-block {
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background: var(--secondary);
+  overflow: hidden;
+}
+.open-data-code-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.4rem 0.7rem;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--muted-foreground);
+}
+.open-data-copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.2rem 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 0.35rem;
+  background: var(--card);
+  color: inherit;
+  font-size: 0.74rem;
+  cursor: pointer;
+}
+.open-data-code-block pre {
+  margin: 0;
+  padding: 0.65rem 0.75rem;
+  overflow-x: auto;
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
 @media (max-width: 480px) {
   .jp-comparison-dialog {
     padding: 1rem;

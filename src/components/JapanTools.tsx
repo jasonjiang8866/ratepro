@@ -8,6 +8,7 @@ import { payment } from '../lib/data';
 import { ScenarioCalculator } from './ScenarioCalculator';
 import { JapanRates } from './JapanRates';
 import { JapanMonthlyDiff } from './JapanMonthlyDiff';
+import { OpenDataPanel } from './OpenDataPanel';
 
 export function JapanTools({ tab, now }: { tab: string; now: Date }) {
   const [principal, setPrincipal] = useState('30000000');
@@ -38,6 +39,7 @@ export function JapanTools({ tab, now }: { tab: string; now: Date }) {
           its own JPY snapshot; no Singapore observations are included.
         </p>
         <JapanRates now={now} sourcesOnly />
+        <OpenDataPanel market="JP" />
         <h2>Editorial evidence</h2>
         <EditorialLinks category="all" now={now} />
       </section>
