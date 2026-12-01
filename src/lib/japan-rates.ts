@@ -12,8 +12,14 @@ export const JP_SOURCES = [
     url: 'https://www.smbc.co.jp/kojin/kinri/loan.html',
     basis: 'Standard rate · before individual discounts',
   },
+  {
+    id: 'jp-flat35',
+    name: 'JHF Flat 35',
+    url: 'https://www.simulation.jhf.go.jp/flat35/kinri/index.php/rates/top',
+    basis: 'Most-frequent rate · Shin-Kiko Danshin incl.',
+  },
 ] as const;
-export const JpSourceId = z.enum(['jp-mufg', 'jp-smbc']);
+export const JpSourceId = z.enum(['jp-mufg', 'jp-smbc', 'jp-flat35']);
 const timestamp = z.string().datetime({ offset: true });
 const rate = z.number().finite().min(0).max(20);
 export const JpObservationSchema = z
@@ -55,7 +61,7 @@ export const JpFeedSchema = z
     market: z.literal('JP'),
     currency: z.literal('JPY'),
     generatedAt: timestamp,
-    observations: z.array(JpObservationSchema).max(2),
+    observations: z.array(JpObservationSchema).max(JP_SOURCES.length),
     sources: z
       .array(
         z
@@ -69,7 +75,7 @@ export const JpFeedSchema = z
           })
           .strict(),
       )
-      .max(2),
+      .max(JP_SOURCES.length),
   })
   .strict()
   .superRefine((feed, ctx) => {

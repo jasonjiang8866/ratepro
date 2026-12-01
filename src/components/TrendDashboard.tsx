@@ -30,6 +30,7 @@ const basisLabel = {
   'sora-spread': 'SORA spread only',
   'applied-rate': 'Applied rate',
   'standard-rate': 'Standard rate before discounts',
+  'most-frequent-rate': 'Most-frequent rate (JHF lenders)',
 };
 async function json(url: string, signal: AbortSignal) {
   const res = await fetch(url, { signal });

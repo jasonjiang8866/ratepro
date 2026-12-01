@@ -987,6 +987,196 @@
 .jp-comparison-notice p {
   margin-top: 0.5rem;
 }
+.jp-diff-bulletin {
+  margin: 2rem 0 2.5rem;
+  min-width: 0;
+}
+.jp-diff-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.jp-diff-header > div:first-child {
+  flex: 1 1 260px;
+  min-width: 0;
+}
+.jp-diff-header h1,
+.jp-diff-header h2 {
+  margin-top: 0.35rem;
+  margin-bottom: 0.45rem;
+}
+.jp-diff-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+.jp-diff-date-picker select {
+  padding: 0.45rem 0.65rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background: var(--card);
+  color: inherit;
+  font-size: 0.85rem;
+}
+.jp-diff-summary-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  margin-bottom: 1rem;
+}
+.jp-diff-chip,
+.jp-diff-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.jp-diff-chip-up,
+.jp-diff-pill-up {
+  background: color-mix(in srgb, #b45309 14%, transparent);
+  color: #92400e;
+}
+.dark .jp-diff-chip-up,
+.dark .jp-diff-pill-up {
+  background: color-mix(in srgb, #f59e0b 18%, transparent);
+  color: #fcd34d;
+}
+.jp-diff-chip-down,
+.jp-diff-pill-down {
+  background: color-mix(in srgb, #0f766e 14%, transparent);
+  color: #115e59;
+}
+.dark .jp-diff-chip-down,
+.dark .jp-diff-pill-down {
+  background: color-mix(in srgb, #14b8a6 18%, transparent);
+  color: #5eead4;
+}
+.jp-diff-meta {
+  font-size: 0.82rem;
+  color: var(--muted-foreground);
+}
+.jp-diff-groups {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+}
+.jp-diff-card {
+  min-width: 0;
+}
+.jp-diff-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem 1rem;
+  margin-bottom: 0.65rem;
+}
+.jp-diff-card-head h3 {
+  margin: 0.15rem 0 0;
+  font-size: 1rem;
+}
+.jp-diff-group-summary {
+  margin: 0;
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--muted-foreground);
+  font-variant-numeric: tabular-nums;
+}
+.jp-diff-card details {
+  margin-top: 0.5rem;
+}
+.jp-diff-card summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.88rem;
+}
+.jp-diff-table-wrap {
+  margin-top: 0.75rem;
+  overflow-x: auto;
+  max-inline-size: 100%;
+  container-type: inline-size;
+}
+.jp-diff-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+.jp-diff-table th,
+.jp-diff-table td {
+  padding: 0.6rem 0.5rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+.jp-diff-table thead th {
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted-foreground);
+}
+.jp-diff-num {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+@container (width < 520px) {
+  .jp-diff-table,
+  .jp-diff-table thead,
+  .jp-diff-table tbody,
+  .jp-diff-table tr,
+  .jp-diff-table th,
+  .jp-diff-table td {
+    display: block;
+  }
+  .jp-diff-table thead {
+    display: none;
+  }
+  .jp-diff-table tbody tr {
+    padding: 0.65rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .jp-diff-table tbody th {
+    padding: 0 0 0.35rem;
+    border-bottom: none;
+    font-size: 0.88rem;
+  }
+  .jp-diff-table tbody td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.2rem 0;
+    border-bottom: none;
+  }
+  .jp-diff-table tbody td::before {
+    content: attr(data-label);
+    font-size: 0.76rem;
+    color: var(--muted-foreground);
+  }
+}
+.jp-diff-baseline {
+  margin-top: 1rem;
+  padding: 0.75rem 0.9rem;
+  border-radius: 0.5rem;
+  background: var(--secondary);
+  font-size: 0.82rem;
+  line-height: 1.55;
+  display: grid;
+  gap: 0.35rem;
+}
+.jp-diff-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  margin-top: 1rem;
+}
 @media (max-width: 480px) {
   .jp-comparison-dialog {
     padding: 1rem;
