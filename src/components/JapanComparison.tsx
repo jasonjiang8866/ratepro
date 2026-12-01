@@ -66,7 +66,9 @@ export function JapanComparison({
         <>
           {source.id === 'jp-mufg'
             ? 'Conditional discounts; borrower, account and insurance requirements apply.'
-            : 'Individual discount plans are not collected.'}
+            : source.id === 'jp-flat35'
+              ? 'Most-frequent rate across participating Flat 35 lenders; property technical standards and Flat 35 S point discounts depend on eligibility.'
+              : 'Individual discount plans are not collected.'}
           <small>To verify · eligibility and the rate available to your application.</small>
         </>
       ),
@@ -77,6 +79,12 @@ export function JapanComparison({
         <>
           {source.id === 'jp-smbc' && (
             <span>Guarantee fee included in this standard rate (保証料内枠方式). </span>
+          )}
+          {source.id === 'jp-flat35' && (
+            <span>
+              Shin-Kiko Danshin included (Duet pair and 3 Major Diseases riders add to the rate).
+              Individual lender origination fees vary.{' '}
+            </span>
           )}
           To verify · arrangement fees, insurance coverage and any additional premiums. See
           published conditions; a complete cost breakdown has not been extracted.

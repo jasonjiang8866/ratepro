@@ -3,7 +3,7 @@ import { isDeepStrictEqual } from 'node:util';
 import { matchesMaybankGroup } from '../source-health';
 import { validateMaybankCandidate } from '../maybank-diagnostics';
 import { FeedSchema, OfferSchema, type Feed } from '../../src/lib/schema';
-import { JpFeedSchema } from '../../src/lib/japan-rates';
+import { JP_SOURCES, JpFeedSchema } from '../../src/lib/japan-rates';
 import {
   HistoryRecordSchema,
   type HistoryRecord,
@@ -243,13 +243,19 @@ export function normalize(
     productIds = jp.observations.flatMap((o) => o.rates.map((r) => r.id));
     for (const o of jp.observations)
       for (const r of o.rates) {
-        const basis = o.sourceId === 'jp-mufg' ? 'applied-rate' : 'standard-rate';
+        const basis =
+          o.sourceId === 'jp-mufg'
+            ? 'applied-rate'
+            : o.sourceId === 'jp-flat35'
+              ? 'most-frequent-rate'
+              : 'standard-rate';
+        const bank = JP_SOURCES.find((s) => s.id === o.sourceId)?.name ?? o.sourceId;
         add(
           {
             market,
             productId: r.id,
             sourceId: o.sourceId,
-            bank: o.sourceId === 'jp-mufg' ? 'MUFG Bank' : 'SMBC',
+            bank,
             name: `${r.label} · ${r.purpose}`,
             rateType: r.kind,
             basis,

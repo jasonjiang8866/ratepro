@@ -275,17 +275,28 @@ try {
   await page.getByText('THE JAPAN HOME LOAN JOURNAL', { exact: true }).waitFor();
   await page.getByRole('link', { name: 'Loan explorer', exact: true }).click();
   await page.getByRole('heading', { name: 'Published bank rates', exact: true }).waitFor();
-  assert.equal(await page.locator('.jp-bank-card').count(), 2);
+  assert.equal(await page.locator('.jp-bank-card').count(), 3);
   const jpFeed = JSON.parse(readFileSync('public/data/rates-jp.json', 'utf8'));
   const expectedRate = (purpose) =>
     jpFeed.observations
       .find((o) => o.sourceId === 'jp-mufg')
       .rates.find((r) => r.kind === 'Variable' && r.purpose === purpose)
       .annualRate.toFixed(3) + '%';
+  const expectedFlat35 =
+    jpFeed.observations
+      .find((o) => o.sourceId === 'jp-flat35')
+      .rates.find((r) => r.id === 'jp-flat35-purchase-full-term-fixed-flat35-ltv90')
+      .annualRate.toFixed(3) + '%';
   assert.match(
     await page.locator('.jp-bank-card').first().innerText(),
     new RegExp(expectedRate('Purchase').replace('.', '\\.')),
   );
+  await page.locator('.jp-bank-card').nth(2).locator('summary').first().click();
+  assert.match(
+    await page.locator('.jp-bank-card').nth(2).innerText(),
+    new RegExp(expectedFlat35.replace('.', '\\.')),
+  );
+  await page.locator('.jp-bank-card').nth(2).locator('summary').first().click();
   await page.getByLabel('Japan borrowing purpose').selectOption('Refinance');
   await page.getByRole('button', { name: 'Variable rates', exact: true }).click();
   assert.equal(await page.locator('.jp-bank-card').first().getByRole('checkbox').count(), 1);
@@ -426,6 +437,17 @@ try {
   await page.getByLabel('Your assumed annual rate (%)').fill('0');
   assert.match(await page.locator('.payment strong').innerText(), /71,429/);
   await fits();
+  // Verify Japan monthly rate-day diff bulletin and full History route.
+  const jpDiff = page.getByRole('region', { name: 'Japan monthly rate-day changes' });
+  await jpDiff.getByText(/Latest rate-day moves/).waitFor();
+  assert.match(await jpDiff.innerText(), /\+25 bps/);
+  assert.match(await jpDiff.innerText(), /JHF Flat 35/);
+  await jpDiff.getByRole('button', { name: 'Refinance', exact: true }).click();
+  assert.match(await jpDiff.innerText(), /Refinance/);
+  await fits();
+  await jpDiff.getByRole('link', { name: /Open full monthly change log/ }).click();
+  await page.getByRole('heading', { name: /What changed on/ }).waitFor();
+  await fits();
   await page.getByRole('link', { name: 'Our sources', exact: true }).click();
   await page.getByRole('heading', { name: 'Follow Japan’s sources.' }).waitFor();
   assert.equal(await page.locator('.jp-tools a[href*=".sg"]').count(), 0);
@@ -440,7 +462,7 @@ try {
   );
   await offline.goto(`${base}/?market=JP#/rates`);
   await offline.getByRole('status').filter({ hasText: 'Published feed unavailable' }).waitFor();
-  assert.equal(await offline.locator('.jp-bank-card').count(), 2);
+  assert.equal(await offline.locator('.jp-bank-card').count(), 3);
   assert.ok(
     (await offline.locator('.jp-bank-card').first().innerText()).includes(expectedRate('Purchase')),
   );

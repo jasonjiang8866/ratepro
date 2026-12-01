@@ -7,6 +7,7 @@ import { editorialStatus } from '../lib/editorial';
 import { payment } from '../lib/data';
 import { ScenarioCalculator } from './ScenarioCalculator';
 import { JapanRates } from './JapanRates';
+import { JapanMonthlyDiff } from './JapanMonthlyDiff';
 
 export function JapanTools({ tab, now }: { tab: string; now: Date }) {
   const [principal, setPrincipal] = useState('30000000');
@@ -44,15 +45,8 @@ export function JapanTools({ tab, now }: { tab: string; now: Date }) {
   }
   if (tab === 'History')
     return (
-      <section className="journal-empty">
-        <h1>Japan’s observation history starts here.</h1>
-        <p>
-          Japan’s daily snapshots are versioned in the repository. A browser change-history view is
-          not available yet; dated research remains in the journal.
-        </p>
-        <a className="text-link" href="#/home">
-          Read the Japan journal <ArrowRight size={16} />
-        </a>
+      <section className="jp-tools">
+        <JapanMonthlyDiff mode="full" />
       </section>
     );
   return (
@@ -73,6 +67,7 @@ export function JapanTools({ tab, now }: { tab: string; now: Date }) {
       <div className="jp-layout">
         <div>
           <JapanRates now={now} />
+          <JapanMonthlyDiff mode="bulletin" />
           <h2>Reviewed package observations</h2>
           <EditorialLinks category="package" now={now} />
           <div className="jp-reading">

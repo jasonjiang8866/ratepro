@@ -27,7 +27,7 @@ export function japanComparisonWarnings(items: JpComparisonItem[]) {
   const warnings: string[] = [];
   if (new Set(items.map((item) => item.source.basis)).size > 1)
     warnings.push(
-      'Different rate bases: MUFG applied rates include conditional discounts; SMBC standard rates are before individual discounts. These headline rates cannot establish which bank is cheaper.',
+      'Different rate bases: MUFG applied rates include conditional discounts, SMBC standard rates are before individual discounts, and JHF Flat 35 shows the most-frequent rate across participating lenders. These headline rates cannot establish which loan is cheaper.',
     );
   if (new Set(items.map(({ rate }) => `${rate.kind}:${rate.term}`)).size > 1)
     warnings.push(
