@@ -1,0 +1,350 @@
+{
+  "version": 1,
+  "market": "SG",
+  "source": {
+    "id": "mas-sora",
+    "name": "Monetary Authority of Singapore · Domestic Interest Rates (SORA)",
+    "url": "https://eservices.mas.gov.sg/statistics/dir/DomesticInterestRates.aspx",
+    "referenceUrl": "https://www.mas.gov.sg/monetary-policy/sora"
+  },
+  "observedAt": "2026-11-30T23:09:56.425Z",
+  "csvSha256": "3421be32fc577892e3ca9c25b39b9cdeb6de553712498cab628fca071716a2ba",
+  "latest": {
+    "valueDate": "2026-11-27",
+    "publicationDate": "2026-11-30",
+    "sora": 1.4045,
+    "comp1m": 1.5851,
+    "comp3m": 1.3909,
+    "comp6m": 1.285
+  },
+  "recent": [
+    {
+      "valueDate": "2026-10-01",
+      "publicationDate": "2026-10-02",
+      "sora": 1.2965,
+      "comp1m": 1.2492,
+      "comp3m": 1.2337,
+      "comp6m": 1.1625
+    },
+    {
+      "valueDate": "2026-10-02",
+      "publicationDate": "2026-10-05",
+      "sora": 1.3724,
+      "comp1m": 1.2672,
+      "comp3m": 1.2332,
+      "comp6m": 1.1689
+    },
+    {
+      "valueDate": "2026-10-05",
+      "publicationDate": "2026-10-06",
+      "sora": 1.3484,
+      "comp1m": 1.2758,
+      "comp3m": 1.2325,
+      "comp6m": 1.1709
+    },
+    {
+      "valueDate": "2026-10-06",
+      "publicationDate": "2026-10-07",
+      "sora": 1.3152,
+      "comp1m": 1.2833,
+      "comp3m": 1.2323,
+      "comp6m": 1.1728
+    },
+    {
+      "valueDate": "2026-10-07",
+      "publicationDate": "2026-10-08",
+      "sora": 1.251,
+      "comp1m": 1.2874,
+      "comp3m": 1.2307,
+      "comp6m": 1.174
+    },
+    {
+      "valueDate": "2026-10-08",
+      "publicationDate": "2026-10-09",
+      "sora": 1.2985,
+      "comp1m": 1.2902,
+      "comp3m": 1.231,
+      "comp6m": 1.1752
+    },
+    {
+      "valueDate": "2026-10-09",
+      "publicationDate": "2026-10-12",
+      "sora": 1.168,
+      "comp1m": 1.289,
+      "comp3m": 1.2346,
+      "comp6m": 1.1799
+    },
+    {
+      "valueDate": "2026-10-12",
+      "publicationDate": "2026-10-13",
+      "sora": 1.2028,
+      "comp1m": 1.2911,
+      "comp3m": 1.2363,
+      "comp6m": 1.1821
+    },
+    {
+      "valueDate": "2026-10-13",
+      "publicationDate": "2026-10-14",
+      "sora": 1.0846,
+      "comp1m": 1.2894,
+      "comp3m": 1.2366,
+      "comp6m": 1.1829
+    },
+    {
+      "valueDate": "2026-10-14",
+      "publicationDate": "2026-10-15",
+      "sora": 1.2331,
+      "comp1m": 1.2911,
+      "comp3m": 1.2389,
+      "comp6m": 1.1851
+    },
+    {
+      "valueDate": "2026-10-15",
+      "publicationDate": "2026-10-16",
+      "sora": 1.3594,
+      "comp1m": 1.3007,
+      "comp3m": 1.2418,
+      "comp6m": 1.1882
+    },
+    {
+      "valueDate": "2026-10-16",
+      "publicationDate": "2026-10-19",
+      "sora": 1.3849,
+      "comp1m": 1.3201,
+      "comp3m": 1.2492,
+      "comp6m": 1.1963
+    },
+    {
+      "valueDate": "2026-10-19",
+      "publicationDate": "2026-10-20",
+      "sora": 1.3243,
+      "comp1m": 1.319,
+      "comp3m": 1.2505,
+      "comp6m": 1.1987
+    },
+    {
+      "valueDate": "2026-10-20",
+      "publicationDate": "2026-10-21",
+      "sora": 1.4716,
+      "comp1m": 1.3228,
+      "comp3m": 1.2532,
+      "comp6m": 1.2016
+    },
+    {
+      "valueDate": "2026-10-21",
+      "publicationDate": "2026-10-22",
+      "sora": 1.5224,
+      "comp1m": 1.3325,
+      "comp3m": 1.2553,
+      "comp6m": 1.2045
+    },
+    {
+      "valueDate": "2026-10-22",
+      "publicationDate": "2026-10-23",
+      "sora": 1.5161,
+      "comp1m": 1.3433,
+      "comp3m": 1.2568,
+      "comp6m": 1.2078
+    },
+    {
+      "valueDate": "2026-10-23",
+      "publicationDate": "2026-10-26",
+      "sora": 1.5166,
+      "comp1m": 1.3587,
+      "comp3m": 1.266,
+      "comp6m": 1.2162
+    },
+    {
+      "valueDate": "2026-10-26",
+      "publicationDate": "2026-10-27",
+      "sora": 1.2834,
+      "comp1m": 1.3515,
+      "comp3m": 1.2671,
+      "comp6m": 1.2177
+    },
+    {
+      "valueDate": "2026-10-27",
+      "publicationDate": "2026-10-28",
+      "sora": 1.0519,
+      "comp1m": 1.3367,
+      "comp3m": 1.2671,
+      "comp6m": 1.2171
+    },
+    {
+      "valueDate": "2026-10-28",
+      "publicationDate": "2026-10-29",
+      "sora": 1.0571,
+      "comp1m": 1.3253,
+      "comp3m": 1.2683,
+      "comp6m": 1.2159
+    },
+    {
+      "valueDate": "2026-10-29",
+      "publicationDate": "2026-10-30",
+      "sora": 1.507,
+      "comp1m": 1.329,
+      "comp3m": 1.2748,
+      "comp6m": 1.217
+    },
+    {
+      "valueDate": "2026-10-30",
+      "publicationDate": "2026-11-02",
+      "sora": 1.5526,
+      "comp1m": 1.3494,
+      "comp3m": 1.297,
+      "comp6m": 1.2209
+    },
+    {
+      "valueDate": "2026-11-02",
+      "publicationDate": "2026-11-03",
+      "sora": 1.416,
+      "comp1m": 1.3508,
+      "comp3m": 1.3034,
+      "comp6m": 1.2212
+    },
+    {
+      "valueDate": "2026-11-03",
+      "publicationDate": "2026-11-04",
+      "sora": 1.3668,
+      "comp1m": 1.3507,
+      "comp3m": 1.3087,
+      "comp6m": 1.2213
+    },
+    {
+      "valueDate": "2026-11-04",
+      "publicationDate": "2026-11-05",
+      "sora": 1.5416,
+      "comp1m": 1.3561,
+      "comp3m": 1.3157,
+      "comp6m": 1.222
+    },
+    {
+      "valueDate": "2026-11-05",
+      "publicationDate": "2026-11-06",
+      "sora": 1.6277,
+      "comp1m": 1.3652,
+      "comp3m": 1.3241,
+      "comp6m": 1.2229
+    },
+    {
+      "valueDate": "2026-11-06",
+      "publicationDate": "2026-11-10",
+      "sora": 1.7446,
+      "comp1m": 1.428,
+      "comp3m": 1.3413,
+      "comp6m": 1.2309
+    },
+    {
+      "valueDate": "2026-11-10",
+      "publicationDate": "2026-11-11",
+      "sora": 1.5905,
+      "comp1m": 1.4416,
+      "comp3m": 1.3428,
+      "comp6m": 1.2316
+    },
+    {
+      "valueDate": "2026-11-11",
+      "publicationDate": "2026-11-12",
+      "sora": 1.5992,
+      "comp1m": 1.4556,
+      "comp3m": 1.3453,
+      "comp6m": 1.2332
+    },
+    {
+      "valueDate": "2026-11-12",
+      "publicationDate": "2026-11-13",
+      "sora": 1.6489,
+      "comp1m": 1.47,
+      "comp3m": 1.3473,
+      "comp6m": 1.236
+    },
+    {
+      "valueDate": "2026-11-13",
+      "publicationDate": "2026-11-16",
+      "sora": 1.7236,
+      "comp1m": 1.5182,
+      "comp3m": 1.3609,
+      "comp6m": 1.2447
+    },
+    {
+      "valueDate": "2026-11-16",
+      "publicationDate": "2026-11-17",
+      "sora": 1.9594,
+      "comp1m": 1.5368,
+      "comp3m": 1.3684,
+      "comp6m": 1.2489
+    },
+    {
+      "valueDate": "2026-11-17",
+      "publicationDate": "2026-11-18",
+      "sora": 1.6103,
+      "comp1m": 1.544,
+      "comp3m": 1.372,
+      "comp6m": 1.2512
+    },
+    {
+      "valueDate": "2026-11-18",
+      "publicationDate": "2026-11-19",
+      "sora": 1.4859,
+      "comp1m": 1.5473,
+      "comp3m": 1.3719,
+      "comp6m": 1.2531
+    },
+    {
+      "valueDate": "2026-11-19",
+      "publicationDate": "2026-11-20",
+      "sora": 1.5038,
+      "comp1m": 1.5531,
+      "comp3m": 1.3725,
+      "comp6m": 1.2551
+    },
+    {
+      "valueDate": "2026-11-20",
+      "publicationDate": "2026-11-23",
+      "sora": 1.466,
+      "comp1m": 1.5495,
+      "comp3m": 1.3761,
+      "comp6m": 1.2617
+    },
+    {
+      "valueDate": "2026-11-23",
+      "publicationDate": "2026-11-24",
+      "sora": 1.6151,
+      "comp1m": 1.5527,
+      "comp3m": 1.3791,
+      "comp6m": 1.2651
+    },
+    {
+      "valueDate": "2026-11-24",
+      "publicationDate": "2026-11-25",
+      "sora": 1.619,
+      "comp1m": 1.556,
+      "comp3m": 1.382,
+      "comp6m": 1.2686
+    },
+    {
+      "valueDate": "2026-11-25",
+      "publicationDate": "2026-11-26",
+      "sora": 1.6405,
+      "comp1m": 1.56,
+      "comp3m": 1.3869,
+      "comp6m": 1.2726
+    },
+    {
+      "valueDate": "2026-11-26",
+      "publicationDate": "2026-11-27",
+      "sora": 1.4628,
+      "comp1m": 1.5658,
+      "comp3m": 1.3891,
+      "comp6m": 1.2757
+    },
+    {
+      "valueDate": "2026-11-27",
+      "publicationDate": "2026-11-30",
+      "sora": 1.4045,
+      "comp1m": 1.5851,
+      "comp3m": 1.3909,
+      "comp6m": 1.285
+    }
+  ]
+}

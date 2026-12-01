@@ -29,6 +29,9 @@ jobs:
       - run: npm run collect
         id: collector
         continue-on-error: true
+      - name: Refresh MAS SORA benchmark feed (non-blocking if MAS is in maintenance)
+        run: npm run collect:sora
+        continue-on-error: true
       - name: Preserve attempts and generate analytics, including all-source failures
         run: npm run history:ingest -- --market SG --input source-check.json
       - uses: actions/upload-artifact@v4
@@ -43,7 +46,7 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add public/data/rates.json public/data/history public/data/analytics
+          git add public/data/rates.json public/data/benchmarks public/data/history public/data/analytics
           if git diff --cached --quiet; then exit 0; fi
           git commit -m 'data: refresh public mortgage observations'
           git push origin HEAD:main
