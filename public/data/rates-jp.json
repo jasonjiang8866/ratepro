@@ -2,12 +2,12 @@
   "version": 1,
   "market": "JP",
   "currency": "JPY",
-  "generatedAt": "2026-11-30T01:45:27.756Z",
+  "generatedAt": "2026-12-01T01:53:50.945Z",
   "observations": [
     {
       "sourceId": "jp-mufg",
-      "observedAt": "2026-11-30T01:45:27.756Z",
-      "publicationMonth": "2026-11",
+      "observedAt": "2026-12-01T01:53:50.945Z",
+      "publicationMonth": "2026-12",
       "conditions": "Purchase: 当初固定期間終了後は、固定3年はその時点の店頭表示金利より年▲1.80%、固定10年・固定20年はその時点の店頭表示金利より年▲1.55%です。 Refinance: 当初固定期間終了後は、固定3年はその時点の店頭表示金利より年▲1.80%、固定10年・固定20年はその時点の店頭表示金利より年▲1.55%です。 金利コースのご利用条件 ■ご利用いただける方 原則、以下のすべての条件を満たす個人のお客さま 年齢が借入時に18歳以上70歳の誕生日まで、完済時に80歳の誕生日までの方 団体信用生命保険にご加入が認められる方 日本国籍の方、または永住許可を受けている外国籍の方 同一勤務先に満1年以上勤務されている方で、当行にて給与振込(当行規定による)をご利用中の方 「スーパー普通預金(メインバンク プラス)」および「三菱UFJダイレクト」をご利用中または今後ご利用いただける方 その他のご利用条件 ■金利 〈ずーっと一律優遇コース〉 お借入当初は「変動金利」でのお借り入れとなります。借入期間中でもお申し込みいただければ「固定金利」に変更することができます。 〈最初に大きな優遇コース〉 当初固定金利適用期間は、3年・10年・20年です。適用利率は、固定金利適用期間満了日まで変更されません。固定金利適用期間終了時には、再度「固定金利」にするか「変動金利」にするかを選べます。 〈全期間固定コース〉 お借入期間中の適用金利の変更および他の金利タイプへの変更はできません。 ■借入期間 2年以上40年以内(1年単位) ■借入金額 500万円以上3億円以内(10万円単位) ペアローンの場合は、1人2億円かつ合計金額4億円が上限です。 ■返済方法 「元利均等返済方式」「元金均等返済方式」からお選びいただけます。 ■担保 ご購入または借換対象となる土地・建物に、当行を抵当権者とする抵当権を設定していただきます。 担保設定費用は、別途ご負担いただきます。 ■諸費用 借入時に借入金額の2.2%を当行へお支払いいただきます。 保証料は不要です。 一部繰上返済、期限前完済、金利タイプの変更、その他の返済条件変更等、返済方法を変更する場合には所定の手数料がかかります。 ■その他 当行住宅ローンからのお借り換えにはご利用いただけません。 印紙税・抵当権設定にかかる登録免許税・司法書士あて報酬が必要となります。 当行ウェブサイトまたは窓口にて、返済額を試算いただけます。 一般的に住宅の建築工事では、天候・災害や建築会社の契約不履行等の影響で予定通り工事が完成しない等のリスクがあります。住宅建築に際しては、これらのリスクを踏まえ、資金計画(工事代金の支払時期等)をご検討ください。 お申し込みに際しては当行所定の審査をさせていただきます。審査結果によってはご希望にそいかねる場合があります(借入利率が異なる場合があります)。なお、審査の内容についてはお答えいたしかねますのであらかじめご了承ください。 金利情勢等により商品内容を見直す場合や、予告なく取り扱いを中止する場合があります。 くわしい商品内容は商品説明書をご確認ください 住宅ローン商品説明書 (264KB) 住宅ローンパンフレット (2.70MB) くわしい商品内容は 商品説明書をご確認ください 住宅ローン商品説明書 (264KB) 住宅ローンパンフレット (2.70MB)",
       "rates": [
         {
@@ -16,8 +16,8 @@
           "kind": "Variable",
           "term": "Variable",
           "label": "変動金利",
-          "annualRate": 1.195,
-          "referenceRate": 3.375
+          "annualRate": 1.445,
+          "referenceRate": 3.625
         },
         {
           "id": "jp-mufg-purchase-initial-fixed-3",
@@ -25,8 +25,8 @@
           "kind": "Initial fixed",
           "term": "3年",
           "label": "固定3年",
-          "annualRate": 3.02,
-          "referenceRate": 5.75
+          "annualRate": 2.86,
+          "referenceRate": 5.59
         },
         {
           "id": "jp-mufg-purchase-initial-fixed-10",
@@ -34,8 +34,8 @@
           "kind": "Initial fixed",
           "term": "10年",
           "label": "固定10年",
-          "annualRate": 3.89,
-          "referenceRate": 6.67
+          "annualRate": 3.59,
+          "referenceRate": 6.37
         },
         {
           "id": "jp-mufg-purchase-initial-fixed-20",
@@ -43,8 +43,8 @@
           "kind": "Initial fixed",
           "term": "20年",
           "label": "固定20年",
-          "annualRate": 4.61,
-          "referenceRate": 8.34
+          "annualRate": 4.32,
+          "referenceRate": 8.05
         },
         {
           "id": "jp-mufg-purchase-full-term-fixed-21-25",
@@ -52,7 +52,7 @@
           "kind": "Full-term fixed",
           "term": "21~25年",
           "label": "全期間固定21~25年",
-          "annualRate": 4.33,
+          "annualRate": 4.04,
           "referenceRate": null
         },
         {
@@ -61,7 +61,7 @@
           "kind": "Full-term fixed",
           "term": "26~30年",
           "label": "全期間固定26~30年",
-          "annualRate": 4.43,
+          "annualRate": 4.15,
           "referenceRate": null
         },
         {
@@ -70,7 +70,7 @@
           "kind": "Full-term fixed",
           "term": "31~35年",
           "label": "全期間固定31~35年",
-          "annualRate": 4.5,
+          "annualRate": 4.23,
           "referenceRate": null
         },
         {
@@ -79,7 +79,7 @@
           "kind": "Full-term fixed",
           "term": "36~40年",
           "label": "全期間固定36~40年",
-          "annualRate": 4.54,
+          "annualRate": 4.27,
           "referenceRate": null
         },
         {
@@ -88,8 +88,8 @@
           "kind": "Variable",
           "term": "Variable",
           "label": "変動金利",
-          "annualRate": 1.245,
-          "referenceRate": 3.375
+          "annualRate": 1.495,
+          "referenceRate": 3.625
         },
         {
           "id": "jp-mufg-refinance-initial-fixed-3",
@@ -97,8 +97,8 @@
           "kind": "Initial fixed",
           "term": "3年",
           "label": "固定3年",
-          "annualRate": 3.02,
-          "referenceRate": 5.75
+          "annualRate": 2.86,
+          "referenceRate": 5.59
         },
         {
           "id": "jp-mufg-refinance-initial-fixed-10",
@@ -106,8 +106,8 @@
           "kind": "Initial fixed",
           "term": "10年",
           "label": "固定10年",
-          "annualRate": 3.89,
-          "referenceRate": 6.67
+          "annualRate": 3.59,
+          "referenceRate": 6.37
         },
         {
           "id": "jp-mufg-refinance-initial-fixed-20",
@@ -115,8 +115,8 @@
           "kind": "Initial fixed",
           "term": "20年",
           "label": "固定20年",
-          "annualRate": 4.61,
-          "referenceRate": 8.34
+          "annualRate": 4.32,
+          "referenceRate": 8.05
         },
         {
           "id": "jp-mufg-refinance-full-term-fixed-21-25",
@@ -124,7 +124,7 @@
           "kind": "Full-term fixed",
           "term": "21~25年",
           "label": "全期間固定21~25年",
-          "annualRate": 4.33,
+          "annualRate": 4.04,
           "referenceRate": null
         },
         {
@@ -133,7 +133,7 @@
           "kind": "Full-term fixed",
           "term": "26~30年",
           "label": "全期間固定26~30年",
-          "annualRate": 4.43,
+          "annualRate": 4.15,
           "referenceRate": null
         },
         {
@@ -142,7 +142,7 @@
           "kind": "Full-term fixed",
           "term": "31~35年",
           "label": "全期間固定31~35年",
-          "annualRate": 4.5,
+          "annualRate": 4.23,
           "referenceRate": null
         },
         {
@@ -151,15 +151,15 @@
           "kind": "Full-term fixed",
           "term": "36~40年",
           "label": "全期間固定36~40年",
-          "annualRate": 4.54,
+          "annualRate": 4.27,
           "referenceRate": null
         }
       ]
     },
     {
       "sourceId": "jp-smbc",
-      "observedAt": "2026-11-30T01:45:27.756Z",
-      "publicationMonth": "2026-11",
+      "observedAt": "2026-12-01T01:53:50.945Z",
+      "publicationMonth": "2026-12",
       "conditions": "Standard schedule (保証料内枠方式). Individual discount plans, fees, insurance and borrower eligibility must be confirmed with SMBC. These are not discounted offers. 当行および当行の指定する保証会社の審査があり、その結果によってご融資利率が異なります。",
       "rates": [
         {
@@ -168,7 +168,7 @@
           "kind": "Variable",
           "term": "Variable",
           "label": "変動金利型",
-          "annualRate": 3.375,
+          "annualRate": 3.625,
           "referenceRate": null
         },
         {
@@ -177,7 +177,7 @@
           "kind": "Initial fixed",
           "term": "2年",
           "label": "固定金利特約型2年",
-          "annualRate": 5.35,
+          "annualRate": 5.25,
           "referenceRate": null
         },
         {
@@ -186,7 +186,7 @@
           "kind": "Initial fixed",
           "term": "3年",
           "label": "固定金利特約型3年",
-          "annualRate": 5.55,
+          "annualRate": 5.4,
           "referenceRate": null
         },
         {
@@ -195,7 +195,7 @@
           "kind": "Initial fixed",
           "term": "5年",
           "label": "固定金利特約型5年",
-          "annualRate": 5.85,
+          "annualRate": 5.7,
           "referenceRate": null
         },
         {
@@ -204,7 +204,7 @@
           "kind": "Initial fixed",
           "term": "10年",
           "label": "固定金利特約型10年",
-          "annualRate": 6.3,
+          "annualRate": 6.2,
           "referenceRate": null
         },
         {
@@ -213,7 +213,7 @@
           "kind": "Initial fixed",
           "term": "15年",
           "label": "固定金利特約型15年",
-          "annualRate": 6.6,
+          "annualRate": 6.5,
           "referenceRate": null
         },
         {
@@ -222,7 +222,7 @@
           "kind": "Initial fixed",
           "term": "20年",
           "label": "固定金利特約型20年",
-          "annualRate": 6.8,
+          "annualRate": 6.7,
           "referenceRate": null
         },
         {
@@ -231,7 +231,7 @@
           "kind": "Full-term fixed",
           "term": "10年超15年以内",
           "label": "超長期固定金利型10年超15年以内",
-          "annualRate": 4.99,
+          "annualRate": 4.83,
           "referenceRate": null
         },
         {
@@ -240,7 +240,7 @@
           "kind": "Full-term fixed",
           "term": "15年超20年以内",
           "label": "超長期固定金利型15年超20年以内",
-          "annualRate": 5.12,
+          "annualRate": 4.96,
           "referenceRate": null
         },
         {
@@ -249,7 +249,7 @@
           "kind": "Full-term fixed",
           "term": "20年超35年以内",
           "label": "超長期固定金利型20年超35年以内",
-          "annualRate": 5.32,
+          "annualRate": 5.21,
           "referenceRate": null
         },
         {
@@ -258,7 +258,7 @@
           "kind": "Full-term fixed",
           "term": "35年超39年11ヵ月以内",
           "label": "超長期固定金利型35年超39年11ヵ月以内",
-          "annualRate": 5.35,
+          "annualRate": 5.24,
           "referenceRate": null
         },
         {
@@ -267,7 +267,7 @@
           "kind": "Variable",
           "term": "Variable",
           "label": "変動金利型",
-          "annualRate": 3.375,
+          "annualRate": 3.625,
           "referenceRate": null
         },
         {
@@ -276,7 +276,7 @@
           "kind": "Initial fixed",
           "term": "2年",
           "label": "固定金利特約型2年",
-          "annualRate": 5.35,
+          "annualRate": 5.25,
           "referenceRate": null
         },
         {
@@ -285,7 +285,7 @@
           "kind": "Initial fixed",
           "term": "3年",
           "label": "固定金利特約型3年",
-          "annualRate": 5.55,
+          "annualRate": 5.4,
           "referenceRate": null
         },
         {
@@ -294,7 +294,7 @@
           "kind": "Initial fixed",
           "term": "5年",
           "label": "固定金利特約型5年",
-          "annualRate": 5.85,
+          "annualRate": 5.7,
           "referenceRate": null
         },
         {
@@ -303,7 +303,7 @@
           "kind": "Initial fixed",
           "term": "10年",
           "label": "固定金利特約型10年",
-          "annualRate": 6.3,
+          "annualRate": 6.2,
           "referenceRate": null
         },
         {
@@ -312,7 +312,7 @@
           "kind": "Initial fixed",
           "term": "15年",
           "label": "固定金利特約型15年",
-          "annualRate": 6.6,
+          "annualRate": 6.5,
           "referenceRate": null
         },
         {
@@ -321,7 +321,7 @@
           "kind": "Initial fixed",
           "term": "20年",
           "label": "固定金利特約型20年",
-          "annualRate": 6.8,
+          "annualRate": 6.7,
           "referenceRate": null
         },
         {
@@ -330,7 +330,7 @@
           "kind": "Full-term fixed",
           "term": "10年超15年以内",
           "label": "超長期固定金利型10年超15年以内",
-          "annualRate": 4.16,
+          "annualRate": 4,
           "referenceRate": null
         },
         {
@@ -339,7 +339,7 @@
           "kind": "Full-term fixed",
           "term": "15年超20年以内",
           "label": "超長期固定金利型15年超20年以内",
-          "annualRate": 4.32,
+          "annualRate": 4.16,
           "referenceRate": null
         },
         {
@@ -348,7 +348,7 @@
           "kind": "Full-term fixed",
           "term": "20年超25年以内",
           "label": "超長期固定金利型20年超25年以内",
-          "annualRate": 4.41,
+          "annualRate": 4.27,
           "referenceRate": null
         },
         {
@@ -357,7 +357,7 @@
           "kind": "Full-term fixed",
           "term": "25年超30年以内",
           "label": "超長期固定金利型25年超30年以内",
-          "annualRate": 4.77,
+          "annualRate": 4.65,
           "referenceRate": null
         },
         {
@@ -366,7 +366,7 @@
           "kind": "Full-term fixed",
           "term": "30年超35年以内",
           "label": "超長期固定金利型30年超35年以内",
-          "annualRate": 4.8,
+          "annualRate": 4.69,
           "referenceRate": null
         }
       ]
@@ -375,18 +375,18 @@
   "sources": [
     {
       "sourceId": "jp-mufg",
-      "attemptedAt": "2026-11-30T01:45:27.756Z",
-      "successAt": "2026-11-30T01:45:27.756Z",
+      "attemptedAt": "2026-12-01T01:53:50.945Z",
+      "successAt": "2026-12-01T01:53:50.945Z",
       "status": "ok",
-      "message": "Validated 16 rates; publication 2026-11",
+      "message": "Validated 16 rates; publication 2026-12",
       "attempts": 1
     },
     {
       "sourceId": "jp-smbc",
-      "attemptedAt": "2026-11-30T01:45:27.756Z",
-      "successAt": "2026-11-30T01:45:27.756Z",
+      "attemptedAt": "2026-12-01T01:53:50.945Z",
+      "successAt": "2026-12-01T01:53:50.945Z",
       "status": "ok",
-      "message": "Validated 23 rates; publication 2026-11",
+      "message": "Validated 23 rates; publication 2026-12",
       "attempts": 1
     }
   ]
