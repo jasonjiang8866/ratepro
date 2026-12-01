@@ -1,0 +1,43 @@
+# RatePro — Open Home Loan Rate Data (Singapore & Japan)
+
+> Independent, zero-backend open data platform tracking publicly published residential mortgage rates, official benchmark fixings, and immutable rate-change history in Singapore (SGD) and Japan (JPY).
+
+Last dataset update: 2026-12-01T19:48:52.179Z
+Catalog manifest: https://isuperloan.com/data/open/v1/manifest.json
+
+## Data Honesty & Interpretation Rules
+
+- Markets (SG and JP) are strictly isolated with separate snapshots, schemas, and feeds.
+- Never average or rank across different pricing bases: Singapore SORA spread-only packages stay separate from fixed rates; Japan MUFG applied rates, SMBC standard rates (before discounts), and JHF Flat 35 most-frequent rates are never mixed.
+- Observation timestamps (observed_at) record when RatePro read an official source, never an inferred bank repricing date.
+- Missing or ambiguous bank figures are rejected at collection time rather than guessed or interpolated.
+
+## Singapore (SG · SGD)
+
+- Latest MAS SORA fixing (2026-11-27, published 2026-11-30): Overnight 1.4045%, 1M Compounded 1.5851%, 3M Compounded 1.3909%
+- [Singapore published home loan rates (CSV)](https://isuperloan.com/data/open/v1/sg-rates.csv) (CSV, 23 rows, updated 2026-12-01T19:27:30.347Z): Flat table of validated Singapore bank and HDB observations. SORA spread-only packages keep initial_rate_pct empty so spreads are never mixed with all-in rates.
+- [Singapore published home loan rates (JSON)](https://isuperloan.com/data/open/v1/sg-rates.json) (JSON, 23 rows, updated 2026-12-01T19:27:30.347Z): Structured JSON export of validated Singapore mortgage packages with full stage summaries, lock-in, loan size, and official evidence URLs.
+- [MAS SORA benchmark fixings (CSV)](https://isuperloan.com/data/open/v1/sg-sora.csv) (CSV, 41 rows, updated 2026-11-30T23:09:56.425Z): Official Monetary Authority of Singapore daily Overnight SORA and 1M/3M/6M Compounded SORA fixings archived from MAS Domestic Interest Rates.
+- [MAS SORA benchmark fixings (JSON)](https://isuperloan.com/data/open/v1/sg-sora.json) (JSON, 41 rows, updated 2026-11-30T23:09:56.425Z): Structured MAS SORA benchmark time series with latest fixing metadata and raw MAS CSV SHA-256 checksum.
+- [Singapore observed rate changes (CSV)](https://isuperloan.com/data/open/v1/sg-changes.csv) (CSV, 2 rows, updated 2026-12-01T01:40:40.447Z): Recorded rate and spread change events derived from Singapore’s immutable observation ledger.
+- [Singapore rate changes feed (Atom XML)](https://isuperloan.com/data/open/v1/feeds/sg-changes.xml) (ATOM, 2 rows, updated 2026-11-20T01:26:08.957Z): Subscribe to observed Singapore mortgage rate and SORA spread changes in any RSS/Atom reader.
+- [SG raw live snapshot JSON](https://isuperloan.com/data/rates.json)
+- [SG historical analytics index JSON](https://isuperloan.com/data/analytics/v1/SG/index.json)
+
+## Japan (JP · JPY)
+
+- [Japan published mortgage rates (CSV)](https://isuperloan.com/data/open/v1/jp-rates.csv) (CSV, 47 rows, updated 2026-12-01T19:48:25.047Z): Validated MUFG Bank (applied), SMBC (standard before discounts), and JHF Flat 35 (most-frequent with Shin-Kiko Danshin) schedules with explicit rate_basis column.
+- [Japan published mortgage rates (JSON)](https://isuperloan.com/data/open/v1/jp-rates.json) (JSON, 47 rows, updated 2026-12-01T19:48:25.047Z): Structured JSON export of validated Japan Purchase and Refinance mortgage schedules across MUFG Bank, SMBC, and JHF Flat 35.
+- [Japan monthly rate-day changes (CSV)](https://isuperloan.com/data/open/v1/jp-changes.csv) (CSV, 39 rows, updated 2026-12-01T19:48:52.179Z): Observed month-over-month Japan mortgage rate deltas in percentage points and basis points, tagged by institution and rate basis.
+- [Japan rate-day changes feed (Atom XML)](https://isuperloan.com/data/open/v1/feeds/jp-changes.xml) (ATOM, 39 rows, updated 2026-12-01T01:53:50.945Z): Subscribe to monthly Japan mortgage rate changes (1st-of-month resets) in any RSS/Atom reader.
+- [JP raw live snapshot JSON](https://isuperloan.com/data/rates-jp.json)
+- [JP historical analytics index JSON](https://isuperloan.com/data/analytics/v1/JP/index.json)
+
+## Interactive Web Views
+
+- [Singapore rate explorer](https://isuperloan.com/?market=SG#/rates)
+- [Singapore sources & Open Data downloads](https://isuperloan.com/?market=SG#/sources)
+- [Japan loan explorer & monthly rate-day diff](https://isuperloan.com/?market=JP#/rates)
+- [Japan full monthly change log](https://isuperloan.com/?market=JP#/history)
+- [Japan sources & Open Data downloads](https://isuperloan.com/?market=JP#/sources)
+- [Interactive rate trends](https://isuperloan.com/?market=SG#/trends)

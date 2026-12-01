@@ -1,0 +1,283 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <id>https://isuperloan.com/data/open/v1/feeds/jp-changes.xml</id>
+  <title>RatePro Japan — Observed Mortgage Rate Changes</title>
+  <subtitle>Publicly observed Japan mortgage rate changes grouped by institution and rate basis (MUFG applied, SMBC standard, JHF Flat 35 most-frequent).</subtitle>
+  <updated>2026-12-01T01:53:50.945Z</updated>
+  <link rel="self" type="application/atom+xml" href="https://isuperloan.com/data/open/v1/feeds/jp-changes.xml"/>
+  <link rel="alternate" type="text/html" href="https://isuperloan.com/?market=JP#/history"/>
+  <author><name>RatePro Open Data</name></author>
+  <entry>
+    <id>urn:ratepro:event:JP:eaa9cb56105bba5cb30883afe967a38a9f4c9f78a6de6bb0557fbf1e6e228249</id>
+    <title>MUFG Bank · 全期間固定21~25年 · Purchase: -29 bps</title>
+    <updated>2026-12-01T01:53:50.945Z</updated>
+    <link rel="alternate" type="text/html" href="https://isuperloan.com/?market=JP#/history"/>
+    <summary type="text">Market: JP · Kind: rate-down · Rate basis: applied-rate · Delta: -0.290 percentage points (-29 bps) · Latest observed rate: 4.040% · Observed: 2026-12-01T01:53:50.945Z</summary>
+  </entry>
+  <entry>
+    <id>urn:ratepro:event:JP:f6d06cf6e8c5eee7d1f4ff508cafa20f00975da5b29cee8f569494340f64cfc2</id>
+    <title>MUFG Bank · 全期間固定26~30年 · Purchase: -28 bps</title>
+    <updated>2026-12-01T01:53:50.945Z</updated>
+    <link rel="alternate" type="text/html" href="https://isuperloan.com/?market=JP#/history"/>
+    <summary type="text">Market: JP · Kind: rate-down · Rate basis: applied-rate · Delta: -0.280 percentage points (-28 bps) · Latest observed rate: 4.150% · Observed: 2026-12-01T01:53:50.945Z</summary>
+  </entry>
+  <entry>
+    <id>urn:ratepro:event:JP:c1eccc8e24ae72f755f34f386c0438cbb8eb82fb02cbba1777cf3117b843c586</id>
+    <title>MUFG Bank · 全期間固定31~35年 · Purchase: -27 bps</title>
+    <updated>2026-12-01T01:53:50.945Z</updated>
+    <link rel="alternate" type="text/html" href="https://isuperloan.com/?market=JP#/history"/>
+    <summary type="text">Market: JP · Kind: rate-down · Rate basis: applied-rate · Delta: -0.270 percentage points (-27 bps) · Latest observed rate: 4.230% · Observed: 2026-12-01T01:53:50.945Z</summary>
+  </entry>
+  <entry>
+    <id>urn:ratepro:event:JP:f5cab28daabfb7d806a5bd0a97e4b3f270a17d10c6632b0f93738a0158580803</id>
+    <title>MUFG Bank · 全期間固定36~40年 · Purchase: -27 bps</title>
+    <updated>2026-12-01T01:53:50.945Z</updated>
+    <link rel="alternate" type="text/html" href="https://isuperloan.com/?market=JP#/history"/>
+    <summary type="text">Market: JP · Kind: rate-down · Rate basis: applied-rate · Delta: -0.270 percentage points (-27 bps) · Latest observed rate: 4.270% · Observed: 2026-12-01T01:53:50.945Z</summary>
+  </entry>
+  <entry>
+    <id>urn:ratepro:event:JP:8a27f74e64097d05fdb895a12656aa040434f9f2c22fa71c77f842c46f146b2b</id>
+    <title>MUFG Bank · 固定10年 · Purchase: -30 bps</title>
+    <updated>2026-12-01T01:53:50.945Z</updated>
+    <link rel="alternate" type="text/html" href="https://isuperloan.com/?market=JP#/history"/>
+    <summary type="text">Market: JP · Kind: rate-down · Rate basis: applied-rate · Delta: -0.300 percentage points (-30 bps) · Latest observed rate: 3.590% · Observed: 2026-12-01T01:53:50.945Z</summary>
+  </entry>
+  <entry>
+    <id>urn:ratepro:event:JP:740e3717583032ae3ec57f9780da0d143c43d1c9ee288c8ab65019ce7d8097d7</id>
+    <title>MUFG Bank · 固定20年 · Purchase: -29 bps</title>
+    <updated>2026-12-01T01:53:50.945Z</updated>
+    <link rel="alternate" type="text/html" href="https://isuperloan.com/?market=JP#/history"/>
+    <summary type="text">Market: JP · Kind: rate-down · Rate basis: applied-rate · Delta: -0.290 percentage points (-29 bps) · Latest observed rate: 4.320% · Observed: 2026-12-01T01:53:50.945Z</summary>
+  </entry>
+  <entry>
+    <id>urn:ratepro:event:JP:e45c32d99fc51d696f5a1e4e10ee735f80c10d41dd8210873a1a1c2d2612de8e</id>
+    <title>MUFG Bank · 固定3年 · Purchase: -16 bps</title>
+    <updated>2026-12-01T01:53:50.945Z</updated>
+    <link rel="alternate" type="text/html" href="https://isuperloan.com/?market=JP#/history"/>
+    <summary type="text">Market: JP · Kind: rate-down · Rate basis: applied-rate · Delta: -0.160 percentage points (-16 bps) · Latest observed rate: 2.860% · Observed: 2026-12-01T01:53:50.945Z</summary>
+  </entry>
+  <entry>
+    <id>urn:ratepro:event:JP:cfb5197089c734bb508f3c7bc9225d97ce4647600eea52ee5e3a35911284cee5</id>
+    <title>MUFG Bank · 変動金利 · Purchase: +25 bps</title>
+    <updated>2026-12-01T01:53:50.945Z</updated>
+    <link rel="alternate" type="text/html" href="https://isuperloan.com/?market=JP#/history"/>
+    <summary type="text">Market: JP · Kind: rate-up · Rate basis: applied-rate · Delta: +0.250 percentage points (+25 bps) · Latest observed rate: 1.445% · Observed: 2026-12-01T01:53:50.945Z</summary>
+  </entry>
+  <entry>
+    <id>urn:ratepro:event:JP:46c545b9866025985c2396816cceea5839e2a7c08fd5060dad3a4d5398c5a2f2</id>
+    <title>MUFG Bank · 全期間固定21~25年 · Refinance: -29 bps</title>
+    <updated>2026-12-01T01:53:50.945Z</updated>
+    <link rel="alternate" type="text/html" href="https://isuperloan.com/?market=JP#/history"/>
+    <summary type="text">Market: JP · Kind: rate-down · Rate basis: applied-rate · Delta: -0.290 percentage points (-29 bps) · Latest observed rate: 4.040% · Observed: 2026-12-01T01:53:50.945Z</summary>
+  </entry>
+  <entry>
+    <id>urn:ratepro:event:JP:40cdbcdcabf7e7e48d13453f83be3d4aacfac00da01c3b473dbe991104824912</id>
+    <title>MUFG Bank · 全期間固定26~30年 · Refinance: -28 bps</title>
+    <updated>2026-12-01T01:53:50.945Z</updated>
+    <link rel="alternate" type="text/html" href="https://isuperloan.com/?market=JP#/history"/>
+    <summary type="text">Market: JP · Kind: rate-down · Rate basis: applied-rate · Delta: -0.280 percentage points (-28 bps) · Latest observed rate: 4.150% · Observed: 2026-12-01T01:53:50.945Z</summary>
+  </entry>
+  <entry>
+    <id>urn:ratepro:event:JP:96c532a1f515c21e589d0e9e6f7d9c2eefa4ad17ea3dad14953fa2cd07ec8fb4</id>
+    <title>MUFG Bank · 全期間固定31~35年 · Refinance: -27 bps</title>
+    <updated>2026-12-01T01:53:50.945Z</updated>
+    <link rel="alternate" type="text/html" href="https://isuperloan.com/?market=JP#/history"/>
+    <summary type="text">Market: JP · Kind: rate-down · Rate basis: applied-rate · Delta: -0.270 percentage points (-27 bps) · Latest observed rate: 4.230% · Observed: 2026-12-01T01:53:50.945Z</summary>
+  </entry>
+  <entry>
+    <id>urn:ratepro:event:JP:5ca6fd0f1a1fca7afdcb27f80aca19b27714f88ba5654fd42887c3a6258e3cb9</id>
+    <title>MUFG Bank · 全期間固定36~40年 · Refinance: -27 bps</title>
+    <updated>2026-12-01T01:53:50.945Z</updated>
+    <link rel="alternate" type="text/html" href="https://isuperloan.com/?market=JP#/history"/>
+    <summary type="text">Market: JP · Kind: rate-down · Rate basis: applied-rate · Delta: -0.270 percentage points (-27 bps) · Latest observed rate: 4.270% · Observed: 2026-12-01T01:53:50.945Z</summary>
+  </entry>
+  <entry>
+    <id>urn:ratepro:event:JP:940dc1f913307c255f229e7a49dd736f2ae96ebce6b654df0889d40f89c052c7</id>
+    <title>MUFG Bank · 固定10年 · Refinance: -30 bps</title>
+    <updated>2026-12-01T01:53:50.945Z</updated>
+    <link rel="alternate" type="text/html" href="https://isuperloan.com/?market=JP#/history"/>
+    <summary type="text">Market: JP · Kind: rate-down · Rate basis: applied-rate · Delta: -0.300 percentage points (-30 bps) · Latest observed rate: 3.590% · Observed: 2026-12-01T01:53:50.945Z</summary>
+  </entry>
+  <entry>
+    <id>urn:ratepro:event:JP:51366a99ebd246f88d904c997853a218f4d9524f54797db20cc50e5d5812f65a</id>
+    <title>MUFG Bank · 固定20年 · Refinance: -29 bps</title>
+    <updated>2026-12-01T01:53:50.945Z</updated>
+    <link rel="alternate" type="text/html" href="https://isuperloan.com/?market=JP#/history"/>
+    <summary type="text">Market: JP · Kind: rate-down · Rate basis: applied-rate · Delta: -0.290 percentage points (-29 bps) · Latest observed rate: 4.320% · Observed: 2026-12-01T01:53:50.945Z</summary>
+  </entry>
+  <entry>
+    <id>urn:ratepro:event:JP:730167bb9d6c5cd735c614eb940f1dde099e3fb5a7e96446fc5ae92206a6d570</id>
+    <title>MUFG Bank · 固定3年 · Refinance: -16 bps</title>
+    <updated>2026-12-01T01:53:50.945Z</updated>
+    <link rel="alternate" type="text/html" href="https://isuperloan.com/?market=JP#/history"/>
+    <summary type="text">Market: JP · Kind: rate-down · Rate basis: applied-rate · Delta: -0.160 percentage points (-16 bps) · Latest observed rate: 2.860% · Observed: 2026-12-01T01:53:50.945Z</summary>
+  </entry>
+  <entry>
+    <id>urn:ratepro:event:JP:6711424e1ab5526572d3732c8d26585b1e92f78b232e34127cecb556f551c335</id>
+    <title>MUFG Bank · 変動金利 · Refinance: +25 bps</title>
+    <updated>2026-12-01T01:53:50.945Z</updated>
+    <link rel="alternate" type="text/html" href="https://isuperloan.com/?market=JP#/history"/>
+    <summary type="text">Market: JP · Kind: rate-up · Rate basis: applied-rate · Delta: +0.250 percentage points (+25 bps) · Latest observed rate: 1.495% · Observed: 2026-12-01T01:53:50.945Z</summary>
+  </entry>
+  <entry>
+    <id>urn:ratepro:event:JP:8ef33d9fffc8b0c2b60e29761763f9c7c73e84fe4621996d1d24c19b354f438e</id>
+    <title>SMBC · 超長期固定金利型10年超15年以内 · Purchase: -16 bps</title>
+    <updated>2026-12-01T01:53:50.945Z</updated>
+    <link rel="alternate" type="text/html" href="https://isuperloan.com/?market=JP#/history"/>
+    <summary type="text">Market: JP · Kind: rate-down · Rate basis: standard-rate · Delta: -0.160 percentage points (-16 bps) · Latest observed rate: 4.830% · Observed: 2026-12-01T01:53:50.945Z</summary>
+  </entry>
+  <entry>
+    <id>urn:ratepro:event:JP:81e8aab011f92e6206324718988845cb5cab432705903befe7128800aa24b062</id>
+    <title>SMBC · 超長期固定金利型15年超20年以内 · Purchase: -16 bps</title>
+    <updated>2026-12-01T01:53:50.945Z</updated>
+    <link rel="alternate" type="text/html" href="https://isuperloan.com/?market=JP#/history"/>
+    <summary type="text">Market: JP · Kind: rate-down · Rate basis: standard-rate · Delta: -0.160 percentage points (-16 bps) · Latest observed rate: 4.960% · Observed: 2026-12-01T01:53:50.945Z</summary>
+  </entry>
+  <entry>
+    <id>urn:ratepro:event:JP:025128051335be417cf842f2e8c2a6123af4bb98ca4f28ae90b98baa28ce6046</id>
+    <title>SMBC · 超長期固定金利型20年超35年以内 · Purchase: -11 bps</title>
+    <updated>2026-12-01T01:53:50.945Z</updated>
+    <link rel="alternate" type="text/html" href="https://isuperloan.com/?market=JP#/history"/>
+    <summary type="text">Market: JP · Kind: rate-down · Rate basis: standard-rate · Delta: -0.110 percentage points (-11 bps) · Latest observed rate: 5.210% · Observed: 2026-12-01T01:53:50.945Z</summary>
+  </entry>
+  <entry>
+    <id>urn:ratepro:event:JP:f83e023dfce792881abdab253e9efc034fb366988375016210ed4d9f725012d5</id>
+    <title>SMBC · 超長期固定金利型35年超39年11ヵ月以内 · Purchase: -11 bps</title>
+    <updated>2026-12-01T01:53:50.945Z</updated>
+    <link rel="alternate" type="text/html" href="https://isuperloan.com/?market=JP#/history"/>
+    <summary type="text">Market: JP · Kind: rate-down · Rate basis: standard-rate · Delta: -0.110 percentage points (-11 bps) · Latest observed rate: 5.240% · Observed: 2026-12-01T01:53:50.945Z</summary>
+  </entry>
+  <entry>
+    <id>urn:ratepro:event:JP:923ab4e8137e8b7a4990a89ebeed0ce4b15b9d74ab9eb19469bf3a572602677f</id>
+    <title>SMBC · 固定金利特約型10年 · Purchase: -10 bps</title>
+    <updated>2026-12-01T01:53:50.945Z</updated>
+    <link rel="alternate" type="text/html" href="https://isuperloan.com/?market=JP#/history"/>
+    <summary type="text">Market: JP · Kind: rate-down · Rate basis: standard-rate · Delta: -0.100 percentage points (-10 bps) · Latest observed rate: 6.200% · Observed: 2026-12-01T01:53:50.945Z</summary>
+  </entry>
+  <entry>
+    <id>urn:ratepro:event:JP:f391b1577c5815bd1addd487a4c6fd709fdd583e20454f275722d940cfcbcda0</id>
+    <title>SMBC · 固定金利特約型15年 · Purchase: -10 bps</title>
+    <updated>2026-12-01T01:53:50.945Z</updated>
+    <link rel="alternate" type="text/html" href="https://isuperloan.com/?market=JP#/history"/>
+    <summary type="text">Market: JP · Kind: rate-down · Rate basis: standard-rate · Delta: -0.100 percentage points (-10 bps) · Latest observed rate: 6.500% · Observed: 2026-12-01T01:53:50.945Z</summary>
+  </entry>
+  <entry>
+    <id>urn:ratepro:event:JP:5bc3c80e44633b6c4026b4a1185dbd2469792edc0a778c2fe9dc8b0f4ef554fb</id>
+    <title>SMBC · 固定金利特約型2年 · Purchase: -10 bps</title>
+    <updated>2026-12-01T01:53:50.945Z</updated>
+    <link rel="alternate" type="text/html" href="https://isuperloan.com/?market=JP#/history"/>
+    <summary type="text">Market: JP · Kind: rate-down · Rate basis: standard-rate · Delta: -0.100 percentage points (-10 bps) · Latest observed rate: 5.250% · Observed: 2026-12-01T01:53:50.945Z</summary>
+  </entry>
+  <entry>
+    <id>urn:ratepro:event:JP:a8abb581ad5718ecc634751d9136b7b8abaf91bcf268d8129ab5c8c4a403e86c</id>
+    <title>SMBC · 固定金利特約型20年 · Purchase: -10 bps</title>
+    <updated>2026-12-01T01:53:50.945Z</updated>
+    <link rel="alternate" type="text/html" href="https://isuperloan.com/?market=JP#/history"/>
+    <summary type="text">Market: JP · Kind: rate-down · Rate basis: standard-rate · Delta: -0.100 percentage points (-10 bps) · Latest observed rate: 6.700% · Observed: 2026-12-01T01:53:50.945Z</summary>
+  </entry>
+  <entry>
+    <id>urn:ratepro:event:JP:45f6bdbf75d60fd9000a27412eca4e4742de97a465cdde08dae916d1b9e0a9b9</id>
+    <title>SMBC · 固定金利特約型3年 · Purchase: -15 bps</title>
+    <updated>2026-12-01T01:53:50.945Z</updated>
+    <link rel="alternate" type="text/html" href="https://isuperloan.com/?market=JP#/history"/>
+    <summary type="text">Market: JP · Kind: rate-down · Rate basis: standard-rate · Delta: -0.150 percentage points (-15 bps) · Latest observed rate: 5.400% · Observed: 2026-12-01T01:53:50.945Z</summary>
+  </entry>
+  <entry>
+    <id>urn:ratepro:event:JP:9e555de50446d88c0ae8357a1e5eb2074077764a18eb73a717a03a3641d8c6bd</id>
+    <title>SMBC · 固定金利特約型5年 · Purchase: -15 bps</title>
+    <updated>2026-12-01T01:53:50.945Z</updated>
+    <link rel="alternate" type="text/html" href="https://isuperloan.com/?market=JP#/history"/>
+    <summary type="text">Market: JP · Kind: rate-down · Rate basis: standard-rate · Delta: -0.150 percentage points (-15 bps) · Latest observed rate: 5.700% · Observed: 2026-12-01T01:53:50.945Z</summary>
+  </entry>
+  <entry>
+    <id>urn:ratepro:event:JP:599a41f1ee8b60d94925f6f4e5098fe55b4ec38bd0910c3c842ca8a7afed5f05</id>
+    <title>SMBC · 変動金利型 · Purchase: +25 bps</title>
+    <updated>2026-12-01T01:53:50.945Z</updated>
+    <link rel="alternate" type="text/html" href="https://isuperloan.com/?market=JP#/history"/>
+    <summary type="text">Market: JP · Kind: rate-up · Rate basis: standard-rate · Delta: +0.250 percentage points (+25 bps) · Latest observed rate: 3.625% · Observed: 2026-12-01T01:53:50.945Z</summary>
+  </entry>
+  <entry>
+    <id>urn:ratepro:event:JP:e253fce3b5cee6e35f08435160aef20599c84db3c368c53eae3a51f28227480a</id>
+    <title>SMBC · 超長期固定金利型10年超15年以内 · Refinance: -16 bps</title>
+    <updated>2026-12-01T01:53:50.945Z</updated>
+    <link rel="alternate" type="text/html" href="https://isuperloan.com/?market=JP#/history"/>
+    <summary type="text">Market: JP · Kind: rate-down · Rate basis: standard-rate · Delta: -0.160 percentage points (-16 bps) · Latest observed rate: 4.000% · Observed: 2026-12-01T01:53:50.945Z</summary>
+  </entry>
+  <entry>
+    <id>urn:ratepro:event:JP:216f61e1a7305667f1d8fb82892bc13d204ae717b60d7aa00c76a11c08349275</id>
+    <title>SMBC · 超長期固定金利型15年超20年以内 · Refinance: -16 bps</title>
+    <updated>2026-12-01T01:53:50.945Z</updated>
+    <link rel="alternate" type="text/html" href="https://isuperloan.com/?market=JP#/history"/>
+    <summary type="text">Market: JP · Kind: rate-down · Rate basis: standard-rate · Delta: -0.160 percentage points (-16 bps) · Latest observed rate: 4.160% · Observed: 2026-12-01T01:53:50.945Z</summary>
+  </entry>
+  <entry>
+    <id>urn:ratepro:event:JP:e9975f9bd6d279616764ab673eae729793b6f1f1755c79b5dce001b2cd162dbf</id>
+    <title>SMBC · 超長期固定金利型20年超25年以内 · Refinance: -14 bps</title>
+    <updated>2026-12-01T01:53:50.945Z</updated>
+    <link rel="alternate" type="text/html" href="https://isuperloan.com/?market=JP#/history"/>
+    <summary type="text">Market: JP · Kind: rate-down · Rate basis: standard-rate · Delta: -0.140 percentage points (-14 bps) · Latest observed rate: 4.270% · Observed: 2026-12-01T01:53:50.945Z</summary>
+  </entry>
+  <entry>
+    <id>urn:ratepro:event:JP:69124a19092beb0d1af50a2da68ce67edb443dd1a01c793f39428a19dd08565a</id>
+    <title>SMBC · 超長期固定金利型25年超30年以内 · Refinance: -12 bps</title>
+    <updated>2026-12-01T01:53:50.945Z</updated>
+    <link rel="alternate" type="text/html" href="https://isuperloan.com/?market=JP#/history"/>
+    <summary type="text">Market: JP · Kind: rate-down · Rate basis: standard-rate · Delta: -0.120 percentage points (-12 bps) · Latest observed rate: 4.650% · Observed: 2026-12-01T01:53:50.945Z</summary>
+  </entry>
+  <entry>
+    <id>urn:ratepro:event:JP:96e98727219e6eb6d0230881d681ac2f2bcd328376b38259f1596d3d283579a0</id>
+    <title>SMBC · 超長期固定金利型30年超35年以内 · Refinance: -11 bps</title>
+    <updated>2026-12-01T01:53:50.945Z</updated>
+    <link rel="alternate" type="text/html" href="https://isuperloan.com/?market=JP#/history"/>
+    <summary type="text">Market: JP · Kind: rate-down · Rate basis: standard-rate · Delta: -0.110 percentage points (-11 bps) · Latest observed rate: 4.690% · Observed: 2026-12-01T01:53:50.945Z</summary>
+  </entry>
+  <entry>
+    <id>urn:ratepro:event:JP:5ebc734818416f028a2559a6b5f298e503d7af8642929b7763ba40b4eac9fff9</id>
+    <title>SMBC · 固定金利特約型10年 · Refinance: -10 bps</title>
+    <updated>2026-12-01T01:53:50.945Z</updated>
+    <link rel="alternate" type="text/html" href="https://isuperloan.com/?market=JP#/history"/>
+    <summary type="text">Market: JP · Kind: rate-down · Rate basis: standard-rate · Delta: -0.100 percentage points (-10 bps) · Latest observed rate: 6.200% · Observed: 2026-12-01T01:53:50.945Z</summary>
+  </entry>
+  <entry>
+    <id>urn:ratepro:event:JP:1199d88e6aad209247e9b5c5fde79e02776fa31da30da6e7dd94b75714a8fe1f</id>
+    <title>SMBC · 固定金利特約型15年 · Refinance: -10 bps</title>
+    <updated>2026-12-01T01:53:50.945Z</updated>
+    <link rel="alternate" type="text/html" href="https://isuperloan.com/?market=JP#/history"/>
+    <summary type="text">Market: JP · Kind: rate-down · Rate basis: standard-rate · Delta: -0.100 percentage points (-10 bps) · Latest observed rate: 6.500% · Observed: 2026-12-01T01:53:50.945Z</summary>
+  </entry>
+  <entry>
+    <id>urn:ratepro:event:JP:7c7b0dc86f6f339cb79fd8df11fbb85008376a64c020c709b777eebace370c2b</id>
+    <title>SMBC · 固定金利特約型2年 · Refinance: -10 bps</title>
+    <updated>2026-12-01T01:53:50.945Z</updated>
+    <link rel="alternate" type="text/html" href="https://isuperloan.com/?market=JP#/history"/>
+    <summary type="text">Market: JP · Kind: rate-down · Rate basis: standard-rate · Delta: -0.100 percentage points (-10 bps) · Latest observed rate: 5.250% · Observed: 2026-12-01T01:53:50.945Z</summary>
+  </entry>
+  <entry>
+    <id>urn:ratepro:event:JP:8f8b45b5b759282dfb73e84e1f07649e9f08d17f3c83f16229084242de633173</id>
+    <title>SMBC · 固定金利特約型20年 · Refinance: -10 bps</title>
+    <updated>2026-12-01T01:53:50.945Z</updated>
+    <link rel="alternate" type="text/html" href="https://isuperloan.com/?market=JP#/history"/>
+    <summary type="text">Market: JP · Kind: rate-down · Rate basis: standard-rate · Delta: -0.100 percentage points (-10 bps) · Latest observed rate: 6.700% · Observed: 2026-12-01T01:53:50.945Z</summary>
+  </entry>
+  <entry>
+    <id>urn:ratepro:event:JP:c387bc2fa9a38095a36afffd3068a0913304978e925d995f97e2ec31523eeef2</id>
+    <title>SMBC · 固定金利特約型3年 · Refinance: -15 bps</title>
+    <updated>2026-12-01T01:53:50.945Z</updated>
+    <link rel="alternate" type="text/html" href="https://isuperloan.com/?market=JP#/history"/>
+    <summary type="text">Market: JP · Kind: rate-down · Rate basis: standard-rate · Delta: -0.150 percentage points (-15 bps) · Latest observed rate: 5.400% · Observed: 2026-12-01T01:53:50.945Z</summary>
+  </entry>
+  <entry>
+    <id>urn:ratepro:event:JP:f22c8be8b202ec0920cf0f3a4feb24b5520d33883165f21988a97b97c1c0fae8</id>
+    <title>SMBC · 固定金利特約型5年 · Refinance: -15 bps</title>
+    <updated>2026-12-01T01:53:50.945Z</updated>
+    <link rel="alternate" type="text/html" href="https://isuperloan.com/?market=JP#/history"/>
+    <summary type="text">Market: JP · Kind: rate-down · Rate basis: standard-rate · Delta: -0.150 percentage points (-15 bps) · Latest observed rate: 5.700% · Observed: 2026-12-01T01:53:50.945Z</summary>
+  </entry>
+  <entry>
+    <id>urn:ratepro:event:JP:b9c1612a9dfd508ede5eeca786bade299c4ac392da82ee175524af1b00d853ca</id>
+    <title>SMBC · 変動金利型 · Refinance: +25 bps</title>
+    <updated>2026-12-01T01:53:50.945Z</updated>
+    <link rel="alternate" type="text/html" href="https://isuperloan.com/?market=JP#/history"/>
+    <summary type="text">Market: JP · Kind: rate-up · Rate basis: standard-rate · Delta: +0.250 percentage points (+25 bps) · Latest observed rate: 3.625% · Observed: 2026-12-01T01:53:50.945Z</summary>
+  </entry>
+</feed>

@@ -75,6 +75,7 @@ import { synchronize } from '@/lib/sync';
 import { cn } from '@/lib/utils';
 import { Home } from '@/components/Home';
 import { JapanTools } from '@/components/JapanTools';
+import { OpenDataPanel } from '@/components/OpenDataPanel';
 import { editorialClient, ContentError } from '@/lib/content';
 import { markets, marketInfo, resolveMarket, isMarket, type MarketCode } from '@/lib/markets';
 const TrendDashboard = lazy(() => import('@/components/TrendDashboard'));
@@ -1276,6 +1277,7 @@ function MarketApp({
                 </a>
               </div>
             </div>
+            <OpenDataPanel market="SG" />
           </section>
         )}
         {market === 'SG' && tab === 'History' && (

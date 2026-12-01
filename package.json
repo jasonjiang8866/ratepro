@@ -8,7 +8,7 @@
   },
   "scripts": {
     "dev": "npm run build:editorial && vite --host 0.0.0.0",
-    "build": "npm run check:content && npm run build:editorial && tsc --noEmit && vite build",
+    "build": "npm run check:content && npm run build:editorial && npm run build:open-data && tsc --noEmit && vite build",
     "preview": "vite preview --host 0.0.0.0",
     "test": "vitest run",
     "collect": "node --import tsx scripts/collect.ts",
@@ -19,6 +19,7 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "build:editorial": "node --import tsx scripts/build-editorial.ts",
+    "build:open-data": "node --import tsx scripts/build-open-data.ts",
     "check:content": "node --import tsx scripts/check-content.ts",
     "test:ui": "node scripts/check-ui.mjs && node scripts/check-trends-ui.mjs",
     "research:cpf": "node --import tsx scripts/cpf-browser.ts",
