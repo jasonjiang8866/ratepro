@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "market": "JP",
+  "category": "market",
+  "reportDate": "2026-12-02",
+  "edition": "update",
+  "supersedes": null,
+  "effectiveFrom": null,
+  "effectiveUntil": null,
+  "package": null,
+  "slug": "jp-boj-ueda-nagoya-december-transcript",
+  "eventKey": "jp-boj-ueda-2026-11-30-transcript-2026-12-01",
+  "title": "Ueda's Nagoya transcript: policy remains data-dependent as earlier hikes work through",
+  "summary": "Published 1 December, the 30 November press conference discusses still-easy financial conditions and lagged tightening effects. It does not announce a December rate decision.",
+  "takeaways": [
+    {
+      "text": "Ueda said references to the next meeting were not intended as a special signal; decisions would use the data available at each meeting.",
+      "sourceIds": [
+        "boj"
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "heading": "The governor's assessment",
+      "kind": "fact",
+      "text": "Ueda described overall financial conditions as still accommodative. He said earlier rate increases had not necessarily exerted their full effects and highlighted monitoring of construction and real estate. A sharp decline in borrowing demand in those sectors could be one sign of tighter financial conditions.",
+      "sourceIds": [
+        "boj"
+      ]
+    },
+    {
+      "heading": "What this means for borrowers",
+      "kind": "analysis",
+      "text": "This is policy context, not a new mortgage quote or a guaranteed December hike. Separate BOJ decisions from each lender's repricing and payment-reset dates; the remarks alone do not establish a change to any loan contract.",
+      "sourceIds": [
+        "boj"
+      ]
+    },
+    {
+      "heading": "Event, publication and review dates",
+      "kind": "fact",
+      "text": "The press conference took place in Nagoya on 30 November 2026; BOJ published the transcript on 1 December. Report prepared 2026-12-02T01:59:30Z, with a separate UTC source check. No offer-validity period applies. Website publication is not established.",
+      "sourceIds": [
+        "boj"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "boj",
+      "publisher": "Bank of Japan",
+      "title": "総裁記者会見（2026年11月30日・名古屋）",
+      "url": "https://www.boj.or.jp/about/press/kaiken_2026/kk261201a.pdf",
+      "documentDate": "2026-12-01",
+      "checkedAt": "2026-12-02T01:59:30Z"
+    }
+  ]
+}
