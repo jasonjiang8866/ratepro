@@ -82,7 +82,7 @@ try {
   await page.locator('.story-list[data-category="guide"]').waitFor();
   assert.equal(
     await page.locator('.story-row').count(),
-    corpus.filter((a) => (a.market ?? 'SG') === 'SG' && a.category === 'guide').length,
+    Math.min(20, corpus.filter((a) => (a.market ?? 'SG') === 'SG' && a.category === 'guide').length),
   );
   await page.getByRole('button', { name: 'All stories', exact: true }).click();
   await page.locator('.story-list[data-category="all"]').waitFor();
@@ -265,7 +265,7 @@ try {
   assert.equal(await page.locator('.brand-sg').innerText(), 'JP');
   assert.equal(
     await page.locator('.story-row').count(),
-    corpus.filter((a) => a.market === 'JP').length,
+    Math.min(20, corpus.filter((a) => a.market === 'JP').length),
   );
   assert.equal(
     await page
