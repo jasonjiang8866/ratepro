@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "market": "JP",
+  "category": "market",
+  "reportDate": "2026-12-02",
+  "edition": "update",
+  "supersedes": null,
+  "effectiveFrom": "2026-12-01",
+  "effectiveUntil": "2026-12-31",
+  "package": null,
+  "slug": "jp-flat35-december-2026-funding-rates",
+  "eventKey": "jp-flat35-2026-12-funding-rates",
+  "title": "Flat35 publishes December funding rates and a conditional two-stage illustration",
+  "summary": "JHF's December table separates LTV bands; its four-point illustration is 2.85% for five years, then 3.85%. These are published research figures, not a verified lender promotion.",
+  "takeaways": [
+    {
+      "text": "December funding, Flat35 term 21–35 years, LTV at most 90%, new JHF group life cover: the most common published rate is 3.850%.",
+      "sourceIds": [
+        "rates"
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "heading": "December funding table",
+      "kind": "fact",
+      "text": "For LTV at most 90%, the published range is 3.850%–5.770%; above 90%, it is 3.960%–5.880%, with 3.960% most common. These JPY full-term fixed loans are distinct from variable and initial-fixed-period products. Insurance choices can change pricing; the table excludes guarantee-type Flat35.",
+      "sourceIds": [
+        "rates"
+      ]
+    },
+    {
+      "heading": "Read both stages",
+      "kind": "fact",
+      "text": "JHF's December homepage illustration assumes LTV at most 90%, new JHF group life cover and four discount points: 2.85% for the first five years, then 3.85%. The homepage announcement is dated 1 December. This is a conditional illustration, not a universal lowest quote or an application deadline.",
+      "sourceIds": [
+        "jhf"
+      ]
+    },
+    {
+      "heading": "Eligibility and unresolved costs",
+      "kind": "analysis",
+      "text": "Japanese nationality, permanent residence or special permanent residence is required; Singapore PR is not equivalent. Investment purchases are excluded. Lender-specific loan limits, fees, guarantee charges, qualifying points, repayment provisions and individual approval remain to verify here. No confirmed promotion is created; compare full terms before using the illustration.",
+      "sourceIds": [
+        "eligibility",
+        "jhf",
+        "rates"
+      ]
+    },
+    {
+      "heading": "Period and evidence",
+      "kind": "fact",
+      "text": "Coverage is December funds received, ending 31 December in Asia/Tokyo. November's record and its original checks remain unchanged. The ?vm=r homepage response still showed November; the canonical homepage and dedicated December table agreed. Prepared 2026-12-02T01:59:30Z; source checks are UTC. The table has no separate publication timestamp; its documentDate remains unknown. Website publication is not established.",
+      "sourceIds": [
+        "rates",
+        "jhf"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "rates",
+      "publisher": "Japan Housing Finance Agency",
+      "title": "金利情報：2026年12月資金受取分",
+      "url": "https://www.simulation.jhf.go.jp/flat35/kinri/index.php/rates/top?fm=main",
+      "documentDate": null,
+      "checkedAt": "2026-12-02T01:59:30Z"
+    },
+    {
+      "id": "jhf",
+      "publisher": "Japan Housing Finance Agency",
+      "title": "フラット３５：12月の融資金利情報・最頻金利の例",
+      "url": "https://www.flat35.com/",
+      "documentDate": "2026-12-01",
+      "checkedAt": "2026-12-02T01:59:30Z"
+    },
+    {
+      "id": "eligibility",
+      "publisher": "Japan Housing Finance Agency",
+      "title": "フラット３５ ご利用条件",
+      "url": "https://www.flat35.com/loan/lineup/flat35/conditions/index.html",
+      "documentDate": "2026-04-01",
+      "checkedAt": "2026-12-02T01:59:30Z"
+    }
+  ]
+}

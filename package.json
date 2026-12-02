@@ -8,15 +8,18 @@
   },
   "scripts": {
     "dev": "npm run build:editorial && vite --host 0.0.0.0",
-    "build": "npm run check:content && npm run build:editorial && tsc --noEmit && vite build",
+    "build": "npm run check:content && npm run build:editorial && npm run build:open-data && tsc --noEmit && vite build",
     "preview": "vite preview --host 0.0.0.0",
     "test": "vitest run",
     "collect": "node --import tsx scripts/collect.ts",
+    "collect:sora": "node --import tsx scripts/collect-sora.ts",
+    "verify:sora": "node --import tsx scripts/collect-sora.ts --check",
     "verify:sources": "node --import tsx scripts/verify-sources.ts",
     "deploy": "npm run build && wrangler pages deploy dist --project-name ratepro",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "build:editorial": "node --import tsx scripts/build-editorial.ts",
+    "build:open-data": "node --import tsx scripts/build-open-data.ts",
     "check:content": "node --import tsx scripts/check-content.ts",
     "test:ui": "node scripts/check-ui.mjs && node scripts/check-trends-ui.mjs",
     "research:cpf": "node --import tsx scripts/cpf-browser.ts",
@@ -58,7 +61,7 @@
     "tsx": "^4.20.6",
     "typescript": "^5.9.3",
     "vite": "^7.1.12",
-    "vitest": "^3.2.4",
+    "vitest": "^4.1.11",
     "wrangler": "^4.45.0"
   }
 }

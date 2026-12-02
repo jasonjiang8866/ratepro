@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "market": "JP",
+  "slug": "jp-october-housing-starts-november-2026-release",
+  "category": "market",
+  "title": "Japan's October housing starts fall 10% year on year",
+  "summary": "MLIT's 30 November release shows weaker annual housing starts but a small monthly rise after seasonal adjustment. It provides housing-supply context, not a mortgage-rate forecast.",
+  "reportDate": "2026-12-01",
+  "edition": "update",
+  "eventKey": "jp-housing-starts-2026-10-release-2026-11-30",
+  "supersedes": null,
+  "effectiveFrom": null,
+  "effectiveUntil": null,
+  "takeaways": [
+    {
+      "text": "October starts totalled 64,695 homes, down 10.0% year on year; the seasonally adjusted annualised measure rose 0.1% from September.",
+      "sourceIds": [
+        "mlit-pdf"
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "heading": "What changed",
+      "kind": "fact",
+      "text": "MLIT published the October 2026 figures on 30 November. Owner-occupied, rental and for-sale housing starts all fell year on year. The seasonally adjusted annualised total was 715,000 homes. Annual weakness and a small monthly increase describe different comparisons.",
+      "sourceIds": [
+        "mlit",
+        "mlit-pdf"
+      ]
+    },
+    {
+      "heading": "Implications for a home search",
+      "kind": "analysis",
+      "text": "Starts describe the construction pipeline, not completed supply, transaction prices or approved mortgage rates. The release alone cannot show that financing costs caused the decline or predict cheaper loans. Buyers should check local project availability and completion timing separately from lender pricing and approval conditions.",
+      "sourceIds": [
+        "mlit"
+      ]
+    },
+    {
+      "heading": "Dates and scope",
+      "kind": "fact",
+      "text": "The statistical reference month is October 2026; publication was 30 November. This report was written on 1 December in Asia/Tokyo. Source checks are recorded separately in UTC. Prepared at 2026-12-01T02:05:56Z. Website publication time is not established. No new bank promotion or automated collection result is asserted.",
+      "sourceIds": [
+        "mlit"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "mlit",
+      "publisher": "Ministry of Land, Infrastructure, Transport and Tourism",
+      "title": "建築着工統計調査報告（令和８年１０月分）",
+      "url": "https://www.mlit.go.jp/report/press/joho04_hh_001404.html",
+      "documentDate": "2026-11-30",
+      "checkedAt": "2026-12-01T02:05:56Z"
+    },
+    {
+      "id": "mlit-pdf",
+      "publisher": "Ministry of Land, Infrastructure, Transport and Tourism",
+      "title": "建築着工統計調査報告（令和８年１０月分）記者発表資料",
+      "url": "https://www.mlit.go.jp/report/press/content/kencha810.pdf",
+      "documentDate": "2026-11-30",
+      "checkedAt": "2026-12-01T02:05:56Z"
+    }
+  ],
+  "package": null
+}

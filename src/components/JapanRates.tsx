@@ -123,7 +123,7 @@ export function JapanRates({ now, sourcesOnly = false }: { now: Date; sourcesOnl
           <article className="watch-card jp-bank-card" key={source.id}>
             <div className="visual-bank-heading">
               <span className="bank-seal" aria-hidden="true">
-                {source.id === 'jp-mufg' ? 'M' : 'S'}
+                {source.id === 'jp-mufg' ? 'M' : source.id === 'jp-flat35' ? '35' : 'S'}
               </span>
               <div>
                 <div className="eyebrow">{source.name}</div>
@@ -182,7 +182,9 @@ export function JapanRates({ now, sourcesOnly = false }: { now: Date; sourcesOnl
                         <span className="visual-rate-basis">
                           {source.id === 'jp-mufg'
                             ? 'Applied annual rate'
-                            : 'Standard annual rate · before discounts'}
+                            : source.id === 'jp-flat35'
+                              ? 'Most-frequent rate · Shin-Kiko Danshin incl.'
+                              : 'Standard annual rate · before discounts'}
                         </span>
                         <span className="visual-rate-label" lang="ja">
                           {r.label}
@@ -291,6 +293,14 @@ export function JapanRates({ now, sourcesOnly = false }: { now: Date; sourcesOnl
                 Standard schedule with guarantee fee included in the rate (保証料内枠方式).
                 Individual discount plans are not collected. Do not compare this directly with
                 MUFG’s applied rates.
+              </p>
+            )}
+            {source.id === 'jp-flat35' && (
+              <p className="calc-footnote">
+                Most-frequent rate across participating Flat 35 lenders with Shin-Kiko Danshin
+                included (excluding Flat 35 guarantee-type / 保証型). Rates vary by LTV tier and
+                Danshin rider; refinance uses the LTV ≤90% rate regardless of LTV. Do not compare
+                directly with MUFG applied or SMBC standard schedules.
               </p>
             )}
             {observation && (

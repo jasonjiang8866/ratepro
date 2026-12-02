@@ -41,6 +41,8 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y --no-install-recommends poppler-utils
       - run: npm run verify:sources -- ${{ matrix.group }}
         if: matrix.group != 'hdb'
+      - run: npm run verify:sora
+        if: matrix.group == 'stable'
       - run: npm run verify:sources -- hdb --probe-cpf
         if: matrix.group == 'hdb'
       - uses: actions/upload-artifact@v4

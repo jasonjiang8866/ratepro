@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <id>https://isuperloan.com/data/open/v1/feeds/sg-changes.xml</id>
+  <title>RatePro Singapore — Observed Home Loan Rate Changes</title>
+  <subtitle>Publicly observed Singapore home loan rate and SORA spread changes from official bank and statutory sources.</subtitle>
+  <updated>2026-11-20T01:26:08.957Z</updated>
+  <link rel="self" type="application/atom+xml" href="https://isuperloan.com/data/open/v1/feeds/sg-changes.xml"/>
+  <link rel="alternate" type="text/html" href="https://isuperloan.com/?market=SG#/trends"/>
+  <author><name>RatePro Open Data</name></author>
+  <entry>
+    <id>urn:ratepro:event:SG:b51fca0d65085ce3c156aa0b80bd0b99f61a4da7d44f4f7c3bb2a33dcdac9642</id>
+    <title>DBS · Green Home Loan · FHR6: +12 bps</title>
+    <updated>2026-11-20T01:26:08.957Z</updated>
+    <link rel="alternate" type="text/html" href="https://isuperloan.com/?market=SG#/trends"/>
+    <summary type="text">Market: SG · Kind: rate-up · Rate basis: published-rate · Delta: +0.120 percentage points (+12 bps) · Latest observed rate: 1.600% · Observed: 2026-11-20T01:26:08.957Z</summary>
+  </entry>
+  <entry>
+    <id>urn:ratepro:event:SG:55043117fc04e2dec4905944e6d2a2618d74295483e1fb16f34c168811c52779</id>
+    <title>HDB · HDB concessionary loan: terms updated</title>
+    <updated>2026-11-10T01:25:15.386Z</updated>
+    <link rel="alternate" type="text/html" href="https://isuperloan.com/?market=SG#/trends"/>
+    <summary type="text">Market: SG · Kind: terms-change · Rate basis: published-rate · Latest observed rate: 2.600% · Observed: 2026-11-10T01:25:15.386Z</summary>
+  </entry>
+</feed>

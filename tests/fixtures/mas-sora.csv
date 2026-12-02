@@ -1,0 +1,15 @@
+MAS: Financial Database - Domestic Interest Rates
+
+Domestic Interest Rates (Daily)
+Oct 2026 to Dec 2026
+
+
+SORA Value Date,,,SORA Publication Date,SORA,Compound SORA - 1 month,Compound SORA - 3 month,Compound SORA - 6 month
+2026,Oct,29,30 Oct 2026,1.5070,1.3290,1.2748,1.2170
+,,30,02 Nov 2026,1.5526,1.3494,1.2970,1.2209
+,Nov,26,27 Nov 2026,1.4628,1.5658,1.3891,1.2757
+,,27,30 Nov 2026,1.4045,1.5851,1.3909,1.2850
+
+
+" The Singapore Overnight Rate Average or SORA is the volume-weighted average rate of borrowing transactions in the unsecured overnight interbank SGD cash market in Singapore between 8.00am and 6.15pm."
+" The SORA Publication Date is the same date as the SORA Compounded Index Value Date."

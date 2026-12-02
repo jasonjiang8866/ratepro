@@ -44,11 +44,17 @@ import {
   saveCache,
   stageDisplay,
   commitmentDisplay,
-  compareInitialRates,
   matchesProperty,
   matchesConstruction,
-  offerPayment,
 } from '@/lib/data';
+import {
+  SoraBenchmarkSchema,
+  compareRatesWithBenchmark,
+  effectiveStageRate,
+  offerPaymentWithBenchmark,
+  type SoraBenchmark,
+} from '@/lib/benchmarks';
+import { SoraBenchmarkBar } from '@/components/SoraBenchmarkBar';
 import {
   CacheSchema,
   SOURCES,
@@ -69,6 +75,7 @@ import { synchronize } from '@/lib/sync';
 import { cn } from '@/lib/utils';
 import { Home } from '@/components/Home';
 import { JapanTools } from '@/components/JapanTools';
+import { OpenDataPanel } from '@/components/OpenDataPanel';
 import { editorialClient, ContentError } from '@/lib/content';
 import { markets, marketInfo, resolveMarket, isMarket, type MarketCode } from '@/lib/markets';
 const TrendDashboard = lazy(() => import('@/components/TrendDashboard'));
@@ -290,6 +297,9 @@ function MarketApp({
   const [principal, setPrincipal] = useState('500000');
   const [years, setYears] = useState('25');
   const [calcRate, setCalcRate] = useState('2.6');
+  const [sora, setSora] = useState<SoraBenchmark | null>(null);
+  const [applySora, setApplySora] = useState(false);
+  const [stressBps, setStressBps] = useState(0);
   const file = useRef<HTMLInputElement>(null);
   function persist(next: Cache) {
     current.current = next;
@@ -334,7 +344,20 @@ function MarketApp({
     void refresh();
     const online = () => void refresh(true);
     window.addEventListener('online', online);
-    return () => window.removeEventListener('online', online);
+    const controller = new AbortController();
+    fetch('/data/benchmarks/v1/SG/sora.json', { signal: controller.signal })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((raw) => {
+        if (!raw || controller.signal.aborted) return;
+        setSora(SoraBenchmarkSchema.parse(raw));
+      })
+      .catch(() => {
+        /* Benchmark feed is optional; raw bank spreads still work without it. */
+      });
+    return () => {
+      window.removeEventListener('online', online);
+      controller.abort();
+    };
   }, []);
   useEffect(() => {
     document.documentElement.classList.toggle('dark', dark);
@@ -368,6 +391,7 @@ function MarketApp({
     window.addEventListener('storage', changed);
     return () => window.removeEventListener('storage', changed);
   }, []);
+  const activeFixing = applySora && sora ? sora.latest : null;
   const offers = cache.offers
     .filter(
       (o) =>
@@ -382,7 +406,7 @@ function MarketApp({
     .sort((a, b) =>
       sort === 'Latest observation'
         ? Date.parse(b.observedAt) - Date.parse(a.observedAt)
-        : compareInitialRates(a, b, sort === 'Rate: high to low'),
+        : compareRatesWithBenchmark(a, b, sort === 'Rate: high to low', activeFixing, stressBps),
     );
   const comparison = cache.offers.filter((o) => selected.includes(o.id));
   const monthly = payment(Number(principal), Number(calcRate), Number(years));
@@ -721,6 +745,16 @@ function MarketApp({
                   />
                 </div>
               </div>
+              {sora && (
+                <SoraBenchmarkBar
+                  benchmark={sora}
+                  applySora={applySora}
+                  stressBps={stressBps}
+                  clock={clock}
+                  onToggle={setApplySora}
+                  onStressChange={setStressBps}
+                />
+              )}
               <div className="results-toolbar">
                 <span>
                   {offers.length} observation{offers.length !== 1 ? 's' : ''}
@@ -743,194 +777,215 @@ function MarketApp({
                 </select>
               </div>
               <div className="space-y-4">
-                {offers.map((o) => (
-                  <Card key={o.id} className="offer-card">
-                    <CardContent className="p-5 sm:p-6">
-                      <div className="flex items-start gap-3">
-                        <div className={cn('bank-mark', o.bank === 'HDB' ? 'hdb' : 'dbs')}>
-                          {o.bank === 'HDB' ? (
-                            <House size={22} />
-                          ) : o.bank === 'Standard Chartered' ? (
-                            'SC'
-                          ) : o.bank === 'Maybank' ? (
-                            'MYB'
-                          ) : (
-                            o.bank
-                          )}
-                        </div>
-                        <div className="min-w-0 flex-1">
-                          <div className="flex flex-wrap gap-2 items-center">
-                            <h3>{o.name}</h3>
-                            {o.id === 'dbs-green-fhr6' && (
-                              <Leaf size={15} className="text-primary" />
+                {offers.map((o) => {
+                  const initialEff = effectiveStageRate(o.stages[0], o, activeFixing, stressBps);
+                  return (
+                    <Card key={o.id} className="offer-card">
+                      <CardContent className="p-5 sm:p-6">
+                        <div className="flex items-start gap-3">
+                          <div className={cn('bank-mark', o.bank === 'HDB' ? 'hdb' : 'dbs')}>
+                            {o.bank === 'HDB' ? (
+                              <House size={22} />
+                            ) : o.bank === 'Standard Chartered' ? (
+                              'SC'
+                            ) : o.bank === 'Maybank' ? (
+                              'MYB'
+                            ) : (
+                              o.bank
                             )}
                           </div>
-                          <p className="offer-subtitle">
-                            {o.bank} · {o.property} · {o.construction}
-                          </p>
-                        </div>
-                        <Button
-                          size="icon"
-                          variant="ghost"
-                          aria-label={`${saved.includes(o.id) ? 'Unsave' : 'Save'} ${o.name}`}
-                          onClick={() =>
-                            setSaved((s) =>
-                              s.includes(o.id) ? s.filter((i) => i !== o.id) : [...s, o.id],
-                            )
-                          }
-                        >
-                          <Bookmark
-                            size={18}
-                            fill={saved.includes(o.id) ? 'currentColor' : 'none'}
-                          />
-                        </Button>
-                      </div>
-                      <div className="offer-main">
-                        <div>
-                          {o.stages[0].rate === null ? (
-                            <div className="text-xl font-semibold break-words">
-                              {o.stages[0].formula}
+                          <div className="min-w-0 flex-1">
+                            <div className="flex flex-wrap gap-2 items-center">
+                              <h3>{o.name}</h3>
+                              {o.id === 'dbs-green-fhr6' && (
+                                <Leaf size={15} className="text-primary" />
+                              )}
                             </div>
-                          ) : (
-                            <div className="rate">
-                              {o.stages[0].rate.toFixed(2)}
-                              <span>%</span>
-                              <small>p.a.</small>
-                            </div>
-                          )}
-                          <p className="rate-caption">
-                            {o.stages[0].label} ·{' '}
-                            {o.stages[0].rate === null
-                              ? 'Formula only · all-in rate not calculated'
-                              : 'observed rate'}
-                          </p>
-                        </div>
-                        <div className="offer-facts">
-                          <div>
-                            <span>Rate type</span>
-                            <strong>{o.kind}</strong>
+                            <p className="offer-subtitle">
+                              {o.bank} · {o.property} · {o.construction}
+                            </p>
                           </div>
-                          <div>
-                            <span>Commitment</span>
-                            <strong>{commitmentDisplay(o.lockYears)}</strong>
-                          </div>
-                          <div>
-                            <span>Minimum loan</span>
-                            <strong>
-                              {o.minLoan === null ? 'Check source' : money(o.minLoan)}
-                            </strong>
-                          </div>
-                        </div>
-                      </div>
-                      <div className="flex flex-wrap items-center gap-2">
-                        <Badge variant="secondary">{o.stages[0].formula}</Badge>
-                        <Badge variant="outline" className={isStale(o, clock) ? 'stale' : ''}>
-                          {isStale(o, clock) ? 'Needs recheck · ' : ''}
-                          {o.method === 'reviewed'
-                            ? 'Reviewed snapshot'
-                            : o.method === 'imported'
-                              ? 'Shared snapshot · unverified'
-                              : 'Source observation'}{' '}
-                          · {date(o.observedAt)}
-                        </Badge>
-                      </div>
-                      <p className="text-sm mt-3 text-muted-foreground">
-                        {observationAge(o, clock)} · {timestamp(o.observedAt)}
-                      </p>
-                      {freshnessWarning(o, clock) && (
-                        <p className="text-sm mt-2 font-medium">{freshnessWarning(o, clock)}</p>
-                      )}
-                      {o.method === 'reviewed' && (
-                        <p className="text-sm mt-2 text-muted-foreground">
-                          Manually reviewed snapshot. Automated refresh is not guaranteed.
-                        </p>
-                      )}
-                      {o.customerTier && (
-                        <div className="text-sm mt-3 space-y-1">
-                          <p>
-                            Customer tier: <strong>{o.customerTier}</strong>
-                            {o.minRelationshipBalance !== undefined &&
-                              ` · relationship balance at least ${money(o.minRelationshipBalance)}`}
-                          </p>
-                          <p>
-                            Loan band: {money(o.minLoan!)}
-                            {o.maxLoanExclusive
-                              ? ` to below ${money(o.maxLoanExclusive)}`
-                              : ' and above'}
-                            .
-                          </p>
-                          <p>
-                            SORA effective-rate floor: {o.rateFloor?.toFixed(2)}%. Property type and
-                            loan purpose: confirm with lender.
-                          </p>
-                          <p>
-                            Document printed: {o.documentDate && date(o.documentDate)} · separate
-                            from observation date.
-                          </p>
-                        </div>
-                      )}
-                      {o.evidenceSourceId === 'cpf-release' && o.documentDate && (
-                        <p className="text-sm mt-3">
-                          Official announcement published {date(o.documentDate)}.
-                        </p>
-                      )}
-                      {o.effectiveFrom && (
-                        <p className="text-sm mt-3">
-                          Source terms effective from {date(o.effectiveFrom)}. Confirm current
-                          availability.
-                        </p>
-                      )}
-                      {o.evidenceSourceId && (
-                        <p className="text-sm mt-3">
-                          Evidence: {evidenceFor(o).name}. Published quarter ends{' '}
-                          {o.effectiveUntil && date(o.effectiveUntil)}.
-                        </p>
-                      )}
-                      <details className="offer-details">
-                        <summary>
-                          Rate schedule & conditions <ChevronRight size={14} />
-                        </summary>
-                        <div className="schedule">
-                          {o.stages.map((s, i) => (
-                            <div key={i}>
-                              <span>{s.label}</span>
-                              <strong>
-                                {stageDisplay(s)} {s.rate !== null && <small>{s.formula}</small>}
-                              </strong>
-                            </div>
-                          ))}
-                        </div>
-                        <p>{o.terms}</p>
-                        {o.effectiveUntil && <p>Published period ends {date(o.effectiveUntil)}.</p>}
-                        <p>
-                          Observed{' '}
-                          {new Date(o.observedAt).toLocaleString('en-SG', {
-                            timeZone: 'Asia/Singapore',
-                          })}{' '}
-                          SGT. Future variable rates are not guaranteed.
-                        </p>
-                      </details>
-                      <div className="offer-footer">
-                        <label className="compare-check">
-                          <input
-                            type="checkbox"
-                            checked={selected.includes(o.id)}
-                            disabled={!selected.includes(o.id) && selected.length >= 3}
-                            onChange={() =>
-                              setSelected((s) =>
+                          <Button
+                            size="icon"
+                            variant="ghost"
+                            aria-label={`${saved.includes(o.id) ? 'Unsave' : 'Save'} ${o.name}`}
+                            onClick={() =>
+                              setSaved((s) =>
                                 s.includes(o.id) ? s.filter((i) => i !== o.id) : [...s, o.id],
                               )
                             }
-                          />
-                          Compare
-                        </label>
-                        <a href={evidenceFor(o).url} target="_blank" rel="noreferrer">
-                          View official source <ArrowUpRight size={15} />
-                        </a>
-                      </div>
-                    </CardContent>
-                  </Card>
-                ))}
+                          >
+                            <Bookmark
+                              size={18}
+                              fill={saved.includes(o.id) ? 'currentColor' : 'none'}
+                            />
+                          </Button>
+                        </div>
+                        <div className="offer-main">
+                          <div>
+                            {initialEff.rate === null ? (
+                              <div className="text-xl font-semibold break-words">
+                                {o.stages[0].formula}
+                              </div>
+                            ) : (
+                              <div className="rate">
+                                {initialEff.source === 'illustrative-sora' ? '~' : ''}
+                                {initialEff.rate.toFixed(2)}
+                                <span>%</span>
+                                <small>p.a.</small>
+                              </div>
+                            )}
+                            <p className="rate-caption">
+                              {o.stages[0].label} ·{' '}
+                              {initialEff.rate === null
+                                ? 'Formula only · all-in rate not calculated'
+                                : initialEff.source === 'illustrative-sora'
+                                  ? `Illustrative (${o.stages[0].formula}${initialEff.floorApplied ? ' · bank rate floor applied' : ''})`
+                                  : 'observed rate'}
+                            </p>
+                          </div>
+                          <div className="offer-facts">
+                            <div>
+                              <span>Rate type</span>
+                              <strong>{o.kind}</strong>
+                            </div>
+                            <div>
+                              <span>Commitment</span>
+                              <strong>{commitmentDisplay(o.lockYears)}</strong>
+                            </div>
+                            <div>
+                              <span>Minimum loan</span>
+                              <strong>
+                                {o.minLoan === null ? 'Check source' : money(o.minLoan)}
+                              </strong>
+                            </div>
+                          </div>
+                        </div>
+                        <div className="flex flex-wrap items-center gap-2">
+                          <Badge variant="secondary">{o.stages[0].formula}</Badge>
+                          <Badge variant="outline" className={isStale(o, clock) ? 'stale' : ''}>
+                            {isStale(o, clock) ? 'Needs recheck · ' : ''}
+                            {o.method === 'reviewed'
+                              ? 'Reviewed snapshot'
+                              : o.method === 'imported'
+                                ? 'Shared snapshot · unverified'
+                                : 'Source observation'}{' '}
+                            · {date(o.observedAt)}
+                          </Badge>
+                        </div>
+                        <p className="text-sm mt-3 text-muted-foreground">
+                          {observationAge(o, clock)} · {timestamp(o.observedAt)}
+                        </p>
+                        {freshnessWarning(o, clock) && (
+                          <p className="text-sm mt-2 font-medium">{freshnessWarning(o, clock)}</p>
+                        )}
+                        {o.method === 'reviewed' && (
+                          <p className="text-sm mt-2 text-muted-foreground">
+                            Manually reviewed snapshot. Automated refresh is not guaranteed.
+                          </p>
+                        )}
+                        {o.customerTier && (
+                          <div className="text-sm mt-3 space-y-1">
+                            <p>
+                              Customer tier: <strong>{o.customerTier}</strong>
+                              {o.minRelationshipBalance !== undefined &&
+                                ` · relationship balance at least ${money(o.minRelationshipBalance)}`}
+                            </p>
+                            <p>
+                              Loan band: {money(o.minLoan!)}
+                              {o.maxLoanExclusive
+                                ? ` to below ${money(o.maxLoanExclusive)}`
+                                : ' and above'}
+                              .
+                            </p>
+                            <p>
+                              SORA effective-rate floor: {o.rateFloor?.toFixed(2)}%. Property type
+                              and loan purpose: confirm with lender.
+                            </p>
+                            <p>
+                              Document printed: {o.documentDate && date(o.documentDate)} · separate
+                              from observation date.
+                            </p>
+                          </div>
+                        )}
+                        {o.evidenceSourceId === 'cpf-release' && o.documentDate && (
+                          <p className="text-sm mt-3">
+                            Official announcement published {date(o.documentDate)}.
+                          </p>
+                        )}
+                        {o.effectiveFrom && (
+                          <p className="text-sm mt-3">
+                            Source terms effective from {date(o.effectiveFrom)}. Confirm current
+                            availability.
+                          </p>
+                        )}
+                        {o.evidenceSourceId && (
+                          <p className="text-sm mt-3">
+                            Evidence: {evidenceFor(o).name}. Published quarter ends{' '}
+                            {o.effectiveUntil && date(o.effectiveUntil)}.
+                          </p>
+                        )}
+                        <details className="offer-details">
+                          <summary>
+                            Rate schedule & conditions <ChevronRight size={14} />
+                          </summary>
+                          <div className="schedule">
+                            {o.stages.map((s, i) => {
+                              const stageEff = effectiveStageRate(s, o, activeFixing, stressBps);
+                              return (
+                                <div key={i}>
+                                  <span>{s.label}</span>
+                                  <strong>
+                                    {stageDisplay(s)}{' '}
+                                    {s.rate !== null ? (
+                                      <small>{s.formula}</small>
+                                    ) : (
+                                      stageEff.rate !== null && (
+                                        <small>
+                                          ≈ {stageEff.rate.toFixed(2)}% illustrative
+                                          {stageEff.floorApplied ? ' (floor)' : ''}
+                                        </small>
+                                      )
+                                    )}
+                                  </strong>
+                                </div>
+                              );
+                            })}
+                          </div>
+                          <p>{o.terms}</p>
+                          {o.effectiveUntil && (
+                            <p>Published period ends {date(o.effectiveUntil)}.</p>
+                          )}
+                          <p>
+                            Observed{' '}
+                            {new Date(o.observedAt).toLocaleString('en-SG', {
+                              timeZone: 'Asia/Singapore',
+                            })}{' '}
+                            SGT. Future variable rates are not guaranteed.
+                          </p>
+                        </details>
+                        <div className="offer-footer">
+                          <label className="compare-check">
+                            <input
+                              type="checkbox"
+                              checked={selected.includes(o.id)}
+                              disabled={!selected.includes(o.id) && selected.length >= 3}
+                              onChange={() =>
+                                setSelected((s) =>
+                                  s.includes(o.id) ? s.filter((i) => i !== o.id) : [...s, o.id],
+                                )
+                              }
+                            />
+                            Compare
+                          </label>
+                          <a href={evidenceFor(o).url} target="_blank" rel="noreferrer">
+                            View official source <ArrowUpRight size={15} />
+                          </a>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  );
+                })}
               </div>
               {!offers.length && (
                 <div className="empty-state">
@@ -1153,6 +1208,43 @@ function MarketApp({
                 </Card>
               );
             })}
+            {sora && (
+              <Card className="mb-4">
+                <CardContent className="source-row">
+                  <div>
+                    <h3>{sora.source.name}</h3>
+                    <p>
+                      1M Compounded SORA: <strong>{sora.latest.comp1m.toFixed(4)}%</strong> · 3M
+                      Compounded SORA: <strong>{sora.latest.comp3m.toFixed(4)}%</strong> ·
+                      Overnight: <strong>{sora.latest.sora.toFixed(4)}%</strong>
+                    </p>
+                    <p className="text-sm mt-2">
+                      MAS publication date: {date(`${sora.latest.publicationDate}T00:00:00+08:00`)}{' '}
+                      · Value date: {date(`${sora.latest.valueDate}T00:00:00+08:00`)}
+                    </p>
+                    <p className="text-xs mt-2">
+                      Collected at: {timestamp(sora.observedAt)} · {sora.recent.length} recent
+                      business days archived
+                    </p>
+                    <p className="text-sm mt-2">
+                      Independent benchmark feed; bank spreads stay separate unless you opt in to
+                      illustrative SORA calculations on Compare rates.
+                    </p>
+                  </div>
+                  <div className="flex items-center gap-4">
+                    <Badge variant="outline">Official benchmark</Badge>
+                    <a
+                      aria-label="Open MAS Domestic Interest Rates"
+                      href={sora.source.url}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      <ArrowUpRight size={20} />
+                    </a>
+                  </div>
+                </CardContent>
+              </Card>
+            )}
             <div className="source-directory">
               <h3>Explore more official sources</h3>
               <p>
@@ -1185,6 +1277,7 @@ function MarketApp({
                 </a>
               </div>
             </div>
+            <OpenDataPanel market="SG" />
           </section>
         )}
         {market === 'SG' && tab === 'History' && (
@@ -1294,14 +1387,28 @@ function MarketApp({
                       <tr key={label}>
                         <th>{label}</th>
                         {comparison.map((o) => {
-                          const p = offerPayment(o, Number(principal), Number(years));
+                          const initialEff = effectiveStageRate(
+                            o.stages[0],
+                            o,
+                            activeFixing,
+                            stressBps,
+                          );
+                          const pay = offerPaymentWithBenchmark(
+                            o,
+                            Number(principal),
+                            Number(years),
+                            activeFixing,
+                            stressBps,
+                          );
                           const below = o.minLoan !== null && Number(principal) < o.minLoan;
                           return (
                             <td key={o.id}>
                               {label === 'Property'
                                 ? `${o.property} · ${o.construction}`
                                 : label === 'Initial rate'
-                                  ? stageDisplay(o.stages[0])
+                                  ? o.stages[0].rate === null && initialEff.rate !== null
+                                    ? `~${initialEff.rate.toFixed(2)}% (${o.stages[0].formula})`
+                                    : stageDisplay(o.stages[0])
                                   : label === 'Formula'
                                     ? o.stages[0].formula
                                     : label === 'Commitment'
@@ -1330,12 +1437,14 @@ function MarketApp({
                                                     ? 'Outside loan amount band'
                                                     : o.construction === 'Under construction'
                                                       ? 'Progressive drawdown; check source'
-                                                      : o.stages[0].rate === null
-                                                        ? 'Not calculated: benchmark fixing required'
-                                                        : o.construction === 'Confirm with lender'
-                                                          ? 'Confirm construction stage with lender'
-                                                          : validCalc && p !== null
-                                                            ? money(p)
+                                                      : o.construction === 'Confirm with lender'
+                                                        ? 'Confirm construction stage with lender'
+                                                        : pay.rate === null
+                                                          ? 'Not calculated: benchmark fixing required'
+                                                          : validCalc && pay.monthly !== null
+                                                            ? pay.illustrative
+                                                              ? `~${money(pay.monthly)} (illustrative)`
+                                                              : money(pay.monthly)
                                                             : 'Check calculator inputs'
                                                 : `${date(o.observedAt)}${isStale(o) ? ' · stale' : ''}`}
                             </td>

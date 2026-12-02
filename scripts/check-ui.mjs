@@ -157,6 +157,18 @@ try {
     (await page.locator('.offer-card').allTextContents()).every((text) => text.includes('Citi')),
   );
   await page.getByLabel('Property stage', { exact: true }).selectOption('All stages');
+  // Opt-in MAS SORA benchmark illustration & stress-test slider.
+  const soraPanel = page.getByRole('region', { name: 'MAS SORA benchmark' });
+  await soraPanel.waitFor();
+  const soraToggle = soraPanel.getByRole('checkbox', {
+    name: /Illustrate SORA packages with MAS fixing/,
+  });
+  assert.equal(await soraToggle.isChecked(), false, 'MAS SORA illustration starts off by default');
+  await soraToggle.check();
+  await soraPanel.getByRole('slider', { name: /SORA stress test/ }).waitFor();
+  assert.match(await page.locator('.offer-card').first().innerText(), /Illustrative|observed rate/);
+  await fits();
+  await soraToggle.uncheck();
   await page.getByRole('heading', { name: 'Make the numbers real.' }).waitFor();
   // SG uses the same scenario card and ring as JP, with its own currency and limits.
   const sgCalculator = page.getByRole('region', { name: 'SGD repayment calculator' });
@@ -202,6 +214,11 @@ try {
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.getByRole('link', { name: 'Our sources', exact: true }).click();
   await page.getByRole('heading', { name: 'Follow the information back.' }).waitFor();
+  const sgOpenData = page.getByRole('region', { name: 'Singapore open data downloads and feeds' });
+  await sgOpenData.getByText('Singapore published home loan rates (CSV)').waitFor();
+  assert.equal(await sgOpenData.locator('.open-data-card').count(), 6);
+  assert.equal(await sgOpenData.locator('a[href*="/jp-"]').count(), 0);
+  await fits();
   await page.getByRole('link', { name: 'RatePro home', exact: true }).click();
   await page.getByRole('heading', { name: /A little context/ }).waitFor();
   await page.getByRole('button', { name: 'Use dark theme', exact: true }).click();
@@ -263,17 +280,28 @@ try {
   await page.getByText('THE JAPAN HOME LOAN JOURNAL', { exact: true }).waitFor();
   await page.getByRole('link', { name: 'Loan explorer', exact: true }).click();
   await page.getByRole('heading', { name: 'Published bank rates', exact: true }).waitFor();
-  assert.equal(await page.locator('.jp-bank-card').count(), 2);
+  assert.equal(await page.locator('.jp-bank-card').count(), 3);
   const jpFeed = JSON.parse(readFileSync('public/data/rates-jp.json', 'utf8'));
   const expectedRate = (purpose) =>
     jpFeed.observations
       .find((o) => o.sourceId === 'jp-mufg')
       .rates.find((r) => r.kind === 'Variable' && r.purpose === purpose)
       .annualRate.toFixed(3) + '%';
+  const expectedFlat35 =
+    jpFeed.observations
+      .find((o) => o.sourceId === 'jp-flat35')
+      .rates.find((r) => r.id === 'jp-flat35-purchase-full-term-fixed-flat35-ltv90')
+      .annualRate.toFixed(3) + '%';
   assert.match(
     await page.locator('.jp-bank-card').first().innerText(),
     new RegExp(expectedRate('Purchase').replace('.', '\\.')),
   );
+  await page.locator('.jp-bank-card').nth(2).locator('summary').first().click();
+  assert.match(
+    await page.locator('.jp-bank-card').nth(2).innerText(),
+    new RegExp(expectedFlat35.replace('.', '\\.')),
+  );
+  await page.locator('.jp-bank-card').nth(2).locator('summary').first().click();
   await page.getByLabel('Japan borrowing purpose').selectOption('Refinance');
   await page.getByRole('button', { name: 'Variable rates', exact: true }).click();
   assert.equal(await page.locator('.jp-bank-card').first().getByRole('checkbox').count(), 1);
@@ -414,8 +442,24 @@ try {
   await page.getByLabel('Your assumed annual rate (%)').fill('0');
   assert.match(await page.locator('.payment strong').innerText(), /71,429/);
   await fits();
+  // Verify Japan monthly rate-day diff bulletin and full History route.
+  const jpDiff = page.getByRole('region', { name: 'Japan monthly rate-day changes' });
+  await jpDiff.getByText(/Latest rate-day moves/).waitFor();
+  assert.match(await jpDiff.innerText(), /\+25 bps/);
+  assert.match(await jpDiff.innerText(), /JHF Flat 35/);
+  await jpDiff.getByRole('button', { name: 'Refinance', exact: true }).click();
+  assert.match(await jpDiff.innerText(), /Refinance/);
+  await fits();
+  await jpDiff.getByRole('link', { name: /Open full monthly change log/ }).click();
+  await page.getByRole('heading', { name: /What changed on/ }).waitFor();
+  await fits();
   await page.getByRole('link', { name: 'Our sources', exact: true }).click();
   await page.getByRole('heading', { name: 'Follow Japan’s sources.' }).waitFor();
+  const jpOpenData = page.getByRole('region', { name: 'Japan open data downloads and feeds' });
+  await jpOpenData.getByText('Japan published mortgage rates (CSV)').waitFor();
+  assert.equal(await jpOpenData.locator('.open-data-card').count(), 4);
+  assert.equal(await jpOpenData.locator('a[href*="/sg-"]').count(), 0);
+  await fits();
   assert.equal(await page.locator('.jp-tools a[href*=".sg"]').count(), 0);
   assert.deepEqual(jpRequests, [], 'Japan must not request the Singapore rate feed');
   const offline = await context.newPage();
@@ -428,7 +472,7 @@ try {
   );
   await offline.goto(`${base}/?market=JP#/rates`);
   await offline.getByRole('status').filter({ hasText: 'Published feed unavailable' }).waitFor();
-  assert.equal(await offline.locator('.jp-bank-card').count(), 2);
+  assert.equal(await offline.locator('.jp-bank-card').count(), 3);
   assert.ok(
     (await offline.locator('.jp-bank-card').first().innerText()).includes(expectedRate('Purchase')),
   );

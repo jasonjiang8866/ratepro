@@ -1,0 +1,135 @@
+{
+  "schemaVersion": 1,
+  "siteUrl": "https://isuperloan.com",
+  "generatedAt": "2026-12-02T21:20:44.884Z",
+  "license": "Public factual observations (CC0-1.0 for RatePro compilation; verify product terms with original official institutions)",
+  "llmsTxt": "/llms.txt",
+  "methodology": [
+    "Markets (SG and JP) are strictly isolated with separate snapshots, schemas, and feeds.",
+    "Never average or rank across different pricing bases: Singapore SORA spread-only packages stay separate from fixed rates; Japan MUFG applied rates, SMBC standard rates (before discounts), and JHF Flat 35 most-frequent rates are never mixed.",
+    "Observation timestamps (observed_at) record when RatePro read an official source, never an inferred bank repricing date.",
+    "Missing or ambiguous bank figures are rejected at collection time rather than guessed or interpolated."
+  ],
+  "datasets": [
+    {
+      "id": "sg-rates-csv",
+      "market": "SG",
+      "format": "csv",
+      "title": "Singapore published home loan rates (CSV)",
+      "description": "Flat table of validated Singapore bank and HDB observations. SORA spread-only packages keep initial_rate_pct empty so spreads are never mixed with all-in rates.",
+      "path": "/data/open/v1/sg-rates.csv",
+      "rows": 23,
+      "bytes": 9274,
+      "sha256": "9042b06737957dc9d21f291136d53139fe5dd533a192856925a14366792a5023",
+      "updatedAt": "2026-12-02T01:39:18.498Z"
+    },
+    {
+      "id": "sg-rates-json",
+      "market": "SG",
+      "format": "json",
+      "title": "Singapore published home loan rates (JSON)",
+      "description": "Structured JSON export of validated Singapore mortgage packages with full stage summaries, lock-in, loan size, and official evidence URLs.",
+      "path": "/data/open/v1/sg-rates.json",
+      "rows": 23,
+      "bytes": 23704,
+      "sha256": "5e02f590dc57e170653a01baaec671891b72cef49a46da1d4f3173b33399fd5f",
+      "updatedAt": "2026-12-02T01:39:18.498Z"
+    },
+    {
+      "id": "sg-sora-csv",
+      "market": "SG",
+      "format": "csv",
+      "title": "MAS SORA benchmark fixings (CSV)",
+      "description": "Official Monetary Authority of Singapore daily Overnight SORA and 1M/3M/6M Compounded SORA fixings archived from MAS Domestic Interest Rates.",
+      "path": "/data/open/v1/sg-sora.csv",
+      "rows": 43,
+      "bytes": 5261,
+      "sha256": "4ff2d6d1877d87b3328a3698e0cc94a9c00f282c13244e62f86bb1f7d65fb267",
+      "updatedAt": "2026-12-02T01:40:28.060Z"
+    },
+    {
+      "id": "sg-sora-json",
+      "market": "SG",
+      "format": "json",
+      "title": "MAS SORA benchmark fixings (JSON)",
+      "description": "Structured MAS SORA benchmark time series with latest fixing metadata and raw MAS CSV SHA-256 checksum.",
+      "path": "/data/open/v1/sg-sora.json",
+      "rows": 43,
+      "bytes": 13219,
+      "sha256": "34c20d48a678ed9418e5b0d2efa7d0d920cd891d8e055705be675c70a0a5115a",
+      "updatedAt": "2026-12-02T01:40:28.060Z"
+    },
+    {
+      "id": "sg-changes-csv",
+      "market": "SG",
+      "format": "csv",
+      "title": "Singapore observed rate changes (CSV)",
+      "description": "Recorded rate and spread change events derived from Singapore’s immutable observation ledger.",
+      "path": "/data/open/v1/sg-changes.csv",
+      "rows": 2,
+      "bytes": 540,
+      "sha256": "0a0a49a7455a065a4ce35ac8e0dd93224614f72fdb04f2cef8161d90eb05e0cc",
+      "updatedAt": "2026-12-02T21:20:44.884Z"
+    },
+    {
+      "id": "sg-changes-atom",
+      "market": "SG",
+      "format": "atom",
+      "title": "Singapore rate changes feed (Atom XML)",
+      "description": "Subscribe to observed Singapore mortgage rate and SORA spread changes in any RSS/Atom reader.",
+      "path": "/data/open/v1/feeds/sg-changes.xml",
+      "rows": 2,
+      "bytes": 1685,
+      "sha256": "970eaf707b8e107c32ecb250fbf258b44e463a859c3ee926abeb7c970b1e3fed",
+      "updatedAt": "2026-11-20T01:26:08.957Z"
+    },
+    {
+      "id": "jp-rates-csv",
+      "market": "JP",
+      "format": "csv",
+      "title": "Japan published mortgage rates (CSV)",
+      "description": "Validated MUFG Bank (applied), SMBC (standard before discounts), and JHF Flat 35 (most-frequent with Shin-Kiko Danshin) schedules with explicit rate_basis column.",
+      "path": "/data/open/v1/jp-rates.csv",
+      "rows": 47,
+      "bytes": 12389,
+      "sha256": "af5d4c56437d49292dd6dfc0b25ad5b687c9203d9817cc36a8887c518f378664",
+      "updatedAt": "2026-12-02T01:55:06.146Z"
+    },
+    {
+      "id": "jp-rates-json",
+      "market": "JP",
+      "format": "json",
+      "title": "Japan published mortgage rates (JSON)",
+      "description": "Structured JSON export of validated Japan Purchase and Refinance mortgage schedules across MUFG Bank, SMBC, and JHF Flat 35.",
+      "path": "/data/open/v1/jp-rates.json",
+      "rows": 47,
+      "bytes": 28098,
+      "sha256": "8dec3ea650656898ce3ef0bbc0eb833ec105a1a57de4254c7ee613acec0d5fd5",
+      "updatedAt": "2026-12-02T01:55:06.146Z"
+    },
+    {
+      "id": "jp-changes-csv",
+      "market": "JP",
+      "format": "csv",
+      "title": "Japan monthly rate-day changes (CSV)",
+      "description": "Observed month-over-month Japan mortgage rate deltas in percentage points and basis points, tagged by institution and rate basis.",
+      "path": "/data/open/v1/jp-changes.csv",
+      "rows": 39,
+      "bytes": 9771,
+      "sha256": "604b881873f108e4ce2a1f6d247fe2556f29a411947c1e96dd1126377bf0fc49",
+      "updatedAt": "2026-12-02T01:55:09.513Z"
+    },
+    {
+      "id": "jp-changes-atom",
+      "market": "JP",
+      "format": "atom",
+      "title": "Japan rate-day changes feed (Atom XML)",
+      "description": "Subscribe to monthly Japan mortgage rate changes (1st-of-month resets) in any RSS/Atom reader.",
+      "path": "/data/open/v1/feeds/jp-changes.xml",
+      "rows": 39,
+      "bytes": 22089,
+      "sha256": "c488cf65d5d7759ec5d3f2e00c1ad5c0e60a34f28b2b4804324568864bf1c0c1",
+      "updatedAt": "2026-12-01T01:53:50.945Z"
+    }
+  ]
+}

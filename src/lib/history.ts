@@ -30,7 +30,13 @@ export const ProductVersionSchema = z
     bank: z.string(),
     name: z.string(),
     rateType: z.string(),
-    basis: z.enum(['published-rate', 'sora-spread', 'applied-rate', 'standard-rate']),
+    basis: z.enum([
+      'published-rate',
+      'sora-spread',
+      'applied-rate',
+      'standard-rate',
+      'most-frequent-rate',
+    ]),
     comparisonKey: z.string(),
     terms: z.record(z.string(), z.unknown()),
   })
