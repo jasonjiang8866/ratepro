@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "market": "JP",
   "currency": "JPY",
-  "generatedAt": "2026-12-02T01:55:06.146Z",
+  "generatedAt": "2026-12-03T01:57:18.151Z",
   "count": 47,
   "notes": [
     "Do not rank or average rows across different rate_basis values: applied-rate (MUFG), standard-rate (SMBC before discounts), and most-frequent-rate (JHF Flat 35 across lenders).",
@@ -22,7 +22,7 @@
       "annual_rate_pct": 4.04,
       "reference_rate_pct": null,
       "publication_month": "2026-12",
-      "observed_at": "2026-12-02T01:55:06.146Z",
+      "observed_at": "2026-12-03T01:57:18.151Z",
       "source_url": "https://www.bk.mufg.jp/kariru/jutaku/yuuguu/"
     },
     {
@@ -38,7 +38,7 @@
       "annual_rate_pct": 4.15,
       "reference_rate_pct": null,
       "publication_month": "2026-12",
-      "observed_at": "2026-12-02T01:55:06.146Z",
+      "observed_at": "2026-12-03T01:57:18.151Z",
       "source_url": "https://www.bk.mufg.jp/kariru/jutaku/yuuguu/"
     },
     {
@@ -54,7 +54,7 @@
       "annual_rate_pct": 4.23,
       "reference_rate_pct": null,
       "publication_month": "2026-12",
-      "observed_at": "2026-12-02T01:55:06.146Z",
+      "observed_at": "2026-12-03T01:57:18.151Z",
       "source_url": "https://www.bk.mufg.jp/kariru/jutaku/yuuguu/"
     },
     {
@@ -70,7 +70,7 @@
       "annual_rate_pct": 4.27,
       "reference_rate_pct": null,
       "publication_month": "2026-12",
-      "observed_at": "2026-12-02T01:55:06.146Z",
+      "observed_at": "2026-12-03T01:57:18.151Z",
       "source_url": "https://www.bk.mufg.jp/kariru/jutaku/yuuguu/"
     },
     {
@@ -86,7 +86,7 @@
       "annual_rate_pct": 3.59,
       "reference_rate_pct": 6.37,
       "publication_month": "2026-12",
-      "observed_at": "2026-12-02T01:55:06.146Z",
+      "observed_at": "2026-12-03T01:57:18.151Z",
       "source_url": "https://www.bk.mufg.jp/kariru/jutaku/yuuguu/"
     },
     {
@@ -102,7 +102,7 @@
       "annual_rate_pct": 4.32,
       "reference_rate_pct": 8.05,
       "publication_month": "2026-12",
-      "observed_at": "2026-12-02T01:55:06.146Z",
+      "observed_at": "2026-12-03T01:57:18.151Z",
       "source_url": "https://www.bk.mufg.jp/kariru/jutaku/yuuguu/"
     },
     {
@@ -118,7 +118,7 @@
       "annual_rate_pct": 2.86,
       "reference_rate_pct": 5.59,
       "publication_month": "2026-12",
-      "observed_at": "2026-12-02T01:55:06.146Z",
+      "observed_at": "2026-12-03T01:57:18.151Z",
       "source_url": "https://www.bk.mufg.jp/kariru/jutaku/yuuguu/"
     },
     {
@@ -134,7 +134,7 @@
       "annual_rate_pct": 1.445,
       "reference_rate_pct": 3.625,
       "publication_month": "2026-12",
-      "observed_at": "2026-12-02T01:55:06.146Z",
+      "observed_at": "2026-12-03T01:57:18.151Z",
       "source_url": "https://www.bk.mufg.jp/kariru/jutaku/yuuguu/"
     },
     {
@@ -150,7 +150,7 @@
       "annual_rate_pct": 4.04,
       "reference_rate_pct": null,
       "publication_month": "2026-12",
-      "observed_at": "2026-12-02T01:55:06.146Z",
+      "observed_at": "2026-12-03T01:57:18.151Z",
       "source_url": "https://www.bk.mufg.jp/kariru/jutaku/yuuguu/"
     },
     {
@@ -166,7 +166,7 @@
       "annual_rate_pct": 4.15,
       "reference_rate_pct": null,
       "publication_month": "2026-12",
-      "observed_at": "2026-12-02T01:55:06.146Z",
+      "observed_at": "2026-12-03T01:57:18.151Z",
       "source_url": "https://www.bk.mufg.jp/kariru/jutaku/yuuguu/"
     },
     {
@@ -182,7 +182,7 @@
       "annual_rate_pct": 4.23,
       "reference_rate_pct": null,
       "publication_month": "2026-12",
-      "observed_at": "2026-12-02T01:55:06.146Z",
+      "observed_at": "2026-12-03T01:57:18.151Z",
       "source_url": "https://www.bk.mufg.jp/kariru/jutaku/yuuguu/"
     },
     {
@@ -198,7 +198,7 @@
       "annual_rate_pct": 4.27,
       "reference_rate_pct": null,
       "publication_month": "2026-12",
-      "observed_at": "2026-12-02T01:55:06.146Z",
+      "observed_at": "2026-12-03T01:57:18.151Z",
       "source_url": "https://www.bk.mufg.jp/kariru/jutaku/yuuguu/"
     },
     {
@@ -214,7 +214,7 @@
       "annual_rate_pct": 3.59,
       "reference_rate_pct": 6.37,
       "publication_month": "2026-12",
-      "observed_at": "2026-12-02T01:55:06.146Z",
+      "observed_at": "2026-12-03T01:57:18.151Z",
       "source_url": "https://www.bk.mufg.jp/kariru/jutaku/yuuguu/"
     },
     {
@@ -230,7 +230,7 @@
       "annual_rate_pct": 4.32,
       "reference_rate_pct": 8.05,
       "publication_month": "2026-12",
-      "observed_at": "2026-12-02T01:55:06.146Z",
+      "observed_at": "2026-12-03T01:57:18.151Z",
       "source_url": "https://www.bk.mufg.jp/kariru/jutaku/yuuguu/"
     },
     {
@@ -246,7 +246,7 @@
       "annual_rate_pct": 2.86,
       "reference_rate_pct": 5.59,
       "publication_month": "2026-12",
-      "observed_at": "2026-12-02T01:55:06.146Z",
+      "observed_at": "2026-12-03T01:57:18.151Z",
       "source_url": "https://www.bk.mufg.jp/kariru/jutaku/yuuguu/"
     },
     {
@@ -262,7 +262,7 @@
       "annual_rate_pct": 1.495,
       "reference_rate_pct": 3.625,
       "publication_month": "2026-12",
-      "observed_at": "2026-12-02T01:55:06.146Z",
+      "observed_at": "2026-12-03T01:57:18.151Z",
       "source_url": "https://www.bk.mufg.jp/kariru/jutaku/yuuguu/"
     },
     {
@@ -278,7 +278,7 @@
       "annual_rate_pct": 4.83,
       "reference_rate_pct": null,
       "publication_month": "2026-12",
-      "observed_at": "2026-12-02T01:55:06.146Z",
+      "observed_at": "2026-12-03T01:57:18.151Z",
       "source_url": "https://www.smbc.co.jp/kojin/kinri/loan.html"
     },
     {
@@ -294,7 +294,7 @@
       "annual_rate_pct": 4.96,
       "reference_rate_pct": null,
       "publication_month": "2026-12",
-      "observed_at": "2026-12-02T01:55:06.146Z",
+      "observed_at": "2026-12-03T01:57:18.151Z",
       "source_url": "https://www.smbc.co.jp/kojin/kinri/loan.html"
     },
     {
@@ -310,7 +310,7 @@
       "annual_rate_pct": 5.21,
       "reference_rate_pct": null,
       "publication_month": "2026-12",
-      "observed_at": "2026-12-02T01:55:06.146Z",
+      "observed_at": "2026-12-03T01:57:18.151Z",
       "source_url": "https://www.smbc.co.jp/kojin/kinri/loan.html"
     },
     {
@@ -326,7 +326,7 @@
       "annual_rate_pct": 5.24,
       "reference_rate_pct": null,
       "publication_month": "2026-12",
-      "observed_at": "2026-12-02T01:55:06.146Z",
+      "observed_at": "2026-12-03T01:57:18.151Z",
       "source_url": "https://www.smbc.co.jp/kojin/kinri/loan.html"
     },
     {
@@ -342,7 +342,7 @@
       "annual_rate_pct": 6.2,
       "reference_rate_pct": null,
       "publication_month": "2026-12",
-      "observed_at": "2026-12-02T01:55:06.146Z",
+      "observed_at": "2026-12-03T01:57:18.151Z",
       "source_url": "https://www.smbc.co.jp/kojin/kinri/loan.html"
     },
     {
@@ -358,7 +358,7 @@
       "annual_rate_pct": 6.5,
       "reference_rate_pct": null,
       "publication_month": "2026-12",
-      "observed_at": "2026-12-02T01:55:06.146Z",
+      "observed_at": "2026-12-03T01:57:18.151Z",
       "source_url": "https://www.smbc.co.jp/kojin/kinri/loan.html"
     },
     {
@@ -374,7 +374,7 @@
       "annual_rate_pct": 5.25,
       "reference_rate_pct": null,
       "publication_month": "2026-12",
-      "observed_at": "2026-12-02T01:55:06.146Z",
+      "observed_at": "2026-12-03T01:57:18.151Z",
       "source_url": "https://www.smbc.co.jp/kojin/kinri/loan.html"
     },
     {
@@ -390,7 +390,7 @@
       "annual_rate_pct": 6.7,
       "reference_rate_pct": null,
       "publication_month": "2026-12",
-      "observed_at": "2026-12-02T01:55:06.146Z",
+      "observed_at": "2026-12-03T01:57:18.151Z",
       "source_url": "https://www.smbc.co.jp/kojin/kinri/loan.html"
     },
     {
@@ -406,7 +406,7 @@
       "annual_rate_pct": 5.4,
       "reference_rate_pct": null,
       "publication_month": "2026-12",
-      "observed_at": "2026-12-02T01:55:06.146Z",
+      "observed_at": "2026-12-03T01:57:18.151Z",
       "source_url": "https://www.smbc.co.jp/kojin/kinri/loan.html"
     },
     {
@@ -422,7 +422,7 @@
       "annual_rate_pct": 5.7,
       "reference_rate_pct": null,
       "publication_month": "2026-12",
-      "observed_at": "2026-12-02T01:55:06.146Z",
+      "observed_at": "2026-12-03T01:57:18.151Z",
       "source_url": "https://www.smbc.co.jp/kojin/kinri/loan.html"
     },
     {
@@ -438,7 +438,7 @@
       "annual_rate_pct": 3.625,
       "reference_rate_pct": null,
       "publication_month": "2026-12",
-      "observed_at": "2026-12-02T01:55:06.146Z",
+      "observed_at": "2026-12-03T01:57:18.151Z",
       "source_url": "https://www.smbc.co.jp/kojin/kinri/loan.html"
     },
     {
@@ -454,7 +454,7 @@
       "annual_rate_pct": 4,
       "reference_rate_pct": null,
       "publication_month": "2026-12",
-      "observed_at": "2026-12-02T01:55:06.146Z",
+      "observed_at": "2026-12-03T01:57:18.151Z",
       "source_url": "https://www.smbc.co.jp/kojin/kinri/loan.html"
     },
     {
@@ -470,7 +470,7 @@
       "annual_rate_pct": 4.16,
       "reference_rate_pct": null,
       "publication_month": "2026-12",
-      "observed_at": "2026-12-02T01:55:06.146Z",
+      "observed_at": "2026-12-03T01:57:18.151Z",
       "source_url": "https://www.smbc.co.jp/kojin/kinri/loan.html"
     },
     {
@@ -486,7 +486,7 @@
       "annual_rate_pct": 4.27,
       "reference_rate_pct": null,
       "publication_month": "2026-12",
-      "observed_at": "2026-12-02T01:55:06.146Z",
+      "observed_at": "2026-12-03T01:57:18.151Z",
       "source_url": "https://www.smbc.co.jp/kojin/kinri/loan.html"
     },
     {
@@ -502,7 +502,7 @@
       "annual_rate_pct": 4.65,
       "reference_rate_pct": null,
       "publication_month": "2026-12",
-      "observed_at": "2026-12-02T01:55:06.146Z",
+      "observed_at": "2026-12-03T01:57:18.151Z",
       "source_url": "https://www.smbc.co.jp/kojin/kinri/loan.html"
     },
     {
@@ -518,7 +518,7 @@
       "annual_rate_pct": 4.69,
       "reference_rate_pct": null,
       "publication_month": "2026-12",
-      "observed_at": "2026-12-02T01:55:06.146Z",
+      "observed_at": "2026-12-03T01:57:18.151Z",
       "source_url": "https://www.smbc.co.jp/kojin/kinri/loan.html"
     },
     {
@@ -534,7 +534,7 @@
       "annual_rate_pct": 6.2,
       "reference_rate_pct": null,
       "publication_month": "2026-12",
-      "observed_at": "2026-12-02T01:55:06.146Z",
+      "observed_at": "2026-12-03T01:57:18.151Z",
       "source_url": "https://www.smbc.co.jp/kojin/kinri/loan.html"
     },
     {
@@ -550,7 +550,7 @@
       "annual_rate_pct": 6.5,
       "reference_rate_pct": null,
       "publication_month": "2026-12",
-      "observed_at": "2026-12-02T01:55:06.146Z",
+      "observed_at": "2026-12-03T01:57:18.151Z",
       "source_url": "https://www.smbc.co.jp/kojin/kinri/loan.html"
     },
     {
@@ -566,7 +566,7 @@
       "annual_rate_pct": 5.25,
       "reference_rate_pct": null,
       "publication_month": "2026-12",
-      "observed_at": "2026-12-02T01:55:06.146Z",
+      "observed_at": "2026-12-03T01:57:18.151Z",
       "source_url": "https://www.smbc.co.jp/kojin/kinri/loan.html"
     },
     {
@@ -582,7 +582,7 @@
       "annual_rate_pct": 6.7,
       "reference_rate_pct": null,
       "publication_month": "2026-12",
-      "observed_at": "2026-12-02T01:55:06.146Z",
+      "observed_at": "2026-12-03T01:57:18.151Z",
       "source_url": "https://www.smbc.co.jp/kojin/kinri/loan.html"
     },
     {
@@ -598,7 +598,7 @@
       "annual_rate_pct": 5.4,
       "reference_rate_pct": null,
       "publication_month": "2026-12",
-      "observed_at": "2026-12-02T01:55:06.146Z",
+      "observed_at": "2026-12-03T01:57:18.151Z",
       "source_url": "https://www.smbc.co.jp/kojin/kinri/loan.html"
     },
     {
@@ -614,7 +614,7 @@
       "annual_rate_pct": 5.7,
       "reference_rate_pct": null,
       "publication_month": "2026-12",
-      "observed_at": "2026-12-02T01:55:06.146Z",
+      "observed_at": "2026-12-03T01:57:18.151Z",
       "source_url": "https://www.smbc.co.jp/kojin/kinri/loan.html"
     },
     {
@@ -630,7 +630,7 @@
       "annual_rate_pct": 3.625,
       "reference_rate_pct": null,
       "publication_month": "2026-12",
-      "observed_at": "2026-12-02T01:55:06.146Z",
+      "observed_at": "2026-12-03T01:57:18.151Z",
       "source_url": "https://www.smbc.co.jp/kojin/kinri/loan.html"
     },
     {
@@ -646,7 +646,7 @@
       "annual_rate_pct": 3.53,
       "reference_rate_pct": null,
       "publication_month": "2026-12",
-      "observed_at": "2026-12-02T01:55:06.146Z",
+      "observed_at": "2026-12-03T01:57:18.151Z",
       "source_url": "https://www.simulation.jhf.go.jp/flat35/kinri/index.php/rates/top"
     },
     {
@@ -662,7 +662,7 @@
       "annual_rate_pct": 3.64,
       "reference_rate_pct": null,
       "publication_month": "2026-12",
-      "observed_at": "2026-12-02T01:55:06.146Z",
+      "observed_at": "2026-12-03T01:57:18.151Z",
       "source_url": "https://www.simulation.jhf.go.jp/flat35/kinri/index.php/rates/top"
     },
     {
@@ -678,7 +678,7 @@
       "annual_rate_pct": 3.85,
       "reference_rate_pct": null,
       "publication_month": "2026-12",
-      "observed_at": "2026-12-02T01:55:06.146Z",
+      "observed_at": "2026-12-03T01:57:18.151Z",
       "source_url": "https://www.simulation.jhf.go.jp/flat35/kinri/index.php/rates/top"
     },
     {
@@ -694,7 +694,7 @@
       "annual_rate_pct": 3.96,
       "reference_rate_pct": null,
       "publication_month": "2026-12",
-      "observed_at": "2026-12-02T01:55:06.146Z",
+      "observed_at": "2026-12-03T01:57:18.151Z",
       "source_url": "https://www.simulation.jhf.go.jp/flat35/kinri/index.php/rates/top"
     },
     {
@@ -710,7 +710,7 @@
       "annual_rate_pct": 4.18,
       "reference_rate_pct": null,
       "publication_month": "2026-12",
-      "observed_at": "2026-12-02T01:55:06.146Z",
+      "observed_at": "2026-12-03T01:57:18.151Z",
       "source_url": "https://www.simulation.jhf.go.jp/flat35/kinri/index.php/rates/top"
     },
     {
@@ -726,7 +726,7 @@
       "annual_rate_pct": 4.29,
       "reference_rate_pct": null,
       "publication_month": "2026-12",
-      "observed_at": "2026-12-02T01:55:06.146Z",
+      "observed_at": "2026-12-03T01:57:18.151Z",
       "source_url": "https://www.simulation.jhf.go.jp/flat35/kinri/index.php/rates/top"
     },
     {
@@ -742,7 +742,7 @@
       "annual_rate_pct": 3.53,
       "reference_rate_pct": null,
       "publication_month": "2026-12",
-      "observed_at": "2026-12-02T01:55:06.146Z",
+      "observed_at": "2026-12-03T01:57:18.151Z",
       "source_url": "https://www.simulation.jhf.go.jp/flat35/kinri/index.php/rates/top"
     },
     {
@@ -758,7 +758,7 @@
       "annual_rate_pct": 3.85,
       "reference_rate_pct": null,
       "publication_month": "2026-12",
-      "observed_at": "2026-12-02T01:55:06.146Z",
+      "observed_at": "2026-12-03T01:57:18.151Z",
       "source_url": "https://www.simulation.jhf.go.jp/flat35/kinri/index.php/rates/top"
     }
   ]
