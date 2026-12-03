@@ -26,7 +26,13 @@ function captureBlobsAt(repo: string, commit: string) {
       stdio: ['ignore', 'pipe', 'pipe'],
     });
 }
-export async function backfill(repo: string, ledger: Ledger, ref: string, importedAt: string) {
+export async function backfill(
+  repo: string,
+  ledger: Ledger,
+  ref: string,
+  importedAt: string,
+  markets: readonly Market[] = HistoryMarket.options,
+) {
   if (git(repo, 'rev-parse', '--is-shallow-repository') === 'true')
     throw Error('Backfill requires full Git history (fetch-depth: 0)');
   const head = git(repo, 'rev-parse', '--verify', `${ref}^{commit}`);
@@ -36,7 +42,7 @@ export async function backfill(repo: string, ledger: Ledger, ref: string, import
     added: number;
     rejected: { commit: string; market: Market; reason: string }[];
   } = { head, snapshots: 0, added: 0, rejected: [] };
-  for (const market of ['SG', 'JP'] as const) {
+  for (const market of markets) {
     const commits = git(
       repo,
       'log',
@@ -137,7 +143,9 @@ async function main() {
   const args = process.argv.slice(2),
     command = args[0];
   const option = (name: string) => args[args.indexOf(name) + 1];
-  if (args.includes('--market')) HistoryMarket.parse(option('--market'));
+  const markets = args.includes('--market')
+    ? [HistoryMarket.parse(option('--market'))]
+    : HistoryMarket.options;
   if (args.includes('--input') && !args.includes('--market'))
     throw Error('--input requires --market');
   const repo = process.cwd(),
@@ -151,6 +159,7 @@ async function main() {
       ledger,
       args.includes('--ref') ? option('--ref') : 'origin/main',
       now,
+      markets,
     );
     await mkdir('history-reports', { recursive: true });
     await writeFile('history-reports/backfill.json', JSON.stringify(report, null, 2) + '\n');
@@ -160,13 +169,12 @@ async function main() {
         'Rejected snapshots recorded in history-reports/backfill.json; review before publication',
       );
   } else if (command === 'ingest') {
-    for (const market of ['SG', 'JP'] as const)
-      if (!args.includes('--market') || option('--market') === market) {
-        const input = args.includes('--input') ? option('--input') : feedPaths[market];
-        console.log(
-          `${market}: ${await ingestFile(repo, ledger, market, input, args.includes('--input') ? 'collection' : 'snapshot', now)} new records`,
-        );
-      }
+    for (const market of markets) {
+      const input = args.includes('--input') ? option('--input') : feedPaths[market];
+      console.log(
+        `${market}: ${await ingestFile(repo, ledger, market, input, args.includes('--input') ? 'collection' : 'snapshot', now)} new records`,
+      );
+    }
   } else if (command !== 'build' && command !== 'validate')
     throw Error('Use backfill, ingest, build or validate');
   if (command === 'validate') {
@@ -174,7 +182,7 @@ async function main() {
     console.log(`Validated ${ledger.records().length} immutable records and their relationships`);
     return;
   }
-  const stats = await generateAnalytics(ledger.records(), output, now);
+  const stats = await generateAnalytics(ledger.records(), output, now, markets);
   console.log(JSON.stringify(stats, null, 2));
 }
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url))

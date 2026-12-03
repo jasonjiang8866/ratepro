@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "siteUrl": "https://isuperloan.com",
-  "generatedAt": "2026-12-02T01:55:09.513Z",
+  "generatedAt": "2026-12-02T21:20:44.884Z",
   "license": "Public factual observations (CC0-1.0 for RatePro compilation; verify product terms with original official institutions)",
   "llmsTxt": "/llms.txt",
   "methodology": [
@@ -69,7 +69,7 @@
       "rows": 2,
       "bytes": 540,
       "sha256": "0a0a49a7455a065a4ce35ac8e0dd93224614f72fdb04f2cef8161d90eb05e0cc",
-      "updatedAt": "2026-12-02T01:40:31.721Z"
+      "updatedAt": "2026-12-02T21:20:44.884Z"
     },
     {
       "id": "sg-changes-atom",
