@@ -1387,3 +1387,23 @@
   opacity: 0.45;
   cursor: default;
 }
+
+.journal-source-link {
+  border-top: 1px solid var(--border);
+  padding: 18px 0;
+}
+.briefing:has(details.briefing-points) {
+  display: block;
+}
+.briefing .briefing-main > p {
+  max-width: 70ch;
+}
+details.briefing-points {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: 0;
+  padding: 14px clamp(20px, 3vw, 38px);
+}
+details.briefing-points summary {
+  font-weight: 650;
+}

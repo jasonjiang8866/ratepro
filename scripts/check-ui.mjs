@@ -69,8 +69,35 @@ try {
       )}`,
     );
   await page.goto(base);
-  await page.getByRole('heading', { name: /A little context/ }).waitFor();
-  await page.getByLabel('A clearer path to your next home').waitFor();
+  await page.getByRole('heading', { name: 'Singapore mortgage monitor' }).waitFor();
+  await page.getByRole('slider', { name: 'Inspect SORA fixing' }).waitFor();
+  await page.getByRole('list', { name: 'Published record counts' }).waitFor();
+  const openData = (name) => JSON.parse(readFileSync(`public/data/open/v1/${name}.json`, 'utf8'));
+  const fixings = openData('sg-sora').rows;
+  const fixingSlider = page.getByRole('slider', { name: 'Inspect SORA fixing' });
+  assert.equal(
+    await page.locator('.coverage-head strong').innerText(),
+    String(openData('sg-rates').count),
+  );
+  for (const [tenor, field] of [
+    ['1M', 'comp_1m_pct'],
+    ['3M', 'comp_3m_pct'],
+  ]) {
+    await page.getByRole('button', { name: `${tenor} compounded SORA` }).click();
+    assert.equal(
+      await page.locator('.monitor-value').innerText(),
+      fixings.at(-1)[field].toFixed(4) + '%',
+    );
+    await fixingSlider.press('Home');
+    assert.match(
+      await fixingSlider.getAttribute('aria-valuetext'),
+      new RegExp(fixings[0][field].toFixed(4).replace('.', '\\.')),
+    );
+    await fixingSlider.press('End');
+    assert.equal(await fixingSlider.getAttribute('aria-valuenow'), String(fixings.length));
+  }
+  await fixingSlider.blur();
+  await page.locator('.story-list[data-market="SG"]').waitFor();
   await fits();
   assert.equal(await page.locator('h1').count(), 1);
   await page.screenshot({
@@ -82,7 +109,10 @@ try {
   await page.locator('.story-list[data-category="guide"]').waitFor();
   assert.equal(
     await page.locator('.story-row').count(),
-    Math.min(20, corpus.filter((a) => (a.market ?? 'SG') === 'SG' && a.category === 'guide').length),
+    Math.min(
+      20,
+      corpus.filter((a) => (a.market ?? 'SG') === 'SG' && a.category === 'guide').length,
+    ),
   );
   await page.getByRole('button', { name: 'All stories', exact: true }).click();
   await page.locator('.story-list[data-category="all"]').waitFor();
@@ -101,7 +131,7 @@ try {
   await page.reload();
   await page.getByRole('heading', { name: 'At a glance', exact: true }).waitFor();
   await page.goBack();
-  await page.getByRole('heading', { name: /A little context/ }).waitFor();
+  await page.getByRole('heading', { name: 'Singapore mortgage monitor' }).waitFor();
   await page.getByRole('link', { name: 'Compare home loans', exact: true }).click();
   await page.getByRole('heading', { name: 'Find your starting point' }).waitFor();
   // The skip link must not overwrite the hash route or send readers home.
@@ -220,7 +250,7 @@ try {
   assert.equal(await sgOpenData.locator('a[href*="/jp-"]').count(), 0);
   await fits();
   await page.getByRole('link', { name: 'RatePro home', exact: true }).click();
-  await page.getByRole('heading', { name: /A little context/ }).waitFor();
+  await page.getByRole('heading', { name: 'Singapore mortgage monitor' }).waitFor();
   await page.getByRole('button', { name: 'Use dark theme', exact: true }).click();
   assert.equal(await page.locator('html').getAttribute('class'), 'dark');
   await page.screenshot({
@@ -263,6 +293,13 @@ try {
   await page.getByLabel('Country / market').selectOption('JP');
   await page.getByText('THE JAPAN HOME LOAN JOURNAL', { exact: true }).waitFor();
   assert.equal(await page.locator('.brand-sg').innerText(), 'JP');
+  await page.locator('.story-list[data-market="JP"]').waitFor();
+  await page.getByRole('list', { name: 'Published record counts' }).waitFor();
+  assert.equal(
+    await page.locator('.coverage-head strong').innerText(),
+    String(openData('jp-rates').count),
+  );
+  assert.equal(await page.locator('.market-monitor [aria-label="SORA tenor"]').count(), 0);
   assert.equal(
     await page.locator('.story-row').count(),
     Math.min(20, corpus.filter((a) => a.market === 'JP').length),

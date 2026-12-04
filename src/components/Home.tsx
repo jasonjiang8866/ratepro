@@ -1,13 +1,11 @@
-import { useEffect, useState, lazy, Suspense } from 'react';
+import { Fragment, useEffect, useState, lazy, Suspense } from 'react';
 import {
   ArrowRight,
   ArrowUpRight,
   BookOpen,
-  Check,
   ChevronLeft,
   Clock3,
   ExternalLink,
-  SlidersHorizontal,
 } from 'lucide-react';
 import { editorialClient, ContentError } from '../lib/content';
 import { marketDay } from '../lib/markets';
@@ -20,7 +18,9 @@ import {
 import { articleHref, marketInfo, type MarketCode } from '../lib/markets';
 import { categories, editorialStatus, readingMinutes, type Article } from '../lib/editorial';
 import './home.css';
-import { HomeIllustration, StoryIllustration } from './MortgageVisuals';
+import { StoryIllustration } from './MortgageVisuals';
+
+const MarketMonitor = lazy(() => import('./MarketMonitor'));
 
 const date = (s: string, market: MarketCode = 'SG') =>
   new Intl.DateTimeFormat('en-SG', {
@@ -66,38 +66,6 @@ export function JournalView({
   const isSuperseded = (a: ArticleSummary) => Boolean(a.supersededBy);
   return (
     <div className="journal">
-      <section className="journal-hero">
-        <div>
-          <div className="eyebrow">
-            <span /> THE {info.name.toUpperCase()} HOME LOAN JOURNAL
-          </div>
-          <h1>
-            A little context.
-            <br />A clearer <em>next move.</em>
-          </h1>
-          <p>
-            Understand the market. Look beyond the headline rate.
-            <br className="hidden sm:block" /> Find a home loan with the full picture in view.
-          </p>
-          <div className="journal-actions">
-            <a className="journal-button" href="#/rates">
-              {market === 'SG' ? 'Compare home loans' : 'Explore Japan home loans'}{' '}
-              <ArrowUpRight size={18} />
-            </a>
-            <a className="text-link" href="#journal-stories">
-              Read the latest <ArrowRight size={16} />
-            </a>
-          </div>
-        </div>
-        <HomeIllustration market={market} />
-      </section>
-      {market === 'JP' && (
-        <p className="market-coverage">
-          <strong>JAPAN / 日本 · JPY</strong> Reviewed explainers and package observations. Daily
-          bank-rate observations are available in the loan explorer, with source dates and
-          conditions.
-        </p>
-      )}
       <div className="journal-divider">
         <span>THE BRIEFING</span>
         <span>{info.name.toUpperCase()} · INDEPENDENT PERSPECTIVE</span>
@@ -117,8 +85,8 @@ export function JournalView({
               <span className="story-status">{editorialStatus(featured, now)}</span>
             </div>
           </div>
-          <div className="briefing-points">
-            <span className="eyebrow">THE TAKEAWAYS</span>
+          <details className="briefing-points">
+            <summary>Takeaways &amp; sources</summary>
             {featured.takeaways.map((t, i) => (
               <div className="briefing-point" key={i}>
                 <span>0{i + 1}</span>
@@ -136,7 +104,7 @@ export function JournalView({
                 </div>
               </div>
             ))}
-          </div>
+          </details>
         </section>
       ) : (
         <section className="journal-empty">
@@ -147,14 +115,11 @@ export function JournalView({
       <section className="package-watch">
         <div className="journal-section-heading">
           <div>
-            <span className="eyebrow">BEYOND THE HEADLINE</span>
-            <h2>On the package watchlist.</h2>
+            <h2>Package watchlist</h2>
           </div>
-          <p>
-            Public terms, dated checks.
-            <br />
-            Availability still needs confirming.
-          </p>
+          <a className="text-link" href="#/rates">
+            Open the rate directory <ArrowRight size={15} />
+          </a>
         </div>
         <div className="package-grid">
           {packages.map((a) => (
@@ -195,34 +160,12 @@ export function JournalView({
               <p>We publish only after the source and eligibility are checked.</p>
             </div>
           )}
-          <aside className="watch-checklist">
-            <SlidersHorizontal size={24} />
-            <h3>A better comparison starts with better questions.</h3>
-            <ul>
-              <li>
-                <Check size={15} />
-                What happens after the initial period?
-              </li>
-              <li>
-                <Check size={15} />
-                When can I leave, and at what cost?
-              </li>
-              <li>
-                <Check size={15} />
-                Do I meet the eligibility conditions?
-              </li>
-            </ul>
-            <a className="text-link" href="#/rates">
-              Open the rate directory <ArrowRight size={15} />
-            </a>
-          </aside>
         </div>
       </section>
       <section id="journal-stories" className="journal-archive">
         <div className="journal-section-heading">
           <div>
-            <span className="eyebrow">THE READING ROOM</span>
-            <h2>A little more perspective.</h2>
+            <h2>The reading room</h2>
           </div>
           <BookOpen size={26} />
         </div>
@@ -277,27 +220,11 @@ export function JournalView({
           </button>
         </nav>
       </section>
-      <section className="journal-method">
-        <div className="eyebrow">OUR APPROACH</div>
-        <h2>
-          Useful reading.
-          <br />
-          <em>Traceable information.</em>
-        </h2>
-        <div>
-          <p>
-            Every report links to its evidence and separates published facts from interpretation. A
-            report date never renews a bank-rate observation.
-          </p>
-          <p>
-            We cover selected public sources, not the entire market. Packages may change; confirm
-            current terms with the lender.
-          </p>
-          <a className="text-link" href="#/sources">
-            Explore our rate sources <ArrowRight size={16} />
-          </a>
-        </div>
-      </section>
+      <footer className="journal-source-link">
+        <a className="text-link" href="#/sources">
+          Sources and open data <ArrowRight size={16} />
+        </a>
+      </footer>
     </div>
   );
 }
@@ -310,11 +237,21 @@ function Loading() {
     </section>
   );
 }
-export function Failure({ error, retry }: { error: Error; retry: () => void }) {
+export function Failure({
+  error,
+  retry,
+  heading: Heading = 'h1',
+}: {
+  error: Error;
+  retry: () => void;
+  heading?: 'h1' | 'h2';
+}) {
   const missing = error instanceof ContentError && error.status === 404;
   return (
     <section className="journal-empty" role="alert">
-      <h1>{missing ? 'We couldn’t find that report.' : 'Editorial content is unavailable.'}</h1>
+      <Heading>
+        {missing ? 'We couldn’t find that report.' : 'Editorial content is unavailable.'}
+      </Heading>
       {!missing && <p>{error.message}</p>}
       <button className="text-link" onClick={retry}>
         Retry content
@@ -395,6 +332,7 @@ function Journal({ market, now }: { market: MarketCode; now: Date }) {
   if (error)
     return (
       <Failure
+        heading="h2"
         error={error}
         retry={() => {
           editorialClient.clear();
@@ -422,6 +360,11 @@ export function Home({ slug, market, now }: { slug?: string; market: MarketCode;
   return slug ? (
     <ReadArticle key={market + ':' + slug} slug={slug} market={market} now={now} />
   ) : (
-    <Journal key={market} market={market} now={now} />
+    <Fragment key={market}>
+      <Suspense fallback={<p role="status">Loading market data…</p>}>
+        <MarketMonitor market={market} />
+      </Suspense>
+      <Journal market={market} now={now} />
+    </Fragment>
   );
 }
