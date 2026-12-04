@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 1,
+  "market": "JP",
+  "slug": "jp-gx-housing-subsidy-budget-december-2026",
+  "category": "market",
+  "title": "GX new-home subsidy applications reach 80% of the budget",
+  "summary": "Japan's 2 December notice flags rising use of the GX housing subsidy budget. Buyers should verify application status and funding timing before counting a grant toward their purchase.",
+  "reportDate": "2026-12-03",
+  "edition": "update",
+  "eventKey": "jp-mirai-eco-gx-budget-80-2026-12-02",
+  "supersedes": null,
+  "effectiveFrom": "2026-12-02",
+  "effectiveUntil": "2026-12-31",
+  "takeaways": [
+    {
+      "text": "The official 2 December notice reports 80% budget usage for GX new homes, counting submitted applications and reservations, including cases under review.",
+      "sourceIds": [
+        "notice"
+      ]
+    },
+    {
+      "text": "Applications close by 31 December 2026, or earlier if the budget is exhausted; a submission is not a grant award.",
+      "sourceIds": [
+        "deadline",
+        "notice"
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "heading": "What changed",
+      "kind": "fact",
+      "text": "The new development is the 80% threshold announcement, not a newly launched subsidy. The GX budget is separate from other housing and renovation allocations; those allocations will not replenish it. The official dashboard still showed 80% as of 00:00 JST on 3 December, against a combined first- and second-phase ceiling of JPY75 billion. This measures applications, not money already paid.",
+      "sourceIds": [
+        "notice",
+        "dashboard"
+      ]
+    },
+    {
+      "heading": "Deadlines are different",
+      "kind": "fact",
+      "text": "For new homes purchased from a developer, the reservation deadline was 16 November. Grant applications remain subject to the budget and the latest 31 December deadline. The separate 31 January 2027 final deadline for correcting deficient submissions does not extend applications. A late or incomplete submission can be rejected or receive a reduced award.",
+      "sourceIds": [
+        "purchase",
+        "deadline"
+      ]
+    },
+    {
+      "heading": "Conditions for a purchased new home",
+      "kind": "fact",
+      "text": "GX assistance is JPY1.25 million per dwelling in energy regions 1–4 and JPY1.10 million in regions 5–8, without a child or young-couple household restriction. Other conditions still apply: a registered participating seller, qualifying energy performance and location, owner occupancy, and floor area of 50–240 square metres. Foundation work must start on or after 28 November 2025. Required construction progress must be completed and reported by 31 January 2027. The seller applies and passes the grant to the buyer. These are selected conditions, not a complete eligibility determination.",
+      "sourceIds": [
+        "purchase"
+      ]
+    },
+    {
+      "heading": "Implications for purchase financing",
+      "kind": "analysis",
+      "text": "Our interpretation: treat an unapproved grant as uncertain funding. Confirm award status, construction requirements and benefit-payment timing with the seller, and completion funding with the lender. Mortgage rates, LTV, nationality or permanent-residence eligibility and fees remain separate, unverified checks. This report establishes no confirmed bank promotion.",
+      "sourceIds": [
+        "notice",
+        "purchase"
+      ]
+    },
+    {
+      "heading": "Evidence and dates",
+      "kind": "fact",
+      "text": "Prepared 2026-12-03T02:02:24Z. The threshold notice was published on 2 December; it does not give a separate intraday crossing time. Coverage runs from that notice through the latest application deadline, 31 December, in Asia/Tokyo; earlier budget closure remains possible. The dashboard's 3 December 00:00 JST data reference time is not its exact webpage update time. Its publication timestamp and the purchase page's update date are unknown, so their documentDate fields are null. Source checks are UTC. Website publication is not established.",
+      "sourceIds": [
+        "notice",
+        "dashboard",
+        "purchase",
+        "deadline"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "notice",
+      "publisher": "みらいエコ住宅2026事業（国土交通省・環境省）",
+      "title": "新築・GX志向型住宅分の予算に対する補助金申請額の割合が80%に達しました。",
+      "url": "https://mirai-eco2026.mlit.go.jp/news/2026120201.html",
+      "checkedAt": "2026-12-03T02:01:57Z",
+      "documentDate": "2026-12-02"
+    },
+    {
+      "id": "dashboard",
+      "publisher": "みらいエコ住宅2026事業（国土交通省・環境省）",
+      "title": "予算に対する補助金申請額の割合",
+      "url": "https://mirai-eco2026.mlit.go.jp/",
+      "checkedAt": "2026-12-03T02:01:57Z",
+      "documentDate": null
+    },
+    {
+      "id": "purchase",
+      "publisher": "みらいエコ住宅2026事業（国土交通省・環境省）",
+      "title": "対象要件の詳細【新築分譲住宅の購入】",
+      "url": "https://mirai-eco2026.mlit.go.jp/housing-purchase/",
+      "checkedAt": "2026-12-03T02:01:57Z",
+      "documentDate": null
+    },
+    {
+      "id": "deadline",
+      "publisher": "みらいエコ住宅2026事業（国土交通省・環境省）",
+      "title": "交付申請の早期提出および不備のない申請のお願い",
+      "url": "https://mirai-eco2026.mlit.go.jp/news/2026110601.html",
+      "checkedAt": "2026-12-03T02:01:57Z",
+      "documentDate": "2026-11-06"
+    }
+  ],
+  "package": null
+}
