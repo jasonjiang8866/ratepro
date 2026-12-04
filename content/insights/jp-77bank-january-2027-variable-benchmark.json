@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "market": "JP",
+  "slug": "jp-77bank-january-2027-variable-benchmark",
+  "category": "market",
+  "title": "77 Bank announces a January increase in its variable mortgage benchmark",
+  "summary": "A 3 December notice sets a 0.25 percentage-point benchmark rise. The implementation date and existing-loan interest application dates differ; this is not a universal borrower quote.",
+  "reportDate": "2026-12-04",
+  "edition": "update",
+  "eventKey": "jp-77bank-variable-benchmark-notice-2026-12-03",
+  "supersedes": null,
+  "effectiveFrom": "2027-01-04",
+  "effectiveUntil": null,
+  "takeaways": [
+    {
+      "text": "77 Bank will raise its variable mortgage benchmark from 3.375% to 3.625% on 4 January 2027.",
+      "sourceIds": [
+        "notice"
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Separate the application dates",
+      "kind": "fact",
+      "text": "The notice states that the new interest rate applies from the day after the scheduled June 2027 repayment; for loans with bonus repayments, from the day after the first bonus repayment falling in or after June. Loans moving to variable pricing from January 2027, including after an initial fixed period expires, use the revised benchmark at that time.",
+      "sourceIds": [
+        "notice"
+      ]
+    },
+    {
+      "heading": "Borrowing date and repayment amount",
+      "kind": "fact",
+      "text": "The bank's FAQ says new borrowing generally uses the rate on the borrowing date, not the application date. It also distinguishes an interest-rate reset from a repayment-amount reset. Check the contract and repayment schedule; no nationwide repayment rule or interest-rate ceiling is inferred.",
+      "sourceIds": [
+        "faq"
+      ]
+    },
+    {
+      "heading": "What to confirm",
+      "kind": "analysis",
+      "text": "Our interpretation: ask the bank for the contracted discount, actual applied rate and reset date before revising a JPY repayment budget. Loan limits, LTV, term, purchase/refinance and property scope, residency/nationality eligibility, insurance, fees, concessions and early-repayment terms remain unverified here. Fixed-period and full-term fixed products require separate checks. This notice establishes no confirmed promotion or nationwide repricing.",
+      "sourceIds": [
+        "notice",
+        "faq"
+      ]
+    },
+    {
+      "heading": "Dates and evidence",
+      "kind": "fact",
+      "text": "The announcement is dated 3 December 2026; implementation is 4 January 2027, with no stated end date. Japan dates use Asia/Tokyo. Prepared 2026-12-04T02:05:16Z; actual source checks are UTC. The cited FAQ entries are dated 17 September 2024, retained as background rather than new changes. No exact webpage-update timestamp or website publication is established.",
+      "sourceIds": [
+        "notice",
+        "faq"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "notice",
+      "publisher": "七十七銀行",
+      "title": "変動金利型住宅ローン基準金利の引上げについて",
+      "url": "https://www.77bank.co.jp/pdf/newsrelease/2026/26120301_loan.pdf",
+      "checkedAt": "2026-12-04T02:04:55Z",
+      "documentDate": "2026-12-03"
+    },
+    {
+      "id": "faq",
+      "publisher": "七十七銀行",
+      "title": "住宅ローン商品 よくあるご質問 — 変動金利型住宅ローンについて",
+      "url": "https://www.77bank.co.jp/personal/loan/faq/housing.html",
+      "checkedAt": "2026-12-04T02:05:16Z",
+      "documentDate": "2024-09-17"
+    }
+  ],
+  "package": null
+}
