@@ -149,7 +149,7 @@ try {
       };
       let start = requests.length;
       await p.getByLabel('Country / market').selectOption('JP');
-      await p.getByText('THE JAPAN HOME LOAN JOURNAL', { exact: true }).waitFor();
+      await p.locator('.briefing h2 a[href*="market=JP"]').waitFor();
       const switchJP = { requests: requests.slice(start) };
       start = requests.length;
       await p.getByRole('link', { name: 'Read the briefing', exact: true }).click();
