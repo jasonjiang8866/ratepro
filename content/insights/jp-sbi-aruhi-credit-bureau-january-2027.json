@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "market": "JP",
+  "slug": "jp-sbi-aruhi-credit-bureau-january-2027",
+  "category": "market",
+  "title": "SBI ARUHI announces a January change to credit-information agencies",
+  "summary": "A 4 December notice flags a temporary mismatch between the Web consent screen and actual credit-information inquiries.",
+  "reportDate": "2026-12-05",
+  "edition": "update",
+  "eventKey": "jp-sbi-aruhi-credit-bureau-notice-2026-12-04",
+  "supersedes": null,
+  "effectiveFrom": "2027-01-01",
+  "effectiveUntil": null,
+  "takeaways": [
+    {
+      "text": "From 1 January 2027, SBI ARUHI says credit inquiries and registrations will use CIC.",
+      "sourceIds": [
+        "notice"
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "heading": "What changes",
+      "kind": "fact",
+      "text": "Membership through 31 December covers the Personal Credit Information Center of the Japanese Bankers Association, JICC and CIC; from January it becomes CIC only. For Web mortgage applications, the consent screen may still list all three for about one month after the change because of system updates. Actual inquiries and registrations will use CIC.",
+      "sourceIds": [
+        "notice"
+      ]
+    },
+    {
+      "heading": "What to confirm",
+      "kind": "analysis",
+      "text": "Our interpretation: ask the lender to clarify the consent scope if the screen differs from the notice. This does not establish easier approval, deleted credit history or changed loan pricing. Eligibility, JPY loan limits, LTV, term, insurance, fees and repayment conditions remain unverified here. No confirmed promotion is recorded.",
+      "sourceIds": [
+        "notice"
+      ]
+    },
+    {
+      "heading": "Dates and evidence",
+      "kind": "fact",
+      "text": "Published 4 December 2026; effective 1 January 2027 in Asia/Tokyo. No firm end date is given for the temporary display mismatch. Prepared 2026-12-05T02:05:15Z; source checks use UTC. Exact webpage-update time and website publication are unknown.",
+      "sourceIds": [
+        "notice"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "notice",
+      "publisher": "SBIアルヒ株式会社",
+      "title": "加盟信用情報機関の変更に関するお知らせ",
+      "url": "https://www.sbiaruhi.co.jp/info/topics/2026/i1204-0001.html",
+      "checkedAt": "2026-12-05T02:02:45Z",
+      "documentDate": "2026-12-04"
+    }
+  ],
+  "package": null
+}
