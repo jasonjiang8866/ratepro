@@ -241,7 +241,18 @@ try {
   await page.getByLabel('Loan amount (S$)', { exact: true }).fill('750000');
   assert.match(await sgRing.getAttribute('aria-label'), /principal \$750,000/);
   await page.getByLabel('Loan amount (S$)', { exact: true }).fill('500000');
+  // Verify SG total-cost & refinance break-even planner at 320px and 1440px.
+  const sgRefi = page.getByRole('region', {
+    name: 'SGD total-cost and refinance break-even planner',
+  });
+  await sgRefi.locator('summary').click();
+  assert.match(await sgRefi.innerText(), /Month 2/);
+  await sgRefi.getByRole('button', { name: 'Reprice (S$800 fee)', exact: true }).click();
+  assert.match(await sgRefi.innerText(), /\$800/);
+  await fits();
   await page.setViewportSize({ width: 1440, height: 1000 });
+  await fits();
+  await sgRefi.locator('summary').click();
   await page.getByRole('link', { name: 'Our sources', exact: true }).click();
   await page.getByRole('heading', { name: 'Follow the information back.' }).waitFor();
   const sgOpenData = page.getByRole('region', { name: 'Singapore open data downloads and feeds' });
@@ -478,6 +489,16 @@ try {
   assert.equal(await page.locator('.payment strong').innerText(), '—');
   await page.getByLabel('Your assumed annual rate (%)').fill('0');
   assert.match(await page.locator('.payment strong').innerText(), /71,429/);
+  // Verify JP total-cost & refinance break-even planner at 320px.
+  const jpRefi = page.getByRole('region', {
+    name: 'JPY total-cost and refinance break-even planner',
+  });
+  await jpRefi.locator('summary').click();
+  assert.match(await jpRefi.innerText(), /[¥￥]660,000/);
+  await jpRefi.getByRole('button', { name: 'Flat 35 Duet (+18 bps)', exact: true }).click();
+  assert.equal(await jpRefi.getByLabel('Rate add-on / stress (bps)').inputValue(), '18');
+  await fits();
+  await jpRefi.locator('summary').click();
   await fits();
   // Verify Japan monthly rate-day diff bulletin and full History route.
   const jpDiff = page.getByRole('region', { name: 'Japan monthly rate-day changes' });
