@@ -25,6 +25,7 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
 import { ScenarioCalculator } from '@/components/ScenarioCalculator';
+import { RefinancePlanner } from '@/components/RefinancePlanner';
 import { Card, CardContent } from '@/components/ui/card';
 import {
   Dialog,
@@ -1020,6 +1021,7 @@ function MarketApp({
                 setYears={setYears}
                 setRate={setCalcRate}
               />
+              <RefinancePlanner market="SG" principal={principal} years={years} />
               <div className="how-it-works">
                 <CircleHelp size={19} />
                 <h3>What happens on refresh?</h3>

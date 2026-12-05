@@ -6,6 +6,7 @@ import { articleHref } from '../lib/markets';
 import { editorialStatus } from '../lib/editorial';
 import { payment } from '../lib/data';
 import { ScenarioCalculator } from './ScenarioCalculator';
+import { RefinancePlanner } from './RefinancePlanner';
 import { JapanRates } from './JapanRates';
 import { JapanMonthlyDiff } from './JapanMonthlyDiff';
 import { OpenDataPanel } from './OpenDataPanel';
@@ -77,16 +78,19 @@ export function JapanTools({ tab, now }: { tab: string; now: Date }) {
             <EditorialLinks category="guide" now={now} />
           </div>
         </div>
-        <ScenarioCalculator
-          market="JP"
-          principal={principal}
-          years={years}
-          rate={rate}
-          monthly={monthly}
-          setPrincipal={setPrincipal}
-          setYears={setYears}
-          setRate={setRate}
-        />
+        <div className="jp-sidebar">
+          <ScenarioCalculator
+            market="JP"
+            principal={principal}
+            years={years}
+            rate={rate}
+            monthly={monthly}
+            setPrincipal={setPrincipal}
+            setYears={setYears}
+            setRate={setRate}
+          />
+          <RefinancePlanner market="JP" principal={principal} years={years} />
+        </div>
       </div>
     </section>
   );
