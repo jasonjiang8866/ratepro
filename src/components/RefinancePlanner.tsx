@@ -3,10 +3,11 @@ import { marketInfo, marketMoney, type MarketCode } from '../lib/markets';
 import {
   calculateRefinancePlan,
   defaultRefinanceDraft,
-  formatBreakEven,
+  isAtBreakEven,
   type MarketRefinanceDefaults,
 } from '../lib/refinance';
 import { Input } from './ui/input';
+import { BreakEvenDetails, RefinanceSavings } from './RefinanceSavings';
 
 type Props = {
   market: MarketCode;
@@ -295,7 +296,7 @@ export function RefinancePlanner({ market, principal, years }: Props) {
             <div className="refi-results" aria-live="polite">
               <div
                 className={
-                  plan.horizonNetEconomicSaving >= 0
+                  isAtBreakEven(plan.horizonNetEconomicSaving)
                     ? 'refi-verdict refi-verdict-positive'
                     : 'refi-verdict refi-verdict-negative'
                 }
@@ -306,7 +307,10 @@ export function RefinancePlanner({ market, principal, years }: Props) {
                 </span>
                 <strong>{signedMoney(plan.horizonNetEconomicSaving, market)}</strong>
                 <small>
-                  {plan.horizonNetEconomicSaving > 0
+                  {isAtBreakEven(plan.horizonNetEconomicSaving) &&
+                  isAtBreakEven(-plan.horizonNetEconomicSaving)
+                    ? 'Interest savings match the net switching cost over the evaluation horizon.'
+                    : plan.horizonNetEconomicSaving > 0
                     ? `Interest saved (${marketMoney(plan.horizonInterestSaved, market)}) exceeds net switching cost (${marketMoney(plan.netSwitchingCost, market)}).`
                     : `Switching cost or higher rate outweighs interest savings over ${plan.horizonYears} ${plan.horizonYears === 1 ? 'year' : 'years'}.`}
                 </small>
@@ -314,12 +318,16 @@ export function RefinancePlanner({ market, principal, years }: Props) {
 
               <dl className="refi-kpis">
                 <div className="refi-kpi">
-                  <dt>Interest break-even</dt>
-                  <dd>{formatBreakEven(plan.interestBreakEvenMonth)}</dd>
+                  <dt>Economic break-even (loan term)</dt>
+                  <dd>
+                    <BreakEvenDetails summary={plan.interestBreakEven} horizonMonths={plan.horizonMonths} />
+                  </dd>
                 </div>
                 <div className="refi-kpi">
-                  <dt>Cash-flow break-even</dt>
-                  <dd>{formatBreakEven(plan.cashflowBreakEvenMonth)}</dd>
+                  <dt>Cash-flow break-even (loan term)</dt>
+                  <dd>
+                    <BreakEvenDetails summary={plan.cashflowBreakEven} horizonMonths={plan.horizonMonths} />
+                  </dd>
                 </div>
                 <div className="refi-kpi">
                   <dt>Monthly payment change</dt>
@@ -339,6 +347,8 @@ export function RefinancePlanner({ market, principal, years }: Props) {
                   <dd>{marketMoney(plan.netSwitchingCost, market)}</dd>
                 </div>
               </dl>
+
+              <RefinanceSavings plan={plan} market={market} />
 
               <div
                 className="refi-table-wrap"

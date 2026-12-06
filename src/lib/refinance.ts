@@ -36,6 +36,54 @@ export type YearlyBreakdownRow = {
   newEndingBalance: number;
 };
 
+export type MonthlySavingPoint = {
+  month: number;
+  netEconomicSaving: number;
+  cashFlowSaving: number;
+};
+
+export type BreakEvenEvent = {
+  month: number;
+  kind: 'break-even' | 'return-to-loss';
+};
+
+export type BreakEvenSummary = {
+  firstBreakEvenMonth: number | null;
+  // First month of the final non-negative run, through the modeled loan term.
+  sustainedBreakEvenMonth: number | null;
+  events: BreakEvenEvent[];
+};
+
+const BREAK_EVEN_EPSILON = 1e-6;
+
+export function isAtBreakEven(saving: number): boolean {
+  return saving >= -BREAK_EVEN_EPSILON;
+}
+
+// Input must contain month 0 and every subsequent month in chronological order.
+export function summarizeBreakEven(
+  monthly: readonly MonthlySavingPoint[],
+  metric: 'netEconomicSaving' | 'cashFlowSaving',
+): BreakEvenSummary {
+  const events: BreakEvenEvent[] = [];
+  let firstBreakEvenMonth: number | null = null;
+  let sustainedBreakEvenMonth: number | null = null;
+  let wasNonNegative = false;
+  for (const point of monthly) {
+    const nonNegative = isAtBreakEven(point[metric]);
+    if (nonNegative && !wasNonNegative) {
+      events.push({ month: point.month, kind: 'break-even' });
+      firstBreakEvenMonth ??= point.month;
+      sustainedBreakEvenMonth = point.month;
+    } else if (!nonNegative && wasNonNegative) {
+      events.push({ month: point.month, kind: 'return-to-loss' });
+      sustainedBreakEvenMonth = null;
+    }
+    wasNonNegative = nonNegative;
+  }
+  return { firstBreakEvenMonth, sustainedBreakEvenMonth, events };
+}
+
 export type RefinanceResult = {
   horizonYears: number;
   horizonMonths: number;
@@ -52,6 +100,11 @@ export type RefinanceResult = {
   horizonCashFlowSaving: number;
   interestBreakEvenMonth: number | null;
   cashflowBreakEvenMonth: number | null;
+  interestBreakEven: BreakEvenSummary;
+  cashflowBreakEven: BreakEvenSummary;
+  // First payment at the new effective rate; null if no actual reset.
+  rateResetMonth: number | null;
+  monthly: MonthlySavingPoint[];
   yearly: YearlyBreakdownRow[];
 };
 
@@ -59,7 +112,7 @@ export function monthlyPayment(balance: number, annualRatePct: number, months: n
   if (months <= 0 || balance <= 0) return 0;
   const r = annualRatePct / 100 / 12;
   if (r === 0) return balance / months;
-  return (balance * r) / (1 - (1 + r) ** -months);
+  return (balance * r) / -Math.expm1(-months * Math.log1p(r));
 }
 
 type MonthPoint = {
@@ -195,26 +248,27 @@ export function calculateRefinancePlan(input: RefinanceInput): RefinanceResult |
 
   const netSwitchingCost = input.upfrontFees + input.clawbackOrPenalty - input.cashRebate;
 
-  let interestBreakEvenMonth: number | null = netSwitchingCost <= 0 ? 0 : null;
-  let cashflowBreakEvenMonth: number | null = netSwitchingCost <= 0 ? 0 : null;
+  if (!Number.isFinite(netSwitchingCost)) return null;
 
-  for (let i = 0; i < totalMonths; i++) {
-    const cur = currentSim.points[i];
-    const nxt = nextSim.points[i];
-    if (
-      interestBreakEvenMonth === null &&
-      cur.cumulativeInterest - nxt.cumulativeInterest >= netSwitchingCost - 1e-6
-    ) {
-      interestBreakEvenMonth = i + 1;
-    }
-    if (
-      cashflowBreakEvenMonth === null &&
-      cur.cumulativeCashOutflow - nxt.cumulativeCashOutflow >= netSwitchingCost - 1e-6
-    ) {
-      cashflowBreakEvenMonth = i + 1;
-    }
-    if (interestBreakEvenMonth !== null && cashflowBreakEvenMonth !== null) break;
+  // Month 0 is the actual upfront outflow (or rebate), not an artificial zero.
+  const monthly: MonthlySavingPoint[] = [
+    { month: 0, netEconomicSaving: -netSwitchingCost, cashFlowSaving: -netSwitchingCost },
+    ...currentSim.points.map((cur, i) => {
+      const nxt = nextSim.points[i];
+      return {
+        month: cur.month,
+        netEconomicSaving: cur.cumulativeInterest - nxt.cumulativeInterest - netSwitchingCost,
+        cashFlowSaving: cur.cumulativeCashOutflow - nxt.cumulativeCashOutflow - netSwitchingCost,
+      };
+    }),
+  ];
+  if (
+    !monthly.every((p) => Number.isFinite(p.netEconomicSaving) && Number.isFinite(p.cashFlowSaving))
+  ) {
+    return null;
   }
+  const interestBreakEven = summarizeBreakEven(monthly, 'netEconomicSaving');
+  const cashflowBreakEven = summarizeBreakEven(monthly, 'cashFlowSaving');
 
   const curHorizon = currentSim.points[horizonMonths - 1];
   const nxtHorizon = nextSim.points[horizonMonths - 1];
@@ -237,8 +291,8 @@ export function calculateRefinancePlan(input: RefinanceInput): RefinanceResult |
         currentInterest: c.cumulativeInterest,
         newInterest: n.cumulativeInterest,
         interestSaved,
-        netEconomicSaving: interestSaved - netSwitchingCost,
-        cashFlowSaving: c.cumulativeCashOutflow - n.cumulativeCashOutflow - netSwitchingCost,
+        netEconomicSaving: monthly[year * 12].netEconomicSaving,
+        cashFlowSaving: monthly[year * 12].cashFlowSaving,
         newEndingBalance: n.endingBalance,
       };
     });
@@ -275,11 +329,14 @@ export function calculateRefinancePlan(input: RefinanceInput): RefinanceResult |
     initialMonthlyDelta: nextSim.initialMonthly - currentSim.initialMonthly,
     thereafterMonthlyDelta: nextSim.thereafterMonthly - currentSim.thereafterMonthly,
     horizonInterestSaved,
-    horizonNetEconomicSaving: horizonInterestSaved - netSwitchingCost,
-    horizonCashFlowSaving:
-      curHorizon.cumulativeCashOutflow - nxtHorizon.cumulativeCashOutflow - netSwitchingCost,
-    interestBreakEvenMonth,
-    cashflowBreakEvenMonth,
+    horizonNetEconomicSaving: monthly[horizonMonths].netEconomicSaving,
+    horizonCashFlowSaving: monthly[horizonMonths].cashFlowSaving,
+    interestBreakEvenMonth: interestBreakEven.firstBreakEvenMonth,
+    cashflowBreakEvenMonth: cashflowBreakEven.firstBreakEvenMonth,
+    interestBreakEven,
+    cashflowBreakEven,
+    rateResetMonth: nextSim.hasRateReset ? resetAfterMonths + 1 : null,
+    monthly,
     yearly,
   };
 }
