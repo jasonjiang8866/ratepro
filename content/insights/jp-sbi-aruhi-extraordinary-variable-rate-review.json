@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "market": "JP",
+  "slug": "jp-sbi-aruhi-extraordinary-variable-rate-review",
+  "category": "market",
+  "title": "SBI ARUHI clarifies extraordinary rate reviews for variable package loans",
+  "summary": "A 1 December notice explains a TIBOR trigger and 2027 implementation dates for specified existing loans. It does not announce an immediate rate increase.",
+  "reportDate": "2026-12-06",
+  "edition": "update",
+  "eventKey": "jp-sbi-aruhi-extraordinary-review-notice-2026-12-01",
+  "supersedes": null,
+  "effectiveFrom": null,
+  "effectiveUntil": null,
+  "takeaways": [
+    {
+      "text": "The notice concerns specified variable package loans funded by November 2026, not every Flat35 borrower.",
+      "sourceIds": ["notice", "annex"]
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Announcement and timing",
+      "kind": "fact",
+      "text": "Published on 1 December, the notice clarifies an existing extraordinary-review clause; regular April/October reviews remain unchanged. Trigger (a) applies to qualifying events from 1 May 2027, with revised rates applying no earlier than 6 July 2027. It also retains a separate provision for exceptional financial disruption.",
+      "sourceIds": ["notice"]
+    },
+    {
+      "heading": "Scope and trigger",
+      "kind": "fact",
+      "text": "The annex lists Flat Alpha, ARUHI Flat Alpha, Flat35 Package, Flat35 Reform Package and SBI Flat Half & Half's proprietary variable portion, funded by November 2026 alongside Flat35 purchase-type financing. Outside April and October, a reference TIBOR rise of at least 0.30 percentage points above the reference underlying the current rate triggers review. This is neither a rate cap nor an automatic 0.30-point increase. The revised rate uses the lender's specified variable benchmark; timing is the day after the scheduled repayment date two months after the trigger month.",
+      "sourceIds": ["annex"]
+    },
+    {
+      "heading": "What to confirm",
+      "kind": "analysis",
+      "text": "RatePro comparisons should distinguish the fixed loan from its variable companion and capture exceptional reset triggers separately from normal review frequency. Ask the lender which contract applies, the reference TIBOR definition and the resulting rate/payment dates. Eligibility, LTV, JPY amounts, fees, insurance and early-repayment costs are not established here; no promotion or new-loan quote is confirmed.",
+      "sourceIds": ["notice", "annex"]
+    },
+    {
+      "heading": "Evidence dates",
+      "kind": "fact",
+      "text": "Prepared 6 December 2026 JST. Source checks are recorded separately in UTC. The notice is dated 1 December; the attachment has no separately verified publication date. Exact webpage revision time is unknown. The future implementation dates above are not an offer deadline.",
+      "sourceIds": ["notice", "annex"]
+    }
+  ],
+  "sources": [
+    {
+      "id": "notice",
+      "publisher": "SBIアルヒ株式会社",
+      "title": "住宅ローン（変動金利）における臨時金利見直し基準の明確化に関するお知らせ",
+      "url": "https://www.sbiaruhi.co.jp/info/topics/2026/i1201-0001.html",
+      "checkedAt": "2026-12-06T01:59:17Z",
+      "documentDate": "2026-12-01"
+    },
+    {
+      "id": "annex",
+      "publisher": "SBIアルヒ株式会社",
+      "title": "臨時金利見直し基準の明確化：別紙・本件に関するFAQ",
+      "url": "https://www.sbiaruhi.co.jp/pdf/info/info_2026_i20261201.pdf",
+      "checkedAt": "2026-12-06T01:59:17Z",
+      "documentDate": null
+    }
+  ],
+  "package": null
+}

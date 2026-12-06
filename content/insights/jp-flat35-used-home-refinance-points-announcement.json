@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "market": "JP",
+  "slug": "jp-flat35-used-home-refinance-points-announcement",
+  "category": "market",
+  "title": "JHF announces extra points for eligible used-home purchases and refinancing",
+  "summary": "A 4 December announcement describes a 2027 Flat35 reward campaign. The linked campaign pages could not be retrieved, so this remains a research notice rather than a confirmed promotion record.",
+  "reportDate": "2026-12-06",
+  "edition": "update",
+  "eventKey": "jp-flat35-points-campaign-announcement-2026-12-04",
+  "supersedes": null,
+  "effectiveFrom": null,
+  "effectiveUntil": null,
+  "takeaways": [
+    {
+      "text": "The announcement sets different application, funding and reward-procedure deadlines.",
+      "sourceIds": ["release"]
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Published conditions",
+      "kind": "fact",
+      "text": "JHF announces 30,000 additional Rakuten points for qualifying Flat35 used-home purchases or refinancing funded from 4 January to 30 June 2027. Loan applications must be made by 31 March 2027; prescribed reward procedures are required within six months of borrowing. Budget limits may end or alter the campaign early.",
+      "sourceIds": ["release"]
+    },
+    {
+      "heading": "Verification and comparison implications",
+      "kind": "analysis",
+      "text": "Keep application and disbursement cutoffs separate in comparisons. The linked campaign pages were inaccessible; full exclusions and recovery terms remain unverified. No confirmed promotion record, mortgage quote or cash-equivalent saving is asserted. Borrower eligibility, loan amount, fees and insurance still require product-specific checks.",
+      "sourceIds": ["release"]
+    },
+    {
+      "heading": "Dates",
+      "kind": "fact",
+      "text": "Prepared 6 December 2026 JST; announcement dated 4 December. Actual UTC retrieval is recorded below. Exact webpage revision time is unknown. These are announced future campaign dates, not current availability.",
+      "sourceIds": ["release"]
+    }
+  ],
+  "sources": [
+    {
+      "id": "release",
+      "publisher": "住宅金融支援機構",
+      "title": "フラットすまい・るポイント「中古住宅購入・借換応援キャンペーン」",
+      "url": "https://www.flat35.com/files/topics/8801_ext_20_0.pdf",
+      "checkedAt": "2026-12-06T02:00:50Z",
+      "documentDate": "2026-12-04"
+    }
+  ],
+  "package": null
+}
