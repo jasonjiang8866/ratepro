@@ -13,17 +13,40 @@ const output = join(root, 'generated');
 const built = generateEditorial(corpus, output);
 const read = (path: string) => readFileSync(join(output, path), 'utf8');
 const signal = () => new AbortController().signal;
-const mocked = () =>
+const mocked = (directory = output) =>
   vi.fn(async (url: RequestInfo | URL) => {
     const path = String(url).replace('/data/editorial/v1/', '');
     try {
-      return new Response(read(path), { headers: { 'content-type': 'application/json' } });
+      return new Response(readFileSync(join(directory, path), 'utf8'), {
+        headers: { 'content-type': 'application/json' },
+      });
     } catch {
       return new Response('', { status: 404 });
     }
   });
 afterAll(() => rmSync(root, { recursive: true, force: true }));
 describe('static editorial generation', () => {
+  it('starts each weekly home calendar on the report date, even for a delayed review', async () => {
+    const directory = join(root, 'weekly');
+    const weeklies = articles
+      .filter((a) => ['sg-weekly-2026-12-07', 'jp-weekly-2026-12-07'].includes(a.slug))
+      .map((a) => ({ ...a, effectiveFrom: '2026-11-23', effectiveUntil: '2026-11-29' }));
+    generateEditorial(weeklies, directory);
+    const client = createEditorialClient(mocked(directory));
+    for (const [market, midnight] of [
+      ['SG', '2026-12-06T16:00:00Z'],
+      ['JP', '2026-12-06T15:00:00Z'],
+    ] as const) {
+      const before = new Date(Date.parse(midnight) - 1);
+      expect((await client.home(market, before, signal())).featured).toBeNull();
+      for (const at of [midnight, '2027-01-01T00:00:00Z']) {
+        expect((await client.home(market, new Date(at), signal())).featured?.slug).toBe(
+          `${market.toLowerCase()}-weekly-2026-12-07`,
+        );
+      }
+    }
+  });
+
   it('generates deterministic files without body, full sources or detailed terms in indexes', () => {
     const first = read('manifest.json');
     expect(generateEditorial([...corpus].reverse(), join(root, 'reverse')).revision).toBe(

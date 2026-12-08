@@ -2,7 +2,12 @@ import { createHash } from 'node:crypto';
 import { readdirSync, readFileSync, mkdirSync, writeFileSync, rmSync } from 'node:fs';
 import { resolve, join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { validateArticles, selectFeaturedArticle, type Article } from '../src/lib/editorial';
+import {
+  editorialWindow,
+  validateArticles,
+  selectFeaturedArticle,
+  type Article,
+} from '../src/lib/editorial';
 import {
   BodySchema,
   HomeDataSchema,
@@ -73,7 +78,7 @@ export function homeData(
 }
 export function generateEditorial(articles: Article[], output: string) {
   articles = validateArticles(articles);
-  const revision = hash({ format: 1, articles });
+  const revision = hash({ format: 2, articles });
   const generated = new Map<string, string>();
   const put = (path: string, value: unknown, limit = 128 * 1024) => {
     const data = JSON.stringify(value) + '\n';
@@ -117,11 +122,10 @@ export function generateEditorial(articles: Article[], output: string) {
     // Only period boundaries can change the selected briefing. Calendars contain at most 31 hash pointers, never bodies.
     const boundaries = articles
       .filter((a) => a.market === market && a.category === 'market')
-      .flatMap((a) => [
-        ...(a.effectiveFrom ? [a.effectiveFrom] : []),
-        ...(a.effectiveUntil
-          ? [new Date(Date.parse(a.effectiveUntil) + 86400000).toISOString().slice(0, 10)]
-          : []),
+      .map(editorialWindow)
+      .flatMap(({ start, end }) => [
+        ...(start ? [start] : []),
+        ...(end ? [new Date(Date.parse(end) + 86400000).toISOString().slice(0, 10)] : []),
       ])
       .sort();
     const variant = (day: string) => {

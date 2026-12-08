@@ -1,6 +1,12 @@
 import { ArrowRight, ArrowUpRight, ChevronLeft, Clock3, ExternalLink } from 'lucide-react';
 import { articleHref, marketInfo, type MarketCode } from '../lib/markets';
-import { categories, editorialStatus, readingMinutes, type Article } from '../lib/editorial';
+import {
+  categories,
+  editorialStatus,
+  isWeeklyReview,
+  readingMinutes,
+  type Article,
+} from '../lib/editorial';
 import { type ArticleSummary } from '../lib/editorial-data';
 const href = articleHref;
 const date = (s: string, market: MarketCode = 'SG') =>
@@ -120,7 +126,7 @@ export default function Reader({
           </p>
           {(article.effectiveFrom || article.effectiveUntil) && (
             <p>
-              Stated period:{' '}
+              {isWeeklyReview(article) ? 'Review covers' : 'Stated period'}:{' '}
               {article.effectiveFrom ? date(article.effectiveFrom) : 'Start not stated'}
               {article.effectiveUntil && ` – ${date(article.effectiveUntil)}`}.
             </p>
