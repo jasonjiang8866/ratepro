@@ -119,19 +119,31 @@ export function validateArticles(raw: unknown[], now = new Date()): Article[] {
     (a, b) => b.reportDate.localeCompare(a.reportDate) || a.slug.localeCompare(b.slug),
   );
 }
-type StatusArticle = Pick<Article, 'market' | 'effectiveFrom' | 'effectiveUntil' | 'edition'> & {
+type StatusArticle = Pick<
+  Article,
+  'market' | 'category' | 'edition' | 'reportDate' | 'effectiveFrom' | 'effectiveUntil'
+> & {
   package?: { expiry: string | null } | null;
   sources?: readonly { checkedAt: string }[];
   oldestCheckedAt?: string;
 };
+export function isWeeklyReview(a: Pick<Article, 'category' | 'edition'>) {
+  return a.category === 'market' && a.edition === 'weekly';
+}
+export function editorialWindow(a: StatusArticle) {
+  // For weekly market reviews, the v1 effective dates describe the week covered.
+  if (isWeeklyReview(a)) return { start: a.reportDate, end: null };
+  const end = [a.effectiveUntil, a.package?.expiry].filter((v): v is string => !!v).sort()[0];
+  return { start: a.effectiveFrom, end: end ?? null };
+}
 export function editorialPeriod(
   a: StatusArticle,
   now = new Date(),
 ): 'ended' | 'upcoming' | 'current' {
   const today = marketDay(now, a.market);
-  const end = [a.effectiveUntil, a.package?.expiry].filter((v): v is string => !!v).sort()[0];
+  const { start, end } = editorialWindow(a);
   if (end && today > end) return 'ended';
-  if (a.effectiveFrom && today < a.effectiveFrom) return 'upcoming';
+  if (start && today < start) return 'upcoming';
   // No stated end means no known expiry, not confirmed ongoing availability.
   return 'current';
 }
@@ -157,6 +169,7 @@ export function editorialStatus(a: StatusArticle, now = new Date()): string {
     ? Date.parse(a.oldestCheckedAt)
     : Math.min(...(a.sources ?? []).map((s) => Date.parse(s.checkedAt)));
   if (now.getTime() - lastCheck > 7 * 86400000) return 'Recheck needed';
+  if (isWeeklyReview(a)) return 'Weekly review';
   return a.edition === 'baseline'
     ? 'Baseline · not a new launch'
     : a.edition === 'guide'

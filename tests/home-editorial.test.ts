@@ -77,6 +77,25 @@ beforeEach(() => {
 
 describe('deadline-aware briefing selection', () => {
   it.each([
+    ['SG', '2026-12-06T16:00:00Z'],
+    ['JP', '2026-12-06T15:00:00Z'],
+  ] as const)('features the %s December weekly review from its local report date', (market, at) => {
+    const slug = `${market.toLowerCase()}-weekly-2026-12-07`;
+    content.articles = corpus.filter((a) => a.reportDate <= '2026-12-07');
+    const review = content.articles.find((a) => a.slug === slug)!;
+    const reportDay = new Date(at);
+    const before = new Date(reportDay.getTime() - 1);
+    expect(selectFeaturedArticle(content.articles, market, before)?.slug).not.toBe(slug);
+    const $ = render(reportDay, market);
+    expect($('.briefing h2 a').attr('href')).toBe(articleHref(review));
+    expect($('.briefing .story-status').text()).toBe('Weekly review');
+    const reader = render(reportDay, market, slug);
+    expect(reader('.reader-sources').text()).toContain('Review covers: 30 Nov 2026 – 6 Dec 2026');
+    expect(reader('.reader-header .story-status').text()).toBe('Weekly review');
+    expect(editorialStatus(review, new Date('2026-12-15T04:00:00Z'))).toBe('Recheck needed');
+  });
+
+  it.each([
     ['2026-11-10T16:00:00Z', true], // 11 Nov 00:00 SGT
     ['2026-11-11T15:58:59Z', true],
     ['2026-11-11T15:59:00Z', true], // stated deadline minute
@@ -138,6 +157,7 @@ describe('deadline-aware briefing selection', () => {
       const article = { ...promotion, effectiveUntil, package: { ...promotion.package!, expiry } };
       expect(editorialStatus(article, after)).toBe('Period ended');
       expect(editorialPeriod(article, after)).toBe('ended');
+      expect(editorialPeriod({ ...article, edition: 'weekly' }, after)).toBe('ended');
     }
   });
 

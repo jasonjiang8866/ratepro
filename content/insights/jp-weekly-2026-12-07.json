@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 1,
+  "market": "JP",
+  "slug": "jp-weekly-2026-12-07",
+  "category": "market",
+  "title": "Japan weekly: December financing, future resets and conditional housing support",
+  "summary": "30 November–6 December: housing starts, December Flat35 illustrations and dated lender notices make timing central to comparisons. This synthesises existing short reports, not new universal loan quotes.",
+  "reportDate": "2026-12-07",
+  "edition": "weekly",
+  "eventKey": "jp-weekly-2026-11-30-to-12-06",
+  "supersedes": null,
+  "effectiveFrom": "2026-11-30",
+  "effectiveUntil": "2026-12-06",
+  "package": null,
+  "takeaways": [
+    {
+      "text": "Separate the funding month, rate-reset date, payment date and reward deadline when comparing Japanese mortgages.",
+      "sourceIds": ["flat", "bank", "points"]
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Housing and policy context",
+      "kind": "fact",
+      "text": "MLIT's 30 November release reports October housing starts down 10.0% year on year but up 0.1% month on month on a seasonally adjusted annualised basis. These are different comparisons, not evidence of a mortgage-rate change. BOJ published Ueda's 30 November Nagoya press conference on 1 December; his discussion of monitoring real-estate and construction borrowing is policy context, not a new Board rate decision.",
+      "sourceIds": ["mlit", "boj"]
+    },
+    {
+      "heading": "December Flat35 illustration",
+      "kind": "fact",
+      "text": "JHF's December illustration shows 2.85% for the first five years and 3.85% thereafter, assuming LTV at most 90%, new JHF group life cover and four discount points. This JPY full-term-fixed product must be distinguished from variable and initial-fixed-period loans. The illustration is tied to December funding and does not establish universal eligibility, lender fees or approval; November's illustration is not extended.",
+      "sourceIds": ["flat"]
+    },
+    {
+      "heading": "Future resets are lender-specific",
+      "kind": "fact",
+      "text": "77 Bank's 3 December notice raises its variable mortgage benchmark by 0.25 percentage points to 3.625% from 4 January 2027. Existing-loan application generally begins after the scheduled June repayment, with a separate bonus-payment provision; loans switching to variable from January use the revised benchmark then. SBI ARUHI's 1 December notice concerns variable package loans funded by November: its TIBOR-trigger provision applies to qualifying events from 1 May 2027, with revised rates no earlier than 6 July. Regular April/October reviews are unchanged. Neither notice establishes a nationwide rate ceiling or immediate repricing of every borrower.",
+      "sourceIds": ["bank", "aruhi"]
+    },
+    {
+      "heading": "Subsidies and points have different conditions",
+      "kind": "fact",
+      "text": "The 2 December GX notice says applications reached 80% of that subsidy budget. This is a dated threshold, not today's remaining capacity or amounts paid; other budget categories do not replenish it. JHF's 4 December notice announces 30,000 extra Rakuten points for qualifying used-home purchases or refinancing funded 4 January–30 June 2027, with applications by 31 March and prescribed reward procedures within six months of borrowing. Budget constraints can end or change the campaign. Complete campaign exclusions and recovery terms remain unverified, so no confirmed promotion is created.",
+      "sourceIds": ["gx", "points"]
+    },
+    {
+      "heading": "An application-process checkpoint",
+      "kind": "fact",
+      "text": "SBI ARUHI's 4 December notice moves credit-information agency membership to CIC only from 1 January 2027. Its Web consent display may still show the previous three agencies for about a month; actual inquiries and registrations use CIC. This does not establish easier approval or deletion of credit history.",
+      "sourceIds": ["credit"]
+    },
+    {
+      "heading": "What readers still need to confirm",
+      "kind": "analysis",
+      "text": "Confirm funding month, JPY loan size, LTV, term, nationality or residence eligibility, occupancy, insurance, fees/guarantees, discounts and early-repayment costs for the specific contract. Singapore PR is not Japanese permanent residence. Do not assume five-year/125% payment provisions apply across lenders or cap interest. Unapproved subsidies and incomplete reward offers should not be treated as certain completion funding.",
+      "sourceIds": ["flat", "bank", "gx", "points"]
+    },
+    {
+      "heading": "Scope and dates",
+      "kind": "fact",
+      "text": "Coverage is 30 November–6 December in Asia/Tokyo; prepared 7 December 2026. This weekly synthesis consolidates already recorded events. Official sources were re-read at the UTC checks below without refreshing old records. ARUHI's detailed reset attachment was not retrieved this time; the summary relies on its readable announcement, not a renewed attachment check. Publication dates, funding periods and future effective dates remain separate. Exact webpage revision and website publication times are unknown. This research does not establish automated collection recovery.",
+      "sourceIds": ["mlit", "aruhi", "points"]
+    }
+  ],
+  "sources": [
+    {
+      "id": "mlit",
+      "publisher": "国土交通省",
+      "title": "建築着工統計調査報告（令和８年１０月分）",
+      "url": "https://www.mlit.go.jp/report/press/joho04_hh_001404.html",
+      "documentDate": "2026-11-30",
+      "checkedAt": "2026-12-07T02:06:14Z"
+    },
+    {
+      "id": "boj",
+      "publisher": "日本銀行",
+      "title": "総裁記者会見（2026年11月30日・名古屋）",
+      "url": "https://www.boj.or.jp/about/press/kaiken_2026/kk261201a.pdf",
+      "documentDate": "2026-12-01",
+      "checkedAt": "2026-12-07T02:06:14Z"
+    },
+    {
+      "id": "flat",
+      "publisher": "住宅金融支援機構",
+      "title": "フラット３５：2026年12月の最頻金利",
+      "url": "https://www.flat35.com/",
+      "documentDate": null,
+      "checkedAt": "2026-12-07T02:06:14Z"
+    },
+    {
+      "id": "bank",
+      "publisher": "七十七銀行",
+      "title": "変動金利型住宅ローン基準金利の引上げについて",
+      "url": "https://www.77bank.co.jp/pdf/newsrelease/2026/26120301_loan.pdf",
+      "documentDate": "2026-12-03",
+      "checkedAt": "2026-12-07T02:06:14Z"
+    },
+    {
+      "id": "aruhi",
+      "publisher": "SBIアルヒ株式会社",
+      "title": "住宅ローン（変動金利）における臨時金利見直し基準の明確化に関するお知らせ",
+      "url": "https://www.sbiaruhi.co.jp/info/topics/2026/i1201-0001.html",
+      "documentDate": "2026-12-01",
+      "checkedAt": "2026-12-07T02:06:14Z"
+    },
+    {
+      "id": "gx",
+      "publisher": "みらいエコ住宅2026事業",
+      "title": "新築・GX志向型住宅分の予算に対する補助金申請額の割合が80%に達しました。",
+      "url": "https://mirai-eco2026.mlit.go.jp/news/2026120201.html",
+      "documentDate": "2026-12-02",
+      "checkedAt": "2026-12-07T02:06:14Z"
+    },
+    {
+      "id": "points",
+      "publisher": "住宅金融支援機構",
+      "title": "フラットすまい・るポイント「中古住宅購入・借換応援キャンペーン」",
+      "url": "https://www.flat35.com/files/topics/8801_ext_20_0.pdf",
+      "documentDate": "2026-12-04",
+      "checkedAt": "2026-12-07T02:06:14Z"
+    },
+    {
+      "id": "credit",
+      "publisher": "SBIアルヒ株式会社",
+      "title": "加盟信用情報機関の変更に関するお知らせ",
+      "url": "https://www.sbiaruhi.co.jp/info/topics/2026/i1204-0001.html",
+      "documentDate": "2026-12-04",
+      "checkedAt": "2026-12-07T02:06:14Z"
+    }
+  ]
+}

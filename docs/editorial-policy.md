@@ -29,7 +29,11 @@ age/expiry warnings; all reports remain accessible in the reading room.
 
 The briefing selects the newest market report within the selected country whose
 stated period has started and has not ended, excluding superseded reports. Ties
-use the slug in ascending order, as in the reading room. End dates are inclusive
+use the slug in ascending order, as in the reading room. Weekly market reviews
+become eligible on their market-local `reportDate`. Their coverage dates identify
+the week reviewed. Finishing that week does not expire the review or establish
+the validity of any offer it discusses. The usual source-age warning still applies.
+Event and product end dates are inclusive
 in that country's time zone. A missing end date does not invent an expiry;
 baseline and recheck warnings remain visible. If no eligible report exists, the
 briefing shows an empty state instead of promoting an expired or upcoming report.
@@ -56,7 +60,7 @@ React renders text; source URLs are HTTPS only, without credentials.
 | `edition`                         | `baseline`, `update`, `weekly`, or `guide`                                                                                      |
 | `eventKey`                        | Underlying event/package-and-period key, unique within each market; retain when revising the same record                        |
 | `supersedes`                      | Earlier report slug for a substantive correction, otherwise null                                                                |
-| `effectiveFrom`, `effectiveUntil` | Explicitly stated coverage period, YYYY-MM-DD or null; do not infer from a page update                                          |
+| `effectiveFrom`, `effectiveUntil` | Week covered for weekly market reviews. Otherwise the stated event or product period. Each date is YYYY-MM-DD or null.          |
 | `takeaways`                       | 1–3 objects `{text, sourceIds}`                                                                                                 |
 | `sections`                        | 1–12 objects `{heading, kind, text, sourceIds}`; `kind` is `fact` or `analysis`                                                 |
 | `sources`                         | Objects `{id, publisher, title, url, checkedAt, documentDate}`                                                                  |
@@ -95,7 +99,7 @@ citations, duplicate slugs/events/source URLs and invalid correction references.
 An announced future effective period is allowed and labelled upcoming.
 
 A report's oldest cited source check controls the seven-day recheck warning.
-Published expiry/period ends are inclusive market-local dates. Once they pass, the
+Published event and product expiry dates are inclusive market-local dates. Once they pass, the
 report says “Period ended”; it is retained as history, not advertised as currently
 available. Recheck warnings are computed in the browser as time advances, even
 without a new deployment. A visitor's inaccurate clock can affect warnings but

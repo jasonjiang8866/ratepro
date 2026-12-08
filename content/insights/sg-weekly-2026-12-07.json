@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "market": "SG",
+  "slug": "sg-weekly-2026-12-07",
+  "category": "market",
+  "title": "Singapore weekly: referral terms take effect; mortgage pricing still needs full contracts",
+  "summary": "30 November–6 December: SC's previously announced referral conditions took effect. CPF/HDB anchors remain background; no newly verified mortgage package or numerical SORA trend is asserted.",
+  "reportDate": "2026-12-07",
+  "edition": "weekly",
+  "eventKey": "sg-weekly-2026-11-30-to-12-06",
+  "supersedes": null,
+  "effectiveFrom": "2026-11-30",
+  "effectiveUntil": "2026-12-06",
+  "package": null,
+  "takeaways": [
+    {
+      "text": "SC's referral period and Letter of Offer acceptance deadline are separate; the reward belongs to the eligible referrer.",
+      "sourceIds": ["sc"]
+    }
+  ],
+  "sections": [
+    {
+      "heading": "This week's dated change",
+      "kind": "fact",
+      "text": "SC's revised referral terms apply from 4 to 31 December 2026, with approval and Letter of Offer acceptance required by 15 January 2027. Referred applicants and co-applicants must be at least 21, have no active mortgage account with the bank and satisfy the preceding-12-month loan-redemption condition. Existing personal-banking customers are the referrers; consent requirements apply, and staff and bridging loans are excluded. This is the effective-date checkpoint for an already reported notice, not a new rate quote.",
+      "sourceIds": ["sc"]
+    },
+    {
+      "heading": "Quarterly anchors remain background",
+      "kind": "fact",
+      "text": "CPF's published October–December calculation retains OA at 2.50% and the HDB mortgage rate at 2.60%. Its May–July bank-deposit inputs are historical; they do not measure today's marginal funding cost. MAS's 14 October policy statement and SingStat's Q3 housing releases remain older context, not new announcements in this coverage week.",
+      "sourceIds": ["cpf", "mas", "housing"]
+    },
+    {
+      "heading": "Published package context",
+      "kind": "fact",
+      "text": "UOB's existing 3M compounded SORA schedule adds 0.70 percentage points in years 1–2, 0.80 in year 3 and 1.00 thereafter, with a two-year lock-in and SGD250,000 minimum. It is a limited tranche for new direct-to-bank customers; conversion and prepayment benefits depend on the Letter of Offer. Maybank's indicative two-year fixed table remains 3.30% in both years, then 1M compounded SORA plus 1.00 point; it specifies a two-year lock-in, SGD100,000 minimum and five-year minimum tenure for completed Singapore residential purchases or refinancing. These are context, not newly launched offers.",
+      "sourceIds": ["uob", "maybank"]
+    },
+    {
+      "heading": "Rewards and practical limits",
+      "kind": "analysis",
+      "text": "DBS advertises purchase/refinance rewards through 31 December, but full qualifying and recovery terms were not established here. No confirmed promotion is added. Compare complete rate stages, benchmark tenor, resets, fees, penalties and subsidy recovery before assessing savings. A referral payment is not necessarily a borrower subsidy. US monetary policy does not establish a simultaneous Singapore mortgage reset.",
+      "sourceIds": ["dbs", "sc", "uob"]
+    },
+    {
+      "heading": "Coverage and evidence",
+      "kind": "fact",
+      "text": "Coverage is 30 November–6 December in Asia/Singapore; prepared 7 December 2026. Official sources were re-read for this synthesis at the separate UTC checks below; earlier articles and rate observations are unchanged. MAS's fixing-table read returned an invalid-period message and HDB's news listing returned no usable entries, limiting macro coverage; no numerical SORA trend is inferred. No broader new macro announcement was verified in this review. Undated source pages retain null document dates; exact webpage revision and website publication times are unknown. The coverage end is not an offer expiry.",
+      "sourceIds": ["mas", "cpf", "sc"]
+    }
+  ],
+  "sources": [
+    {
+      "id": "sc",
+      "publisher": "Standard Chartered Singapore",
+      "title": "Home Loan Member-Get-Member Referral Promotion Terms & Conditions",
+      "url": "https://www.sc.com/content/dam/sc/sg/en/documents/sg-home-loan-mgm-referral-promo-tc.pdf",
+      "documentDate": null,
+      "checkedAt": "2026-12-07T02:06:14Z"
+    },
+    {
+      "id": "cpf",
+      "publisher": "CPF Board",
+      "title": "How are CPF interest rates determined?",
+      "url": "https://www.cpf.gov.sg/service/article/how-are-cpf-interest-rates-determined",
+      "documentDate": "2026-09-22",
+      "checkedAt": "2026-12-07T02:06:14Z"
+    },
+    {
+      "id": "mas",
+      "publisher": "Monetary Authority of Singapore",
+      "title": "MAS Monetary Policy Statement - October 2026",
+      "url": "https://www.mas.gov.sg/news/monetary-policy-statements/2026/mas-monetary-policy-statement-14oct26",
+      "documentDate": "2026-10-14",
+      "checkedAt": "2026-12-07T02:06:14Z"
+    },
+    {
+      "id": "housing",
+      "publisher": "Singapore Department of Statistics",
+      "title": "Property Price Indices — Latest News & Data",
+      "url": "https://www.singstat.gov.sg/find-data/explore-data-themes/economy-prices/property-price-indices/latest-news-data",
+      "documentDate": null,
+      "checkedAt": "2026-12-07T02:06:14Z"
+    },
+    {
+      "id": "uob",
+      "publisher": "UOB",
+      "title": "SORA Home Loan Package",
+      "url": "https://www.uob.com.sg/personal/borrow/property-loans/about-sora.page",
+      "documentDate": null,
+      "checkedAt": "2026-12-07T02:06:14Z"
+    },
+    {
+      "id": "maybank",
+      "publisher": "Maybank Singapore",
+      "title": "Home Loan Packages",
+      "url": "https://www.maybank2u.com.sg/en/rates/rates-sora.page",
+      "documentDate": null,
+      "checkedAt": "2026-12-07T02:06:14Z"
+    },
+    {
+      "id": "dbs",
+      "publisher": "DBS",
+      "title": "Home Loan Exclusive Rewards",
+      "url": "https://www.dbs.com.sg/personal/loans/promotion/home-loan-promo",
+      "documentDate": null,
+      "checkedAt": "2026-12-07T02:06:14Z"
+    }
+  ]
+}
