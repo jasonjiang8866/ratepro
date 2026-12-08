@@ -1,8 +1,9 @@
 import { readFile, writeFile, mkdir, mkdtemp } from 'node:fs/promises';
-import { resolve, join } from 'node:path';
+import { resolve, join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildMaybankCandidate } from './capture-maybank';
 import { requestMaybank } from './maybank-transport';
+import { generateOpenDataBundle } from './build-open-data';
 
 export const REPO = 'jasonjiang8866/ratepro';
 const PREFIX = 'data/maybank-';
@@ -17,6 +18,40 @@ const record = (value: unknown): Record<string, unknown> => {
     throw Error('Invalid GitHub response');
   return value as Record<string, unknown>;
 };
+
+// Only well-known identifier-shaped codes/names are reported: never messages, URLs, headers or bodies.
+const SAFE_CODE = /^[A-Z][A-Z0-9_]{1,47}$/;
+const SAFE_NAMES = new Set(['TimeoutError', 'AbortError', 'TypeError']);
+export function networkErrorCode(error: unknown): string {
+  const seen = new Set<unknown>();
+  let current = error;
+  for (let depth = 0; depth < 5 && current && typeof current === 'object'; depth++) {
+    if (seen.has(current)) break;
+    seen.add(current);
+    const code = (current as { code?: unknown }).code;
+    if (typeof code === 'string' && SAFE_CODE.test(code)) return code;
+    current = (current as { cause?: unknown }).cause;
+  }
+  const name = error instanceof Error ? error.name : undefined;
+  return name && SAFE_NAMES.has(name) ? name : 'unknown';
+}
+
+// Derived public files that must stay byte-identical to what public/data/rates.json generates
+// (enforced by tests/open-data.test.ts in CI). Inputs are read from the same immutable base commit.
+const OPEN_DATA_INPUTS = {
+  sgSora: 'public/data/benchmarks/v1/SG/sora.json',
+  jpFeed: 'public/data/rates-jp.json',
+  sgAnalytics: 'public/data/analytics/v1/SG/index.json',
+  jpAnalytics: 'public/data/analytics/v1/JP/index.json',
+} as const;
+export const OPEN_DATA_PREFIXES = ['public/data/open/v1/', 'public/llms.txt'] as const;
+
+async function readBaseFile(api: Api, path: string, ref: string) {
+  const file = record(await api('GET', `/contents/${path}?ref=${ref}`));
+  if (file.encoding !== 'base64' || typeof file.content !== 'string')
+    throw Error(`Invalid base file: ${path}`);
+  return Buffer.from(file.content, 'base64');
+}
 
 export function githubApi(token?: string, fetcher: typeof fetch = fetch): Api {
   return async (method, path, body) => {
@@ -38,8 +73,10 @@ export function githubApi(token?: string, fetcher: typeof fetch = fetch): Api {
         },
         body: body === undefined ? undefined : JSON.stringify(body),
       });
-    } catch {
-      throw Error(`GitHub ${method} request did not complete; no automatic retry`);
+    } catch (error) {
+      throw Error(
+        `GitHub ${method} request did not complete (${networkErrorCode(error)}); no automatic retry`,
+      );
     }
     if (!response.ok)
       throw Error(`GitHub ${method} returned HTTP ${response.status}; no automatic retry`);
@@ -73,6 +110,20 @@ export async function prepareMaybankJob(api: Api, capture = requestMaybank) {
   if (file.encoding !== 'base64' || typeof file.content !== 'string')
     throw Error('Invalid base snapshot');
   const base = Buffer.from(file.content, 'base64');
+  const openDataInputs: Record<keyof typeof OPEN_DATA_INPUTS, unknown> = {
+    sgSora: undefined,
+    jpFeed: undefined,
+    sgAnalytics: undefined,
+    jpAnalytics: undefined,
+  };
+  for (const key of Object.keys(OPEN_DATA_INPUTS) as (keyof typeof OPEN_DATA_INPUTS)[]) {
+    const bytes = await readBaseFile(api, OPEN_DATA_INPUTS[key], baseSha);
+    try {
+      openDataInputs[key] = JSON.parse(bytes.toString('utf8'));
+    } catch {
+      throw Error(`Invalid base file: ${OPEN_DATA_INPUTS[key]}`);
+    }
+  }
   const result = await capture('default');
   if (result.report.outcome !== 'validated') {
     const { exitCode, timing, parseError } = result.report;
@@ -83,6 +134,28 @@ export async function prepareMaybankJob(api: Api, capture = requestMaybank) {
   const prepared = buildMaybankCandidate(base, result);
   if (!Buffer.from(result.body!.toString('utf8'), 'utf8').equals(result.body!))
     throw Error('Official page is not lossless UTF-8; original evidence cannot be submitted');
+  // Regenerate every derived open-data file from the candidate snapshot. Unchanged files are
+  // no-ops in the Git tree, so the PR diff only shows exports whose content actually changed.
+  const openData = generateOpenDataBundle({
+    sgFeed: JSON.parse(prepared.candidate),
+    ...openDataInputs,
+  });
+  const openDataFiles = Object.entries(openData.files)
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(([rel, content]) => ({
+      path: `public/${rel}`,
+      mode: '100644',
+      type: 'blob',
+      content,
+    }));
+  if (
+    !openDataFiles.every(
+      (f) =>
+        !f.path.includes('..') &&
+        OPEN_DATA_PREFIXES.some((p) => (p.endsWith('/') ? f.path.startsWith(p) : f.path === p)),
+    )
+  )
+    throw Error('Unexpected derived open-data path');
   if ((await mainHead(api)) !== baseSha) throw Error('Main changed during capture; no submission');
   const stamp = result.report.finishedAt.replace(/[-:.]/g, '');
   const branch = `${PREFIX}${stamp}-${prepared.evidence.bodySha256.slice(0, 8)}`;
@@ -108,6 +181,7 @@ export async function prepareMaybankJob(api: Api, capture = requestMaybank) {
         type: 'blob',
         content: result.body!.toString('utf8'),
       },
+      ...openDataFiles,
     ],
     evidence,
     transport: result.report,
@@ -143,7 +217,7 @@ export async function submitMaybankJob(api: Api, plan: PreparedJob, beforeWrites
       head: plan.branch,
       base: 'main',
       draft: true,
-      body: `Fresh ordinary HTTP/1.1 read of the official Maybank package page at ${plan.observedAt}. All ${plan.evidence.changes.length} complete schedules were reparsed from the original response. Other products and scheduled collection health are preserved.\n\nOriginal HTML and before/after evidence are included under docs/captures/maybank/. Base commit: ${plan.baseSha}. Body SHA-256: ${plan.evidence.bodySha256}.\n\nThis external capture does not establish GitHub collector recovery. Review the complete evidence and CI before merging. No automatic merge or deployment is requested.`,
+      body: `Fresh ordinary HTTP/1.1 read of the official Maybank package page at ${plan.observedAt}. All ${plan.evidence.changes.length} complete schedules were reparsed from the original response. Other products and scheduled collection health are preserved.\n\nOriginal HTML and before/after evidence are included under docs/captures/maybank/. Derived open-data exports (public/data/open/v1/ and public/llms.txt) are regenerated deterministically from the updated snapshot. Base commit: ${plan.baseSha}. Body SHA-256: ${plan.evidence.bodySha256}.\n\nThis external capture does not establish GitHub collector recovery. Review the complete evidence and CI before merging. No automatic merge or deployment is requested.`,
     }),
   );
   if (!Number.isSafeInteger(pr.number) || Number(pr.number) <= 0)
@@ -189,7 +263,12 @@ export async function runMaybankJob(
     const out = await mkdtemp(join(outRoot, 'capture-'));
     for (const file of plan.files) {
       const name =
-        file.path === 'public/data/rates.json' ? 'rates.json' : file.path.split('/').at(-1)!;
+        file.path === 'public/data/rates.json'
+          ? 'rates.json'
+          : file.path.startsWith('docs/')
+            ? file.path.split('/').at(-1)!
+            : join('open-data', file.path.slice('public/'.length));
+      await mkdir(dirname(join(out, name)), { recursive: true });
       await writeFile(join(out, name), file.content);
     }
     await writeFile(join(out, 'plan.json'), JSON.stringify(plan, null, 2) + '\n');
