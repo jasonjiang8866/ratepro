@@ -2,7 +2,7 @@
   "version": 1,
   "market": "JP",
   "currency": "JPY",
-  "generatedAt": "2026-12-08T11:23:28.096Z",
+  "generatedAt": "2026-12-08T15:38:13.421Z",
   "observations": [
     {
       "sourceId": "jp-mufg",
@@ -476,6 +476,50 @@
           "referenceRate": 3.741
         }
       ]
+    },
+    {
+      "sourceId": "jp-docomo-smtb",
+      "observedAt": "2026-12-08T15:38:13.421Z",
+      "publicationMonth": "2026-12",
+      "conditions": "Minimum variable rates under the full-period discount plan, through a participating bank agent. The rate at drawdown depends on the loan as a share of the property price. Optional insurance adds 0.2–0.4 percentage points depending on cover. Underwriting may add 0.1–0.55 points. Terms over 35 and up to 40 years add 0.07 percentage points. Terms over 40 and up to 50 years add 0.15 percentage points.",
+      "rates": [
+        {
+          "id": "jp-docomo-smtb-purchase-variable-ltv80",
+          "purpose": "Purchase",
+          "kind": "Variable",
+          "term": "LTV ≤80%",
+          "label": "変動金利（通期引下げ・80%以下）",
+          "annualRate": 1.6,
+          "referenceRate": 4.025
+        },
+        {
+          "id": "jp-docomo-smtb-purchase-variable-ltv-over80",
+          "purpose": "Purchase",
+          "kind": "Variable",
+          "term": "LTV >80%",
+          "label": "変動金利（通期引下げ・80%超）",
+          "annualRate": 1.7,
+          "referenceRate": 4.025
+        },
+        {
+          "id": "jp-docomo-smtb-refinance-variable-ltv80",
+          "purpose": "Refinance",
+          "kind": "Variable",
+          "term": "LTV ≤80%",
+          "label": "変動金利（通期引下げ・80%以下）",
+          "annualRate": 1.6,
+          "referenceRate": 4.025
+        },
+        {
+          "id": "jp-docomo-smtb-refinance-variable-ltv-over80",
+          "purpose": "Refinance",
+          "kind": "Variable",
+          "term": "LTV >80%",
+          "label": "変動金利（通期引下げ・80%超）",
+          "annualRate": 1.7,
+          "referenceRate": 4.025
+        }
+      ]
     }
   ],
   "sources": [
@@ -509,6 +553,14 @@
       "successAt": "2026-12-08T11:23:28.096Z",
       "status": "ok",
       "message": "Validated 2 rates; publication 2026-12",
+      "attempts": 1
+    },
+    {
+      "sourceId": "jp-docomo-smtb",
+      "attemptedAt": "2026-12-08T15:38:13.421Z",
+      "successAt": "2026-12-08T15:38:13.421Z",
+      "status": "ok",
+      "message": "Validated 4 rates; publication 2026-12",
       "attempts": 1
     }
   ]

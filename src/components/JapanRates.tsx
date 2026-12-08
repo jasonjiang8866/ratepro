@@ -171,6 +171,7 @@ export function JapanRates({
               <div>
                 <div className="eyebrow">{source.name}</div>
                 <h3>{source.basis}</h3>
+                {'formerName' in source && <small>Formerly {source.formerName}</small>}
               </div>
             </div>
             {observation ? (

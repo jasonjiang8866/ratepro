@@ -289,7 +289,7 @@ function parseAuJibun(bytes: Uint8Array, observedAt: string): JpObservation {
 }
 
 export function parseJapan(
-  sourceId: JpObservation['sourceId'],
+  sourceId: Exclude<JpObservation['sourceId'], 'jp-docomo-smtb'>,
   bytes: Uint8Array,
   observedAt: string,
 ): JpObservation {

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "siteUrl": "https://isuperloan.com",
-  "generatedAt": "2026-12-08T14:27:37.092Z",
+  "generatedAt": "2026-12-08T15:39:26.617Z",
   "license": "Public factual observations (CC0-1.0 for RatePro compilation; verify product terms with original official institutions)",
   "llmsTxt": "/llms.txt",
   "methodology": [
@@ -90,10 +90,10 @@
       "title": "Japan published mortgage rates (CSV)",
       "description": "Published purchase and refinance rates with the institution, rate basis, borrowing terms and official source on each row.",
       "path": "/data/open/v1/jp-rates.csv",
-      "rows": 49,
-      "bytes": 12965,
-      "sha256": "38df5282caf1c1a263a553fc406dae55b6a07505aff7bf3e883e7826b11dee1c",
-      "updatedAt": "2026-12-08T11:23:28.096Z"
+      "rows": 53,
+      "bytes": 14229,
+      "sha256": "355ba4396f533d68b0596b975d6c4674d6e8d942d7088876cef51e9d333045b8",
+      "updatedAt": "2026-12-08T15:38:13.421Z"
     },
     {
       "id": "jp-rates-json",
@@ -102,10 +102,10 @@
       "title": "Japan published mortgage rates (JSON)",
       "description": "Validated Japan purchase and refinance observations with the rate basis, official source and any separately published reference rate.",
       "path": "/data/open/v1/jp-rates.json",
-      "rows": 49,
-      "bytes": 29281,
-      "sha256": "e40700be5fe240fba64e85f4efb84b94d6aafaf937c4334df060a137ab6dc709",
-      "updatedAt": "2026-12-08T11:23:28.096Z"
+      "rows": 53,
+      "bytes": 31845,
+      "sha256": "f727add0f03a8c48b99159e70506f68e090bf0c8654e2acc01028b01806be0ff",
+      "updatedAt": "2026-12-08T15:38:13.421Z"
     },
     {
       "id": "jp-changes-csv",
@@ -117,7 +117,7 @@
       "rows": 39,
       "bytes": 9771,
       "sha256": "604b881873f108e4ce2a1f6d247fe2556f29a411947c1e96dd1126377bf0fc49",
-      "updatedAt": "2026-12-08T11:24:14.439Z"
+      "updatedAt": "2026-12-08T15:39:26.617Z"
     },
     {
       "id": "jp-changes-atom",

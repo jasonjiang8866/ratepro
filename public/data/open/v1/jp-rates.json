@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "market": "JP",
   "currency": "JPY",
-  "generatedAt": "2026-12-08T11:23:28.096Z",
-  "count": 49,
+  "generatedAt": "2026-12-08T15:38:13.421Z",
+  "count": 53,
   "notes": [
     "Applied rates depend on borrower and product conditions. Keep standard, applied and most-frequent rates separate when comparing rows.",
     "Publication month (YYYY-MM) is recorded separately from observed_at timestamp."
@@ -792,6 +792,70 @@
       "publication_month": "2026-12",
       "observed_at": "2026-12-08T11:23:28.096Z",
       "source_url": "https://www.jibunbank.co.jp/products/homeloan/rate/"
+    },
+    {
+      "id": "jp-docomo-smtb-purchase-variable-ltv-over80",
+      "source_id": "jp-docomo-smtb",
+      "bank": "DOCOMO SMTB Net Bank",
+      "rate_basis": "applied-rate",
+      "rate_basis_label": "Minimum applied rate · in-person consultation",
+      "purpose": "Purchase",
+      "kind": "Variable",
+      "term": "LTV >80%",
+      "label_ja": "変動金利（通期引下げ・80%超）",
+      "annual_rate_pct": 1.7,
+      "reference_rate_pct": 4.025,
+      "publication_month": "2026-12",
+      "observed_at": "2026-12-08T15:38:13.421Z",
+      "source_url": "https://www.netbk.co.jp/contents/lineup/home-loan/real/kinri/"
+    },
+    {
+      "id": "jp-docomo-smtb-purchase-variable-ltv80",
+      "source_id": "jp-docomo-smtb",
+      "bank": "DOCOMO SMTB Net Bank",
+      "rate_basis": "applied-rate",
+      "rate_basis_label": "Minimum applied rate · in-person consultation",
+      "purpose": "Purchase",
+      "kind": "Variable",
+      "term": "LTV ≤80%",
+      "label_ja": "変動金利（通期引下げ・80%以下）",
+      "annual_rate_pct": 1.6,
+      "reference_rate_pct": 4.025,
+      "publication_month": "2026-12",
+      "observed_at": "2026-12-08T15:38:13.421Z",
+      "source_url": "https://www.netbk.co.jp/contents/lineup/home-loan/real/kinri/"
+    },
+    {
+      "id": "jp-docomo-smtb-refinance-variable-ltv-over80",
+      "source_id": "jp-docomo-smtb",
+      "bank": "DOCOMO SMTB Net Bank",
+      "rate_basis": "applied-rate",
+      "rate_basis_label": "Minimum applied rate · in-person consultation",
+      "purpose": "Refinance",
+      "kind": "Variable",
+      "term": "LTV >80%",
+      "label_ja": "変動金利（通期引下げ・80%超）",
+      "annual_rate_pct": 1.7,
+      "reference_rate_pct": 4.025,
+      "publication_month": "2026-12",
+      "observed_at": "2026-12-08T15:38:13.421Z",
+      "source_url": "https://www.netbk.co.jp/contents/lineup/home-loan/real/kinri/"
+    },
+    {
+      "id": "jp-docomo-smtb-refinance-variable-ltv80",
+      "source_id": "jp-docomo-smtb",
+      "bank": "DOCOMO SMTB Net Bank",
+      "rate_basis": "applied-rate",
+      "rate_basis_label": "Minimum applied rate · in-person consultation",
+      "purpose": "Refinance",
+      "kind": "Variable",
+      "term": "LTV ≤80%",
+      "label_ja": "変動金利（通期引下げ・80%以下）",
+      "annual_rate_pct": 1.6,
+      "reference_rate_pct": 4.025,
+      "publication_month": "2026-12",
+      "observed_at": "2026-12-08T15:38:13.421Z",
+      "source_url": "https://www.netbk.co.jp/contents/lineup/home-loan/real/kinri/"
     }
   ]
 }

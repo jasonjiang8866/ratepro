@@ -60,6 +60,19 @@ describe('Japan comparison contracts', () => {
     });
   });
 
+  it('labels the DOCOMO consultation minimum when comparing equal LTV tiers with au Jibun', () => {
+    const items = japanComparisonItems(
+      feed,
+      ['jp-docomo-smtb-purchase-variable-ltv80', 'jp-au-jibun-purchase-variable-ltv80'],
+      'Purchase',
+    );
+    expect(items).toHaveLength(2);
+    expect(japanComparisonWarnings(items)).toEqual([
+      expect.stringContaining('minimum for its consultation channel'),
+    ]);
+    expect(scenarioFromJapanRate(items[0]).note).toContain('LTV ≤80%');
+  });
+
   it('flags fixed-period and publication-month differences independently of rate basis', () => {
     const fixed = purchase.find((r) => r.id.startsWith('jp-mufg') && r.kind === 'Initial fixed')!;
     const items = structuredClone(japanComparisonItems(feed, [mufg.id, fixed.id], 'Purchase'));

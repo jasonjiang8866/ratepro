@@ -75,6 +75,23 @@ describe('Open Data v1 exports, Atom feeds and llms.txt', () => {
       expect(row.annual_rate_pct).toBeLessThan(row.reference_rate_pct);
     }
 
+    const docomoRows = jpJson.rows.filter(
+      (r: { source_id: string }) => r.source_id === 'jp-docomo-smtb',
+    );
+    expect(new Set(docomoRows.map((r: { purpose: string }) => r.purpose))).toEqual(
+      new Set(['Purchase', 'Refinance']),
+    );
+    for (const row of docomoRows) {
+      expect(row).toMatchObject({
+        bank: 'DOCOMO SMTB Net Bank',
+        rate_basis: 'applied-rate',
+        rate_basis_label: expect.stringContaining('Minimum'),
+        term: expect.stringContaining('LTV'),
+        source_url: 'https://www.netbk.co.jp/contents/lineup/home-loan/real/kinri/',
+      });
+      expect(row.annual_rate_pct).toBeLessThan(row.reference_rate_pct);
+    }
+
     // Atom feeds are well-formed UTF-8 Atom 1.0 XML with strictly market-isolated entries.
     const sgAtom = readFileSync('public/data/open/v1/feeds/sg-changes.xml', 'utf8');
     const jpAtom = readFileSync('public/data/open/v1/feeds/jp-changes.xml', 'utf8');
