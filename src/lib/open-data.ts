@@ -222,12 +222,6 @@ export const JP_RATE_HEADERS = [
 
 const JP_SOURCE_ORDER = new Map<string, number>(JP_SOURCES.map((s, idx) => [s.id, idx]));
 
-function jpBasisFor(sourceId: JpFeed['observations'][number]['sourceId']) {
-  if (sourceId === 'jp-mufg') return 'applied-rate' as const;
-  if (sourceId === 'jp-flat35') return 'most-frequent-rate' as const;
-  return 'standard-rate' as const;
-}
-
 export function buildJpRateRows(feed: JpFeed): JpOpenRateRow[] {
   const ordered = [...feed.observations].sort(
     (a, b) => (JP_SOURCE_ORDER.get(a.sourceId) ?? 99) - (JP_SOURCE_ORDER.get(b.sourceId) ?? 99),
@@ -235,7 +229,6 @@ export function buildJpRateRows(feed: JpFeed): JpOpenRateRow[] {
   const rows: JpOpenRateRow[] = [];
   for (const obs of ordered) {
     const source = JP_SOURCES.find((s) => s.id === obs.sourceId)!;
-    const basis = jpBasisFor(obs.sourceId);
     const rates = [...obs.rates].sort(
       (a, b) => a.purpose.localeCompare(b.purpose) || a.id.localeCompare(b.id),
     );
@@ -244,7 +237,7 @@ export function buildJpRateRows(feed: JpFeed): JpOpenRateRow[] {
         id: rate.id,
         source_id: obs.sourceId,
         bank: source.name,
-        rate_basis: basis,
+        rate_basis: source.basisCode,
         rate_basis_label: source.basis,
         purpose: rate.purpose,
         kind: rate.kind,
@@ -351,7 +344,7 @@ export function buildAtomFeed(
       : 'RatePro Singapore — Observed Home Loan Rate Changes';
   const subtitle =
     market === 'JP'
-      ? 'Publicly observed Japan mortgage rate changes grouped by institution and rate basis (MUFG applied, SMBC standard, JHF Flat 35 most-frequent).'
+      ? 'Publicly observed Japan mortgage rate changes grouped by institution and rate basis (applied, standard or most-frequent).'
       : 'Publicly observed Singapore home loan rate and SORA spread changes from official bank and statutory sources.';
   const updated = rows[0]?.observed_at ?? index.generatedAt;
   const entries = rows.slice(0, 50).map((row) => {
@@ -435,9 +428,9 @@ export function buildLlmsTxt(manifest: OpenDataManifest, sora: SoraBenchmark): s
     '',
     '## Interactive Web Views',
     '',
-    `- [Singapore rate explorer](${site}/?market=SG#/rates)`,
+    `- [Compare rates in Singapore](${site}/?market=SG#/rates)`,
     `- [Singapore sources & Open Data downloads](${site}/?market=SG#/sources)`,
-    `- [Japan loan explorer & monthly rate-day diff](${site}/?market=JP#/rates)`,
+    `- [Compare rates in Japan & view monthly changes](${site}/?market=JP#/rates)`,
     `- [Japan full monthly change log](${site}/?market=JP#/history)`,
     `- [Japan sources & Open Data downloads](${site}/?market=JP#/sources)`,
     `- [Interactive rate trends](${site}/?market=SG#/trends)`,

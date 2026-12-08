@@ -1,29 +1,37 @@
 import { useEffect, useState } from 'react';
 import published from '../../public/data/rates-jp.json';
-import { JP_SOURCES, JpFeedSchema, jpFreshness, type JpFeed } from '../lib/japan-rates';
+import {
+  JP_SOURCES,
+  JpFeedSchema,
+  jpFreshness,
+  type JpFeed,
+  type JpObservation,
+} from '../lib/japan-rates';
 import { fetchText } from '../lib/sync';
 import { JapanComparison, japanObservedDate } from './JapanComparison';
-import { japanComparisonItems, JP_COMPARISON_LIMIT, type JpPurpose } from '../lib/japan-comparison';
+import {
+  japanComparisonItems,
+  JP_COMPARISON_LIMIT,
+  type JpComparisonItem,
+  type JpPurpose,
+} from '../lib/japan-comparison';
 import { RateStructure } from './MortgageVisuals';
 
-export function JapanRates({ now, sourcesOnly = false }: { now: Date; sourcesOnly?: boolean }) {
+export function useJapanFeed(enabled: boolean) {
   const [feed, setFeed] = useState<JpFeed>(() => JpFeedSchema.parse(published));
   const [error, setError] = useState(false);
-  const [purpose, setPurpose] = useState<JpPurpose>('Purchase');
-  const [selected, setSelected] = useState<string[]>([]);
-  const [kind, setKind] = useState<'All' | 'Variable' | 'Initial fixed' | 'Full-term fixed'>('All');
-  const [tableView, setTableView] = useState(false);
-  const comparison = japanComparisonItems(feed, selected, purpose);
-  const selectedIds = comparison.map(({ rate }) => rate.id);
   useEffect(() => {
+    if (!enabled) return;
     let active = true;
     fetchText('/data/rates-jp.json')
       .then((text) => {
         const next = JpFeedSchema.parse(JSON.parse(text));
-        if (active)
+        if (active) {
+          setError(false);
           setFeed((old) =>
             Date.parse(next.generatedAt) >= Date.parse(old.generatedAt) ? next : old,
           );
+        }
       })
       .catch(() => {
         if (active) setError(true);
@@ -31,7 +39,29 @@ export function JapanRates({ now, sourcesOnly = false }: { now: Date; sourcesOnl
     return () => {
       active = false;
     };
-  }, []);
+  }, [enabled]);
+  return { feed, error };
+}
+
+export function JapanRates({
+  now,
+  feed,
+  error,
+  sourcesOnly = false,
+  onUseRate,
+}: {
+  now: Date;
+  feed: JpFeed;
+  error: boolean;
+  sourcesOnly?: boolean;
+  onUseRate?: (item: JpComparisonItem) => void;
+}) {
+  const [purpose, setPurpose] = useState<JpPurpose>('Purchase');
+  const [selected, setSelected] = useState<string[]>([]);
+  const [kind, setKind] = useState<'All' | 'Variable' | 'Initial fixed' | 'Full-term fixed'>('All');
+  const [tableView, setTableView] = useState(false);
+  const comparison = japanComparisonItems(feed, selected, purpose);
+  const selectedIds = comparison.map(({ rate }) => rate.id);
   const date = japanObservedDate;
   return (
     <section className="jp-bank-rates" aria-label="Automated Japan bank observations">
@@ -119,11 +149,24 @@ export function JapanRates({ now, sourcesOnly = false }: { now: Date; sourcesOnl
           observation?.rates.filter(
             (r) => r.purpose === purpose && (kind === 'All' || r.kind === kind),
           ) ?? [];
+        const hasReference = observation?.rates.some((rate) => rate.referenceRate !== null);
+        const scenarioButton = (rate: JpObservation['rates'][number]) =>
+          observation &&
+          onUseRate && (
+            <button
+              type="button"
+              className="text-link jp-scenario-action"
+              aria-label={`Use ${source.name} ${rate.label} ${rate.purpose} in calculator`}
+              onClick={() => onUseRate({ source, observation, rate })}
+            >
+              Use in calculator
+            </button>
+          );
         return (
           <article className="watch-card jp-bank-card" key={source.id}>
             <div className="visual-bank-heading">
               <span className="bank-seal" aria-hidden="true">
-                {source.id === 'jp-mufg' ? 'M' : source.id === 'jp-flat35' ? '35' : 'S'}
+                {source.seal}
               </span>
               <div>
                 <div className="eyebrow">{source.name}</div>
@@ -166,57 +209,54 @@ export function JapanRates({ now, sourcesOnly = false }: { now: Date; sourcesOnl
                 {!tableView ? (
                   <div className="visual-rate-grid">
                     {visibleRates.map((r) => (
-                      <label
+                      <div
                         className="visual-rate-card"
                         data-selected={selectedIds.includes(r.id)}
                         key={r.id}
                       >
-                        <span className="visual-rate-kind">
-                          {r.kind}
-                          {r.kind !== 'Variable' && <> · {r.term}</>}
-                        </span>
-                        <span className="visual-rate-number">
-                          {r.annualRate.toFixed(3)}
-                          <small>%</small>
-                        </span>
-                        <span className="visual-rate-basis">
-                          {source.id === 'jp-mufg'
-                            ? 'Applied annual rate'
-                            : source.id === 'jp-flat35'
-                              ? 'Most-frequent rate · Shin-Kiko Danshin incl.'
-                              : 'Standard annual rate · before discounts'}
-                        </span>
-                        <span className="visual-rate-label" lang="ja">
-                          {r.label}
-                        </span>
-                        <span className="visual-rate-reference">
-                          {r.referenceRate !== null
-                            ? `Reference ${r.referenceRate.toFixed(3)}%`
-                            : 'Reference rate not collected'}
-                        </span>
-                        <span className="visual-rate-select">
-                          <span>
-                            {selectedIds.includes(r.id) ? 'Selected' : 'Add to comparison'}
+                        <label className="visual-rate-choice">
+                          <span className="visual-rate-kind">
+                            {r.kind}
+                            {r.term !== 'Variable' && <> · {r.term}</>}
                           </span>
-                          <input
-                            type="checkbox"
-                            aria-label={`Compare ${source.name} ${r.label} ${r.purpose}`}
-                            aria-describedby="jp-comparison-help"
-                            checked={selectedIds.includes(r.id)}
-                            disabled={
-                              comparison.length >= JP_COMPARISON_LIMIT &&
-                              !selectedIds.includes(r.id)
-                            }
-                            onChange={(e) =>
-                              setSelected(
-                                e.target.checked
-                                  ? [...selectedIds, r.id].slice(0, JP_COMPARISON_LIMIT)
-                                  : selectedIds.filter((id) => id !== r.id),
-                              )
-                            }
-                          />
-                        </span>
-                      </label>
+                          <span className="visual-rate-number">
+                            {r.annualRate.toFixed(3)}
+                            <small>%</small>
+                          </span>
+                          <span className="visual-rate-basis">{source.basis}</span>
+                          <span className="visual-rate-label" lang="ja">
+                            {r.label}
+                          </span>
+                          <span className="visual-rate-reference">
+                            {r.referenceRate !== null
+                              ? `Reference ${r.referenceRate.toFixed(3)}%`
+                              : 'Reference rate not collected'}
+                          </span>
+                          <span className="visual-rate-select">
+                            <span>
+                              {selectedIds.includes(r.id) ? 'Selected' : 'Add to comparison'}
+                            </span>
+                            <input
+                              type="checkbox"
+                              aria-label={`Compare ${source.name} ${r.label} ${r.purpose}`}
+                              aria-describedby="jp-comparison-help"
+                              checked={selectedIds.includes(r.id)}
+                              disabled={
+                                comparison.length >= JP_COMPARISON_LIMIT &&
+                                !selectedIds.includes(r.id)
+                              }
+                              onChange={(e) =>
+                                setSelected(
+                                  e.target.checked
+                                    ? [...selectedIds, r.id].slice(0, JP_COMPARISON_LIMIT)
+                                    : selectedIds.filter((id) => id !== r.id),
+                                )
+                              }
+                            />
+                          </span>
+                        </label>
+                        {scenarioButton(r)}
+                      </div>
                     ))}
                   </div>
                 ) : (
@@ -235,7 +275,8 @@ export function JapanRates({ now, sourcesOnly = false }: { now: Date; sourcesOnl
                           <th scope="col">Compare</th>
                           <th scope="col">Rate type / period</th>
                           <th scope="col">Annual rate</th>
-                          {source.id === 'jp-mufg' && <th scope="col">Reference rate</th>}
+                          {hasReference && <th scope="col">Reference rate</th>}
+                          <th scope="col">Scenario</th>
                         </tr>
                       </thead>
                       <tbody>
@@ -264,15 +305,16 @@ export function JapanRates({ now, sourcesOnly = false }: { now: Date; sourcesOnl
                             </td>
                             <th scope="row">
                               {r.kind}
-                              {r.kind !== 'Variable' && <> · {r.term}</>}
+                              {r.term !== 'Variable' && <> · {r.term}</>}
                               <small lang="ja">{r.label}</small>
                             </th>
                             <td>{r.annualRate.toFixed(3)}%</td>
-                            {source.id === 'jp-mufg' && (
+                            {hasReference && (
                               <td>
                                 {r.referenceRate === null ? '—' : `${r.referenceRate.toFixed(3)}%`}
                               </td>
                             )}
+                            <td>{scenarioButton(r)}</td>
                           </tr>
                         ))}
                       </tbody>
@@ -301,6 +343,12 @@ export function JapanRates({ now, sourcesOnly = false }: { now: Date; sourcesOnl
                 included (excluding Flat 35 guarantee-type / 保証型). Rates vary by LTV tier and
                 Danshin rider; refinance uses the LTV ≤90% rate regardless of LTV. Do not compare
                 directly with MUFG applied or SMBC standard schedules.
+              </p>
+            )}
+            {source.id === 'jp-au-jibun' && (
+              <p className="calc-footnote">
+                Purchase pricing covers borrowing up to 80% of the property price. Refinance has a
+                separate schedule. See published conditions for the fee and longer-term surcharge.
               </p>
             )}
             {observation && (

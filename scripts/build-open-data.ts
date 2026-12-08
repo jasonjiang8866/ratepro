@@ -203,7 +203,7 @@ export function generateOpenDataBundle(inputs: {
       format: 'csv',
       title: 'Japan published mortgage rates (CSV)',
       description:
-        'Validated MUFG Bank (applied), SMBC (standard before discounts), and JHF Flat 35 (most-frequent with Shin-Kiko Danshin) schedules with explicit rate_basis column.',
+        'Published purchase and refinance rates with the institution, rate basis, borrowing terms and official source on each row.',
       path: '/data/open/v1/jp-rates.csv',
       rows: jpRateRows.length,
       updatedAt: jpFeed.generatedAt,
@@ -220,7 +220,7 @@ export function generateOpenDataBundle(inputs: {
         generatedAt: jpFeed.generatedAt,
         count: jpRateRows.length,
         notes: [
-          'Do not rank or average rows across different rate_basis values: applied-rate (MUFG), standard-rate (SMBC before discounts), and most-frequent-rate (JHF Flat 35 across lenders).',
+          'Applied rates depend on borrower and product conditions. Keep standard, applied and most-frequent rates separate when comparing rows.',
           'Publication month (YYYY-MM) is recorded separately from observed_at timestamp.',
         ],
         rows: jpRateRows,
@@ -235,7 +235,7 @@ export function generateOpenDataBundle(inputs: {
       format: 'json',
       title: 'Japan published mortgage rates (JSON)',
       description:
-        'Structured JSON export of validated Japan Purchase and Refinance mortgage schedules across MUFG Bank, SMBC, and JHF Flat 35.',
+        'Validated Japan purchase and refinance observations with the rate basis, official source and any separately published reference rate.',
       path: '/data/open/v1/jp-rates.json',
       rows: jpRateRows.length,
       updatedAt: jpFeed.generatedAt,
@@ -293,7 +293,7 @@ export function generateOpenDataBundle(inputs: {
     llmsTxt: '/llms.txt',
     methodology: [
       'Markets (SG and JP) are strictly isolated with separate snapshots, schemas, and feeds.',
-      'Never average or rank across different pricing bases: Singapore SORA spread-only packages stay separate from fixed rates; Japan MUFG applied rates, SMBC standard rates (before discounts), and JHF Flat 35 most-frequent rates are never mixed.',
+      'Never average or rank across different pricing bases. Separate Singapore SORA spreads from fixed rates. In Japan, distinguish applied rates, standard rates before discounts and most-frequent rates across lenders.',
       'Observation timestamps (observed_at) record when RatePro read an official source, never an inferred bank repricing date.',
       'Missing or ambiguous bank figures are rejected at collection time rather than guessed or interpolated.',
     ],

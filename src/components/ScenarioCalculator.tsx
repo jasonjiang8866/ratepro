@@ -1,4 +1,5 @@
 import { marketInfo, marketMoney, type MarketCode } from '../lib/markets';
+import type { Ref } from 'react';
 import { Input } from './ui/input';
 import { LoanAmountInput } from './LoanAmountInput';
 
@@ -8,6 +9,8 @@ type Props = {
   years: string;
   rate: string;
   monthly: number | null;
+  rateNote?: string;
+  sectionRef?: Ref<HTMLElement>;
   setPrincipal: (value: string) => void;
   setYears: (value: string) => void;
   setRate: (value: string) => void;
@@ -20,6 +23,8 @@ export function ScenarioCalculator({
   years,
   rate,
   monthly,
+  rateNote,
+  sectionRef,
   setPrincipal,
   setYears,
   setRate,
@@ -35,13 +40,30 @@ export function ScenarioCalculator({
       : Number(rate) === 0
         ? 0
         : Math.max(0, monthly * Number(years) * 12 - Number(principal));
+  const paymentSummary = (
+    <div className="payment" aria-live="polite">
+      {market === 'JP' ? (
+        <h2>Estimated monthly payment</h2>
+      ) : (
+        <span>Estimated monthly payment · {currency}</span>
+      )}
+      <strong>{monthly !== null ? marketMoney(monthly, market) : '—'}</strong>
+      {market === 'JP' && monthly !== null && (
+        <p>
+          {years} years at a constant {Number(rate)}%
+        </p>
+      )}
+    </div>
+  );
   return (
     <section
       className="watch-card scenario-calculator"
       aria-label={`${currency} repayment calculator`}
+      ref={sectionRef}
+      tabIndex={sectionRef ? -1 : undefined}
     >
       <div className="eyebrow">YOUR SCENARIO · {currency}</div>
-      <h2>Make the numbers real.</h2>
+      {market === 'JP' ? paymentSummary : <h2>Make the numbers real.</h2>}
       <label htmlFor={ids.principal} className="field-label">
         Loan amount ({market === 'SG' ? 'S$' : 'JPY'})
       </label>
@@ -65,15 +87,18 @@ export function ScenarioCalculator({
         type="number"
         min="0"
         max="30"
-        step="0.01"
+        step={market === 'JP' ? '0.001' : '0.01'}
         placeholder="Enter a scenario rate"
+        aria-describedby={rateNote ? `${ids.rate}-note` : undefined}
         value={rate}
         onChange={(e) => setRate(e.target.value)}
       />
-      <div className="payment" aria-live="polite">
-        <span>Estimated monthly payment · {currency}</span>
-        <strong>{monthly !== null ? marketMoney(monthly, market) : '—'}</strong>
-      </div>
+      {rateNote && (
+        <p className="scenario-rate-note" id={`${ids.rate}-note`}>
+          {rateNote}
+        </p>
+      )}
+      {market === 'SG' && paymentSummary}
       {totalInterest !== null && (
         <div className="repayment-visual">
           <div
@@ -107,9 +132,11 @@ export function ScenarioCalculator({
           </dl>
         </div>
       )}
-      <p className="calc-footnote">
-        Illustration assumes your entered rate stays constant for the entire loan.
-      </p>
+      {market === 'SG' && (
+        <p className="calc-footnote">
+          Illustration assumes your entered rate stays constant for the entire loan.
+        </p>
+      )}
       <details className="visual-disclosure">
         <summary>Assumptions & exclusions</summary>
         <p className="calc-footnote">

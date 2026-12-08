@@ -485,7 +485,7 @@ function MarketApp({
           <nav className="primary-nav" aria-label="Main navigation">
             {[
               ['Home', 'The journal'],
-              ['Rates', market === 'SG' ? 'Compare rates' : 'Loan explorer'],
+              ['Rates', 'Compare rates'],
               ['Sources', 'Our sources'],
               ['Trends', 'Trends'],
             ].map(([key, label]) => (

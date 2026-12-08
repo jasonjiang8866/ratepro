@@ -2,7 +2,7 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <id>https://isuperloan.com/data/open/v1/feeds/jp-changes.xml</id>
   <title>RatePro Japan — Observed Mortgage Rate Changes</title>
-  <subtitle>Publicly observed Japan mortgage rate changes grouped by institution and rate basis (MUFG applied, SMBC standard, JHF Flat 35 most-frequent).</subtitle>
+  <subtitle>Publicly observed Japan mortgage rate changes grouped by institution and rate basis (applied, standard or most-frequent).</subtitle>
   <updated>2026-12-01T01:53:50.945Z</updated>
   <link rel="self" type="application/atom+xml" href="https://isuperloan.com/data/open/v1/feeds/jp-changes.xml"/>
   <link rel="alternate" type="text/html" href="https://isuperloan.com/?market=JP#/history"/>

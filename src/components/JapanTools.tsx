@@ -1,20 +1,24 @@
-import { useEffect, useState } from 'react';
-import { ArrowUpRight, ArrowRight } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { ArrowRight } from 'lucide-react';
 import { editorialClient } from '../lib/content';
 import { type EditorialPage, type EditorialFilter } from '../lib/editorial-data';
 import { articleHref } from '../lib/markets';
 import { editorialStatus } from '../lib/editorial';
 import { payment } from '../lib/data';
+import { defaultJapanScenario, scenarioFromJapanRate } from '../lib/japan-scenario';
 import { ScenarioCalculator } from './ScenarioCalculator';
 import { RefinancePlanner } from './RefinancePlanner';
-import { JapanRates } from './JapanRates';
+import { JapanRates, useJapanFeed } from './JapanRates';
 import { JapanMonthlyDiff } from './JapanMonthlyDiff';
 import { OpenDataPanel } from './OpenDataPanel';
 
 export function JapanTools({ tab, now }: { tab: string; now: Date }) {
   const [principal, setPrincipal] = useState('30000000');
   const [years, setYears] = useState('35');
-  const [rate, setRate] = useState('');
+  const bankData = useJapanFeed(tab !== 'History');
+  const calculator = useRef<HTMLElement>(null);
+  const [scenario, setScenario] = useState<{ rate: string; note?: string }>();
+  const { rate, note } = scenario ?? defaultJapanScenario(bankData.feed, now);
   const valid =
     principal.trim() !== '' &&
     rate.trim() !== '' &&
@@ -39,7 +43,7 @@ export function JapanTools({ tab, now }: { tab: string; now: Date }) {
           Automated bank observations and editorial evidence have separate timestamps. Japan uses
           its own JPY snapshot; no Singapore observations are included.
         </p>
-        <JapanRates now={now} sourcesOnly />
+        <JapanRates now={now} {...bankData} sourcesOnly />
         <OpenDataPanel market="JP" />
         <h2>Editorial evidence</h2>
         <EditorialLinks category="all" now={now} />
@@ -56,20 +60,38 @@ export function JapanTools({ tab, now }: { tab: string; now: Date }) {
     <section className="jp-tools">
       <div className="eyebrow">JAPAN / 日本 · JPY</div>
       <h1>
-        Explore the structure.
-        <br />
-        <em>Then compare the terms.</em>
+        Compare <em>Japan’s home loans.</em>
       </h1>
-      <p className="reader-deck">
-        Find your rate type. Compare the details. Try a yen repayment scenario.
-      </p>
       <p className="market-coverage">
-        <strong>Research edition.</strong> Selected official observations · not personalised quotes.
-        Confirm eligibility and full terms with the lender.
+        <strong>Research edition.</strong> Selected official rates. Confirm terms and eligibility
+        with the lender.
       </p>
       <div className="jp-layout">
-        <div>
-          <JapanRates now={now} />
+        <div className="jp-sidebar">
+          <ScenarioCalculator
+            market="JP"
+            sectionRef={calculator}
+            principal={principal}
+            years={years}
+            rate={rate}
+            rateNote={note}
+            monthly={monthly}
+            setPrincipal={setPrincipal}
+            setYears={setYears}
+            setRate={(value) => setScenario({ rate: value })}
+          />
+          <RefinancePlanner market="JP" principal={principal} years={years} />
+        </div>
+        <div className="jp-rate-list">
+          <JapanRates
+            now={now}
+            {...bankData}
+            onUseRate={(item) => {
+              setScenario(scenarioFromJapanRate(item));
+              calculator.current?.focus({ preventScroll: true });
+              calculator.current?.scrollIntoView({ block: 'start' });
+            }}
+          />
           <JapanMonthlyDiff mode="bulletin" />
           <h2>Reviewed package observations</h2>
           <EditorialLinks category="package" now={now} />
@@ -77,19 +99,6 @@ export function JapanTools({ tab, now }: { tab: string; now: Date }) {
             <h2>Before you choose</h2>
             <EditorialLinks category="guide" now={now} />
           </div>
-        </div>
-        <div className="jp-sidebar">
-          <ScenarioCalculator
-            market="JP"
-            principal={principal}
-            years={years}
-            rate={rate}
-            monthly={monthly}
-            setPrincipal={setPrincipal}
-            setYears={setYears}
-            setRate={setRate}
-          />
-          <RefinancePlanner market="JP" principal={principal} years={years} />
         </div>
       </div>
     </section>

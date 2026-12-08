@@ -421,7 +421,7 @@ export default function MarketMonitor({ market }: { market: MarketCode }) {
           {name} <em>mortgage monitor</em>
         </h1>
         <a className="journal-button" href="#/rates">
-          {market === 'SG' ? 'Compare home loans' : 'Explore Japan home loans'}{' '}
+          Compare home loans{' '}
           <ArrowUpRight size={17} />
         </a>
       </div>

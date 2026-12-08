@@ -351,12 +351,14 @@ try {
   );
   await fits();
   await page.screenshot({ path: 'test-results/homepage/japan-mobile-light.png', fullPage: true });
+  const jpFeed = JSON.parse(readFileSync('public/data/rates-jp.json', 'utf8'));
+  const flat35 = jpFeed.observations.find((o) => o.sourceId === 'jp-flat35');
+  await page.clock.setFixedTime(new Date(flat35.observedAt));
   await page.reload();
   await page.getByText('THE JAPAN HOME LOAN JOURNAL', { exact: true }).waitFor();
-  await page.getByRole('link', { name: 'Loan explorer', exact: true }).click();
+  await page.getByRole('link', { name: 'Compare rates', exact: true }).click();
   await page.getByRole('heading', { name: 'Published bank rates', exact: true }).waitFor();
-  assert.equal(await page.locator('.jp-bank-card').count(), 3);
-  const jpFeed = JSON.parse(readFileSync('public/data/rates-jp.json', 'utf8'));
+  assert.equal(await page.locator('.jp-bank-card').count(), 4);
   const expectedRate = (purpose) =>
     jpFeed.observations
       .find((o) => o.sourceId === 'jp-mufg')
@@ -367,6 +369,46 @@ try {
       .find((o) => o.sourceId === 'jp-flat35')
       .rates.find((r) => r.id === 'jp-flat35-purchase-full-term-fixed-flat35-ltv90')
       .annualRate.toFixed(3) + '%';
+  const calculator = page.getByRole('region', { name: 'JPY repayment calculator' });
+  const scenarioRate = calculator.getByLabel('Your assumed annual rate (%)');
+  for (const viewport of [{ width: 1440, height: 900 }, { width: 320, height: 740 }]) {
+    await page.setViewportSize(viewport);
+    await page.evaluate(() => window.scrollTo(0, 0));
+    const result = await calculator.locator('.payment strong').boundingBox();
+    assert.ok(result && result.y >= 0 && result.y + result.height <= viewport.height, 'Initial payment fits in the first viewport');
+    await page.screenshot({ path: `test-results/homepage/japan-initial-scenario-${viewport.width}.png` });
+  }
+  assert.equal((await scenarioRate.inputValue()) + '%', expectedFlat35);
+  assert.match(
+    await calculator.locator('.scenario-rate-note').innerText(),
+    /JHF Flat 35.*LTV ≤90%/,
+  );
+  const monthlyYen = (amount, annualRate, years) => {
+    const r = annualRate / 1200;
+    return new Intl.NumberFormat('en-JP', { style: 'currency', currency: 'JPY' }).format(
+      (amount * r) / (1 - (1 + r) ** (-years * 12)),
+    );
+  };
+  assert.equal(
+    await calculator.locator('.payment strong').innerText(),
+    monthlyYen(30000000, parseFloat(expectedFlat35), 35),
+  );
+  const au = page
+    .locator('.jp-bank-card')
+    .filter({ has: page.getByText('au Jibun Bank', { exact: true }) });
+  const auRates = jpFeed.observations.find((o) => o.sourceId === 'jp-au-jibun').rates;
+  await au.locator('summary').first().click();
+  const useAu = au.getByRole('button', { name: /^Use au Jibun Bank/ });
+  await useAu.click();
+  const purchaseAu = auRates.find((r) => r.purpose === 'Purchase');
+  assert.equal(await scenarioRate.inputValue(), purchaseAu.annualRate.toFixed(3));
+  assert.equal(await scenarioRate.evaluate((input) => input.validity.valid), true);
+  assert.equal(await calculator.evaluate((el) => el === document.activeElement), true);
+  assert.equal(
+    await calculator.locator('.payment strong').innerText(),
+    monthlyYen(30000000, purchaseAu.annualRate, 35),
+  );
+  assert.equal(await page.locator('.jp-bank-card input:checked').count(), 0);
   assert.match(
     await page.locator('.jp-bank-card').first().innerText(),
     new RegExp(expectedRate('Purchase').replace('.', '\\.')),
@@ -383,6 +425,20 @@ try {
   await page.locator('.jp-bank-card').first().getByRole('checkbox').check();
   await page.getByRole('button', { name: 'Table', exact: true }).click();
   await page.getByRole('region', { name: 'MUFG Bank rate table', exact: true }).waitFor();
+  await calculator.getByLabel('Tenure (years)').fill('25');
+  await scenarioRate.fill('2.7');
+  assert.equal(await calculator.locator('.scenario-rate-note').count(), 0);
+  await useAu.click();
+  assert.equal(
+    await scenarioRate.inputValue(),
+    auRates.find((r) => r.purpose === 'Refinance').annualRate.toFixed(3),
+  );
+  assert.equal(await calculator.getByLabel('Tenure (years)').inputValue(), '25');
+  assert.match(
+    await calculator.locator('.scenario-rate-note').innerText(),
+    /au Jibun Bank.*Refinance/,
+  );
+  await calculator.getByLabel('Tenure (years)').fill('35');
   assert.equal(
     await page.locator('.jp-bank-card input:checked').count(),
     1,
@@ -568,7 +624,7 @@ try {
   );
   await offline.goto(`${base}/?market=JP#/rates`);
   await offline.getByRole('status').filter({ hasText: 'Published feed unavailable' }).waitFor();
-  assert.equal(await offline.locator('.jp-bank-card').count(), 3);
+  assert.equal(await offline.locator('.jp-bank-card').count(), 4);
   assert.ok(
     (await offline.locator('.jp-bank-card').first().innerText()).includes(expectedRate('Purchase')),
   );

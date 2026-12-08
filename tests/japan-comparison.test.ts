@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import published from '../public/data/rates-jp.json';
 import { JpFeedSchema } from '../src/lib/japan-rates';
 import { japanComparisonItems, japanComparisonWarnings } from '../src/lib/japan-comparison';
+import { defaultJapanScenario, scenarioFromJapanRate } from '../src/lib/japan-scenario';
 
 const feed = JpFeedSchema.parse(published);
 const purchase = feed.observations.flatMap((o) => o.rates.filter((r) => r.purpose === 'Purchase'));
@@ -44,6 +45,20 @@ describe('Japan comparison contracts', () => {
       expect.stringContaining('Different rate bases'),
     ]);
   });
+  it('treats the au Jibun purchase LTV tier as an eligibility difference across applied rates', () => {
+    const items = japanComparisonItems(
+      feed,
+      [mufg.id, 'jp-au-jibun-purchase-variable-ltv80'],
+      'Purchase',
+    );
+    expect(japanComparisonWarnings(items)).toEqual([
+      expect.stringContaining('Different borrowing conditions'),
+    ]);
+    expect(scenarioFromJapanRate(items[1])).toMatchObject({
+      rate: items[1].rate.annualRate.toFixed(3),
+      note: expect.stringContaining('LTV ≤80%'),
+    });
+  });
 
   it('flags fixed-period and publication-month differences independently of rate basis', () => {
     const fixed = purchase.find((r) => r.id.startsWith('jp-mufg') && r.kind === 'Initial fixed')!;
@@ -54,5 +69,37 @@ describe('Japan comparison contracts', () => {
       expect.stringContaining('Different rate types or fixed periods'),
       expect.stringContaining('Different publication months'),
     ]);
+  });
+});
+
+describe('JPY starting scenario', () => {
+  const flat = feed.observations.find((o) => o.sourceId === 'jp-flat35')!;
+  const reference = flat.rates.find(
+    (r) => r.id === 'jp-flat35-purchase-full-term-fixed-flat35-ltv90',
+  )!;
+  const now = new Date(flat.publicationMonth + '-15T03:00:00Z');
+  const current = { ...feed, observations: [{ ...flat, observedAt: now.toISOString() }] };
+
+  it('uses the 21–35 year full-term purchase rate and identifies the tier and funding month', () => {
+    const scenario = defaultJapanScenario(current, now);
+    expect(scenario.rate).toBe(reference.annualRate.toFixed(3));
+    expect(scenario.note).toContain('JHF Flat 35');
+    expect(scenario.note).toContain('LTV ≤90%');
+    expect(scenario.note).toContain(flat.publicationMonth);
+  });
+
+  it('labels the illustrative fallback when the reference is absent, overdue, or from the previous JST month', () => {
+    const fallback = { rate: '2.00', note: expect.stringContaining('Illustrative') };
+    expect(defaultJapanScenario({ ...current, observations: [] }, now)).toEqual(fallback);
+    expect(defaultJapanScenario(current, new Date(+now + 3 * 86400000))).toEqual(fallback);
+    const nextMonth = new Date(now);
+    nextMonth.setUTCMonth(nextMonth.getUTCMonth() + 1, 1);
+    const previousEvening = new Date(+nextMonth - 86400000).toISOString();
+    expect(
+      defaultJapanScenario(
+        { ...feed, observations: [{ ...flat, observedAt: previousEvening }] },
+        nextMonth,
+      ),
+    ).toEqual(fallback);
   });
 });

@@ -6,7 +6,7 @@
   "llmsTxt": "/llms.txt",
   "methodology": [
     "Markets (SG and JP) are strictly isolated with separate snapshots, schemas, and feeds.",
-    "Never average or rank across different pricing bases: Singapore SORA spread-only packages stay separate from fixed rates; Japan MUFG applied rates, SMBC standard rates (before discounts), and JHF Flat 35 most-frequent rates are never mixed.",
+    "Never average or rank across different pricing bases. Separate Singapore SORA spreads from fixed rates. In Japan, distinguish applied rates, standard rates before discounts and most-frequent rates across lenders.",
     "Observation timestamps (observed_at) record when RatePro read an official source, never an inferred bank repricing date.",
     "Missing or ambiguous bank figures are rejected at collection time rather than guessed or interpolated."
   ],
@@ -88,24 +88,24 @@
       "market": "JP",
       "format": "csv",
       "title": "Japan published mortgage rates (CSV)",
-      "description": "Validated MUFG Bank (applied), SMBC (standard before discounts), and JHF Flat 35 (most-frequent with Shin-Kiko Danshin) schedules with explicit rate_basis column.",
+      "description": "Published purchase and refinance rates with the institution, rate basis, borrowing terms and official source on each row.",
       "path": "/data/open/v1/jp-rates.csv",
-      "rows": 47,
-      "bytes": 12389,
-      "sha256": "923859c8b64ff85c2838a39287d771187b882a0470b37b23a212bff134823692",
-      "updatedAt": "2026-12-08T01:44:49.933Z"
+      "rows": 49,
+      "bytes": 12965,
+      "sha256": "38df5282caf1c1a263a553fc406dae55b6a07505aff7bf3e883e7826b11dee1c",
+      "updatedAt": "2026-12-08T11:23:28.096Z"
     },
     {
       "id": "jp-rates-json",
       "market": "JP",
       "format": "json",
       "title": "Japan published mortgage rates (JSON)",
-      "description": "Structured JSON export of validated Japan Purchase and Refinance mortgage schedules across MUFG Bank, SMBC, and JHF Flat 35.",
+      "description": "Validated Japan purchase and refinance observations with the rate basis, official source and any separately published reference rate.",
       "path": "/data/open/v1/jp-rates.json",
-      "rows": 47,
-      "bytes": 28098,
-      "sha256": "f86122806a9e680394e1659137daf8180d8702dc41c2b7b5b0e97e0b62510952",
-      "updatedAt": "2026-12-08T01:44:49.933Z"
+      "rows": 49,
+      "bytes": 29281,
+      "sha256": "e40700be5fe240fba64e85f4efb84b94d6aafaf937c4334df060a137ab6dc709",
+      "updatedAt": "2026-12-08T11:23:28.096Z"
     },
     {
       "id": "jp-changes-csv",
@@ -117,7 +117,7 @@
       "rows": 39,
       "bytes": 9771,
       "sha256": "604b881873f108e4ce2a1f6d247fe2556f29a411947c1e96dd1126377bf0fc49",
-      "updatedAt": "2026-12-08T01:44:51.824Z"
+      "updatedAt": "2026-12-08T11:24:14.439Z"
     },
     {
       "id": "jp-changes-atom",
@@ -127,8 +127,8 @@
       "description": "Subscribe to monthly Japan mortgage rate changes (1st-of-month resets) in any RSS/Atom reader.",
       "path": "/data/open/v1/feeds/jp-changes.xml",
       "rows": 39,
-      "bytes": 22089,
-      "sha256": "c488cf65d5d7759ec5d3f2e00c1ad5c0e60a34f28b2b4804324568864bf1c0c1",
+      "bytes": 22069,
+      "sha256": "5dcea39238866d5b181ca19fdf29d690a272df80deb6c65fc9e110b7393b3f75",
       "updatedAt": "2026-12-01T01:53:50.945Z"
     }
   ]
