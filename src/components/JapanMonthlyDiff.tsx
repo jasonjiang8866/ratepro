@@ -240,7 +240,7 @@ export function JapanMonthlyDiff({ mode = 'bulletin' }: { mode?: 'bulletin' | 'f
           </a>
         ) : (
           <a className="text-link" href="#/rates">
-            Back to Loan explorer <ArrowRight size={15} aria-hidden="true" />
+            Back to Compare rates <ArrowRight size={15} aria-hidden="true" />
           </a>
         )}
         <a className="text-link" href="#/trends">

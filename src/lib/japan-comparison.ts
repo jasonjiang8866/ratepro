@@ -25,13 +25,26 @@ export function japanComparisonItems(feed: JpFeed, ids: string[], purpose: JpPur
 
 export function japanComparisonWarnings(items: JpComparisonItem[]) {
   const warnings: string[] = [];
-  if (new Set(items.map((item) => item.source.basis)).size > 1)
+  if (new Set(items.map((item) => item.source.basisCode)).size > 1)
     warnings.push(
-      'Different rate bases: MUFG applied rates include conditional discounts, SMBC standard rates are before individual discounts, and JHF Flat 35 shows the most-frequent rate across participating lenders. These headline rates cannot establish which loan is cheaper.',
+      'Different rate bases: ' +
+        [...new Set(items.map(({ source }) => `${source.name} (${source.basis})`))].join(', ') +
+        '.',
     );
-  if (new Set(items.map(({ rate }) => `${rate.kind}:${rate.term}`)).size > 1)
+  if (
+    new Set(
+      items.map(({ rate }) => (rate.kind === 'Variable' ? rate.kind : `${rate.kind}:${rate.term}`)),
+    ).size > 1
+  )
     warnings.push(
       'Different rate types or fixed periods: the duration of rate certainty differs. Initial fixed rates apply only for the stated period; variable rates can change.',
+    );
+  if (
+    new Set(items.filter(({ rate }) => rate.kind === 'Variable').map(({ rate }) => rate.term))
+      .size > 1
+  )
+    warnings.push(
+      'Different borrowing conditions: check the loan-to-value tier for each variable rate.',
     );
   if (new Set(items.map(({ observation }) => observation.publicationMonth)).size > 1)
     warnings.push('Different publication months: these observations are not from the same month.');

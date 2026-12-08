@@ -243,13 +243,7 @@ export function normalize(
     productIds = jp.observations.flatMap((o) => o.rates.map((r) => r.id));
     for (const o of jp.observations)
       for (const r of o.rates) {
-        const basis =
-          o.sourceId === 'jp-mufg'
-            ? 'applied-rate'
-            : o.sourceId === 'jp-flat35'
-              ? 'most-frequent-rate'
-              : 'standard-rate';
-        const bank = JP_SOURCES.find((s) => s.id === o.sourceId)?.name ?? o.sourceId;
+        const { basisCode: basis, name: bank } = JP_SOURCES.find((s) => s.id === o.sourceId)!;
         add(
           {
             market,

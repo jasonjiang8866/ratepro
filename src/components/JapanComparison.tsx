@@ -49,7 +49,7 @@ export function JapanComparison({
       cell: ({ rate }) => (
         <>
           {rate.kind}
-          {rate.kind !== 'Variable' && <span> · {rate.term}</span>}
+          {rate.term !== 'Variable' && <span> · {rate.term}</span>}
           <small>
             {rate.kind === 'Variable'
               ? 'Rate can change during the loan.'
@@ -62,13 +62,10 @@ export function JapanComparison({
     },
     {
       label: 'Eligibility & discounts',
-      cell: ({ source }) => (
+      cell: ({ source, rate }) => (
         <>
-          {source.id === 'jp-mufg'
-            ? 'Conditional discounts; borrower, account and insurance requirements apply.'
-            : source.id === 'jp-flat35'
-              ? 'Most-frequent rate across participating Flat 35 lenders; property technical standards and Flat 35 S point discounts depend on eligibility.'
-              : 'Individual discount plans are not collected.'}
+          {source.id === 'jp-au-jibun' && rate.purpose === 'Purchase' && 'Purchase LTV up to 80%. '}
+          {source.eligibility}
           <small>To verify · eligibility and the rate available to your application.</small>
         </>
       ),
@@ -84,6 +81,12 @@ export function JapanComparison({
             <span>
               Shin-Kiko Danshin included (Duet pair and 3 Major Diseases riders add to the rate).
               Individual lender origination fees vary.{' '}
+            </span>
+          )}
+          {source.id === 'jp-au-jibun' && (
+            <span>
+              The published conditions include the origination fee and the surcharge for terms over
+              35 years.{' '}
             </span>
           )}
           To verify · arrangement fees, insurance coverage and any additional premiums. See
@@ -177,7 +180,7 @@ export function JapanComparison({
                 <span className="visual-rate-basis">{source.basis}</span>
                 <h3>
                   {rate.kind}
-                  {rate.kind !== 'Variable' && <> · {rate.term}</>}
+                  {rate.term !== 'Variable' && <> · {rate.term}</>}
                 </h3>
                 <RateStructure kind={rate.kind} />
                 <p className="visual-schematic-note">Structure only · not a rate forecast</p>

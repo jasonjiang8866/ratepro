@@ -2,7 +2,7 @@
   "version": 1,
   "market": "JP",
   "currency": "JPY",
-  "generatedAt": "2026-12-08T01:44:49.933Z",
+  "generatedAt": "2026-12-08T11:23:28.096Z",
   "observations": [
     {
       "sourceId": "jp-mufg",
@@ -450,6 +450,32 @@
           "referenceRate": null
         }
       ]
+    },
+    {
+      "sourceId": "jp-au-jibun",
+      "observedAt": "2026-12-08T11:23:28.096Z",
+      "publicationMonth": "2026-12",
+      "conditions": "The published purchase rate covers borrowing up to 80% of the property price. Above 80%, add 0.045 percentage points. Purchase loans carry a 2.20% origination fee including tax. Borrowing for 35 years and 1 month or longer adds 0.1 percentage points to the purchase rate. Refinance loans carry a 2.20% origination fee including tax. Borrowing for 35 years and 1 month or longer adds 0.1 percentage points to the refinance rate. Rates apply at drawdown, before optional service-bundle discounts. Underwriting may result in a separately priced guaranteed plan.",
+      "rates": [
+        {
+          "id": "jp-au-jibun-purchase-variable-ltv80",
+          "purpose": "Purchase",
+          "kind": "Variable",
+          "term": "LTV ≤80%",
+          "label": "変動金利（借入金額割合80％以下）",
+          "annualRate": 1.734,
+          "referenceRate": 3.741
+        },
+        {
+          "id": "jp-au-jibun-refinance-variable",
+          "purpose": "Refinance",
+          "kind": "Variable",
+          "term": "Variable",
+          "label": "変動金利（お借り換え）",
+          "annualRate": 1.779,
+          "referenceRate": 3.741
+        }
+      ]
     }
   ],
   "sources": [
@@ -475,6 +501,14 @@
       "successAt": "2026-12-08T01:44:49.933Z",
       "status": "ok",
       "message": "Validated 8 rates; publication 2026-12",
+      "attempts": 1
+    },
+    {
+      "sourceId": "jp-au-jibun",
+      "attemptedAt": "2026-12-08T11:23:28.096Z",
+      "successAt": "2026-12-08T11:23:28.096Z",
+      "status": "ok",
+      "message": "Validated 2 rates; publication 2026-12",
       "attempts": 1
     }
   ]

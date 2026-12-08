@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "market": "JP",
   "currency": "JPY",
-  "generatedAt": "2026-12-08T01:44:49.933Z",
-  "count": 47,
+  "generatedAt": "2026-12-08T11:23:28.096Z",
+  "count": 49,
   "notes": [
-    "Do not rank or average rows across different rate_basis values: applied-rate (MUFG), standard-rate (SMBC before discounts), and most-frequent-rate (JHF Flat 35 across lenders).",
+    "Applied rates depend on borrower and product conditions. Keep standard, applied and most-frequent rates separate when comparing rows.",
     "Publication month (YYYY-MM) is recorded separately from observed_at timestamp."
   ],
   "rows": [
@@ -760,6 +760,38 @@
       "publication_month": "2026-12",
       "observed_at": "2026-12-08T01:44:49.933Z",
       "source_url": "https://www.simulation.jhf.go.jp/flat35/kinri/index.php/rates/top"
+    },
+    {
+      "id": "jp-au-jibun-purchase-variable-ltv80",
+      "source_id": "jp-au-jibun",
+      "bank": "au Jibun Bank",
+      "rate_basis": "applied-rate",
+      "rate_basis_label": "Applied rate · before optional bundle discounts",
+      "purpose": "Purchase",
+      "kind": "Variable",
+      "term": "LTV ≤80%",
+      "label_ja": "変動金利（借入金額割合80％以下）",
+      "annual_rate_pct": 1.734,
+      "reference_rate_pct": 3.741,
+      "publication_month": "2026-12",
+      "observed_at": "2026-12-08T11:23:28.096Z",
+      "source_url": "https://www.jibunbank.co.jp/products/homeloan/rate/"
+    },
+    {
+      "id": "jp-au-jibun-refinance-variable",
+      "source_id": "jp-au-jibun",
+      "bank": "au Jibun Bank",
+      "rate_basis": "applied-rate",
+      "rate_basis_label": "Applied rate · before optional bundle discounts",
+      "purpose": "Refinance",
+      "kind": "Variable",
+      "term": "Variable",
+      "label_ja": "変動金利（お借り換え）",
+      "annual_rate_pct": 1.779,
+      "reference_rate_pct": 3.741,
+      "publication_month": "2026-12",
+      "observed_at": "2026-12-08T11:23:28.096Z",
+      "source_url": "https://www.jibunbank.co.jp/products/homeloan/rate/"
     }
   ]
 }

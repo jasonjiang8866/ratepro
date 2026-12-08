@@ -5,21 +5,39 @@ export const JP_SOURCES = [
     name: 'MUFG Bank',
     url: 'https://www.bk.mufg.jp/kariru/jutaku/yuuguu/',
     basis: 'Applied rate',
+    basisCode: 'applied-rate',
+    seal: 'M',
+    eligibility: 'Conditional discounts depend on borrower, account and insurance requirements.',
   },
   {
     id: 'jp-smbc',
     name: 'SMBC',
     url: 'https://www.smbc.co.jp/kojin/kinri/loan.html',
     basis: 'Standard rate · before individual discounts',
+    basisCode: 'standard-rate',
+    seal: 'S',
+    eligibility: 'Confirm individual discount plans with SMBC.',
   },
   {
     id: 'jp-flat35',
     name: 'JHF Flat 35',
     url: 'https://www.simulation.jhf.go.jp/flat35/kinri/index.php/rates/top',
     basis: 'Most-frequent rate · Shin-Kiko Danshin incl.',
+    basisCode: 'most-frequent-rate',
+    seal: '35',
+    eligibility: 'Property technical standards and Flat 35 S point discounts depend on eligibility.',
+  },
+  {
+    id: 'jp-au-jibun',
+    name: 'au Jibun Bank',
+    url: 'https://www.jibunbank.co.jp/products/homeloan/rate/',
+    basis: 'Applied rate · before optional bundle discounts',
+    basisCode: 'applied-rate',
+    seal: 'au',
+    eligibility: 'Optional service-bundle discounts depend on your subscriptions.',
   },
 ] as const;
-export const JpSourceId = z.enum(['jp-mufg', 'jp-smbc', 'jp-flat35']);
+export const JpSourceId = z.enum(JP_SOURCES.map((source) => source.id));
 const timestamp = z.string().datetime({ offset: true });
 const rate = z.number().finite().min(0).max(20);
 export const JpObservationSchema = z

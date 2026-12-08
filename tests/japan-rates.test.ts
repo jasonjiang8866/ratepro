@@ -6,6 +6,7 @@ import { JpFeedSchema, japanMonth, jpFreshness, type JpFeed } from '../src/lib/j
 const at = '2026-11-03T06:00:00Z';
 const decAt = '2026-12-02T03:00:00Z';
 const mufg = readFileSync('tests/fixtures/japan/mufg.html');
+const auJibun = readFileSync('tests/fixtures/japan/au-jibun.html', 'utf8');
 const smbc = Buffer.from(readFileSync('tests/fixtures/japan/smbc.shift-jis.b64', 'utf8'), 'base64');
 const flat35 = Buffer.from(
   readFileSync('tests/fixtures/japan/flat35.euc-jp.b64', 'utf8'),
@@ -21,6 +22,7 @@ const empty: JpFeed = {
 };
 const fetcher: typeof fetch = async (url) => {
   const href = String(url);
+  if (href.includes('jibunbank')) return new Response(auJibun);
   const body = href.includes('mufg') ? mufg : href.includes('flat35') ? flat35 : smbc;
   return new Response(new Uint8Array(body));
 };
@@ -67,6 +69,61 @@ describe('Japan rate collection', () => {
     expect(o.rates.find((r) => r.kind === 'Variable')?.annualRate).toBe(3.375);
     expect(o.rates.every((r) => !/マイカー|フラット/.test(r.label))).toBe(true);
     expect(o.conditions).toContain('not discounted offers');
+  });
+  it('reads au Jibun variable purchase and refinance rows with their own applied rates and conditions', () => {
+    const o = parseJapan('jp-au-jibun', Buffer.from(auJibun), decAt);
+    expect(o.publicationMonth).toBe('2026-12');
+    expect(o.rates).toEqual([
+      expect.objectContaining({
+        purpose: 'Purchase',
+        kind: 'Variable',
+        term: 'LTV ≤80%',
+        annualRate: 1.734,
+        referenceRate: 3.741,
+      }),
+      expect.objectContaining({
+        purpose: 'Refinance',
+        kind: 'Variable',
+        annualRate: 1.779,
+        referenceRate: 3.741,
+      }),
+    ]);
+    expect(o.conditions).toContain('0.045 percentage points');
+    expect(o.conditions).toContain('2.20%');
+    expect(o.conditions).toContain('0.1 percentage points');
+  });
+  it.each([
+    ['1.734', '1.584'],
+    ['1.779%', '1.700%～1.779%'],
+    ['80％以下', '80％超'],
+    ['年0.045％が上乗せ', '条件による'],
+    ['当初期間引下幅', '別の金利'],
+    ['2026年12月にお借り換え', '2026年11月にお借り換え'],
+    ['全期間引下げプラン', '保証付金利プラン'],
+  ])('rejects an incomplete or contradictory au Jibun schedule: %s', (from, to) => {
+    expect(() =>
+      parseJapan('jp-au-jibun', Buffer.from(auJibun.replace(from, to)), decAt),
+    ).toThrow();
+  });
+  it('retains the complete previous au Jibun observation when the refinance table disappears', async () => {
+    const prior = await collectJapan(empty, fetcher, decAt);
+    const next = await collectJapan(
+      prior,
+      (url) =>
+        String(url).includes('jibunbank')
+          ? Promise.resolve(
+              new Response(auJibun.replace('flg-homeloanRefinanceVariable', 'removed')),
+            )
+          : fetcher(url),
+      '2026-12-03T03:00:00Z',
+    );
+    expect(next.sources.find((s) => s.sourceId === 'jp-au-jibun')).toMatchObject({
+      status: 'error',
+      successAt: decAt,
+    });
+    expect(next.observations.find((o) => o.sourceId === 'jp-au-jibun')).toEqual(
+      prior.observations.find((o) => o.sourceId === 'jp-au-jibun'),
+    );
   });
   it('decodes EUC-JP JHF Flat 35 most-frequent rates, LTV tiers, refinance rule and Danshin riders', () => {
     const o = parseJapan('jp-flat35', flat35, decAt);

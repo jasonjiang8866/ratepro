@@ -179,12 +179,122 @@ function parseFlat35(bytes: Uint8Array, observedAt: string): JpObservation {
   });
 }
 
+function parseAuJibun(bytes: Uint8Array, observedAt: string): JpObservation {
+  const $ = load(new TextDecoder('utf-8', { fatal: true }).decode(bytes));
+  const rates: JpObservation['rates'] = [];
+  const conditions: string[] = [];
+  const months = new Set<string>();
+  for (const purpose of ['Purchase', 'Refinance'] as const) {
+    const purchase = purpose === 'Purchase';
+    const prefix = purchase ? '#flg-homeloan' : '#flg-homeloanRefinance';
+    const body = $(prefix).next('.body');
+    const monthHeading = compact(
+      body
+        .children(prefix + 'InterestRate')
+        .find('h2')
+        .text(),
+    );
+    const month = monthHeading.match(
+      /^(20\d{2})年(\d{1,2})月に(お借り入れ|お借り換え)の場合の金利$/,
+    );
+    if (!month || month[3] !== (purchase ? 'お借り入れ' : 'お借り換え'))
+      fail('missing au Jibun funding month or purpose');
+    months.add(month[1] + '-' + month[2].padStart(2, '0'));
+
+    const heading = body.children(prefix + 'Variable');
+    if (compact(heading.find('h3').text()) !== '変動金利')
+      fail('missing au Jibun variable section');
+    const section = heading.nextUntil('header:has(h3), [id^="flg-interestHistory"]');
+    if (purchase && compact(section.find('h4').text()) !== '全期間引下げプラン')
+      fail('unexpected au Jibun purchase plan');
+    const expectedHeader =
+      (purchase ? '借入金額割合' : '金利タイプ') + '|金利|当初期間引下幅|基準金利';
+    const table = section.find('table').filter(
+      (_, el) =>
+        $(el)
+          .find('thead th')
+          .map((__, cell) => compact($(cell).text()))
+          .get()
+          .join('|') === expectedHeader,
+    );
+    const rows = table.children('tbody').children('tr');
+    const cells = rows
+      .children('td')
+      .map((_, cell) => compact($(cell).text()))
+      .get();
+    if (
+      table.length !== 1 ||
+      rows.length !== 1 ||
+      cells.length !== 4 ||
+      cells[0] !== (purchase ? '80%以下' : '変動金利(お借り換え)')
+    )
+      fail('missing or ambiguous au Jibun variable rate row');
+    const applied = cells[1].match(/^(\d+(?:\.\d{1,3})?)%$/);
+    const reduction = cells[2].match(/^-(\d+(?:\.\d{1,3})?)%$/);
+    const reference = cells[3].match(/^(\d+(?:\.\d{1,3})?)%$/);
+    if (
+      !applied ||
+      !reduction ||
+      !reference ||
+      Math.abs(Number(reference[1]) - Number(reduction[1]) - Number(applied[1])) > 0.00001
+    )
+      fail('inconsistent au Jibun applied, reduction or reference rate');
+
+    const terms = compact(section.text());
+    const fee = terms.match(/別途借入金額の(\d+(?:\.\d+)?)%\(税込\)の事務手数料/);
+    const longTerm = terms.match(
+      /35年1ヶ月以上\(長期返済\)としてご契約される場合は、年(\d+(?:\.\d+)?)%の上乗せ/,
+    );
+    if (
+      !fee ||
+      !longTerm ||
+      !terms.includes('実際に住宅ローンをお借り入れいただく日の金利') ||
+      !terms.includes('審査の結果によっては保証付金利プラン')
+    )
+      fail('missing au Jibun fee, term or underwriting conditions');
+    if (purchase) {
+      const higherLtv = terms.match(
+        /物件価格の80%超でお借り入れの場合、表示の金利に年(\d+(?:\.\d+)?)%が上乗せ/,
+      );
+      if (!higherLtv) fail('missing au Jibun purchase LTV surcharge');
+      conditions.push(
+        `The published purchase rate covers borrowing up to 80% of the property price. Above 80%, add ${higherLtv[1]} percentage points.`,
+      );
+    }
+    conditions.push(
+      `${purpose} loans carry a ${fee[1]}% origination fee including tax. ` +
+        `Borrowing for 35 years and 1 month or longer adds ${longTerm[1]} percentage points to the ${purpose.toLowerCase()} rate.`,
+    );
+    rates.push({
+      id: purchase ? 'jp-au-jibun-purchase-variable-ltv80' : 'jp-au-jibun-refinance-variable',
+      purpose,
+      kind: 'Variable',
+      term: purchase ? 'LTV ≤80%' : 'Variable',
+      label: purchase ? '変動金利（借入金額割合80％以下）' : '変動金利（お借り換え）',
+      annualRate: Number(applied[1]),
+      referenceRate: Number(reference[1]),
+    });
+  }
+  if (months.size !== 1) fail('conflicting au Jibun publication months');
+  conditions.push(
+    'Rates apply at drawdown, before optional service-bundle discounts. Underwriting may result in a separately priced guaranteed plan.',
+  );
+  return JpObservationSchema.parse({
+    sourceId: 'jp-au-jibun',
+    observedAt,
+    publicationMonth: [...months][0],
+    conditions: conditions.join(' '),
+    rates,
+  });
+}
+
 export function parseJapan(
-  sourceId: 'jp-mufg' | 'jp-smbc' | 'jp-flat35',
+  sourceId: JpObservation['sourceId'],
   bytes: Uint8Array,
   observedAt: string,
 ): JpObservation {
   if (sourceId === 'jp-flat35') return parseFlat35(bytes, observedAt);
+  if (sourceId === 'jp-au-jibun') return parseAuJibun(bytes, observedAt);
   const $ = load(
     new TextDecoder(sourceId === 'jp-smbc' ? 'shift_jis' : 'utf-8', { fatal: true }).decode(bytes),
   );

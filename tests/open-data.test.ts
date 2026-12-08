@@ -64,6 +64,16 @@ describe('Open Data v1 exports, Atom feeds and llms.txt', () => {
     const jpJson = readJson('public/data/open/v1/jp-rates.json');
     const jpBases = new Set(jpJson.rows.map((r: { rate_basis: string }) => r.rate_basis));
     expect(jpBases).toEqual(new Set(['applied-rate', 'standard-rate', 'most-frequent-rate']));
+    const auRows = jpJson.rows.filter((r: { source_id: string }) => r.source_id === 'jp-au-jibun');
+    expect(auRows).toHaveLength(2);
+    for (const row of auRows) {
+      expect(row).toMatchObject({
+        rate_basis: 'applied-rate',
+        reference_rate_pct: expect.any(Number),
+        source_url: 'https://www.jibunbank.co.jp/products/homeloan/rate/',
+      });
+      expect(row.annual_rate_pct).toBeLessThan(row.reference_rate_pct);
+    }
 
     // Atom feeds are well-formed UTF-8 Atom 1.0 XML with strictly market-isolated entries.
     const sgAtom = readFileSync('public/data/open/v1/feeds/sg-changes.xml', 'utf8');

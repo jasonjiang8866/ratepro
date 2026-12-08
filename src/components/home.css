@@ -790,9 +790,16 @@
 .jp-layout {
   display: grid;
   grid-template-columns: 1.5fr 1fr;
+  grid-template-areas: 'rates scenario';
   gap: 30px;
   margin-top: 36px;
   align-items: start;
+}
+.jp-rate-list {
+  grid-area: rates;
+}
+.jp-sidebar {
+  grid-area: scenario;
 }
 .jp-layout .watch-card h3 {
   font-size: 26px;
@@ -820,6 +827,9 @@
   line-height: 1.6;
 }
 @media (max-width: 760px) {
+  .jp-layout {
+    grid-template-areas: 'scenario' 'rates';
+  }
   .jp-layout,
   .jp-source-grid {
     grid-template-columns: 1fr;

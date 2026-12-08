@@ -153,8 +153,9 @@ Japan's bank-rate observations are collected separately into `public/data/rates-
 by the Japan bank rates workflow. MUFG applied rates and SMBC standard rates must
 not be treated as comparable discounted offers. The research task continues to
 write editorial records only; do not change the automated feed or its observation
-dates. Read `README.md` for source scope and schedule. The yen calculator is a
-user-entered constant-rate scenario, not a quote or staged repayment simulation.
+dates. Read `README.md` for source scope and schedule. The yen calculator starts
+with a dated full-term reference when available. Readers can edit the assumption or
+choose a published rate for a constant-rate illustration.
 
 Monthly illustrations expire on the last day of that stated month in Japan, even
 when no campaign application deadline is published.

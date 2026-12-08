@@ -76,13 +76,24 @@ describe('Japan monthly rate-day diff', () => {
   });
 
   it('reports newly tracked sources with zero rate-change events as baseline sources', () => {
-    const { baselineSources } = buildJapanRateDayDiffs(jpIndex, 'Purchase');
+    const initialCoverage = {
+      ...jpIndex,
+      products: jpIndex.products.filter((p) => ['jp-flat35', 'jp-au-jibun'].includes(p.sourceId)),
+      recentEvents: [],
+    };
+    const { baselineSources } = buildJapanRateDayDiffs(initialCoverage, 'Purchase');
     expect(baselineSources).toEqual([
       expect.objectContaining({
         sourceId: 'jp-flat35',
         bank: 'JHF Flat 35',
         basisLabel: 'Most-frequent rate · Shin-Kiko Danshin incl.',
         productCount: 8,
+      }),
+      expect.objectContaining({
+        sourceId: 'jp-au-jibun',
+        bank: 'au Jibun Bank',
+        basisLabel: 'Applied rate',
+        productCount: 2,
       }),
     ]);
   });
