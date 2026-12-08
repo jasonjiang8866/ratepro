@@ -2,7 +2,7 @@
 
 > Independent, zero-backend open data platform tracking publicly published residential mortgage rates, official benchmark fixings, and immutable rate-change history in Singapore (SGD) and Japan (JPY).
 
-Last dataset update: 2026-12-08T01:28:16.952Z
+Last dataset update: 2026-12-08T01:44:51.824Z
 Catalog manifest: https://isuperloan.com/data/open/v1/manifest.json
 
 ## Data Honesty & Interpretation Rules
@@ -26,9 +26,9 @@ Catalog manifest: https://isuperloan.com/data/open/v1/manifest.json
 
 ## Japan (JP · JPY)
 
-- [Japan published mortgage rates (CSV)](https://isuperloan.com/data/open/v1/jp-rates.csv) (CSV, 47 rows, updated 2026-12-07T01:45:06.193Z): Validated MUFG Bank (applied), SMBC (standard before discounts), and JHF Flat 35 (most-frequent with Shin-Kiko Danshin) schedules with explicit rate_basis column.
-- [Japan published mortgage rates (JSON)](https://isuperloan.com/data/open/v1/jp-rates.json) (JSON, 47 rows, updated 2026-12-07T01:45:06.193Z): Structured JSON export of validated Japan Purchase and Refinance mortgage schedules across MUFG Bank, SMBC, and JHF Flat 35.
-- [Japan monthly rate-day changes (CSV)](https://isuperloan.com/data/open/v1/jp-changes.csv) (CSV, 39 rows, updated 2026-12-07T01:45:08.684Z): Observed month-over-month Japan mortgage rate deltas in percentage points and basis points, tagged by institution and rate basis.
+- [Japan published mortgage rates (CSV)](https://isuperloan.com/data/open/v1/jp-rates.csv) (CSV, 47 rows, updated 2026-12-08T01:44:49.933Z): Validated MUFG Bank (applied), SMBC (standard before discounts), and JHF Flat 35 (most-frequent with Shin-Kiko Danshin) schedules with explicit rate_basis column.
+- [Japan published mortgage rates (JSON)](https://isuperloan.com/data/open/v1/jp-rates.json) (JSON, 47 rows, updated 2026-12-08T01:44:49.933Z): Structured JSON export of validated Japan Purchase and Refinance mortgage schedules across MUFG Bank, SMBC, and JHF Flat 35.
+- [Japan monthly rate-day changes (CSV)](https://isuperloan.com/data/open/v1/jp-changes.csv) (CSV, 39 rows, updated 2026-12-08T01:44:51.824Z): Observed month-over-month Japan mortgage rate deltas in percentage points and basis points, tagged by institution and rate basis.
 - [Japan rate-day changes feed (Atom XML)](https://isuperloan.com/data/open/v1/feeds/jp-changes.xml) (ATOM, 39 rows, updated 2026-12-01T01:53:50.945Z): Subscribe to monthly Japan mortgage rate changes (1st-of-month resets) in any RSS/Atom reader.
 - [JP raw live snapshot JSON](https://isuperloan.com/data/rates-jp.json)
 - [JP historical analytics index JSON](https://isuperloan.com/data/analytics/v1/JP/index.json)
