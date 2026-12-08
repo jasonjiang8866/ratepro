@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "market": "SG",
   "currency": "SGD",
-  "generatedAt": "2026-12-08T01:27:04.390Z",
+  "generatedAt": "2026-12-08T14:27:37.092Z",
   "count": 23,
   "notes": [
     "SORA spread-only packages leave initial_rate_pct null and report benchmark_tenor + benchmark_spread_pct separately.",
@@ -356,7 +356,7 @@
       "stages_summary": "Year 1: Fixed | Year 2: Fixed | Thereafter: 1M Compounded SORA + 1.00%",
       "effective_from": null,
       "effective_until": null,
-      "observed_at": "2026-12-01T19:27:30.318Z",
+      "observed_at": "2026-12-08T14:27:37.055Z",
       "method": "collector",
       "evidence_url": "https://www.maybank2u.com.sg/en/rates/rates-sora.page"
     },
@@ -383,7 +383,7 @@
       "stages_summary": "Year 1: Fixed | Year 2: Fixed | Year 3: Fixed | Thereafter: 1M Compounded SORA + 1.00%",
       "effective_from": null,
       "effective_until": null,
-      "observed_at": "2026-12-01T19:27:30.318Z",
+      "observed_at": "2026-12-08T14:27:37.055Z",
       "method": "collector",
       "evidence_url": "https://www.maybank2u.com.sg/en/rates/rates-sora.page"
     },
@@ -410,7 +410,7 @@
       "stages_summary": "Year 1: 1M Compounded SORA + 0.80% | Year 2: 1M Compounded SORA + 0.80% | Thereafter: 1M Compounded SORA + 1.00%",
       "effective_from": null,
       "effective_until": null,
-      "observed_at": "2026-12-01T19:27:30.318Z",
+      "observed_at": "2026-12-08T14:27:37.055Z",
       "method": "collector",
       "evidence_url": "https://www.maybank2u.com.sg/en/rates/rates-sora.page"
     },
@@ -437,7 +437,7 @@
       "stages_summary": "Year 1 to Year 4: 1M Compounded SORA + 0.75% | Year 5: 1M Compounded SORA + 0.80% | Thereafter: 1M Compounded SORA + 1.00%",
       "effective_from": null,
       "effective_until": null,
-      "observed_at": "2026-12-01T19:27:30.318Z",
+      "observed_at": "2026-12-08T14:27:37.055Z",
       "method": "collector",
       "evidence_url": "https://www.maybank2u.com.sg/en/rates/rates-sora.page"
     },
@@ -464,7 +464,7 @@
       "stages_summary": "Year 1 to Year 3: 3M Compounded SORA + 0.70% | Thereafter: 3M Compounded SORA + 1.00%",
       "effective_from": null,
       "effective_until": null,
-      "observed_at": "2026-12-01T19:27:30.318Z",
+      "observed_at": "2026-12-08T14:27:37.055Z",
       "method": "collector",
       "evidence_url": "https://www.maybank2u.com.sg/en/rates/rates-sora.page"
     },
@@ -491,7 +491,7 @@
       "stages_summary": "Year 1 to Year 4: 3M Compounded SORA + 0.70% | Thereafter: 3M Compounded SORA + 1.00%",
       "effective_from": null,
       "effective_until": null,
-      "observed_at": "2026-12-01T19:27:30.318Z",
+      "observed_at": "2026-12-08T14:27:37.055Z",
       "method": "collector",
       "evidence_url": "https://www.maybank2u.com.sg/en/rates/rates-sora.page"
     },
