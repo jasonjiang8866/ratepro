@@ -59,10 +59,13 @@ docker compose -f collectors/maybank/compose.yml run --rm -e GH_TOKEN maybank --
 ```
 
 `--submit` performs a new capture, rechecks main before writing, and creates a new
-`data/maybank-*` branch and a **draft** PR. It changes exactly the SG snapshot plus
-two evidence files under `docs/captures/maybank/`: original official HTML and the
-source/base/candidate hashes and every before/after field. All other products and
-scheduled statuses remain unchanged. The new commit has the exact main commit
+`data/maybank-*` branch and a **draft** PR. It changes exactly the SG snapshot, two
+evidence files under `docs/captures/maybank/` (original official HTML and the
+source/base/candidate hashes and every before/after field), and the derived open-data
+exports under `public/data/open/v1/` plus `public/llms.txt`. Those exports are
+regenerated deterministically from the candidate snapshot and the base commit's SORA,
+Japan and analytics files, so `tests/open-data.test.ts` stays green; unchanged exports
+do not appear in the diff. All other products and scheduled statuses remain unchanged. The new commit has the exact main commit
 used for capture as its parent, so it cannot silently replace later main changes.
 Review the evidence, CI and any merge conflict normally. No auto-merge is enabled.
 The original HTML is retained as evidence, not executed or included in the website.
@@ -92,8 +95,9 @@ retry normally. Credentials and raw API error bodies are never logged.
 
 `tests/maybank-job.test.ts` verifies immutable-base reads, unchanged source health,
 pending PR handling, stale/base-change rejection, branch-only writes, draft PRs,
-no retry after an ambiguous mutation, and credential/header restrictions using
-controlled network doubles. The separate container CI builds the actual Dockerfile
+open-data regeneration from the same base commit, no retry after an ambiguous
+mutation, sanitized network error codes (for example `ENOTFOUND`; never messages,
+URLs or tokens), and credential/header restrictions using controlled network doubles. The separate container CI builds the actual Dockerfile
 and executes the CLI help and these tests inside an unprivileged read-only container.
 It does not claim live Maybank access from GitHub.
 
