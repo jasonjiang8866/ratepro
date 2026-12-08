@@ -32,6 +32,15 @@ export function japanComparisonWarnings(items: JpComparisonItem[]) {
         '.',
     );
   if (
+    items.some(({ source }) => source.id === 'jp-docomo-smtb') &&
+    items.some(
+      ({ source }) => source.id !== 'jp-docomo-smtb' && source.basisCode === 'applied-rate',
+    )
+  )
+    warnings.push(
+      'DOCOMO SMTB publishes a minimum for its consultation channel. Underwriting can increase the applied rate.',
+    );
+  if (
     new Set(
       items.map(({ rate }) => (rate.kind === 'Variable' ? rate.kind : `${rate.kind}:${rate.term}`)),
     ).size > 1

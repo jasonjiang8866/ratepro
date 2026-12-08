@@ -8,6 +8,7 @@ on:
       - '.github/workflows/japan-rates.yml'
       - 'scripts/collect-japan.ts'
       - 'scripts/japan-parsers.ts'
+      - 'scripts/docomo-rates.ts'
       - 'scripts/retrieval.ts'
       - 'src/lib/japan-rates.ts'
       - 'tests/japan-rates.test.ts'
