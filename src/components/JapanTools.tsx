@@ -10,16 +10,50 @@ import { ScenarioCalculator } from './ScenarioCalculator';
 import { RefinancePlanner } from './RefinancePlanner';
 import { JapanRates, useJapanFeed } from './JapanRates';
 import { JapanMonthlyDiff } from './JapanMonthlyDiff';
+import { JapanBenchmarkBar } from './JapanBenchmarkBar';
+import { JapanBorrowingTools } from './JapanBorrowingTools';
+import { GlossaryDrawer } from './GlossaryDrawer';
 import { OpenDataPanel } from './OpenDataPanel';
 import { DataTransparencyPanel } from './DataTransparencyPanel';
+
+const JP_LANG_KEY = 'ratepro.jp.lang';
+
+function readInitialLang(): 'en' | 'ja' {
+  try {
+    return window.localStorage.getItem(JP_LANG_KEY) === 'ja' ? 'ja' : 'en';
+  } catch {
+    return 'en';
+  }
+}
 
 export function JapanTools({ tab, now }: { tab: string; now: Date }) {
   const [principal, setPrincipal] = useState('30000000');
   const [years, setYears] = useState('35');
+  const [lang, setLang] = useState<'en' | 'ja'>(readInitialLang);
   const bankData = useJapanFeed(tab !== 'History');
   const calculator = useRef<HTMLElement>(null);
   const [scenario, setScenario] = useState<{ rate: string; note?: string }>();
   const { rate, note } = scenario ?? defaultJapanScenario(bankData.feed, now);
+
+  const selectLang = (next: 'en' | 'ja') => {
+    setLang(next);
+    try {
+      window.localStorage.setItem(JP_LANG_KEY, next);
+    } catch {
+      // Ignore storage errors in private browsing contexts.
+    }
+  };
+
+  const langToggle = (
+    <div className="jp-lang-toggle" role="group" aria-label="Japan page language">
+      <button type="button" aria-pressed={lang === 'en'} onClick={() => selectLang('en')}>
+        EN
+      </button>
+      <button type="button" aria-pressed={lang === 'ja'} onClick={() => selectLang('ja')}>
+        日本語
+      </button>
+    </div>
+  );
   const valid =
     principal.trim() !== '' &&
     rate.trim() !== '' &&
@@ -34,40 +68,76 @@ export function JapanTools({ tab, now }: { tab: string; now: Date }) {
   const monthly = valid ? payment(Number(principal), Number(rate), Number(years)) : null;
   if (tab === 'Sources') {
     return (
-      <section className="jp-tools">
-        <div className="eyebrow">JAPAN · OFFICIAL PUBLICATIONS</div>
-        <h1>Follow Japan’s sources.</h1>
+      <section className="jp-tools" lang={lang}>
+        <div className="jp-top-row">
+          <div className="eyebrow">
+            {lang === 'ja' ? '日本 · 公式公表データ' : 'JAPAN · OFFICIAL PUBLICATIONS'}
+          </div>
+          {langToggle}
+        </div>
+        <h1>{lang === 'ja' ? '日本の公式データ出典を確認する' : 'Follow Japan’s sources.'}</h1>
         <p className="reader-deck">
-          Original Japanese publications, with dated English reading notes.
+          {lang === 'ja'
+            ? '各金融機関・日本銀行・財務省の一次公表資料と取得時刻をそのまま記録しています。'
+            : 'Original Japanese publications, with dated English reading notes.'}
         </p>
         <p className="market-coverage">
-          Automated bank observations and editorial evidence have separate timestamps. Japan uses
-          its own JPY snapshot; no Singapore observations are included.
+          {lang === 'ja'
+            ? '銀行金利・日銀/財務省指標・解説記事はそれぞれ独立したタイムスタンプで管理しています。日本市場のJPYデータのみを含みます。'
+            : 'Automated bank observations and editorial evidence have separate timestamps. Japan uses its own JPY snapshot; no Singapore observations are included.'}
         </p>
+        <JapanBenchmarkBar lang={lang} />
         <JapanRates now={now} {...bankData} sourcesOnly />
         <DataTransparencyPanel market="JP" />
         <OpenDataPanel market="JP" />
-        <h2>Editorial evidence</h2>
+        <h2>{lang === 'ja' ? '解説・検証記事' : 'Editorial evidence'}</h2>
         <EditorialLinks category="all" now={now} />
       </section>
     );
   }
   if (tab === 'History')
     return (
-      <section className="jp-tools">
+      <section className="jp-tools" lang={lang}>
+        <div className="jp-top-row">
+          <div className="eyebrow">
+            {lang === 'ja' ? '日本 · 金利推移と毎月1日改定' : 'JAPAN · RATE HISTORY'}
+          </div>
+          {langToggle}
+        </div>
         <JapanMonthlyDiff mode="full" />
       </section>
     );
   return (
-    <section className="jp-tools">
-      <div className="eyebrow">JAPAN / 日本 · JPY</div>
+    <section className="jp-tools" lang={lang}>
+      <div className="jp-top-row">
+        <div className="eyebrow">JAPAN / 日本 · JPY</div>
+        {langToggle}
+      </div>
       <h1>
-        Compare <em>Japan’s home loans.</em>
+        {lang === 'ja' ? (
+          <>
+            日本の<em>住宅ローン金利を比較する</em>
+          </>
+        ) : (
+          <>
+            Compare <em>Japan’s home loans.</em>
+          </>
+        )}
       </h1>
       <p className="market-coverage">
-        <strong>Research edition.</strong> Selected official rates. Confirm terms and eligibility
-        with the lender.
+        {lang === 'ja' ? (
+          <>
+            <strong>リサーチ版。</strong>
+            主要銀行・フラット35の公表金利と日銀・財務省の公式基準指標を収録しています。適用条件・審査基準は各金融機関でご確認ください。
+          </>
+        ) : (
+          <>
+            <strong>Research edition.</strong> Selected official rates. Confirm terms and
+            eligibility with the lender.
+          </>
+        )}
       </p>
+      <JapanBenchmarkBar lang={lang} />
       <div className="jp-layout">
         <div className="jp-sidebar">
           <ScenarioCalculator
@@ -83,6 +153,7 @@ export function JapanTools({ tab, now }: { tab: string; now: Date }) {
             setRate={(value) => setScenario({ rate: value })}
           />
           <RefinancePlanner market="JP" principal={principal} years={years} />
+          <JapanBorrowingTools principal={principal} years={years} lang={lang} />
         </div>
         <div className="jp-rate-list">
           <JapanRates
@@ -95,10 +166,11 @@ export function JapanTools({ tab, now }: { tab: string; now: Date }) {
             }}
           />
           <JapanMonthlyDiff mode="bulletin" />
-          <h2>Reviewed package observations</h2>
+          <GlossaryDrawer market="JP" lang={lang} />
+          <h2>{lang === 'ja' ? '商品・金利の詳細観察' : 'Reviewed package observations'}</h2>
           <EditorialLinks category="package" now={now} />
           <div className="jp-reading">
-            <h2>Before you choose</h2>
+            <h2>{lang === 'ja' ? '選ぶ前の基礎知識' : 'Before you choose'}</h2>
             <EditorialLinks category="guide" now={now} />
           </div>
         </div>
