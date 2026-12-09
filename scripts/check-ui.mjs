@@ -293,6 +293,27 @@ try {
   await page.setViewportSize({ width: 1440, height: 1000 });
   await fits();
   await sgRefi.locator('summary').click();
+  // Verify SG native BUC progressive payment simulator, TDSR/MSR checker, and glossary.
+  const sgBuc = page.getByRole('region', { name: 'SGD BUC progressive payment simulator' });
+  await sgBuc.locator('summary').click();
+  assert.match(await sgBuc.innerText(), /TOP \(Temporary Occupation Permit\)/);
+  await fits();
+  await sgBuc.locator('summary').click();
+  const sgTdsr = page.getByRole('region', {
+    name: 'SGD TDSR, MSR and CPF OA indicative checker',
+  });
+  await sgTdsr.locator('summary').click();
+  assert.match(await sgTdsr.innerText(), /Stress-tested at 4\.00%/);
+  await sgTdsr.getByRole('button', { name: 'HDB / EC (MSR 30% + TDSR)', exact: true }).click();
+  assert.match(await sgTdsr.innerText(), /MSR /);
+  await fits();
+  await sgTdsr.locator('summary').click();
+  const sgGlossary = page.getByRole('region', { name: 'Singapore mortgage glossary' });
+  await sgGlossary.locator('summary').click();
+  await sgGlossary.getByLabel('Filter terms').fill('SORA');
+  assert.match(await sgGlossary.innerText(), /Singapore Overnight Rate Average/);
+  await sgGlossary.getByLabel('Filter terms').fill('');
+  await sgGlossary.locator('summary').click();
   await page.getByRole('link', { name: 'Our sources', exact: true }).click();
   await page.getByRole('heading', { name: 'Follow the information back.' }).waitFor();
   const sgTransparency = page.getByRole('region', {
@@ -634,6 +655,40 @@ try {
   assert.match(await jpRefi.innerText(), /Return to loss: Month 65/);
   await fits();
   await jpRefi.locator('summary').click();
+  // Verify JP official BOJ/MOF macro benchmark bar, native 5Y/125% & tax credit tools, glossary, and EN/JA toggle.
+  const jpBench = page.getByRole('region', {
+    name: 'Official Japan macro benchmarks (BOJ Prime & MOF JGB)',
+  });
+  await jpBench.waitFor();
+  assert.match(await jpBench.innerText(), /BOJ Short-Term Prime/);
+  assert.match(await jpBench.innerText(), /10-Year JGB Yield/);
+  const jpFiveYear = page.getByRole('region', {
+    name: 'Japan 5-Year / 125% Rule and unpaid interest stress tester',
+  });
+  await jpFiveYear.locator('summary').click();
+  await jpFiveYear.getByRole('button', { name: '+300 bps', exact: true }).click();
+  assert.match(await jpFiveYear.innerText(), /Unpaid interest triggered|No unpaid interest/);
+  await fits();
+  await jpFiveYear.locator('summary').click();
+  const jpTax = page.getByRole('region', {
+    name: 'Japan Housing Loan Tax Deduction (0.7%) net cost estimator',
+  });
+  await jpTax.locator('summary').click();
+  assert.match(await jpTax.innerText(), /Est\. tax credits/);
+  await fits();
+  await jpTax.locator('summary').click();
+  const jpGlossary = page.getByRole('region', { name: 'Japan mortgage glossary' });
+  await jpGlossary.locator('summary').click();
+  await jpGlossary.getByLabel('Filter terms').fill('団信');
+  assert.match(await jpGlossary.innerText(), /Danshin Credit Life Insurance/);
+  await jpGlossary.getByLabel('Filter terms').fill('');
+  await jpGlossary.locator('summary').click();
+  await page.getByRole('button', { name: '日本語', exact: true }).click();
+  await page.getByRole('heading', { name: /日本の住宅ローン金利を比較する/ }).waitFor();
+  assert.match(await page.locator('.jp-benchmark-panel').innerText(), /短期プライムレート/);
+  await fits();
+  await page.getByRole('button', { name: 'EN', exact: true }).click();
+  await page.getByRole('heading', { name: /Compare Japan’s home loans\./ }).waitFor();
   await fits();
   // Verify Japan monthly rate-day diff bulletin and full History route.
   const jpDiff = page.getByRole('region', { name: 'Japan monthly rate-day changes' });
