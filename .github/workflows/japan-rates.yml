@@ -7,10 +7,14 @@ on:
     paths:
       - '.github/workflows/japan-rates.yml'
       - 'scripts/collect-japan.ts'
+      - 'scripts/collect-jp-benchmarks.ts'
       - 'scripts/japan-parsers.ts'
       - 'scripts/retrieval.ts'
+      - 'scripts/curl-fetch.ts'
       - 'src/lib/japan-rates.ts'
+      - 'src/lib/japan-benchmarks.ts'
       - 'tests/japan-rates.test.ts'
+      - 'tests/japan-benchmarks.test.ts'
       - 'tests/fixtures/japan/**'
 permissions:
   contents: read
@@ -33,7 +37,7 @@ jobs:
       - run: npm test
       - name: Check live Japan sources (PR only; no snapshot writes)
         if: github.event_name == 'pull_request'
-        run: npm run verify:jp
+        run: npm run verify:jp && npm run verify:jp-benchmarks
       - name: Preserve published observations before refresh
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         run: npm run history:ingest -- --market JP
@@ -42,6 +46,10 @@ jobs:
         id: collector
         continue-on-error: true
         run: npm run collect:jp
+      - name: Refresh Japan macro benchmarks (BOJ Prime & MOF 10Y JGB)
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        continue-on-error: true
+        run: npm run collect:jp-benchmarks
       - name: Preserve attempts and generate analytics, including all-source failures
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         run: npm run history:ingest -- --market JP --input japan-source-check.json
@@ -58,7 +66,7 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add public/data/rates-jp.json public/data/history public/data/analytics public/data/open public/llms.txt public/llms-full.txt
+          git add public/data/rates-jp.json public/data/benchmarks/v1/JP public/data/history public/data/analytics public/data/open public/llms.txt public/llms-full.txt
           if git diff --cached --quiet; then exit 0; fi
           git commit -m 'data: refresh Japan mortgage observations'
           git push origin HEAD:main

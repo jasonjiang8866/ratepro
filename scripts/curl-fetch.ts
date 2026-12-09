@@ -11,6 +11,8 @@ export const curlFetch: typeof fetch = async (input, init) => {
     ![
       'https://www.maybank2u.com.sg/en/rates/rates-sora.page',
       'https://www.uob.com.sg/personal/borrow/property-loans/about-sora.page',
+      'https://www.boj.or.jp/en/statistics/dl/loan/prime/prime.htm',
+      'https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/jgbcme.csv',
     ].includes(url)
   )
     throw new RetrievalError('Unexpected curl URL', 'response');

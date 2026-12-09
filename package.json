@@ -31,6 +31,8 @@
     "review:file": "node --import tsx scripts/review-file.ts",
     "collect:jp": "node --import tsx scripts/collect-japan.ts",
     "verify:jp": "node --import tsx scripts/collect-japan.ts --check",
+    "collect:jp-benchmarks": "node --import tsx scripts/collect-jp-benchmarks.ts",
+    "verify:jp-benchmarks": "node --import tsx scripts/collect-jp-benchmarks.ts --check",
     "test:editorial:ui": "node --import tsx scripts/benchmark-editorial.ts",
     "history:backfill": "node --import tsx scripts/history.ts backfill",
     "history:ingest": "node --import tsx scripts/history.ts ingest",

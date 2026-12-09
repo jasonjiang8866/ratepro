@@ -26,6 +26,8 @@ import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
 import { ScenarioCalculator } from '@/components/ScenarioCalculator';
 import { RefinancePlanner } from '@/components/RefinancePlanner';
+import { SgBorrowingTools } from '@/components/SgBorrowingTools';
+import { GlossaryDrawer } from '@/components/GlossaryDrawer';
 import { Card, CardContent } from '@/components/ui/card';
 import {
   Dialog,
@@ -1010,6 +1012,7 @@ function MarketApp({
                 Missing lenders or packages do not mean they are unavailable. See Sources for
                 quote-only options.
               </p>
+              <GlossaryDrawer market="SG" />
             </section>
             <aside className="sidebar">
               <ScenarioCalculator
@@ -1023,6 +1026,7 @@ function MarketApp({
                 setRate={setCalcRate}
               />
               <RefinancePlanner market="SG" principal={principal} years={years} />
+              <SgBorrowingTools principal={principal} years={years} rate={calcRate} />
               <div className="how-it-works">
                 <CircleHelp size={19} />
                 <h3>What happens on refresh?</h3>

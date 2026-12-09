@@ -1,0 +1,256 @@
+{
+  "version": 1,
+  "market": "JP",
+  "observedAt": "2026-12-09T10:19:12.778Z",
+  "bojPrime": {
+    "source": {
+      "id": "boj-prime",
+      "name": "Bank of Japan · Prime Lending Rates (Principal Banks)",
+      "url": "https://www.boj.or.jp/en/statistics/dl/loan/prime/prime.htm"
+    },
+    "htmlSha256": "6103fc823a9c7317b64ff7b0573395345972502113078069bd2072afef993041",
+    "latest": {
+      "effectiveDate": "2026-11-10",
+      "shortTermMostFrequent": 2.625,
+      "shortTermHighest": 2.875,
+      "shortTermLowest": 2.625,
+      "longTermPrime": 3.45
+    },
+    "recent": [
+      {
+        "effectiveDate": "2025-03-17",
+        "shortTermMostFrequent": 1.875,
+        "shortTermHighest": 2.125,
+        "shortTermLowest": 1.875,
+        "longTermPrime": 2.35
+      },
+      {
+        "effectiveDate": "2025-04-10",
+        "shortTermMostFrequent": 1.875,
+        "shortTermHighest": 2.125,
+        "shortTermLowest": 1.875,
+        "longTermPrime": 2.05
+      },
+      {
+        "effectiveDate": "2025-06-10",
+        "shortTermMostFrequent": 1.875,
+        "shortTermHighest": 2.125,
+        "shortTermLowest": 1.875,
+        "longTermPrime": 2.25
+      },
+      {
+        "effectiveDate": "2025-07-10",
+        "shortTermMostFrequent": 1.875,
+        "shortTermHighest": 2.125,
+        "shortTermLowest": 1.875,
+        "longTermPrime": 2.2
+      },
+      {
+        "effectiveDate": "2025-09-10",
+        "shortTermMostFrequent": 1.875,
+        "shortTermHighest": 2.125,
+        "shortTermLowest": 1.875,
+        "longTermPrime": 2.3
+      },
+      {
+        "effectiveDate": "2025-10-10",
+        "shortTermMostFrequent": 1.875,
+        "shortTermHighest": 2.125,
+        "shortTermLowest": 1.875,
+        "longTermPrime": 2.4
+      },
+      {
+        "effectiveDate": "2025-11-11",
+        "shortTermMostFrequent": 1.875,
+        "shortTermHighest": 2.125,
+        "shortTermLowest": 1.875,
+        "longTermPrime": 2.45
+      },
+      {
+        "effectiveDate": "2025-12-10",
+        "shortTermMostFrequent": 1.875,
+        "shortTermHighest": 2.125,
+        "shortTermLowest": 1.875,
+        "longTermPrime": 2.6
+      },
+      {
+        "effectiveDate": "2026-01-09",
+        "shortTermMostFrequent": 1.875,
+        "shortTermHighest": 2.125,
+        "shortTermLowest": 1.875,
+        "longTermPrime": 2.75
+      },
+      {
+        "effectiveDate": "2026-02-02",
+        "shortTermMostFrequent": 2.125,
+        "shortTermHighest": 2.125,
+        "shortTermLowest": 1.875,
+        "longTermPrime": 2.75
+      },
+      {
+        "effectiveDate": "2026-02-03",
+        "shortTermMostFrequent": null,
+        "shortTermHighest": 2.375,
+        "shortTermLowest": 1.875,
+        "longTermPrime": 2.75
+      },
+      {
+        "effectiveDate": "2026-02-09",
+        "shortTermMostFrequent": 2.125,
+        "shortTermHighest": 2.375,
+        "shortTermLowest": 2.125,
+        "longTermPrime": 2.75
+      },
+      {
+        "effectiveDate": "2026-02-10",
+        "shortTermMostFrequent": 2.125,
+        "shortTermHighest": 2.375,
+        "shortTermLowest": 2.125,
+        "longTermPrime": 2.9
+      },
+      {
+        "effectiveDate": "2026-03-10",
+        "shortTermMostFrequent": 2.125,
+        "shortTermHighest": 2.375,
+        "shortTermLowest": 2.125,
+        "longTermPrime": 2.8
+      },
+      {
+        "effectiveDate": "2026-04-10",
+        "shortTermMostFrequent": 2.125,
+        "shortTermHighest": 2.375,
+        "shortTermLowest": 2.125,
+        "longTermPrime": 3
+      },
+      {
+        "effectiveDate": "2026-05-08",
+        "shortTermMostFrequent": 2.125,
+        "shortTermHighest": 2.375,
+        "shortTermLowest": 2.125,
+        "longTermPrime": 3.05
+      },
+      {
+        "effectiveDate": "2026-06-10",
+        "shortTermMostFrequent": 2.125,
+        "shortTermHighest": 2.375,
+        "shortTermLowest": 2.125,
+        "longTermPrime": 3.15
+      },
+      {
+        "effectiveDate": "2026-08-03",
+        "shortTermMostFrequent": 2.375,
+        "shortTermHighest": 2.625,
+        "shortTermLowest": 2.375,
+        "longTermPrime": 3.15
+      },
+      {
+        "effectiveDate": "2026-08-12",
+        "shortTermMostFrequent": 2.375,
+        "shortTermHighest": 2.625,
+        "shortTermLowest": 2.375,
+        "longTermPrime": 3.25
+      },
+      {
+        "effectiveDate": "2026-09-10",
+        "shortTermMostFrequent": 2.375,
+        "shortTermHighest": 2.625,
+        "shortTermLowest": 2.375,
+        "longTermPrime": 3.4
+      },
+      {
+        "effectiveDate": "2026-10-09",
+        "shortTermMostFrequent": 2.375,
+        "shortTermHighest": 2.625,
+        "shortTermLowest": 2.375,
+        "longTermPrime": 3.7
+      },
+      {
+        "effectiveDate": "2026-11-02",
+        "shortTermMostFrequent": null,
+        "shortTermHighest": 2.875,
+        "shortTermLowest": 2.375,
+        "longTermPrime": 3.7
+      },
+      {
+        "effectiveDate": "2026-11-09",
+        "shortTermMostFrequent": 2.625,
+        "shortTermHighest": 2.875,
+        "shortTermLowest": 2.625,
+        "longTermPrime": 3.7
+      },
+      {
+        "effectiveDate": "2026-11-10",
+        "shortTermMostFrequent": 2.625,
+        "shortTermHighest": 2.875,
+        "shortTermLowest": 2.625,
+        "longTermPrime": 3.45
+      }
+    ]
+  },
+  "mofJgb": {
+    "source": {
+      "id": "mof-jgb",
+      "name": "Ministry of Finance Japan · JGB Interest Rates",
+      "url": "https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/jgbcme.csv"
+    },
+    "csvSha256": "22d3231c81c442e9d2196962ea248dd1c0bfb04385d5a4e5012448f36c08ef93",
+    "latest": {
+      "valueDate": "2026-12-08",
+      "y2": 1.837,
+      "y5": 2.117,
+      "y10": 2.72,
+      "y20": 3.642,
+      "y30": 3.959
+    },
+    "recent": [
+      {
+        "valueDate": "2026-12-01",
+        "y2": 1.81,
+        "y5": 2.117,
+        "y10": 2.724,
+        "y20": 3.625,
+        "y30": 3.937
+      },
+      {
+        "valueDate": "2026-12-02",
+        "y2": 1.851,
+        "y5": 2.17,
+        "y10": 2.783,
+        "y20": 3.683,
+        "y30": 3.996
+      },
+      {
+        "valueDate": "2026-12-03",
+        "y2": 1.862,
+        "y5": 2.193,
+        "y10": 2.81,
+        "y20": 3.726,
+        "y30": 4.039
+      },
+      {
+        "valueDate": "2026-12-04",
+        "y2": 1.852,
+        "y5": 2.17,
+        "y10": 2.783,
+        "y20": 3.717,
+        "y30": 4.043
+      },
+      {
+        "valueDate": "2026-12-07",
+        "y2": 1.858,
+        "y5": 2.167,
+        "y10": 2.771,
+        "y20": 3.701,
+        "y30": 4.019
+      },
+      {
+        "valueDate": "2026-12-08",
+        "y2": 1.837,
+        "y5": 2.117,
+        "y10": 2.72,
+        "y20": 3.642,
+        "y30": 3.959
+      }
+    ]
+  }
+}
