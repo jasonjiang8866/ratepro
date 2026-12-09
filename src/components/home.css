@@ -1649,6 +1649,7 @@
 }
 .refi-body {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.9rem;
   margin-top: 1rem;
   padding-top: 0.9rem;
@@ -1911,6 +1912,16 @@ details.briefing-points summary {
   display: grid;
   gap: 1.25rem;
   min-width: 0;
+}
+.refi-body > label,
+.refi-body select {
+  min-width: 0;
+  max-width: 100%;
+  width: 100%;
+  box-sizing: border-box;
+}
+.refi-body select {
+  text-overflow: ellipsis;
 }
 .refi-presets button[aria-pressed='true'] {
   background: var(--primary);
