@@ -4,6 +4,18 @@
   "generatedAt": "2026-12-09T01:45:11.462Z",
   "license": "Public factual observations (CC0-1.0 for RatePro compilation; verify product terms with original official institutions)",
   "llmsTxt": "/llms.txt",
+  "llmsFullTxt": "/llms-full.txt",
+  "dataPackage": "/data/open/v1/datapackage.json",
+  "healthFeed": "/data/open/v1/health.json",
+  "archiveManifest": "/data/open/v1/archive-manifest.json",
+  "combinedAtomFeed": "/data/open/v1/feeds/all-changes.xml",
+  "schemas": [
+    "/data/open/v1/schemas/health.schema.json",
+    "/data/open/v1/schemas/jp-rates.schema.json",
+    "/data/open/v1/schemas/manifest.schema.json",
+    "/data/open/v1/schemas/sg-rates.schema.json",
+    "/data/open/v1/schemas/sg-sora.schema.json"
+  ],
   "methodology": [
     "Markets (SG and JP) are strictly isolated with separate snapshots, schemas, and feeds.",
     "Never average or rank across different pricing bases. Separate Singapore SORA spreads from fixed rates. In Japan, distinguish applied rates, standard rates before discounts and most-frequent rates across lenders.",

@@ -31,6 +31,12 @@ export const OpenDataManifestSchema = z
     generatedAt: timestamp,
     license: z.string().min(1),
     llmsTxt: z.literal('/llms.txt'),
+    llmsFullTxt: z.literal('/llms-full.txt'),
+    dataPackage: z.literal('/data/open/v1/datapackage.json'),
+    healthFeed: z.literal('/data/open/v1/health.json'),
+    archiveManifest: z.literal('/data/open/v1/archive-manifest.json'),
+    combinedAtomFeed: z.literal('/data/open/v1/feeds/all-changes.xml'),
+    schemas: z.array(z.string().startsWith('/data/open/v1/schemas/')).min(1),
     methodology: z.array(z.string().min(1)).min(1),
     datasets: z.array(OpenDatasetSchema).min(1),
   })
@@ -394,6 +400,165 @@ export function buildAtomFeed(
   ].join('\n');
 }
 
+export function buildCombinedAtomFeed(
+  sgIndex: AnalyticsIndex,
+  jpIndex: AnalyticsIndex,
+  sgRows: OpenChangeRow[],
+  jpRows: OpenChangeRow[],
+  siteUrl = SITE_URL,
+): string {
+  const selfUrl = `${siteUrl}/data/open/v1/feeds/all-changes.xml`;
+  const altUrl = `${siteUrl}/#/home`;
+  const merged = [...sgRows, ...jpRows].sort(
+    (a, b) =>
+      Date.parse(b.observed_at) - Date.parse(a.observed_at) ||
+      a.market.localeCompare(b.market) ||
+      a.product_id.localeCompare(b.product_id),
+  );
+  const updated =
+    merged[0]?.observed_at ??
+    [sgIndex.generatedAt, jpIndex.generatedAt]
+      .sort((a, b) => Date.parse(a) - Date.parse(b))
+      .at(-1)!;
+
+  const entries = merged.slice(0, 60).map((row) => {
+    const move =
+      row.delta_bps !== null
+        ? signedBps(row.delta_bps)
+        : row.kind === 'terms-change'
+          ? 'terms updated'
+          : row.kind;
+    const entryAlt =
+      row.market === 'JP' ? `${siteUrl}/?market=JP#/history` : `${siteUrl}/?market=SG#/trends`;
+    const entryTitle = `[${row.market}] ${row.bank ? `${row.bank} · ` : ''}${row.product_name}: ${move}`;
+    const summaryParts = [
+      `Market: ${row.market}`,
+      `Kind: ${row.kind}`,
+      row.basis ? `Rate basis: ${row.basis}` : null,
+      row.delta_pct !== null
+        ? `Delta: ${row.delta_pct > 0 ? '+' : ''}${row.delta_pct.toFixed(3)} percentage points (${signedBps(row.delta_bps!)})`
+        : null,
+      row.latest_rate_pct !== null
+        ? `Latest observed rate: ${row.latest_rate_pct.toFixed(3)}%`
+        : null,
+      `Observed: ${row.observed_at}`,
+    ].filter(Boolean);
+    return [
+      '  <entry>',
+      `    <id>urn:ratepro:event:${row.market}:${escapeXml(row.event_id)}</id>`,
+      `    <title>${escapeXml(entryTitle)}</title>`,
+      `    <updated>${escapeXml(row.observed_at)}</updated>`,
+      `    <link rel="alternate" type="text/html" href="${escapeXml(entryAlt)}"/>`,
+      `    <summary type="text">${escapeXml(summaryParts.join(' · '))}</summary>`,
+      '  </entry>',
+    ].join('\n');
+  });
+
+  return [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<feed xmlns="http://www.w3.org/2005/Atom">',
+    `  <id>${escapeXml(selfUrl)}</id>`,
+    '  <title>RatePro — Observed Home Loan Rate Changes (SG &amp; JP)</title>',
+    '  <subtitle>Combined chronological feed of publicly observed Singapore and Japan mortgage rate changes. Every entry is explicitly tagged with market and pricing basis.</subtitle>',
+    `  <updated>${escapeXml(updated)}</updated>`,
+    `  <link rel="self" type="application/atom+xml" href="${escapeXml(selfUrl)}"/>`,
+    `  <link rel="alternate" type="text/html" href="${escapeXml(altUrl)}"/>`,
+    '  <author><name>RatePro Open Data</name></author>',
+    ...entries,
+    '</feed>',
+    '',
+  ].join('\n');
+}
+
+const NUMERIC_CSV_FIELDS = new Set([
+  'initial_rate_pct',
+  'benchmark_spread_pct',
+  'rate_floor_pct',
+  'lock_years',
+  'min_loan_sgd',
+  'max_loan_exclusive_sgd',
+  'stage_count',
+  'sora_pct',
+  'comp_1m_pct',
+  'comp_3m_pct',
+  'comp_6m_pct',
+  'annual_rate_pct',
+  'reference_rate_pct',
+  'delta_pct',
+  'delta_bps',
+  'latest_rate_pct',
+  'value_pct',
+]);
+
+const CSV_FIELDS_BY_ID: Record<string, readonly string[]> = {
+  'sg-rates-csv': SG_RATE_HEADERS,
+  'sg-sora-csv': SG_SORA_HEADERS,
+  'jp-rates-csv': JP_RATE_HEADERS,
+  'sg-changes-csv': CHANGE_HEADERS,
+  'jp-changes-csv': CHANGE_HEADERS,
+};
+
+export function buildFrictionlessDataPackage(manifest: OpenDataManifest) {
+  const site = manifest.siteUrl.replace(/\/$/, '');
+  return {
+    profile: 'tabular-data-package',
+    name: 'ratepro-open-mortgage-data',
+    title: 'RatePro Open Home Loan Rate Data (Singapore & Japan)',
+    description:
+      'Publicly observed residential mortgage rate schedules, official benchmark fixings, and change events for Singapore (SGD) and Japan (JPY).',
+    homepage: site,
+    version: '1.0.0',
+    created: manifest.generatedAt,
+    licenses: [
+      {
+        name: 'CC0-1.0',
+        title: 'Creative Commons Zero v1.0 Universal',
+        path: 'https://creativecommons.org/publicdomain/zero/1.0/',
+      },
+    ],
+    sources: [
+      {
+        title: 'RatePro Open Data Manifest',
+        path: `${site}/data/open/v1/manifest.json`,
+      },
+      {
+        title: 'RatePro Collector Health & 30-Day Audit',
+        path: `${site}/data/open/v1/health.json`,
+      },
+    ],
+    resources: manifest.datasets.map((dataset) => {
+      const fields = CSV_FIELDS_BY_ID[dataset.id];
+      const mediatype =
+        dataset.format === 'csv'
+          ? 'text/csv'
+          : dataset.format === 'atom'
+            ? 'application/atom+xml'
+            : 'application/json';
+      return {
+        name: dataset.id,
+        title: dataset.title,
+        description: dataset.description,
+        path: dataset.path.replace(/^\/data\/open\/v1\//, ''),
+        format: dataset.format,
+        mediatype,
+        encoding: 'utf-8',
+        bytes: dataset.bytes,
+        hash: `sha256:${dataset.sha256}`,
+        ...(fields
+          ? {
+              schema: {
+                fields: fields.map((name) => ({
+                  name,
+                  type: NUMERIC_CSV_FIELDS.has(name) ? 'number' : 'string',
+                })),
+              },
+            }
+          : {}),
+      };
+    }),
+  };
+}
+
 export function buildLlmsTxt(manifest: OpenDataManifest, sora: SoraBenchmark): string {
   const site = manifest.siteUrl.replace(/\/$/, '');
   const sg = manifest.datasets.filter((d) => d.market === 'SG');
@@ -407,7 +572,11 @@ export function buildLlmsTxt(manifest: OpenDataManifest, sora: SoraBenchmark): s
     '> Independent, zero-backend open data platform tracking publicly published residential mortgage rates, official benchmark fixings, and immutable rate-change history in Singapore (SGD) and Japan (JPY).',
     '',
     `Last dataset update: ${manifest.generatedAt}`,
+    `Full inline snapshot for AI agents: ${site}/llms-full.txt`,
     `Catalog manifest: ${site}/data/open/v1/manifest.json`,
+    `Frictionless Data Package: ${site}/data/open/v1/datapackage.json`,
+    `Collector health & 30-day audit: ${site}/data/open/v1/health.json`,
+    `Combined SG+JP Atom feed: ${site}/data/open/v1/feeds/all-changes.xml`,
     '',
     '## Data Honesty & Interpretation Rules',
     '',
@@ -417,23 +586,128 @@ export function buildLlmsTxt(manifest: OpenDataManifest, sora: SoraBenchmark): s
     '',
     `- Latest MAS SORA fixing (${sora.latest.valueDate}, published ${sora.latest.publicationDate}): Overnight ${sora.latest.sora.toFixed(4)}%, 1M Compounded ${sora.latest.comp1m.toFixed(4)}%, 3M Compounded ${sora.latest.comp3m.toFixed(4)}%`,
     ...sg.map(formatLine),
+    `- [Singapore full historical observations (CSV)](${site}/data/open/v1/sg-history.csv)`,
     `- [SG raw live snapshot JSON](${site}/data/rates.json)`,
     `- [SG historical analytics index JSON](${site}/data/analytics/v1/SG/index.json)`,
     '',
     '## Japan (JP · JPY)',
     '',
     ...jp.map(formatLine),
+    `- [Japan full historical observations (CSV)](${site}/data/open/v1/jp-history.csv)`,
     `- [JP raw live snapshot JSON](${site}/data/rates-jp.json)`,
     `- [JP historical analytics index JSON](${site}/data/analytics/v1/JP/index.json)`,
+    '',
+    '## JSON Schemas (Draft 2020-12)',
+    '',
+    ...manifest.schemas.map((path) => `- ${site}${path}`),
     '',
     '## Interactive Web Views',
     '',
     `- [Compare rates in Singapore](${site}/?market=SG#/rates)`,
-    `- [Singapore sources & Open Data downloads](${site}/?market=SG#/sources)`,
+    `- [Singapore sources, collector health & Open Data](${site}/?market=SG#/sources)`,
     `- [Compare rates in Japan & view monthly changes](${site}/?market=JP#/rates)`,
     `- [Japan full monthly change log](${site}/?market=JP#/history)`,
-    `- [Japan sources & Open Data downloads](${site}/?market=JP#/sources)`,
+    `- [Japan sources, collector health & Open Data](${site}/?market=JP#/sources)`,
     `- [Interactive rate trends](${site}/?market=SG#/trends)`,
+    '',
+  ].join('\n');
+}
+
+export function buildLlmsFullTxt(inputs: {
+  manifest: OpenDataManifest;
+  sgRates: SgOpenRateRow[];
+  sgSora: SoraBenchmark;
+  jpRates: JpOpenRateRow[];
+  sgChanges: OpenChangeRow[];
+  jpChanges: OpenChangeRow[];
+}): string {
+  const { manifest, sgRates, sgSora, jpRates, sgChanges, jpChanges } = inputs;
+  const site = manifest.siteUrl.replace(/\/$/, '');
+  const cell = (v: string | number | null | undefined) =>
+    v === null || v === undefined || v === '' ? '—' : String(v).replaceAll('|', '\\|');
+
+  const sgTable = [
+    '| Bank | Package | Kind | Initial rate / formula | Lock-in | Min loan (SGD) | Observed |',
+    '| --- | --- | --- | --- | --- | --- | --- |',
+    ...sgRates.map(
+      (r) =>
+        `| ${cell(r.bank)} | ${cell(r.name)} | ${cell(r.kind)} | ${cell(r.initial_rate_pct !== null ? `${r.initial_rate_pct.toFixed(2)}%` : r.initial_formula)} | ${cell(r.lock_years !== null ? `${r.lock_years}y` : 'Check')} | ${cell(r.min_loan_sgd !== null ? r.min_loan_sgd.toLocaleString('en-US') : '—')} | ${r.observed_at.slice(0, 10)} |`,
+    ),
+  ];
+
+  const jpBasisOrder = ['applied-rate', 'standard-rate', 'most-frequent-rate'] as const;
+  const jpBasisTitles: Record<(typeof jpBasisOrder)[number], string> = {
+    'applied-rate': 'Japan — Applied Rates (Conditional discounts apply)',
+    'standard-rate': 'Japan — Standard Rates (Before individual discounts)',
+    'most-frequent-rate': 'Japan — Most-Frequent Rates (JHF Flat 35 across participating lenders)',
+  };
+
+  const jpSections = jpBasisOrder.flatMap((basis) => {
+    const subset = jpRates.filter((r) => r.rate_basis === basis);
+    if (!subset.length) return [];
+    return [
+      `### ${jpBasisTitles[basis]}`,
+      '',
+      '| Institution | Purpose | Type | Term | Annual rate | Reference rate | Month | Observed |',
+      '| --- | --- | --- | --- | --- | --- | --- | --- |',
+      ...subset.map(
+        (r) =>
+          `| ${cell(r.bank)} | ${cell(r.purpose)} | ${cell(r.kind)} | ${cell(r.term)} | ${r.annual_rate_pct.toFixed(3)}% | ${cell(r.reference_rate_pct !== null ? `${r.reference_rate_pct.toFixed(3)}%` : null)} | ${r.publication_month} | ${r.observed_at.slice(0, 10)} |`,
+      ),
+      '',
+    ];
+  });
+
+  const formatChanges = (rows: OpenChangeRow[]) =>
+    rows.length
+      ? rows.slice(0, 15).map((r) => {
+          const move = r.delta_bps !== null ? signedBps(r.delta_bps) : r.kind;
+          return `- ${r.calendar_date} · ${r.bank} · ${r.product_name} (${r.basis}): ${move}${r.latest_rate_pct !== null ? ` (latest ${r.latest_rate_pct.toFixed(3)}%)` : ''}`;
+        })
+      : ['- No recent rate changes recorded.'];
+
+  return [
+    '# RatePro — Complete Open Data Snapshot (llms-full.txt)',
+    '',
+    `> Zero-hop machine-readable summary of RatePro’s verified Singapore (SGD) and Japan (JPY) home loan datasets. Updated ${manifest.generatedAt}.`,
+    '',
+    '## Mandatory Interpretation Rules',
+    '',
+    ...manifest.methodology.map((rule) => `- ${rule}`),
+    '',
+    '## Singapore — Official MAS SORA Benchmark',
+    '',
+    `- Value date: ${sgSora.latest.valueDate} (MAS published ${sgSora.latest.publicationDate}, observed ${sgSora.observedAt})`,
+    `- Overnight SORA: ${sgSora.latest.sora.toFixed(4)}%`,
+    `- 1M Compounded SORA: ${sgSora.latest.comp1m.toFixed(4)}%`,
+    `- 3M Compounded SORA: ${sgSora.latest.comp3m.toFixed(4)}%`,
+    sgSora.latest.comp6m !== null
+      ? `- 6M Compounded SORA: ${sgSora.latest.comp6m.toFixed(4)}%`
+      : '- 6M Compounded SORA: —',
+    '',
+    '## Singapore — Published Home Loan Packages',
+    '',
+    ...sgTable,
+    '',
+    '### Recent Singapore Rate Changes',
+    '',
+    ...formatChanges(sgChanges),
+    '',
+    '## Japan — Published Mortgage Schedules (Separated Strictly by Rate Basis)',
+    '',
+    ...jpSections,
+    '### Recent Japan Monthly Rate-Day Changes (Top 15)',
+    '',
+    ...formatChanges(jpChanges),
+    '',
+    '## Canonical Open Data Endpoints',
+    '',
+    `- Manifest: ${site}/data/open/v1/manifest.json`,
+    `- Frictionless Data Package: ${site}/data/open/v1/datapackage.json`,
+    `- Collector Health (30-day audit): ${site}/data/open/v1/health.json`,
+    `- Full History CSVs: ${site}/data/open/v1/sg-history.csv · ${site}/data/open/v1/jp-history.csv`,
+    `- Combined Atom Feed: ${site}/data/open/v1/feeds/all-changes.xml`,
+    `- Compact index: ${site}/llms.txt`,
     '',
   ].join('\n');
 }

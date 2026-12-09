@@ -11,6 +11,7 @@ import { RefinancePlanner } from './RefinancePlanner';
 import { JapanRates, useJapanFeed } from './JapanRates';
 import { JapanMonthlyDiff } from './JapanMonthlyDiff';
 import { OpenDataPanel } from './OpenDataPanel';
+import { DataTransparencyPanel } from './DataTransparencyPanel';
 
 export function JapanTools({ tab, now }: { tab: string; now: Date }) {
   const [principal, setPrincipal] = useState('30000000');
@@ -44,6 +45,7 @@ export function JapanTools({ tab, now }: { tab: string; now: Date }) {
           its own JPY snapshot; no Singapore observations are included.
         </p>
         <JapanRates now={now} {...bankData} sourcesOnly />
+        <DataTransparencyPanel market="JP" />
         <OpenDataPanel market="JP" />
         <h2>Editorial evidence</h2>
         <EditorialLinks category="all" now={now} />

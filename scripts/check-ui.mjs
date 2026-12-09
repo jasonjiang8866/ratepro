@@ -251,9 +251,22 @@ try {
   const sgSavings = sgRefi.getByRole('img', { name: 'SGD cumulative savings, months 0 to 36' });
   await sgSavings.waitFor();
   assert.equal(await sgSavings.locator('[data-rate-reset-month="25"]').count(), 1);
-  for (const [metric, first, loss] of [['netEconomicSaving', 2, 35], ['cashFlowSaving', 3, 34]]) {
-    assert.equal(await sgSavings.locator(`[data-metric="${metric}"][data-event="break-even"][data-month="${first}"]`).count(), 1);
-    assert.equal(await sgSavings.locator(`[data-metric="${metric}"][data-event="return-to-loss"][data-month="${loss}"]`).count(), 1);
+  for (const [metric, first, loss] of [
+    ['netEconomicSaving', 2, 35],
+    ['cashFlowSaving', 3, 34],
+  ]) {
+    assert.equal(
+      await sgSavings
+        .locator(`[data-metric="${metric}"][data-event="break-even"][data-month="${first}"]`)
+        .count(),
+      1,
+    );
+    assert.equal(
+      await sgSavings
+        .locator(`[data-metric="${metric}"][data-event="return-to-loss"][data-month="${loss}"]`)
+        .count(),
+      1,
+    );
   }
   assert.match(await sgRefi.innerText(), /Return to loss: Month 35/);
   assert.match(await sgRefi.innerText(), /Return to loss: Month 34/);
@@ -282,9 +295,19 @@ try {
   await sgRefi.locator('summary').click();
   await page.getByRole('link', { name: 'Our sources', exact: true }).click();
   await page.getByRole('heading', { name: 'Follow the information back.' }).waitFor();
+  const sgTransparency = page.getByRole('region', {
+    name: 'Singapore collector health and rate-sheet diff explorer',
+  });
+  await sgTransparency.locator('.health-card').first().waitFor();
+  assert.equal(await sgTransparency.locator('.health-card').count(), 8);
+  await sgTransparency.locator('summary').click();
+  await sgTransparency.getByLabel('Singapore diff start date').waitFor();
+  await fits();
+  await sgTransparency.locator('summary').click();
   const sgOpenData = page.getByRole('region', { name: 'Singapore open data downloads and feeds' });
   await sgOpenData.getByText('Singapore published home loan rates (CSV)').waitFor();
-  assert.equal(await sgOpenData.locator('.open-data-card').count(), 6);
+  await sgOpenData.getByText('Singapore full observation history (CSV)').waitFor();
+  assert.equal(await sgOpenData.locator('.open-data-card').count(), 7);
   assert.equal(await sgOpenData.locator('a[href*="/jp-"]').count(), 0);
   await fits();
   await page.getByRole('link', { name: 'RatePro home', exact: true }).click();
@@ -371,12 +394,20 @@ try {
       .annualRate.toFixed(3) + '%';
   const calculator = page.getByRole('region', { name: 'JPY repayment calculator' });
   const scenarioRate = calculator.getByLabel('Your assumed annual rate (%)');
-  for (const viewport of [{ width: 1440, height: 900 }, { width: 320, height: 740 }]) {
+  for (const viewport of [
+    { width: 1440, height: 900 },
+    { width: 320, height: 740 },
+  ]) {
     await page.setViewportSize(viewport);
     await page.evaluate(() => window.scrollTo(0, 0));
     const result = await calculator.locator('.payment strong').boundingBox();
-    assert.ok(result && result.y >= 0 && result.y + result.height <= viewport.height, 'Initial payment fits in the first viewport');
-    await page.screenshot({ path: `test-results/homepage/japan-initial-scenario-${viewport.width}.png` });
+    assert.ok(
+      result && result.y >= 0 && result.y + result.height <= viewport.height,
+      'Initial payment fits in the first viewport',
+    );
+    await page.screenshot({
+      path: `test-results/homepage/japan-initial-scenario-${viewport.width}.png`,
+    });
   }
   assert.equal((await scenarioRate.inputValue()) + '%', expectedFlat35);
   assert.match(
@@ -587,8 +618,18 @@ try {
   const jpSavings = jpRefi.getByRole('img', { name: 'JPY cumulative savings, months 0 to 72' });
   await jpSavings.waitFor();
   assert.equal(await jpSavings.locator('[data-rate-reset-month="61"]').count(), 1);
-  assert.equal(await jpSavings.locator('[data-metric="netEconomicSaving"][data-event="break-even"][data-month="50"]').count(), 1);
-  assert.equal(await jpSavings.locator('[data-metric="netEconomicSaving"][data-event="return-to-loss"][data-month="65"]').count(), 1);
+  assert.equal(
+    await jpSavings
+      .locator('[data-metric="netEconomicSaving"][data-event="break-even"][data-month="50"]')
+      .count(),
+    1,
+  );
+  assert.equal(
+    await jpSavings
+      .locator('[data-metric="netEconomicSaving"][data-event="return-to-loss"][data-month="65"]')
+      .count(),
+    1,
+  );
   assert.equal(await jpSavings.locator('[data-metric="cashFlowSaving"]').count(), 0);
   assert.match(await jpRefi.innerText(), /Return to loss: Month 65/);
   await fits();
@@ -607,9 +648,19 @@ try {
   await fits();
   await page.getByRole('link', { name: 'Our sources', exact: true }).click();
   await page.getByRole('heading', { name: 'Follow Japan’s sources.' }).waitFor();
+  const jpTransparency = page.getByRole('region', {
+    name: 'Japan collector health and rate-sheet diff explorer',
+  });
+  await jpTransparency.locator('.health-card').first().waitFor();
+  assert.equal(await jpTransparency.locator('.health-card').count(), 4);
+  await jpTransparency.locator('summary').click();
+  await jpTransparency.getByLabel('Japan diff start date').waitFor();
+  await fits();
+  await jpTransparency.locator('summary').click();
   const jpOpenData = page.getByRole('region', { name: 'Japan open data downloads and feeds' });
   await jpOpenData.getByText('Japan published mortgage rates (CSV)').waitFor();
-  assert.equal(await jpOpenData.locator('.open-data-card').count(), 4);
+  await jpOpenData.getByText('Japan full observation history (CSV)').waitFor();
+  assert.equal(await jpOpenData.locator('.open-data-card').count(), 5);
   assert.equal(await jpOpenData.locator('a[href*="/sg-"]').count(), 0);
   await fits();
   assert.equal(await page.locator('.jp-tools a[href*=".sg"]').count(), 0);

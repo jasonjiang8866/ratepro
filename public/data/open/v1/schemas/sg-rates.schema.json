@@ -1,0 +1,430 @@
+{
+  "$id": "https://isuperloan.com/data/open/v1/schemas/sg-rates.schema.json",
+  "title": "RatePro Singapore Live Rate Feed (v1)",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "version": {
+      "type": "number",
+      "const": 1
+    },
+    "generatedAt": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+    },
+    "offers": {
+      "maxItems": 200,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]{1,80}$"
+          },
+          "sourceId": {
+            "type": "string",
+            "enum": [
+              "dbs-hdb",
+              "dbs-green",
+              "hdb",
+              "maybank",
+              "sc-sora",
+              "uob-sora",
+              "citi",
+              "sbi"
+            ]
+          },
+          "bank": {
+            "type": "string",
+            "enum": [
+              "DBS",
+              "HDB",
+              "Maybank",
+              "Standard Chartered",
+              "UOB",
+              "Citi",
+              "SBI"
+            ]
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "property": {
+            "type": "string",
+            "enum": [
+              "HDB",
+              "Private",
+              "HDB / Private",
+              "Confirm with lender"
+            ]
+          },
+          "purpose": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "Purchase",
+                "Refinance",
+                "Confirm with lender"
+              ]
+            }
+          },
+          "construction": {
+            "type": "string",
+            "enum": [
+              "Completed",
+              "Under construction",
+              "Any",
+              "Confirm with lender"
+            ]
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "Fixed",
+              "Floating",
+              "Concessionary"
+            ]
+          },
+          "stages": {
+            "minItems": 1,
+            "maxItems": 10,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "label": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80
+                },
+                "rate": {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 30
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "formula": {
+                  "type": "string",
+                  "maxLength": 120
+                },
+                "benchmark": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string",
+                      "const": "SORA"
+                    },
+                    "tenor": {
+                      "type": "string",
+                      "enum": [
+                        "1M",
+                        "3M"
+                      ]
+                    },
+                    "spread": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 30
+                    }
+                  },
+                  "required": [
+                    "name",
+                    "tenor",
+                    "spread"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "label",
+                "rate",
+                "formula"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "lockYears": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 30
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "minLoan": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100000000
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "maxLoanExclusive": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 100000000
+          },
+          "customerTier": {
+            "type": "string",
+            "enum": [
+              "Citigold",
+              "Citibanking"
+            ]
+          },
+          "minRelationshipBalance": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100000000
+          },
+          "rateFloor": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 30
+          },
+          "documentDate": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "evidenceSourceId": {
+            "type": "string",
+            "enum": [
+              "cpf-askgov",
+              "cpf-board",
+              "cpf-release"
+            ]
+          },
+          "terms": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000
+          },
+          "observedAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+          },
+          "effectiveUntil": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "effectiveFrom": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "method": {
+            "type": "string",
+            "enum": [
+              "collector",
+              "browser",
+              "reviewed",
+              "imported"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "sourceId",
+          "bank",
+          "name",
+          "property",
+          "purpose",
+          "construction",
+          "kind",
+          "stages",
+          "lockYears",
+          "minLoan",
+          "terms",
+          "observedAt",
+          "method"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "sources": {
+      "maxItems": 20,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "sourceId": {
+            "type": "string",
+            "enum": [
+              "dbs-hdb",
+              "dbs-green",
+              "hdb",
+              "maybank",
+              "sc-sora",
+              "uob-sora",
+              "citi",
+              "sbi"
+            ]
+          },
+          "attemptedAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+          },
+          "successAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "error"
+            ]
+          },
+          "message": {
+            "type": "string",
+            "maxLength": 300
+          },
+          "failureKind": {
+            "type": "string",
+            "enum": [
+              "http",
+              "timeout",
+              "network",
+              "response",
+              "parse",
+              "document"
+            ]
+          },
+          "httpStatus": {
+            "type": "integer",
+            "minimum": 100,
+            "maximum": 599
+          },
+          "attempts": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2
+          },
+          "fallbackSourceId": {
+            "type": "string",
+            "enum": [
+              "cpf-askgov",
+              "cpf-release"
+            ]
+          },
+          "fallbackFailures": {
+            "maxItems": 1,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "failureKind": {
+                  "type": "string",
+                  "enum": [
+                    "http",
+                    "timeout",
+                    "network",
+                    "response",
+                    "parse",
+                    "document"
+                  ]
+                },
+                "httpStatus": {
+                  "type": "integer",
+                  "minimum": 100,
+                  "maximum": 599
+                },
+                "attempts": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 2
+                },
+                "message": {
+                  "type": "string",
+                  "maxLength": 300
+                },
+                "sourceId": {
+                  "type": "string",
+                  "const": "cpf-askgov"
+                }
+              },
+              "required": [
+                "failureKind",
+                "attempts",
+                "message",
+                "sourceId"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "primaryFailure": {
+            "type": "object",
+            "properties": {
+              "failureKind": {
+                "type": "string",
+                "enum": [
+                  "http",
+                  "timeout",
+                  "network",
+                  "response",
+                  "parse",
+                  "document"
+                ]
+              },
+              "httpStatus": {
+                "type": "integer",
+                "minimum": 100,
+                "maximum": 599
+              },
+              "attempts": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 2
+              },
+              "message": {
+                "type": "string",
+                "maxLength": 300
+              }
+            },
+            "required": [
+              "failureKind",
+              "attempts",
+              "message"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "sourceId",
+          "attemptedAt",
+          "status",
+          "message"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "version",
+    "generatedAt",
+    "offers",
+    "sources"
+  ],
+  "additionalProperties": false
+}

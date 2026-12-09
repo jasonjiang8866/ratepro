@@ -1,0 +1,2800 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-09T01:45:11.462Z",
+  "windowDays": 30,
+  "windowStart": "2026-11-10",
+  "windowEnd": "2026-12-09",
+  "notes": [
+    "Each day reflects recorded automated collection attempts in the immutable ledger; days with no recorded run are marked no-run rather than filled.",
+    "Fallback status indicates the primary source was unreachable and RatePro verified rates via a pre-approved official fallback (for example, CPF official quarterly releases for HDB).",
+    "External verified captures (such as residential Maybank captures) update lastObservationAt without falsifying scheduled GitHub Actions attempt logs."
+  ],
+  "markets": {
+    "SG": {
+      "market": "SG",
+      "lastSuccessfulCollection": "2026-12-09T01:26:01.739Z",
+      "totalObservations": 544,
+      "sources": [
+        {
+          "sourceId": "dbs-hdb",
+          "name": "DBS · HDB home loan",
+          "url": "https://www.dbs.com.sg/personal/loans/home-loans/hdb-loan",
+          "observations": 40,
+          "attempts": 40,
+          "successes": 40,
+          "successRate": 1,
+          "windowAttempts": 26,
+          "windowSuccesses": 26,
+          "windowFallbacks": 0,
+          "windowErrors": 0,
+          "lastAttempt": "2026-12-09T01:26:01.739Z",
+          "lastSuccess": "2026-12-09T01:26:01.739Z",
+          "lastObservationAt": "2026-12-09T01:26:01.739Z",
+          "latestStatus": "ok",
+          "latestFallbackSourceId": null,
+          "latestMessage": "Collected from official public page",
+          "daily": [
+            {
+              "date": "2026-11-10",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-11",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-12",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-13",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-14",
+              "status": "ok",
+              "attempts": 2,
+              "successes": 2,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-15",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-16",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-17",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-18",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-19",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-20",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-21",
+              "status": "no-run",
+              "attempts": 0,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-22",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-23",
+              "status": "no-run",
+              "attempts": 0,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-24",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-25",
+              "status": "no-run",
+              "attempts": 0,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-26",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-27",
+              "status": "no-run",
+              "attempts": 0,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-28",
+              "status": "no-run",
+              "attempts": 0,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-29",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-30",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-12-01",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-12-02",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-12-03",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-12-04",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-12-05",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-12-06",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-12-07",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-12-08",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-12-09",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            }
+          ]
+        },
+        {
+          "sourceId": "dbs-green",
+          "name": "DBS · Green home loan",
+          "url": "https://www.dbs.com.sg/personal/loans/home-loans/dbs-green-home-loan",
+          "observations": 40,
+          "attempts": 40,
+          "successes": 40,
+          "successRate": 1,
+          "windowAttempts": 26,
+          "windowSuccesses": 26,
+          "windowFallbacks": 0,
+          "windowErrors": 0,
+          "lastAttempt": "2026-12-09T01:26:01.739Z",
+          "lastSuccess": "2026-12-09T01:26:01.739Z",
+          "lastObservationAt": "2026-12-09T01:26:01.739Z",
+          "latestStatus": "ok",
+          "latestFallbackSourceId": null,
+          "latestMessage": "Collected from official public page",
+          "daily": [
+            {
+              "date": "2026-11-10",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-11",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-12",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-13",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-14",
+              "status": "ok",
+              "attempts": 2,
+              "successes": 2,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-15",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-16",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-17",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-18",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-19",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-20",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-21",
+              "status": "no-run",
+              "attempts": 0,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-22",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-23",
+              "status": "no-run",
+              "attempts": 0,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-24",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-25",
+              "status": "no-run",
+              "attempts": 0,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-26",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-27",
+              "status": "no-run",
+              "attempts": 0,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-28",
+              "status": "no-run",
+              "attempts": 0,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-29",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-30",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-12-01",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-12-02",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-12-03",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-12-04",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-12-05",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-12-06",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-12-07",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-12-08",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-12-09",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            }
+          ]
+        },
+        {
+          "sourceId": "hdb",
+          "name": "HDB · Concessionary loan",
+          "url": "https://www.hdb.gov.sg/managing-my-home/finances/loan-matters/interest-rate",
+          "observations": 27,
+          "attempts": 39,
+          "successes": 26,
+          "successRate": 0.6666666666666666,
+          "windowAttempts": 26,
+          "windowSuccesses": 26,
+          "windowFallbacks": 25,
+          "windowErrors": 0,
+          "lastAttempt": "2026-12-09T01:26:01.739Z",
+          "lastSuccess": "2026-12-09T01:26:01.739Z",
+          "lastObservationAt": "2026-12-09T01:26:01.739Z",
+          "latestStatus": "fallback",
+          "latestFallbackSourceId": "cpf-release",
+          "latestMessage": "Collected from official CPF Board · Quarterly announcement; HDB primary page unavailable.",
+          "daily": [
+            {
+              "date": "2026-11-10",
+              "status": "fallback",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": "cpf-release"
+            },
+            {
+              "date": "2026-11-11",
+              "status": "fallback",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": "cpf-release"
+            },
+            {
+              "date": "2026-11-12",
+              "status": "fallback",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": "cpf-release"
+            },
+            {
+              "date": "2026-11-13",
+              "status": "fallback",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": "cpf-release"
+            },
+            {
+              "date": "2026-11-14",
+              "status": "fallback",
+              "attempts": 2,
+              "successes": 2,
+              "fallbackSourceId": "cpf-release"
+            },
+            {
+              "date": "2026-11-15",
+              "status": "fallback",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": "cpf-release"
+            },
+            {
+              "date": "2026-11-16",
+              "status": "fallback",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": "cpf-release"
+            },
+            {
+              "date": "2026-11-17",
+              "status": "fallback",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": "cpf-release"
+            },
+            {
+              "date": "2026-11-18",
+              "status": "fallback",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": "cpf-release"
+            },
+            {
+              "date": "2026-11-19",
+              "status": "fallback",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": "cpf-release"
+            },
+            {
+              "date": "2026-11-20",
+              "status": "fallback",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": "cpf-release"
+            },
+            {
+              "date": "2026-11-21",
+              "status": "no-run",
+              "attempts": 0,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-22",
+              "status": "fallback",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": "cpf-release"
+            },
+            {
+              "date": "2026-11-23",
+              "status": "no-run",
+              "attempts": 0,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-24",
+              "status": "fallback",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": "cpf-release"
+            },
+            {
+              "date": "2026-11-25",
+              "status": "no-run",
+              "attempts": 0,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-26",
+              "status": "fallback",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": "cpf-release"
+            },
+            {
+              "date": "2026-11-27",
+              "status": "no-run",
+              "attempts": 0,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-28",
+              "status": "no-run",
+              "attempts": 0,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-29",
+              "status": "fallback",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": "cpf-release"
+            },
+            {
+              "date": "2026-11-30",
+              "status": "fallback",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": "cpf-release"
+            },
+            {
+              "date": "2026-12-01",
+              "status": "fallback",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": "cpf-release"
+            },
+            {
+              "date": "2026-12-02",
+              "status": "fallback",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": "cpf-release"
+            },
+            {
+              "date": "2026-12-03",
+              "status": "fallback",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": "cpf-release"
+            },
+            {
+              "date": "2026-12-04",
+              "status": "fallback",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": "cpf-release"
+            },
+            {
+              "date": "2026-12-05",
+              "status": "fallback",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": "cpf-release"
+            },
+            {
+              "date": "2026-12-06",
+              "status": "fallback",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": "cpf-release"
+            },
+            {
+              "date": "2026-12-07",
+              "status": "fallback",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": "cpf-release"
+            },
+            {
+              "date": "2026-12-08",
+              "status": "fallback",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": "cpf-release"
+            },
+            {
+              "date": "2026-12-09",
+              "status": "fallback",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": "cpf-release"
+            }
+          ]
+        },
+        {
+          "sourceId": "maybank",
+          "name": "Maybank · Published home loan packages",
+          "url": "https://www.maybank2u.com.sg/en/rates/rates-sora.page",
+          "observations": 52,
+          "attempts": 37,
+          "successes": 0,
+          "successRate": 0,
+          "windowAttempts": 26,
+          "windowSuccesses": 0,
+          "windowFallbacks": 0,
+          "windowErrors": 25,
+          "lastAttempt": "2026-12-09T01:26:01.739Z",
+          "lastSuccess": null,
+          "lastObservationAt": "2026-12-08T14:27:37.055Z",
+          "latestStatus": "error",
+          "latestFallbackSourceId": null,
+          "latestMessage": "Collection failed; last observation retained. Request timed out",
+          "daily": [
+            {
+              "date": "2026-11-10",
+              "status": "error",
+              "attempts": 1,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-11",
+              "status": "error",
+              "attempts": 1,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-12",
+              "status": "error",
+              "attempts": 1,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-13",
+              "status": "error",
+              "attempts": 1,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-14",
+              "status": "error",
+              "attempts": 2,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-15",
+              "status": "error",
+              "attempts": 1,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-16",
+              "status": "error",
+              "attempts": 1,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-17",
+              "status": "error",
+              "attempts": 1,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-18",
+              "status": "error",
+              "attempts": 1,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-19",
+              "status": "error",
+              "attempts": 1,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-20",
+              "status": "error",
+              "attempts": 1,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-21",
+              "status": "no-run",
+              "attempts": 0,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-22",
+              "status": "error",
+              "attempts": 1,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-23",
+              "status": "no-run",
+              "attempts": 0,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-24",
+              "status": "error",
+              "attempts": 1,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-25",
+              "status": "no-run",
+              "attempts": 0,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-26",
+              "status": "error",
+              "attempts": 1,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-27",
+              "status": "no-run",
+              "attempts": 0,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-28",
+              "status": "no-run",
+              "attempts": 0,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-29",
+              "status": "error",
+              "attempts": 1,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-30",
+              "status": "error",
+              "attempts": 1,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-12-01",
+              "status": "error",
+              "attempts": 1,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-12-02",
+              "status": "error",
+              "attempts": 1,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-12-03",
+              "status": "error",
+              "attempts": 1,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-12-04",
+              "status": "error",
+              "attempts": 1,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-12-05",
+              "status": "error",
+              "attempts": 1,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-12-06",
+              "status": "error",
+              "attempts": 1,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-12-07",
+              "status": "error",
+              "attempts": 1,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-12-08",
+              "status": "error",
+              "attempts": 1,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-12-09",
+              "status": "error",
+              "attempts": 1,
+              "successes": 0,
+              "fallbackSourceId": null
+            }
+          ]
+        },
+        {
+          "sourceId": "sc-sora",
+          "name": "Standard Chartered · Published SORA package",
+          "url": "https://www.sc.com/sg/borrow/mortgages/sora/",
+          "observations": 37,
+          "attempts": 37,
+          "successes": 37,
+          "successRate": 1,
+          "windowAttempts": 26,
+          "windowSuccesses": 26,
+          "windowFallbacks": 0,
+          "windowErrors": 0,
+          "lastAttempt": "2026-12-09T01:26:01.739Z",
+          "lastSuccess": "2026-12-09T01:26:01.739Z",
+          "lastObservationAt": "2026-12-09T01:26:01.739Z",
+          "latestStatus": "ok",
+          "latestFallbackSourceId": null,
+          "latestMessage": "Collected from official public page",
+          "daily": [
+            {
+              "date": "2026-11-10",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-11",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-12",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-13",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-14",
+              "status": "ok",
+              "attempts": 2,
+              "successes": 2,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-15",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-16",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-17",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-18",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-19",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-20",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-21",
+              "status": "no-run",
+              "attempts": 0,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-22",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-23",
+              "status": "no-run",
+              "attempts": 0,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-24",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-25",
+              "status": "no-run",
+              "attempts": 0,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-26",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-27",
+              "status": "no-run",
+              "attempts": 0,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-28",
+              "status": "no-run",
+              "attempts": 0,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-29",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-30",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-12-01",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-12-02",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-12-03",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-12-04",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-12-05",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-12-06",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-12-07",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-12-08",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-12-09",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            }
+          ]
+        },
+        {
+          "sourceId": "uob-sora",
+          "name": "UOB · Published SORA package",
+          "url": "https://www.uob.com.sg/personal/borrow/property-loans/about-sora.page",
+          "observations": 36,
+          "attempts": 36,
+          "successes": 36,
+          "successRate": 1,
+          "windowAttempts": 26,
+          "windowSuccesses": 26,
+          "windowFallbacks": 0,
+          "windowErrors": 0,
+          "lastAttempt": "2026-12-09T01:26:01.739Z",
+          "lastSuccess": "2026-12-09T01:26:01.739Z",
+          "lastObservationAt": "2026-12-09T01:26:01.739Z",
+          "latestStatus": "ok",
+          "latestFallbackSourceId": null,
+          "latestMessage": "Collected from official public page",
+          "daily": [
+            {
+              "date": "2026-11-10",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-11",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-12",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-13",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-14",
+              "status": "ok",
+              "attempts": 2,
+              "successes": 2,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-15",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-16",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-17",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-18",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-19",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-20",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-21",
+              "status": "no-run",
+              "attempts": 0,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-22",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-23",
+              "status": "no-run",
+              "attempts": 0,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-24",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-25",
+              "status": "no-run",
+              "attempts": 0,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-26",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-27",
+              "status": "no-run",
+              "attempts": 0,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-28",
+              "status": "no-run",
+              "attempts": 0,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-29",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-30",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-12-01",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-12-02",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-12-03",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-12-04",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-12-05",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-12-06",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-12-07",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-12-08",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-12-09",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            }
+          ]
+        },
+        {
+          "sourceId": "sbi",
+          "name": "SBI Singapore · Published home loan packages",
+          "url": "https://sg.statebank/en/home-loans",
+          "observations": 63,
+          "attempts": 21,
+          "successes": 21,
+          "successRate": 1,
+          "windowAttempts": 21,
+          "windowSuccesses": 21,
+          "windowFallbacks": 0,
+          "windowErrors": 0,
+          "lastAttempt": "2026-12-09T01:26:01.739Z",
+          "lastSuccess": "2026-12-09T01:26:01.739Z",
+          "lastObservationAt": "2026-12-09T01:26:01.739Z",
+          "latestStatus": "ok",
+          "latestFallbackSourceId": null,
+          "latestMessage": "Collected from official public page",
+          "daily": [
+            {
+              "date": "2026-11-10",
+              "status": "no-run",
+              "attempts": 0,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-11",
+              "status": "no-run",
+              "attempts": 0,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-12",
+              "status": "no-run",
+              "attempts": 0,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-13",
+              "status": "no-run",
+              "attempts": 0,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-14",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-15",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-16",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-17",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-18",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-19",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-20",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-21",
+              "status": "no-run",
+              "attempts": 0,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-22",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-23",
+              "status": "no-run",
+              "attempts": 0,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-24",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-25",
+              "status": "no-run",
+              "attempts": 0,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-26",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-27",
+              "status": "no-run",
+              "attempts": 0,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-28",
+              "status": "no-run",
+              "attempts": 0,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-29",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-30",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-12-01",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-12-02",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-12-03",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-12-04",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-12-05",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-12-06",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-12-07",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-12-08",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-12-09",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            }
+          ]
+        },
+        {
+          "sourceId": "citi",
+          "name": "Citi · Published pricing PDF",
+          "url": "https://www.citibank.com.sg/global_docs/pdf/Pricing-Packages.pdf",
+          "observations": 249,
+          "attempts": 36,
+          "successes": 36,
+          "successRate": 1,
+          "windowAttempts": 26,
+          "windowSuccesses": 26,
+          "windowFallbacks": 0,
+          "windowErrors": 0,
+          "lastAttempt": "2026-12-09T01:26:01.739Z",
+          "lastSuccess": "2026-12-09T01:26:01.739Z",
+          "lastObservationAt": "2026-12-09T01:26:01.739Z",
+          "latestStatus": "ok",
+          "latestFallbackSourceId": null,
+          "latestMessage": "Collected from official public page",
+          "daily": [
+            {
+              "date": "2026-11-10",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-11",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-12",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-13",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-14",
+              "status": "ok",
+              "attempts": 2,
+              "successes": 2,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-15",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-16",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-17",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-18",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-19",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-20",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-21",
+              "status": "no-run",
+              "attempts": 0,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-22",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-23",
+              "status": "no-run",
+              "attempts": 0,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-24",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-25",
+              "status": "no-run",
+              "attempts": 0,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-26",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-27",
+              "status": "no-run",
+              "attempts": 0,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-28",
+              "status": "no-run",
+              "attempts": 0,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-29",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-30",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-12-01",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-12-02",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-12-03",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-12-04",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-12-05",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-12-06",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-12-07",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-12-08",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-12-09",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            }
+          ]
+        }
+      ]
+    },
+    "JP": {
+      "market": "JP",
+      "lastSuccessfulCollection": "2026-12-09T01:45:08.719Z",
+      "totalObservations": 1519,
+      "sources": [
+        {
+          "sourceId": "jp-mufg",
+          "name": "MUFG Bank",
+          "url": "https://www.bk.mufg.jp/kariru/jutaku/yuuguu/",
+          "observations": 592,
+          "attempts": 37,
+          "successes": 37,
+          "successRate": 1,
+          "windowAttempts": 29,
+          "windowSuccesses": 29,
+          "windowFallbacks": 0,
+          "windowErrors": 0,
+          "lastAttempt": "2026-12-09T01:45:08.719Z",
+          "lastSuccess": "2026-12-09T01:45:08.719Z",
+          "lastObservationAt": "2026-12-09T01:45:08.719Z",
+          "latestStatus": "ok",
+          "latestFallbackSourceId": null,
+          "latestMessage": "Validated 16 rates; publication 2026-12",
+          "daily": [
+            {
+              "date": "2026-11-10",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-11",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-12",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-13",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-14",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-15",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-16",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-17",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-18",
+              "status": "no-run",
+              "attempts": 0,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-19",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-20",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-21",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-22",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-23",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-24",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-25",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-26",
+              "status": "no-run",
+              "attempts": 0,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-27",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-28",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-29",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-30",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-12-01",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-12-02",
+              "status": "ok",
+              "attempts": 2,
+              "successes": 2,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-12-03",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-12-04",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-12-05",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-12-06",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-12-07",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-12-08",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-12-09",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            }
+          ]
+        },
+        {
+          "sourceId": "jp-smbc",
+          "name": "SMBC",
+          "url": "https://www.smbc.co.jp/kojin/kinri/loan.html",
+          "observations": 851,
+          "attempts": 37,
+          "successes": 37,
+          "successRate": 1,
+          "windowAttempts": 29,
+          "windowSuccesses": 29,
+          "windowFallbacks": 0,
+          "windowErrors": 0,
+          "lastAttempt": "2026-12-09T01:45:08.719Z",
+          "lastSuccess": "2026-12-09T01:45:08.719Z",
+          "lastObservationAt": "2026-12-09T01:45:08.719Z",
+          "latestStatus": "ok",
+          "latestFallbackSourceId": null,
+          "latestMessage": "Validated 23 rates; publication 2026-12",
+          "daily": [
+            {
+              "date": "2026-11-10",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-11",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-12",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-13",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-14",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-15",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-16",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-17",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-18",
+              "status": "no-run",
+              "attempts": 0,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-19",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-20",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-21",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-22",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-23",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-24",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-25",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-26",
+              "status": "no-run",
+              "attempts": 0,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-27",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-28",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-29",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-30",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-12-01",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-12-02",
+              "status": "ok",
+              "attempts": 2,
+              "successes": 2,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-12-03",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-12-04",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-12-05",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-12-06",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-12-07",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-12-08",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-12-09",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            }
+          ]
+        },
+        {
+          "sourceId": "jp-flat35",
+          "name": "JHF Flat 35",
+          "url": "https://www.simulation.jhf.go.jp/flat35/kinri/index.php/rates/top",
+          "observations": 72,
+          "attempts": 9,
+          "successes": 9,
+          "successRate": 1,
+          "windowAttempts": 9,
+          "windowSuccesses": 9,
+          "windowFallbacks": 0,
+          "windowErrors": 0,
+          "lastAttempt": "2026-12-09T01:45:08.719Z",
+          "lastSuccess": "2026-12-09T01:45:08.719Z",
+          "lastObservationAt": "2026-12-09T01:45:08.719Z",
+          "latestStatus": "ok",
+          "latestFallbackSourceId": null,
+          "latestMessage": "Validated 8 rates; publication 2026-12",
+          "daily": [
+            {
+              "date": "2026-11-10",
+              "status": "no-run",
+              "attempts": 0,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-11",
+              "status": "no-run",
+              "attempts": 0,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-12",
+              "status": "no-run",
+              "attempts": 0,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-13",
+              "status": "no-run",
+              "attempts": 0,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-14",
+              "status": "no-run",
+              "attempts": 0,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-15",
+              "status": "no-run",
+              "attempts": 0,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-16",
+              "status": "no-run",
+              "attempts": 0,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-17",
+              "status": "no-run",
+              "attempts": 0,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-18",
+              "status": "no-run",
+              "attempts": 0,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-19",
+              "status": "no-run",
+              "attempts": 0,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-20",
+              "status": "no-run",
+              "attempts": 0,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-21",
+              "status": "no-run",
+              "attempts": 0,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-22",
+              "status": "no-run",
+              "attempts": 0,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-23",
+              "status": "no-run",
+              "attempts": 0,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-24",
+              "status": "no-run",
+              "attempts": 0,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-25",
+              "status": "no-run",
+              "attempts": 0,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-26",
+              "status": "no-run",
+              "attempts": 0,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-27",
+              "status": "no-run",
+              "attempts": 0,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-28",
+              "status": "no-run",
+              "attempts": 0,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-29",
+              "status": "no-run",
+              "attempts": 0,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-30",
+              "status": "no-run",
+              "attempts": 0,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-12-01",
+              "status": "no-run",
+              "attempts": 0,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-12-02",
+              "status": "ok",
+              "attempts": 2,
+              "successes": 2,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-12-03",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-12-04",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-12-05",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-12-06",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-12-07",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-12-08",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-12-09",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            }
+          ]
+        },
+        {
+          "sourceId": "jp-au-jibun",
+          "name": "au Jibun Bank",
+          "url": "https://www.jibunbank.co.jp/products/homeloan/rate/",
+          "observations": 4,
+          "attempts": 2,
+          "successes": 2,
+          "successRate": 1,
+          "windowAttempts": 2,
+          "windowSuccesses": 2,
+          "windowFallbacks": 0,
+          "windowErrors": 0,
+          "lastAttempt": "2026-12-09T01:45:08.719Z",
+          "lastSuccess": "2026-12-09T01:45:08.719Z",
+          "lastObservationAt": "2026-12-09T01:45:08.719Z",
+          "latestStatus": "ok",
+          "latestFallbackSourceId": null,
+          "latestMessage": "Validated 2 rates; publication 2026-12",
+          "daily": [
+            {
+              "date": "2026-11-10",
+              "status": "no-run",
+              "attempts": 0,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-11",
+              "status": "no-run",
+              "attempts": 0,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-12",
+              "status": "no-run",
+              "attempts": 0,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-13",
+              "status": "no-run",
+              "attempts": 0,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-14",
+              "status": "no-run",
+              "attempts": 0,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-15",
+              "status": "no-run",
+              "attempts": 0,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-16",
+              "status": "no-run",
+              "attempts": 0,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-17",
+              "status": "no-run",
+              "attempts": 0,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-18",
+              "status": "no-run",
+              "attempts": 0,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-19",
+              "status": "no-run",
+              "attempts": 0,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-20",
+              "status": "no-run",
+              "attempts": 0,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-21",
+              "status": "no-run",
+              "attempts": 0,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-22",
+              "status": "no-run",
+              "attempts": 0,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-23",
+              "status": "no-run",
+              "attempts": 0,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-24",
+              "status": "no-run",
+              "attempts": 0,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-25",
+              "status": "no-run",
+              "attempts": 0,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-26",
+              "status": "no-run",
+              "attempts": 0,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-27",
+              "status": "no-run",
+              "attempts": 0,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-28",
+              "status": "no-run",
+              "attempts": 0,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-29",
+              "status": "no-run",
+              "attempts": 0,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-30",
+              "status": "no-run",
+              "attempts": 0,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-12-01",
+              "status": "no-run",
+              "attempts": 0,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-12-02",
+              "status": "no-run",
+              "attempts": 0,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-12-03",
+              "status": "no-run",
+              "attempts": 0,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-12-04",
+              "status": "no-run",
+              "attempts": 0,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-12-05",
+              "status": "no-run",
+              "attempts": 0,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-12-06",
+              "status": "no-run",
+              "attempts": 0,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-12-07",
+              "status": "no-run",
+              "attempts": 0,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-12-08",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-12-09",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

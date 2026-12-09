@@ -1,0 +1,454 @@
+{
+  "profile": "tabular-data-package",
+  "name": "ratepro-open-mortgage-data",
+  "title": "RatePro Open Home Loan Rate Data (Singapore & Japan)",
+  "description": "Publicly observed residential mortgage rate schedules, official benchmark fixings, and change events for Singapore (SGD) and Japan (JPY).",
+  "homepage": "https://isuperloan.com",
+  "version": "1.0.0",
+  "created": "2026-12-09T01:45:11.462Z",
+  "licenses": [
+    {
+      "name": "CC0-1.0",
+      "title": "Creative Commons Zero v1.0 Universal",
+      "path": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "RatePro Open Data Manifest",
+      "path": "https://isuperloan.com/data/open/v1/manifest.json"
+    },
+    {
+      "title": "RatePro Collector Health & 30-Day Audit",
+      "path": "https://isuperloan.com/data/open/v1/health.json"
+    }
+  ],
+  "resources": [
+    {
+      "name": "sg-rates-csv",
+      "title": "Singapore published home loan rates (CSV)",
+      "description": "Flat table of validated Singapore bank and HDB observations. SORA spread-only packages keep initial_rate_pct empty so spreads are never mixed with all-in rates.",
+      "path": "sg-rates.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 9274,
+      "hash": "sha256:257c5de8e35cade54786d878ee96e9d07f5554e39729b396f0adbcf81da178ab",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string"
+          },
+          {
+            "name": "source_id",
+            "type": "string"
+          },
+          {
+            "name": "bank",
+            "type": "string"
+          },
+          {
+            "name": "name",
+            "type": "string"
+          },
+          {
+            "name": "kind",
+            "type": "string"
+          },
+          {
+            "name": "property",
+            "type": "string"
+          },
+          {
+            "name": "purpose",
+            "type": "string"
+          },
+          {
+            "name": "construction",
+            "type": "string"
+          },
+          {
+            "name": "initial_rate_pct",
+            "type": "number"
+          },
+          {
+            "name": "initial_formula",
+            "type": "string"
+          },
+          {
+            "name": "benchmark_name",
+            "type": "string"
+          },
+          {
+            "name": "benchmark_tenor",
+            "type": "string"
+          },
+          {
+            "name": "benchmark_spread_pct",
+            "type": "number"
+          },
+          {
+            "name": "rate_floor_pct",
+            "type": "number"
+          },
+          {
+            "name": "lock_years",
+            "type": "number"
+          },
+          {
+            "name": "min_loan_sgd",
+            "type": "number"
+          },
+          {
+            "name": "max_loan_exclusive_sgd",
+            "type": "number"
+          },
+          {
+            "name": "customer_tier",
+            "type": "string"
+          },
+          {
+            "name": "stage_count",
+            "type": "number"
+          },
+          {
+            "name": "stages_summary",
+            "type": "string"
+          },
+          {
+            "name": "effective_from",
+            "type": "string"
+          },
+          {
+            "name": "effective_until",
+            "type": "string"
+          },
+          {
+            "name": "observed_at",
+            "type": "string"
+          },
+          {
+            "name": "method",
+            "type": "string"
+          },
+          {
+            "name": "evidence_url",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "name": "sg-rates-json",
+      "title": "Singapore published home loan rates (JSON)",
+      "description": "Structured JSON export of validated Singapore mortgage packages with full stage summaries, lock-in, loan size, and official evidence URLs.",
+      "path": "sg-rates.json",
+      "format": "json",
+      "mediatype": "application/json",
+      "encoding": "utf-8",
+      "bytes": 23704,
+      "hash": "sha256:119eee5f70079735a332638b75e294b4fb3df24c92b848f4061eeff8328f20b6"
+    },
+    {
+      "name": "sg-sora-csv",
+      "title": "MAS SORA benchmark fixings (CSV)",
+      "description": "Official Monetary Authority of Singapore daily Overnight SORA and 1M/3M/6M Compounded SORA fixings archived from MAS Domestic Interest Rates.",
+      "path": "sg-sora.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 5863,
+      "hash": "sha256:888e21166e1a5e62f2c31474fbcf778a68aeae98c6582fe646f4778b3ca59b70",
+      "schema": {
+        "fields": [
+          {
+            "name": "value_date",
+            "type": "string"
+          },
+          {
+            "name": "publication_date",
+            "type": "string"
+          },
+          {
+            "name": "sora_pct",
+            "type": "number"
+          },
+          {
+            "name": "comp_1m_pct",
+            "type": "number"
+          },
+          {
+            "name": "comp_3m_pct",
+            "type": "number"
+          },
+          {
+            "name": "comp_6m_pct",
+            "type": "number"
+          },
+          {
+            "name": "source_url",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "name": "sg-sora-json",
+      "title": "MAS SORA benchmark fixings (JSON)",
+      "description": "Structured MAS SORA benchmark time series with latest fixing metadata and raw MAS CSV SHA-256 checksum.",
+      "path": "sg-sora.json",
+      "format": "json",
+      "mediatype": "application/json",
+      "encoding": "utf-8",
+      "bytes": 14681,
+      "hash": "sha256:ecc9875c283a719042107d80d6ff74c47797a224d110cbef9cf708f73500d17e"
+    },
+    {
+      "name": "sg-changes-csv",
+      "title": "Singapore observed rate changes (CSV)",
+      "description": "Recorded rate and spread change events derived from Singapore’s immutable observation ledger.",
+      "path": "sg-changes.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 540,
+      "hash": "sha256:0a0a49a7455a065a4ce35ac8e0dd93224614f72fdb04f2cef8161d90eb05e0cc",
+      "schema": {
+        "fields": [
+          {
+            "name": "event_id",
+            "type": "string"
+          },
+          {
+            "name": "market",
+            "type": "string"
+          },
+          {
+            "name": "observed_at",
+            "type": "string"
+          },
+          {
+            "name": "calendar_date",
+            "type": "string"
+          },
+          {
+            "name": "source_id",
+            "type": "string"
+          },
+          {
+            "name": "bank",
+            "type": "string"
+          },
+          {
+            "name": "product_id",
+            "type": "string"
+          },
+          {
+            "name": "product_name",
+            "type": "string"
+          },
+          {
+            "name": "rate_type",
+            "type": "string"
+          },
+          {
+            "name": "basis",
+            "type": "string"
+          },
+          {
+            "name": "kind",
+            "type": "string"
+          },
+          {
+            "name": "delta_pct",
+            "type": "number"
+          },
+          {
+            "name": "delta_bps",
+            "type": "number"
+          },
+          {
+            "name": "latest_rate_pct",
+            "type": "number"
+          }
+        ]
+      }
+    },
+    {
+      "name": "sg-changes-atom",
+      "title": "Singapore rate changes feed (Atom XML)",
+      "description": "Subscribe to observed Singapore mortgage rate and SORA spread changes in any RSS/Atom reader.",
+      "path": "feeds/sg-changes.xml",
+      "format": "atom",
+      "mediatype": "application/atom+xml",
+      "encoding": "utf-8",
+      "bytes": 1685,
+      "hash": "sha256:970eaf707b8e107c32ecb250fbf258b44e463a859c3ee926abeb7c970b1e3fed"
+    },
+    {
+      "name": "jp-rates-csv",
+      "title": "Japan published mortgage rates (CSV)",
+      "description": "Published purchase and refinance rates with the institution, rate basis, borrowing terms and official source on each row.",
+      "path": "jp-rates.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 12965,
+      "hash": "sha256:adb7055ba15ae325a368f4df0b9a427ab6420a7c795777162ad7894c6165e13a",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string"
+          },
+          {
+            "name": "source_id",
+            "type": "string"
+          },
+          {
+            "name": "bank",
+            "type": "string"
+          },
+          {
+            "name": "rate_basis",
+            "type": "string"
+          },
+          {
+            "name": "rate_basis_label",
+            "type": "string"
+          },
+          {
+            "name": "purpose",
+            "type": "string"
+          },
+          {
+            "name": "kind",
+            "type": "string"
+          },
+          {
+            "name": "term",
+            "type": "string"
+          },
+          {
+            "name": "label_ja",
+            "type": "string"
+          },
+          {
+            "name": "annual_rate_pct",
+            "type": "number"
+          },
+          {
+            "name": "reference_rate_pct",
+            "type": "number"
+          },
+          {
+            "name": "publication_month",
+            "type": "string"
+          },
+          {
+            "name": "observed_at",
+            "type": "string"
+          },
+          {
+            "name": "source_url",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "name": "jp-rates-json",
+      "title": "Japan published mortgage rates (JSON)",
+      "description": "Validated Japan purchase and refinance observations with the rate basis, official source and any separately published reference rate.",
+      "path": "jp-rates.json",
+      "format": "json",
+      "mediatype": "application/json",
+      "encoding": "utf-8",
+      "bytes": 29281,
+      "hash": "sha256:ca8046374dfa591b55d0961521bbf5ddd54abf8912fec4f9079f8259178d5800"
+    },
+    {
+      "name": "jp-changes-csv",
+      "title": "Japan monthly rate-day changes (CSV)",
+      "description": "Observed month-over-month Japan mortgage rate deltas in percentage points and basis points, tagged by institution and rate basis.",
+      "path": "jp-changes.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 9771,
+      "hash": "sha256:604b881873f108e4ce2a1f6d247fe2556f29a411947c1e96dd1126377bf0fc49",
+      "schema": {
+        "fields": [
+          {
+            "name": "event_id",
+            "type": "string"
+          },
+          {
+            "name": "market",
+            "type": "string"
+          },
+          {
+            "name": "observed_at",
+            "type": "string"
+          },
+          {
+            "name": "calendar_date",
+            "type": "string"
+          },
+          {
+            "name": "source_id",
+            "type": "string"
+          },
+          {
+            "name": "bank",
+            "type": "string"
+          },
+          {
+            "name": "product_id",
+            "type": "string"
+          },
+          {
+            "name": "product_name",
+            "type": "string"
+          },
+          {
+            "name": "rate_type",
+            "type": "string"
+          },
+          {
+            "name": "basis",
+            "type": "string"
+          },
+          {
+            "name": "kind",
+            "type": "string"
+          },
+          {
+            "name": "delta_pct",
+            "type": "number"
+          },
+          {
+            "name": "delta_bps",
+            "type": "number"
+          },
+          {
+            "name": "latest_rate_pct",
+            "type": "number"
+          }
+        ]
+      }
+    },
+    {
+      "name": "jp-changes-atom",
+      "title": "Japan rate-day changes feed (Atom XML)",
+      "description": "Subscribe to monthly Japan mortgage rate changes (1st-of-month resets) in any RSS/Atom reader.",
+      "path": "feeds/jp-changes.xml",
+      "format": "atom",
+      "mediatype": "application/atom+xml",
+      "encoding": "utf-8",
+      "bytes": 22069,
+      "hash": "sha256:5dcea39238866d5b181ca19fdf29d690a272df80deb6c65fc9e110b7393b3f75"
+    }
+  ]
+}

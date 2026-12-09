@@ -3,6 +3,13 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { generateOpenDataBundle } from '../scripts/build-open-data';
 import { OpenDataManifestSchema, escapeCsvCell, escapeXml, toCsv } from '../src/lib/open-data';
+import {
+  OpenArchiveManifestSchema,
+  OpenHealthSchema,
+  buildDateRangeDiff,
+  historyDates,
+  parseCsv,
+} from '../src/lib/open-data-health';
 
 const readJson = (path: string) => JSON.parse(readFileSync(path, 'utf8'));
 
@@ -85,13 +92,88 @@ describe('Open Data v1 exports, Atom feeds and llms.txt', () => {
     expect(jpAtom).toContain('urn:ratepro:event:JP:');
     expect(jpAtom).not.toContain('urn:ratepro:event:SG:');
 
-    // llms.txt references manifest, honesty rules, and both markets.
+    // llms.txt & llms-full.txt reference manifest, honesty rules, and both markets.
     const llms = readFileSync('public/llms.txt', 'utf8');
     expect(llms).toContain('https://isuperloan.com/data/open/v1/manifest.json');
+    expect(llms).toContain('https://isuperloan.com/data/open/v1/datapackage.json');
+    expect(llms).toContain('https://isuperloan.com/data/open/v1/health.json');
+    expect(llms).toContain('https://isuperloan.com/llms-full.txt');
     expect(llms).toContain('https://isuperloan.com/data/open/v1/sg-rates.csv');
     expect(llms).toContain('https://isuperloan.com/data/open/v1/jp-rates.csv');
     expect(llms).toContain('https://isuperloan.com/data/open/v1/feeds/jp-changes.xml');
     expect(llms).toContain('Never average or rank across different pricing bases');
+
+    const llmsFull = readFileSync('public/llms-full.txt', 'utf8');
+    expect(llmsFull).toContain('MAS SORA');
+    expect(llmsFull).toContain('Japan — Applied Rates');
+    expect(llmsFull).toContain('Japan — Standard Rates');
+    expect(llmsFull).toContain('Japan — Most-Frequent Rates');
+
+    // Combined Atom feed merges SG and JP explicitly tagged.
+    const allAtom = readFileSync('public/data/open/v1/feeds/all-changes.xml', 'utf8');
+    expect(allAtom).toContain('[SG]');
+    expect(allAtom).toContain('[JP]');
+
+    // Frictionless Data Package and exported JSON Schemas are valid.
+    const pkg = readJson('public/data/open/v1/datapackage.json');
+    expect(pkg.profile).toBe('tabular-data-package');
+    expect(pkg.resources).toHaveLength(publishedManifest.datasets.length);
+    for (const schemaPath of publishedManifest.schemas) {
+      const schemaDoc = readJson(`public${schemaPath}`);
+      expect(schemaDoc.$id).toBe(`https://isuperloan.com${schemaPath}`);
+      expect(schemaDoc.type).toBe('object');
+    }
+  });
+
+  it('validates published archive-manifest, full history CSVs, 30-day collector health, and date-to-date diff engine', () => {
+    const archive = OpenArchiveManifestSchema.parse(
+      readJson('public/data/open/v1/archive-manifest.json'),
+    );
+    for (const dataset of archive.datasets) {
+      const content = readFileSync(`public${dataset.path}`, 'utf8');
+      expect(Buffer.byteLength(content, 'utf8')).toBe(dataset.bytes);
+      const digest = createHash('sha256').update(content, 'utf8').digest('hex');
+      expect(digest).toBe(dataset.sha256);
+    }
+
+    const health = OpenHealthSchema.parse(readJson('public/data/open/v1/health.json'));
+    expect(health.windowDays).toBe(30);
+    expect(health.markets.SG.sources.length).toBeGreaterThanOrEqual(8);
+    expect(health.markets.JP.sources.length).toBeGreaterThanOrEqual(4);
+    expect(health.markets.SG.sources.every((s) => s.daily.length === 30)).toBe(true);
+    expect(health.markets.JP.sources.every((s) => s.daily.length === 30)).toBe(true);
+
+    // Parse real JP history CSV and verify Dec 1 rate-day diff via buildDateRangeDiff.
+    const jpHistory = parseCsv(readFileSync('public/data/open/v1/jp-history.csv', 'utf8'));
+    const dates = historyDates(jpHistory);
+    expect(dates.length).toBeGreaterThan(5);
+    const diff = buildDateRangeDiff(jpHistory, dates[0], dates.at(-1)!);
+    expect(diff.counts['rate-up']).toBeGreaterThan(0);
+    expect(diff.counts['rate-down']).toBeGreaterThan(0);
+
+    // Synthetic edge cases: added, removed, basis-changed, and quoted CSV fields.
+    const synthetic = parseCsv(
+      'observed_at,calendar_date,source_id,bank,product_id,product_name,rate_type,basis,value_pct\n' +
+        '2026-11-01T01:00:00Z,2026-11-01,s1,"Bank, A",p1,Prod 1,Fixed,applied-rate,1.500\n' +
+        '2026-11-01T01:00:00Z,2026-11-01,s1,"Bank, A",p2,Prod 2,Fixed,applied-rate,2.000\n' +
+        '2026-11-01T01:00:00Z,2026-11-01,s1,"Bank, A",p3,Prod 3,Fixed,standard-rate,3.000\n' +
+        '2026-12-01T01:00:00Z,2026-12-01,s1,"Bank, A",p1,Prod 1,Fixed,applied-rate,1.750\n' +
+        '2026-12-01T01:00:00Z,2026-12-01,s1,"Bank, A",p3,Prod 3,Fixed,applied-rate,1.800\n' +
+        '2026-12-01T01:00:00Z,2026-12-01,s1,"Bank, A",p4,Prod 4,Fixed,applied-rate,2.200\n',
+    );
+    const synDiff = buildDateRangeDiff(synthetic, '2026-11-01', '2026-12-01');
+    expect(synDiff.counts).toEqual({
+      'rate-up': 1,
+      'rate-down': 0,
+      unchanged: 0,
+      added: 1,
+      removed: 1,
+      'basis-changed': 1,
+    });
+    const basisChangedRow = synDiff.groups
+      .flatMap((g) => g.rows)
+      .find((r) => r.productId === 'p3')!;
+    expect(basisChangedRow.deltaBps).toBeNull();
   });
 
   it('rejects mismatched market analytics fail-closed', () => {
