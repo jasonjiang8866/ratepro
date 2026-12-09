@@ -1,0 +1,157 @@
+{
+  "$id": "https://isuperloan.com/data/open/v1/schemas/manifest.schema.json",
+  "title": "RatePro Open Data Manifest (v1)",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "type": "number",
+      "const": 1
+    },
+    "siteUrl": {
+      "type": "string",
+      "format": "uri"
+    },
+    "generatedAt": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+    },
+    "license": {
+      "type": "string",
+      "minLength": 1
+    },
+    "llmsTxt": {
+      "type": "string",
+      "const": "/llms.txt"
+    },
+    "llmsFullTxt": {
+      "type": "string",
+      "const": "/llms-full.txt"
+    },
+    "dataPackage": {
+      "type": "string",
+      "const": "/data/open/v1/datapackage.json"
+    },
+    "healthFeed": {
+      "type": "string",
+      "const": "/data/open/v1/health.json"
+    },
+    "archiveManifest": {
+      "type": "string",
+      "const": "/data/open/v1/archive-manifest.json"
+    },
+    "combinedAtomFeed": {
+      "type": "string",
+      "const": "/data/open/v1/feeds/all-changes.xml"
+    },
+    "schemas": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "string",
+        "format": "starts_with",
+        "pattern": "^\\/data\\/open\\/v1\\/schemas\\/.*"
+      }
+    },
+    "methodology": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "datasets": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+$"
+          },
+          "market": {
+            "type": "string",
+            "enum": [
+              "SG",
+              "JP"
+            ]
+          },
+          "format": {
+            "type": "string",
+            "enum": [
+              "csv",
+              "json",
+              "atom"
+            ]
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300
+          },
+          "path": {
+            "type": "string",
+            "format": "starts_with",
+            "pattern": "^\\/data\\/open\\/v1\\/.*"
+          },
+          "rows": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "bytes": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+          }
+        },
+        "required": [
+          "id",
+          "market",
+          "format",
+          "title",
+          "description",
+          "path",
+          "rows",
+          "bytes",
+          "sha256",
+          "updatedAt"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "siteUrl",
+    "generatedAt",
+    "license",
+    "llmsTxt",
+    "llmsFullTxt",
+    "dataPackage",
+    "healthFeed",
+    "archiveManifest",
+    "combinedAtomFeed",
+    "schemas",
+    "methodology",
+    "datasets"
+  ],
+  "additionalProperties": false
+}
