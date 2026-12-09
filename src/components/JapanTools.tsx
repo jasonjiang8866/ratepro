@@ -137,7 +137,6 @@ export function JapanTools({ tab, now }: { tab: string; now: Date }) {
           </>
         )}
       </p>
-      <JapanBenchmarkBar lang={lang} />
       <div className="jp-layout">
         <div className="jp-sidebar">
           <ScenarioCalculator
@@ -156,6 +155,7 @@ export function JapanTools({ tab, now }: { tab: string; now: Date }) {
           <JapanBorrowingTools principal={principal} years={years} lang={lang} />
         </div>
         <div className="jp-rate-list">
+          <JapanBenchmarkBar lang={lang} />
           <JapanRates
             now={now}
             {...bankData}
