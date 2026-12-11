@@ -1,7 +1,7 @@
 {
   "version": 1,
   "market": "JP",
-  "observedAt": "2026-12-10T01:51:53.529Z",
+  "observedAt": "2026-12-11T01:50:33.195Z",
   "bojPrime": {
     "source": {
       "id": "boj-prime",
@@ -193,14 +193,14 @@
       "name": "Ministry of Finance Japan · JGB Interest Rates",
       "url": "https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/jgbcme.csv"
     },
-    "csvSha256": "8e5e3792054e8432c636d5ed2be67dc30c2f7dcddcedb20979ca491cd57e4111",
+    "csvSha256": "46f3f8edfc90d3ff28bbe093fd29ae9d5d699b973a1d82f0bb1fb5f9ba047a80",
     "latest": {
-      "valueDate": "2026-12-09",
-      "y2": 1.822,
-      "y5": 2.088,
-      "y10": 2.694,
-      "y20": 3.623,
-      "y30": 3.951
+      "valueDate": "2026-12-10",
+      "y2": 1.823,
+      "y5": 2.086,
+      "y10": 2.681,
+      "y20": 3.61,
+      "y30": 3.947
     },
     "recent": [
       {
@@ -258,6 +258,14 @@
         "y10": 2.694,
         "y20": 3.623,
         "y30": 3.951
+      },
+      {
+        "valueDate": "2026-12-10",
+        "y2": 1.823,
+        "y5": 2.086,
+        "y10": 2.681,
+        "y20": 3.61,
+        "y30": 3.947
       }
     ]
   }

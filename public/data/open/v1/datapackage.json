@@ -5,7 +5,7 @@
   "description": "Publicly observed residential mortgage rate schedules, official benchmark fixings, and change events for Singapore (SGD) and Japan (JPY).",
   "homepage": "https://isuperloan.com",
   "version": "1.0.0",
-  "created": "2026-12-11T01:33:59.696Z",
+  "created": "2026-12-11T01:50:35.236Z",
   "licenses": [
     {
       "name": "CC0-1.0",
@@ -295,7 +295,7 @@
       "mediatype": "text/csv",
       "encoding": "utf-8",
       "bytes": 12965,
-      "hash": "sha256:8580648fe9cdf9c2edac5792f74a2f12ba3f15e888d17db3c01435d2aed67268",
+      "hash": "sha256:1b0c3b8cda0a44aee3e0b0a2e9bc74ac2f43632812204a2ec24231b474749586",
       "schema": {
         "fields": [
           {
@@ -366,7 +366,7 @@
       "mediatype": "application/json",
       "encoding": "utf-8",
       "bytes": 29281,
-      "hash": "sha256:c8a182848bf8b727b0b637bc5a9353684a39e571c18e44a15029f8237b7d7674"
+      "hash": "sha256:0fb64fe29ec70f7fc800043d0ab066dd7af737a851616997cb19bdcc69a6d2ec"
     },
     {
       "name": "jp-changes-csv",

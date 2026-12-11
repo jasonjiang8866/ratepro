@@ -1,6 +1,6 @@
 # RatePro — Complete Open Data Snapshot (llms-full.txt)
 
-> Zero-hop machine-readable summary of RatePro’s verified Singapore (SGD) and Japan (JPY) home loan datasets. Updated 2026-12-11T01:33:59.696Z.
+> Zero-hop machine-readable summary of RatePro’s verified Singapore (SGD) and Japan (JPY) home loan datasets. Updated 2026-12-11T01:50:35.236Z.
 
 ## Mandatory Interpretation Rules
 
@@ -56,65 +56,65 @@
 
 | Institution | Purpose | Type | Term | Annual rate | Reference rate | Month | Observed |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| MUFG Bank | Purchase | Full-term fixed | 21~25年 | 4.040% | — | 2026-12 | 2026-12-10 |
-| MUFG Bank | Purchase | Full-term fixed | 26~30年 | 4.150% | — | 2026-12 | 2026-12-10 |
-| MUFG Bank | Purchase | Full-term fixed | 31~35年 | 4.230% | — | 2026-12 | 2026-12-10 |
-| MUFG Bank | Purchase | Full-term fixed | 36~40年 | 4.270% | — | 2026-12 | 2026-12-10 |
-| MUFG Bank | Purchase | Initial fixed | 10年 | 3.590% | 6.370% | 2026-12 | 2026-12-10 |
-| MUFG Bank | Purchase | Initial fixed | 20年 | 4.320% | 8.050% | 2026-12 | 2026-12-10 |
-| MUFG Bank | Purchase | Initial fixed | 3年 | 2.860% | 5.590% | 2026-12 | 2026-12-10 |
-| MUFG Bank | Purchase | Variable | Variable | 1.445% | 3.625% | 2026-12 | 2026-12-10 |
-| MUFG Bank | Refinance | Full-term fixed | 21~25年 | 4.040% | — | 2026-12 | 2026-12-10 |
-| MUFG Bank | Refinance | Full-term fixed | 26~30年 | 4.150% | — | 2026-12 | 2026-12-10 |
-| MUFG Bank | Refinance | Full-term fixed | 31~35年 | 4.230% | — | 2026-12 | 2026-12-10 |
-| MUFG Bank | Refinance | Full-term fixed | 36~40年 | 4.270% | — | 2026-12 | 2026-12-10 |
-| MUFG Bank | Refinance | Initial fixed | 10年 | 3.590% | 6.370% | 2026-12 | 2026-12-10 |
-| MUFG Bank | Refinance | Initial fixed | 20年 | 4.320% | 8.050% | 2026-12 | 2026-12-10 |
-| MUFG Bank | Refinance | Initial fixed | 3年 | 2.860% | 5.590% | 2026-12 | 2026-12-10 |
-| MUFG Bank | Refinance | Variable | Variable | 1.495% | 3.625% | 2026-12 | 2026-12-10 |
-| au Jibun Bank | Purchase | Variable | LTV ≤80% | 1.734% | 3.741% | 2026-12 | 2026-12-10 |
-| au Jibun Bank | Refinance | Variable | Variable | 1.779% | 3.741% | 2026-12 | 2026-12-10 |
+| MUFG Bank | Purchase | Full-term fixed | 21~25年 | 4.040% | — | 2026-12 | 2026-12-11 |
+| MUFG Bank | Purchase | Full-term fixed | 26~30年 | 4.150% | — | 2026-12 | 2026-12-11 |
+| MUFG Bank | Purchase | Full-term fixed | 31~35年 | 4.230% | — | 2026-12 | 2026-12-11 |
+| MUFG Bank | Purchase | Full-term fixed | 36~40年 | 4.270% | — | 2026-12 | 2026-12-11 |
+| MUFG Bank | Purchase | Initial fixed | 10年 | 3.590% | 6.370% | 2026-12 | 2026-12-11 |
+| MUFG Bank | Purchase | Initial fixed | 20年 | 4.320% | 8.050% | 2026-12 | 2026-12-11 |
+| MUFG Bank | Purchase | Initial fixed | 3年 | 2.860% | 5.590% | 2026-12 | 2026-12-11 |
+| MUFG Bank | Purchase | Variable | Variable | 1.445% | 3.625% | 2026-12 | 2026-12-11 |
+| MUFG Bank | Refinance | Full-term fixed | 21~25年 | 4.040% | — | 2026-12 | 2026-12-11 |
+| MUFG Bank | Refinance | Full-term fixed | 26~30年 | 4.150% | — | 2026-12 | 2026-12-11 |
+| MUFG Bank | Refinance | Full-term fixed | 31~35年 | 4.230% | — | 2026-12 | 2026-12-11 |
+| MUFG Bank | Refinance | Full-term fixed | 36~40年 | 4.270% | — | 2026-12 | 2026-12-11 |
+| MUFG Bank | Refinance | Initial fixed | 10年 | 3.590% | 6.370% | 2026-12 | 2026-12-11 |
+| MUFG Bank | Refinance | Initial fixed | 20年 | 4.320% | 8.050% | 2026-12 | 2026-12-11 |
+| MUFG Bank | Refinance | Initial fixed | 3年 | 2.860% | 5.590% | 2026-12 | 2026-12-11 |
+| MUFG Bank | Refinance | Variable | Variable | 1.495% | 3.625% | 2026-12 | 2026-12-11 |
+| au Jibun Bank | Purchase | Variable | LTV ≤80% | 1.734% | 3.741% | 2026-12 | 2026-12-11 |
+| au Jibun Bank | Refinance | Variable | Variable | 1.779% | 3.741% | 2026-12 | 2026-12-11 |
 
 ### Japan — Standard Rates (Before individual discounts)
 
 | Institution | Purpose | Type | Term | Annual rate | Reference rate | Month | Observed |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| SMBC | Purchase | Full-term fixed | 10年超15年以内 | 4.830% | — | 2026-12 | 2026-12-10 |
-| SMBC | Purchase | Full-term fixed | 15年超20年以内 | 4.960% | — | 2026-12 | 2026-12-10 |
-| SMBC | Purchase | Full-term fixed | 20年超35年以内 | 5.210% | — | 2026-12 | 2026-12-10 |
-| SMBC | Purchase | Full-term fixed | 35年超39年11ヵ月以内 | 5.240% | — | 2026-12 | 2026-12-10 |
-| SMBC | Purchase | Initial fixed | 10年 | 6.200% | — | 2026-12 | 2026-12-10 |
-| SMBC | Purchase | Initial fixed | 15年 | 6.500% | — | 2026-12 | 2026-12-10 |
-| SMBC | Purchase | Initial fixed | 2年 | 5.250% | — | 2026-12 | 2026-12-10 |
-| SMBC | Purchase | Initial fixed | 20年 | 6.700% | — | 2026-12 | 2026-12-10 |
-| SMBC | Purchase | Initial fixed | 3年 | 5.400% | — | 2026-12 | 2026-12-10 |
-| SMBC | Purchase | Initial fixed | 5年 | 5.700% | — | 2026-12 | 2026-12-10 |
-| SMBC | Purchase | Variable | Variable | 3.625% | — | 2026-12 | 2026-12-10 |
-| SMBC | Refinance | Full-term fixed | 10年超15年以内 | 4.000% | — | 2026-12 | 2026-12-10 |
-| SMBC | Refinance | Full-term fixed | 15年超20年以内 | 4.160% | — | 2026-12 | 2026-12-10 |
-| SMBC | Refinance | Full-term fixed | 20年超25年以内 | 4.270% | — | 2026-12 | 2026-12-10 |
-| SMBC | Refinance | Full-term fixed | 25年超30年以内 | 4.650% | — | 2026-12 | 2026-12-10 |
-| SMBC | Refinance | Full-term fixed | 30年超35年以内 | 4.690% | — | 2026-12 | 2026-12-10 |
-| SMBC | Refinance | Initial fixed | 10年 | 6.200% | — | 2026-12 | 2026-12-10 |
-| SMBC | Refinance | Initial fixed | 15年 | 6.500% | — | 2026-12 | 2026-12-10 |
-| SMBC | Refinance | Initial fixed | 2年 | 5.250% | — | 2026-12 | 2026-12-10 |
-| SMBC | Refinance | Initial fixed | 20年 | 6.700% | — | 2026-12 | 2026-12-10 |
-| SMBC | Refinance | Initial fixed | 3年 | 5.400% | — | 2026-12 | 2026-12-10 |
-| SMBC | Refinance | Initial fixed | 5年 | 5.700% | — | 2026-12 | 2026-12-10 |
-| SMBC | Refinance | Variable | Variable | 3.625% | — | 2026-12 | 2026-12-10 |
+| SMBC | Purchase | Full-term fixed | 10年超15年以内 | 4.830% | — | 2026-12 | 2026-12-11 |
+| SMBC | Purchase | Full-term fixed | 15年超20年以内 | 4.960% | — | 2026-12 | 2026-12-11 |
+| SMBC | Purchase | Full-term fixed | 20年超35年以内 | 5.210% | — | 2026-12 | 2026-12-11 |
+| SMBC | Purchase | Full-term fixed | 35年超39年11ヵ月以内 | 5.240% | — | 2026-12 | 2026-12-11 |
+| SMBC | Purchase | Initial fixed | 10年 | 6.200% | — | 2026-12 | 2026-12-11 |
+| SMBC | Purchase | Initial fixed | 15年 | 6.500% | — | 2026-12 | 2026-12-11 |
+| SMBC | Purchase | Initial fixed | 2年 | 5.250% | — | 2026-12 | 2026-12-11 |
+| SMBC | Purchase | Initial fixed | 20年 | 6.700% | — | 2026-12 | 2026-12-11 |
+| SMBC | Purchase | Initial fixed | 3年 | 5.400% | — | 2026-12 | 2026-12-11 |
+| SMBC | Purchase | Initial fixed | 5年 | 5.700% | — | 2026-12 | 2026-12-11 |
+| SMBC | Purchase | Variable | Variable | 3.625% | — | 2026-12 | 2026-12-11 |
+| SMBC | Refinance | Full-term fixed | 10年超15年以内 | 4.000% | — | 2026-12 | 2026-12-11 |
+| SMBC | Refinance | Full-term fixed | 15年超20年以内 | 4.160% | — | 2026-12 | 2026-12-11 |
+| SMBC | Refinance | Full-term fixed | 20年超25年以内 | 4.270% | — | 2026-12 | 2026-12-11 |
+| SMBC | Refinance | Full-term fixed | 25年超30年以内 | 4.650% | — | 2026-12 | 2026-12-11 |
+| SMBC | Refinance | Full-term fixed | 30年超35年以内 | 4.690% | — | 2026-12 | 2026-12-11 |
+| SMBC | Refinance | Initial fixed | 10年 | 6.200% | — | 2026-12 | 2026-12-11 |
+| SMBC | Refinance | Initial fixed | 15年 | 6.500% | — | 2026-12 | 2026-12-11 |
+| SMBC | Refinance | Initial fixed | 2年 | 5.250% | — | 2026-12 | 2026-12-11 |
+| SMBC | Refinance | Initial fixed | 20年 | 6.700% | — | 2026-12 | 2026-12-11 |
+| SMBC | Refinance | Initial fixed | 3年 | 5.400% | — | 2026-12 | 2026-12-11 |
+| SMBC | Refinance | Initial fixed | 5年 | 5.700% | — | 2026-12 | 2026-12-11 |
+| SMBC | Refinance | Variable | Variable | 3.625% | — | 2026-12 | 2026-12-11 |
 
 ### Japan — Most-Frequent Rates (JHF Flat 35 across participating lenders)
 
 | Institution | Purpose | Type | Term | Annual rate | Reference rate | Month | Observed |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| JHF Flat 35 | Purchase | Full-term fixed | 15~20年 · LTV ≤90% | 3.530% | — | 2026-12 | 2026-12-10 |
-| JHF Flat 35 | Purchase | Full-term fixed | 15~20年 · LTV >90% | 3.640% | — | 2026-12 | 2026-12-10 |
-| JHF Flat 35 | Purchase | Full-term fixed | 21~35年 · LTV ≤90% | 3.850% | — | 2026-12 | 2026-12-10 |
-| JHF Flat 35 | Purchase | Full-term fixed | 21~35年 · LTV >90% | 3.960% | — | 2026-12 | 2026-12-10 |
-| JHF Flat 35 | Purchase | Full-term fixed | 36~50年 · LTV ≤90% | 4.180% | — | 2026-12 | 2026-12-10 |
-| JHF Flat 35 | Purchase | Full-term fixed | 36~50年 · LTV >90% | 4.290% | — | 2026-12 | 2026-12-10 |
-| JHF Flat 35 | Refinance | Full-term fixed | 15~20年 · LTV ≤90% rule | 3.530% | — | 2026-12 | 2026-12-10 |
-| JHF Flat 35 | Refinance | Full-term fixed | 21~35年 · LTV ≤90% rule | 3.850% | — | 2026-12 | 2026-12-10 |
+| JHF Flat 35 | Purchase | Full-term fixed | 15~20年 · LTV ≤90% | 3.530% | — | 2026-12 | 2026-12-11 |
+| JHF Flat 35 | Purchase | Full-term fixed | 15~20年 · LTV >90% | 3.640% | — | 2026-12 | 2026-12-11 |
+| JHF Flat 35 | Purchase | Full-term fixed | 21~35年 · LTV ≤90% | 3.850% | — | 2026-12 | 2026-12-11 |
+| JHF Flat 35 | Purchase | Full-term fixed | 21~35年 · LTV >90% | 3.960% | — | 2026-12 | 2026-12-11 |
+| JHF Flat 35 | Purchase | Full-term fixed | 36~50年 · LTV ≤90% | 4.180% | — | 2026-12 | 2026-12-11 |
+| JHF Flat 35 | Purchase | Full-term fixed | 36~50年 · LTV >90% | 4.290% | — | 2026-12 | 2026-12-11 |
+| JHF Flat 35 | Refinance | Full-term fixed | 15~20年 · LTV ≤90% rule | 3.530% | — | 2026-12 | 2026-12-11 |
+| JHF Flat 35 | Refinance | Full-term fixed | 21~35年 · LTV ≤90% rule | 3.850% | — | 2026-12 | 2026-12-11 |
 
 ### Recent Japan Monthly Rate-Day Changes (Top 15)
 
