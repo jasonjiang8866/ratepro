@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "market": "JP",
+  "slug": "jp-smtb-june-2027-variable-repayment-rules",
+  "category": "market",
+  "title": "Sumitomo Mitsui Trust Bank plans monthly variable-rate reviews from June 2027",
+  "summary": "A 1 December announcement changes repayment rules for eligible future disbursements. Existing borrowers and specified split disbursements are excluded; this is newly verified coverage of an earlier notice.",
+  "reportDate": "2026-12-11",
+  "edition": "update",
+  "eventKey": "jp-smtb-variable-repayment-rules-notice-2026-12-01",
+  "supersedes": null,
+  "effectiveFrom": null,
+  "effectiveUntil": null,
+  "takeaways": [
+    {
+      "text": "The planned revision removes this bank's five-year payment reset and 125% payment-increase limit for the affected variable loans.",
+      "sourceIds": ["notice"]
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Announced change and funding date",
+      "kind": "fact",
+      "text": "Sumitomo Mitsui Trust Bank (三井住友信託銀行) announced on 1 December 2026 that variable-rate mortgages funded from 1 June 2027 are scheduled to move from twice-yearly to monthly interest-rate reviews. Payments will be recalculated whenever the borrowing rate changes. The 125% rule concerns repayment amounts, not an interest-rate ceiling.",
+      "sourceIds": ["notice"]
+    },
+    {
+      "heading": "Existing loans and split disbursements",
+      "kind": "fact",
+      "text": "The Q&A excludes loans already funded by 31 May 2027 and leaves fixed-rate courses unchanged. Where land funding occurs by that date and building funding follows from 1 June, both retain the earlier product, including twice-yearly reviews and the five-year/125% rules. Confirm the treatment of other split-funding arrangements individually.",
+      "sourceIds": ["qa", "notice"]
+    },
+    {
+      "heading": "Reader implications and remaining checks",
+      "kind": "analysis",
+      "text": "Our interpretation: affected households should compare payment sensitivity as well as the starting rate. More frequent recalculation can transmit rate changes into cash flow sooner; it does not establish a future rate direction. Confirm the repayment method, first revised-payment date and contract with this lender. Do not generalise this announcement to SMBC, DOCOMO SMTB Net Bank or Japan as a whole. For a full JPY product comparison, loan limits, LTV, tenure, residency/permanent-residency/nationality eligibility, owner-occupancy and purchase/refinancing scope, insurance, fees, discounts and early-repayment charges remain unverified here. No confirmed promotion or personalised quotation is created.",
+      "sourceIds": ["notice", "qa"]
+    },
+    {
+      "heading": "Evidence dates and scope",
+      "kind": "fact",
+      "text": "Prepared on 11 December 2026 in Asia/Tokyo (2026-12-11T02:06:04Z). This adds coverage of an earlier announcement, not an event occurring today. Both PDFs bear 1 December 2026; the Q&A labels it its preparation reference date. Actual checks are recorded separately in UTC. Exact webpage revision times are unknown. June's planned funding-date threshold is not an application deadline or a current promotional validity period; this announcement report has no stated expiry.",
+      "sourceIds": ["notice", "qa"]
+    }
+  ],
+  "sources": [
+    {
+      "id": "notice",
+      "publisher": "三井住友信託銀行株式会社",
+      "title": "住宅ローン（変動金利コース）の商品改定について",
+      "url": "https://www.smtb.jp/-/media/tb/personal/news/2026/pdf/20261201.pdf",
+      "checkedAt": "2026-12-11T02:04:45Z",
+      "documentDate": "2026-12-01"
+    },
+    {
+      "id": "qa",
+      "publisher": "三井住友信託銀行株式会社",
+      "title": "住宅ローン「住まいのアシスト」商品改定にかかるQ&A（作成基準日：2026年12月1日）",
+      "url": "https://www.smtb.jp/-/media/tb/personal/loan/house/pdf/revision_2027_qa.pdf",
+      "checkedAt": "2026-12-11T02:04:45Z",
+      "documentDate": "2026-12-01"
+    }
+  ],
+  "package": null
+}
