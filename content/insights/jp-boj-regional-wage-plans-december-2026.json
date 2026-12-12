@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "market": "JP",
+  "slug": "jp-boj-regional-wage-plans-december-2026",
+  "category": "market",
+  "title": "BOJ regional interviews point to continued wage increases in fiscal 2027",
+  "summary": "The 11 December Sakura supplement adds wage and inflation context. Company intentions differ and do not establish either household income gains or a mortgage-rate change.",
+  "reportDate": "2026-12-12",
+  "edition": "update",
+  "eventKey": "jp-boj-regional-wage-plans-2026-12-11",
+  "supersedes": null,
+  "effectiveFrom": null,
+  "effectiveUntil": null,
+  "takeaways": [
+    {
+      "text": "Many interviewed regional firms intended to maintain fiscal-2026-sized wage increases in fiscal 2027; these are plans, not realised pay outcomes.",
+      "sourceIds": ["boj"]
+    }
+  ],
+  "sections": [
+    {
+      "heading": "What the new release establishes",
+      "kind": "fact",
+      "text": "BOJ's 11 December supplement summarises October-November interviews focused on small and medium-sized regional firms. Staff retention and living costs supported wage intentions. Firms unable to pass higher input costs into prices sometimes expected smaller increases. BOJ says it will monitor whether the interaction between wages and prices persists.",
+      "sourceIds": ["boj"]
+    },
+    {
+      "heading": "Mortgage implications",
+      "kind": "analysis",
+      "text": "Our interpretation: this is relevant background for inflation and household repayment capacity, but cannot justify assuming a personal pay rise or a particular BOJ decision. Budget using confirmed income and the lender's contractual reset rules. A policy-rate change and an actual mortgage-rate change are separate events. No new loan quotation or promotion is established.",
+      "sourceIds": ["boj"]
+    },
+    {
+      "heading": "Dates and evidence limits",
+      "kind": "fact",
+      "text": "Written 12 December 2026 JST (2026-12-12T01:57:55Z). The source was published 11 December; its interviews concern October-November and its outlook concerns fiscal 2027. The official HTML abstract was read; the linked full PDF was unavailable. Sample detail and exact webpage revision time remain unverified. The UTC check is separate from publication and writing dates. No offer validity period applies.",
+      "sourceIds": ["boj"]
+    }
+  ],
+  "sources": [
+    {
+      "id": "boj",
+      "publisher": "日本銀行",
+      "title": "地域経済報告―さくらレポート―（別冊シリーズ）2027年度の地域企業の賃上げスタンス",
+      "url": "https://www.boj.or.jp/research/brp/rer/rerb261211.htm",
+      "checkedAt": "2026-12-12T01:57:43Z",
+      "documentDate": "2026-12-11"
+    }
+  ],
+  "package": null
+}
