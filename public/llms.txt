@@ -2,7 +2,7 @@
 
 > Independent, zero-backend open data platform tracking publicly published residential mortgage rates, official benchmark fixings, and immutable rate-change history in Singapore (SGD) and Japan (JPY).
 
-Last dataset update: 2026-12-12T01:33:01.622Z
+Last dataset update: 2026-12-12T01:49:30.927Z
 Full inline snapshot for AI agents: https://isuperloan.com/llms-full.txt
 Catalog manifest: https://isuperloan.com/data/open/v1/manifest.json
 Frictionless Data Package: https://isuperloan.com/data/open/v1/datapackage.json
@@ -31,9 +31,9 @@ Combined SG+JP Atom feed: https://isuperloan.com/data/open/v1/feeds/all-changes.
 
 ## Japan (JP · JPY)
 
-- [Japan published mortgage rates (CSV)](https://isuperloan.com/data/open/v1/jp-rates.csv) (CSV, 49 rows, updated 2026-12-11T01:50:30.915Z): Published purchase and refinance rates with the institution, rate basis, borrowing terms and official source on each row.
-- [Japan published mortgage rates (JSON)](https://isuperloan.com/data/open/v1/jp-rates.json) (JSON, 49 rows, updated 2026-12-11T01:50:30.915Z): Validated Japan purchase and refinance observations with the rate basis, official source and any separately published reference rate.
-- [Japan monthly rate-day changes (CSV)](https://isuperloan.com/data/open/v1/jp-changes.csv) (CSV, 39 rows, updated 2026-12-11T01:50:35.236Z): Observed month-over-month Japan mortgage rate deltas in percentage points and basis points, tagged by institution and rate basis.
+- [Japan published mortgage rates (CSV)](https://isuperloan.com/data/open/v1/jp-rates.csv) (CSV, 49 rows, updated 2026-12-12T01:49:25.084Z): Published purchase and refinance rates with the institution, rate basis, borrowing terms and official source on each row.
+- [Japan published mortgage rates (JSON)](https://isuperloan.com/data/open/v1/jp-rates.json) (JSON, 49 rows, updated 2026-12-12T01:49:25.084Z): Validated Japan purchase and refinance observations with the rate basis, official source and any separately published reference rate.
+- [Japan monthly rate-day changes (CSV)](https://isuperloan.com/data/open/v1/jp-changes.csv) (CSV, 39 rows, updated 2026-12-12T01:49:30.927Z): Observed month-over-month Japan mortgage rate deltas in percentage points and basis points, tagged by institution and rate basis.
 - [Japan rate-day changes feed (Atom XML)](https://isuperloan.com/data/open/v1/feeds/jp-changes.xml) (ATOM, 39 rows, updated 2026-12-01T01:53:50.945Z): Subscribe to monthly Japan mortgage rate changes (1st-of-month resets) in any RSS/Atom reader.
 - [Japan full historical observations (CSV)](https://isuperloan.com/data/open/v1/jp-history.csv)
 - [JP raw live snapshot JSON](https://isuperloan.com/data/rates-jp.json)
