@@ -9,6 +9,7 @@ on:
       - 'scripts/collect-japan.ts'
       - 'scripts/collect-jp-benchmarks.ts'
       - 'scripts/japan-parsers.ts'
+      - 'scripts/docomo-rates.ts'
       - 'scripts/retrieval.ts'
       - 'scripts/curl-fetch.ts'
       - 'src/lib/japan-rates.ts'

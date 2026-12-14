@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { JP_SOURCES, JpFeedSchema, type JpFeed } from '../src/lib/japan-rates';
 import { retrieve } from './retrieval';
 import { parseJapan } from './japan-parsers';
+import { collectDocomoRates } from './docomo-rates';
 export async function collectJapan(
   previous: JpFeed,
   fetcher: typeof fetch = fetch,
@@ -14,10 +15,15 @@ export async function collectJapan(
   for (const source of JP_SOURCES) {
     let attempts = 1;
     try {
-      const bytes = await retrieve(source.url, fetcher, 15000, (n) => {
-        attempts = n;
-      });
-      const next = parseJapan(source.id, bytes, at);
+      const read = (url: string) =>
+        retrieve(url, fetcher, 15000, (n) => {
+          attempts = Math.max(attempts, n);
+        });
+      const bytes = await read(source.url);
+      const next =
+        source.id === 'jp-docomo-smtb'
+          ? await collectDocomoRates(bytes, at, read)
+          : parseJapan(source.id, bytes, at);
       const prior = observations.get(source.id);
       if (prior && next.publicationMonth < prior.publicationMonth)
         throw Error('Publication month regressed');

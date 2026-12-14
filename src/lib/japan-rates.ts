@@ -36,6 +36,17 @@ export const JP_SOURCES = [
     seal: 'au',
     eligibility: 'Optional service-bundle discounts depend on your subscriptions.',
   },
+  {
+    id: 'jp-docomo-smtb',
+    name: 'DOCOMO SMTB Net Bank',
+    formerName: 'SBI Sumishin Net Bank (住信SBIネット銀行)',
+    url: 'https://www.netbk.co.jp/contents/lineup/home-loan/real/kinri/',
+    basis: 'Minimum applied rate · in-person consultation',
+    basisCode: 'applied-rate',
+    seal: 'd',
+    eligibility:
+      'Apply through a participating bank agent. The loan-to-value tier, underwriting, insurance and term affect the rate at drawdown.',
+  },
 ] as const;
 export const JpSourceId = z.enum(JP_SOURCES.map((source) => source.id));
 const timestamp = z.string().datetime({ offset: true });

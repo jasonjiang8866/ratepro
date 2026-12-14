@@ -1,6 +1,6 @@
 # RatePro — Complete Open Data Snapshot (llms-full.txt)
 
-> Zero-hop machine-readable summary of RatePro’s verified Singapore (SGD) and Japan (JPY) home loan datasets. Updated 2026-12-14T01:52:16.274Z.
+> Zero-hop machine-readable summary of RatePro’s verified Singapore (SGD) and Japan (JPY) home loan datasets. Updated 2026-12-14T16:44:51.447Z.
 
 ## Mandatory Interpretation Rules
 
@@ -74,6 +74,10 @@
 | MUFG Bank | Refinance | Variable | Variable | 1.495% | 3.625% | 2026-12 | 2026-12-14 |
 | au Jibun Bank | Purchase | Variable | LTV ≤80% | 1.734% | 3.741% | 2026-12 | 2026-12-14 |
 | au Jibun Bank | Refinance | Variable | Variable | 1.779% | 3.741% | 2026-12 | 2026-12-14 |
+| DOCOMO SMTB Net Bank | Purchase | Variable | LTV >80% | 1.700% | 4.025% | 2026-12 | 2026-12-08 |
+| DOCOMO SMTB Net Bank | Purchase | Variable | LTV ≤80% | 1.600% | 4.025% | 2026-12 | 2026-12-08 |
+| DOCOMO SMTB Net Bank | Refinance | Variable | LTV >80% | 1.700% | 4.025% | 2026-12 | 2026-12-08 |
+| DOCOMO SMTB Net Bank | Refinance | Variable | LTV ≤80% | 1.600% | 4.025% | 2026-12 | 2026-12-08 |
 
 ### Japan — Standard Rates (Before individual discounts)
 

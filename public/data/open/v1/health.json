@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-14T01:52:16.274Z",
+  "generatedAt": "2026-12-14T16:44:51.447Z",
   "windowDays": 30,
   "windowStart": "2026-11-15",
   "windowEnd": "2026-12-14",
@@ -1868,7 +1868,7 @@
     "JP": {
       "market": "JP",
       "lastSuccessfulCollection": "2026-12-14T01:52:11.279Z",
-      "totalObservations": 1764,
+      "totalObservations": 1768,
       "sources": [
         {
           "sourceId": "jp-mufg",
@@ -2790,6 +2790,237 @@
               "status": "ok",
               "attempts": 1,
               "successes": 1,
+              "fallbackSourceId": null
+            }
+          ]
+        },
+        {
+          "sourceId": "jp-docomo-smtb",
+          "name": "DOCOMO SMTB Net Bank",
+          "url": "https://www.netbk.co.jp/contents/lineup/home-loan/real/kinri/",
+          "observations": 4,
+          "attempts": 1,
+          "successes": 1,
+          "successRate": 1,
+          "windowAttempts": 1,
+          "windowSuccesses": 1,
+          "windowFallbacks": 0,
+          "windowErrors": 0,
+          "lastAttempt": "2026-12-08T15:38:13.421Z",
+          "lastSuccess": "2026-12-08T15:38:13.421Z",
+          "lastObservationAt": "2026-12-08T15:38:13.421Z",
+          "latestStatus": "ok",
+          "latestFallbackSourceId": null,
+          "latestMessage": "Validated 4 rates; publication 2026-12",
+          "daily": [
+            {
+              "date": "2026-11-15",
+              "status": "no-run",
+              "attempts": 0,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-16",
+              "status": "no-run",
+              "attempts": 0,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-17",
+              "status": "no-run",
+              "attempts": 0,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-18",
+              "status": "no-run",
+              "attempts": 0,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-19",
+              "status": "no-run",
+              "attempts": 0,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-20",
+              "status": "no-run",
+              "attempts": 0,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-21",
+              "status": "no-run",
+              "attempts": 0,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-22",
+              "status": "no-run",
+              "attempts": 0,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-23",
+              "status": "no-run",
+              "attempts": 0,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-24",
+              "status": "no-run",
+              "attempts": 0,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-25",
+              "status": "no-run",
+              "attempts": 0,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-26",
+              "status": "no-run",
+              "attempts": 0,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-27",
+              "status": "no-run",
+              "attempts": 0,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-28",
+              "status": "no-run",
+              "attempts": 0,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-29",
+              "status": "no-run",
+              "attempts": 0,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-11-30",
+              "status": "no-run",
+              "attempts": 0,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-12-01",
+              "status": "no-run",
+              "attempts": 0,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-12-02",
+              "status": "no-run",
+              "attempts": 0,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-12-03",
+              "status": "no-run",
+              "attempts": 0,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-12-04",
+              "status": "no-run",
+              "attempts": 0,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-12-05",
+              "status": "no-run",
+              "attempts": 0,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-12-06",
+              "status": "no-run",
+              "attempts": 0,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-12-07",
+              "status": "no-run",
+              "attempts": 0,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-12-08",
+              "status": "no-run",
+              "attempts": 0,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-12-09",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-12-10",
+              "status": "no-run",
+              "attempts": 0,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-12-11",
+              "status": "no-run",
+              "attempts": 0,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-12-12",
+              "status": "no-run",
+              "attempts": 0,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-12-13",
+              "status": "no-run",
+              "attempts": 0,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-12-14",
+              "status": "no-run",
+              "attempts": 0,
+              "successes": 0,
               "fallbackSourceId": null
             }
           ]

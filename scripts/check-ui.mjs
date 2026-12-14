@@ -402,7 +402,7 @@ try {
   await page.getByText('THE JAPAN HOME LOAN JOURNAL', { exact: true }).waitFor();
   await page.getByRole('link', { name: 'Compare rates', exact: true }).click();
   await page.getByRole('heading', { name: 'Published bank rates', exact: true }).waitFor();
-  assert.equal(await page.locator('.jp-bank-card').count(), 4);
+  assert.equal(await page.locator('.jp-bank-card').count(), jpFeed.observations.length);
   const expectedRate = (purpose) =>
     jpFeed.observations
       .find((o) => o.sourceId === 'jp-mufg')
@@ -445,6 +445,24 @@ try {
     await calculator.locator('.payment strong').innerText(),
     monthlyYen(30000000, parseFloat(expectedFlat35), 35),
   );
+  const docomo = page
+    .locator('.jp-bank-card')
+    .filter({ has: page.getByText('DOCOMO SMTB Net Bank', { exact: true }) });
+  assert.match(await docomo.innerText(), /SBI Sumishin Net Bank.*住信SBIネット銀行/);
+  await docomo.locator('summary').first().click();
+  const docomoRates = jpFeed.observations.find((o) => o.sourceId === 'jp-docomo-smtb').rates;
+  const docomoPurchase = docomoRates.find((r) => r.purpose === 'Purchase' && r.term === 'LTV ≤80%');
+  const docomoButton = (row) =>
+    docomo.getByRole('button', {
+      name: 'Use DOCOMO SMTB Net Bank ' + row.label + ' ' + row.purpose + ' in calculator',
+      exact: true,
+    });
+  await docomoButton(docomoPurchase).click();
+  assert.equal(await scenarioRate.inputValue(), docomoPurchase.annualRate.toFixed(3));
+  assert.match(
+    await calculator.locator('.scenario-rate-note').innerText(),
+    /DOCOMO SMTB Net Bank.*LTV ≤80%.*Minimum applied rate/,
+  );
   const au = page
     .locator('.jp-bank-card')
     .filter({ has: page.getByText('au Jibun Bank', { exact: true }) });
@@ -477,6 +495,15 @@ try {
   await page.locator('.jp-bank-card').first().getByRole('checkbox').check();
   await page.getByRole('button', { name: 'Table', exact: true }).click();
   await page.getByRole('region', { name: 'MUFG Bank rate table', exact: true }).waitFor();
+  const docomoRefinance = docomoRates.find(
+    (r) => r.purpose === 'Refinance' && r.term === 'LTV ≤80%',
+  );
+  await docomoButton(docomoRefinance).click();
+  assert.equal(await scenarioRate.inputValue(), docomoRefinance.annualRate.toFixed(3));
+  assert.match(
+    await calculator.locator('.scenario-rate-note').innerText(),
+    /DOCOMO SMTB Net Bank.*Refinance/,
+  );
   await calculator.getByLabel('Tenure (years)').fill('25');
   await scenarioRate.fill('2.7');
   assert.equal(await calculator.locator('.scenario-rate-note').count(), 0);
@@ -707,7 +734,7 @@ try {
     name: 'Japan collector health and rate-sheet diff explorer',
   });
   await jpTransparency.locator('.health-card').first().waitFor();
-  assert.equal(await jpTransparency.locator('.health-card').count(), 4);
+  assert.equal(await jpTransparency.locator('.health-card').count(), jpFeed.observations.length);
   await jpTransparency.locator('summary').click();
   await jpTransparency.getByLabel('Japan diff start date').waitFor();
   await fits();
@@ -730,7 +757,7 @@ try {
   );
   await offline.goto(`${base}/?market=JP#/rates`);
   await offline.getByRole('status').filter({ hasText: 'Published feed unavailable' }).waitFor();
-  assert.equal(await offline.locator('.jp-bank-card').count(), 4);
+  assert.equal(await offline.locator('.jp-bank-card').count(), jpFeed.observations.length);
   assert.ok(
     (await offline.locator('.jp-bank-card').first().innerText()).includes(expectedRate('Purchase')),
   );
