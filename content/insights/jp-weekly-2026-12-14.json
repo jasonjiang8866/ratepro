@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "market": "JP",
+  "slug": "jp-weekly-2026-12-14",
+  "category": "market",
+  "title": "Japan weekly: price pressures, wage intentions and January mortgage discounts",
+  "summary": "7–13 December: BOJ releases November goods prices and regional wage intentions; DOCOMO SMTB announces January LTV discount bands. These are distinct signals, not a common mortgage-rate forecast.",
+  "reportDate": "2026-12-14",
+  "edition": "weekly",
+  "eventKey": "jp-weekly-2026-12-07-to-13",
+  "supersedes": null,
+  "effectiveFrom": "2026-12-07",
+  "effectiveUntil": "2026-12-13",
+  "takeaways": [
+    {
+      "text": "BOJ’s November goods-price release is macroeconomic context, not a mortgage quote or a new policy decision.",
+      "sourceIds": ["prices"]
+    }
+  ],
+  "sections": [
+    {
+      "heading": "November prices, released this week",
+      "kind": "fact",
+      "text": "BOJ’s preliminary November corporate goods price release, published 10 December, reports domestic prices up 0.6% month on month and 7.7% year on year. Yen-based import prices rose 2.7% month on month and 28.0% year on year; the monthly increase in contract-currency terms was 2.1%. These are producer/import-price measures, not household CPI or mortgage interest rates, and preliminary data may be revised.",
+      "sourceIds": ["prices"]
+    },
+    {
+      "heading": "Wage intentions are not realised household income",
+      "kind": "fact",
+      "text": "The 11 December Sakura supplement summarises October–November interviews with regional businesses, mainly smaller firms. Many intended fiscal-2027 wage increases comparable with fiscal 2026, but company circumstances differed. The official HTML abstract was read; this review does not infer additional findings or a sample size from the linked full report.",
+      "sourceIds": ["wages"]
+    },
+    {
+      "heading": "January discounts depend on LTV and funding date",
+      "kind": "fact",
+      "text": "DOCOMO SMTB Net Bank’s 7 December notice applies to newly funded variable, full-period-discount mortgages from 1 January 2027 under the consultation course. Discounts from the benchmark become 2.525 percentage points at LTV up to 80%, 2.275 above 80% through 90%, 2.025 above 90% through 100%, and 1.775 above 100%. The previous December discounts were 2.425 points up to 80% and 2.325 above 80%. Existing borrowers and the WEB application course are excluded from this change. The benchmark is reviewed monthly; these discounts do not establish January’s all-in rates.",
+      "sourceIds": ["bank"]
+    },
+    {
+      "heading": "What to compare",
+      "kind": "analysis",
+      "text": "Our interpretation: separate macroeconomic pressure from the contract that determines a JPY payment. Wage intentions do not guarantee an individual income rise; BOJ releases do not prescribe a lender’s next price. Compare variable, initial fixed-period and full-term fixed loans separately, including the funding month, later-stage rates and payment-reset terms. Five-year/125% arrangements must be verified for the lender and repayment method; they are not universal interest-rate caps.",
+      "sourceIds": ["prices", "wages", "bank"]
+    },
+    {
+      "heading": "Eligibility and evidence limits",
+      "kind": "analysis",
+      "text": "No confirmed promotion is added. Before using the January discount notice, obtain JPY loan limits, term, purchase/refinance and property scope, owner-occupancy rules, nationality/residency eligibility, group life cover, fees/guarantee charges, early-repayment provisions and any reward recovery terms. These remain unverified here. Singapore permanent residence does not establish Japanese permanent residence.",
+      "sourceIds": ["bank"]
+    },
+    {
+      "heading": "Review period and existing coverage",
+      "kind": "fact",
+      "text": "This weekly synthesis covers 7–13 December in Asia/Tokyo and was prepared on 14 December 2026. The price reference month, interview period, fiscal-year intentions and January implementation are distinct from publication and UTC source-check times. Exact webpage revision times are unknown. The three events also have separate pending short-report drafts; this is their weekly synthesis, not three newly discovered events. Coverage dates do not extend an offer. Research does not establish automated collection recovery or website publication.",
+      "sourceIds": ["prices", "wages", "bank"]
+    }
+  ],
+  "sources": [
+    {
+      "id": "prices",
+      "publisher": "Bank of Japan",
+      "title": "企業物価指数（2026年11月速報）",
+      "url": "https://www.boj.or.jp/statistics/pi/cgpi_release/cgpi2611.pdf",
+      "checkedAt": "2026-12-14T01:58:17Z",
+      "documentDate": "2026-12-10"
+    },
+    {
+      "id": "wages",
+      "publisher": "Bank of Japan",
+      "title": "2027年度の地域企業の賃上げスタンス",
+      "url": "https://www.boj.or.jp/research/brp/rer/rerb261211.htm",
+      "checkedAt": "2026-12-14T01:58:17Z",
+      "documentDate": "2026-12-11"
+    },
+    {
+      "id": "bank",
+      "publisher": "DOCOMO SMTB Net Bank",
+      "title": "住宅ローン金利優遇幅変更のお知らせ",
+      "url": "https://www.netbk.co.jp/contents/company/info/2026/1207_003047.html",
+      "checkedAt": "2026-12-14T01:58:17Z",
+      "documentDate": "2026-12-07"
+    }
+  ],
+  "package": null
+}
