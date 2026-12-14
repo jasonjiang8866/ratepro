@@ -1,9 +1,17 @@
 import { createHash } from 'node:crypto';
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { z } from 'zod';
 import { SoraBenchmarkSchema } from '../src/lib/benchmarks';
-import { AnalyticsIndexSchema } from '../src/lib/history';
+import {
+  AnalyticsIndexSchema,
+  AttemptSchema,
+  SeriesSchema,
+  type Attempt,
+  type Market,
+  type TrendPoint,
+} from '../src/lib/history';
 import { JpFeedSchema } from '../src/lib/japan-rates';
 import {
   CHANGE_HEADERS,
@@ -14,7 +22,10 @@ import {
   SITE_URL,
   buildAtomFeed,
   buildChangeRows,
+  buildCombinedAtomFeed,
+  buildFrictionlessDataPackage,
   buildJpRateRows,
+  buildLlmsFullTxt,
   buildLlmsTxt,
   buildSgRateRows,
   buildSgSoraRows,
@@ -22,6 +33,14 @@ import {
   type OpenDataManifest,
   type OpenDataset,
 } from '../src/lib/open-data';
+import {
+  HISTORY_CSV_HEADERS,
+  OpenArchiveManifestSchema,
+  OpenHealthSchema,
+  buildHistoryRows,
+  buildOpenHealth,
+  type OpenArchiveManifest,
+} from '../src/lib/open-data-health';
 import { FeedSchema } from '../src/lib/schema';
 
 const sha256 = (text: string) => createHash('sha256').update(text, 'utf8').digest('hex');
@@ -30,6 +49,36 @@ export type OpenDataBuildResult = {
   manifest: OpenDataManifest;
   files: Record<string, string>;
 };
+
+export type OpenArchiveBuildResult = {
+  archiveManifest: OpenArchiveManifest;
+  files: Record<string, string>;
+};
+
+function exportJsonSchemas(): Record<string, string> {
+  const specs: Array<[string, z.ZodTypeAny, string]> = [
+    ['manifest', OpenDataManifestSchema, 'RatePro Open Data Manifest (v1)'],
+    ['health', OpenHealthSchema, 'RatePro Collector Health & 30-Day Audit (v1)'],
+    ['sg-rates', FeedSchema, 'RatePro Singapore Live Rate Feed (v1)'],
+    ['jp-rates', JpFeedSchema, 'RatePro Japan Live Rate Feed (v1)'],
+    ['sg-sora', SoraBenchmarkSchema, 'RatePro MAS SORA Benchmark Feed (v1)'],
+  ];
+  const out: Record<string, string> = {};
+  for (const [slug, schema, title] of specs) {
+    const jsonSchema = z.toJSONSchema(schema, { unrepresentable: 'any' });
+    out[`data/open/v1/schemas/${slug}.schema.json`] =
+      JSON.stringify(
+        {
+          $id: `${SITE_URL}/data/open/v1/schemas/${slug}.schema.json`,
+          title,
+          ...jsonSchema,
+        },
+        null,
+        2,
+      ) + '\n';
+  }
+  return out;
+}
 
 export function generateOpenDataBundle(inputs: {
   sgFeed: unknown;
@@ -275,6 +324,20 @@ export function generateOpenDataBundle(inputs: {
     jpChangesAtom,
   );
 
+  files['data/open/v1/feeds/all-changes.xml'] = buildCombinedAtomFeed(
+    sgAnalytics,
+    jpAnalytics,
+    sgChangeRows,
+    jpChangeRows,
+    siteUrl,
+  );
+
+  const schemaFiles = exportJsonSchemas();
+  Object.assign(files, schemaFiles);
+  const schemaPaths = Object.keys(schemaFiles)
+    .sort()
+    .map((rel) => `/${rel}`);
+
   const timestamps = [
     sgFeed.generatedAt,
     sgSora.observedAt,
@@ -291,6 +354,12 @@ export function generateOpenDataBundle(inputs: {
     license:
       'Public factual observations (CC0-1.0 for RatePro compilation; verify product terms with original official institutions)',
     llmsTxt: '/llms.txt',
+    llmsFullTxt: '/llms-full.txt',
+    dataPackage: '/data/open/v1/datapackage.json',
+    healthFeed: '/data/open/v1/health.json',
+    archiveManifest: '/data/open/v1/archive-manifest.json',
+    combinedAtomFeed: '/data/open/v1/feeds/all-changes.xml',
+    schemas: schemaPaths,
     methodology: [
       'Markets (SG and JP) are strictly isolated with separate snapshots, schemas, and feeds.',
       'Never average or rank across different pricing bases. Separate Singapore SORA spreads from fixed rates. In Japan, distinguish applied rates, standard rates before discounts and most-frequent rates across lenders.',
@@ -301,22 +370,158 @@ export function generateOpenDataBundle(inputs: {
   });
 
   files['data/open/v1/manifest.json'] = JSON.stringify(manifest, null, 2) + '\n';
+  files['data/open/v1/datapackage.json'] =
+    JSON.stringify(buildFrictionlessDataPackage(manifest), null, 2) + '\n';
   files['llms.txt'] = buildLlmsTxt(manifest, sgSora);
+  files['llms-full.txt'] = buildLlmsFullTxt({
+    manifest,
+    sgRates: sgRateRows,
+    sgSora,
+    jpRates: jpRateRows,
+    sgChanges: sgChangeRows,
+    jpChanges: jpChangeRows,
+  });
 
   return { manifest, files };
 }
 
+export function generateOpenArchiveBundle(inputs: {
+  sgAnalytics: unknown;
+  jpAnalytics: unknown;
+  sgSeries: Map<string, TrendPoint[]>;
+  jpSeries: Map<string, TrendPoint[]>;
+  sgAttempts: Attempt[];
+  jpAttempts: Attempt[];
+}): OpenArchiveBuildResult {
+  const sgAnalytics = AnalyticsIndexSchema.parse(inputs.sgAnalytics);
+  const jpAnalytics = AnalyticsIndexSchema.parse(inputs.jpAnalytics);
+  if (sgAnalytics.market !== 'SG' || jpAnalytics.market !== 'JP') {
+    throw new Error('Analytics market mismatch when generating Open Data archive');
+  }
+
+  const files: Record<string, string> = {};
+  const datasets: OpenDataset[] = [];
+
+  const register = (meta: Omit<OpenDataset, 'bytes' | 'sha256'>, content: string) => {
+    const rel = meta.path.replace(/^\//, '');
+    files[rel] = content;
+    datasets.push({
+      ...meta,
+      bytes: Buffer.byteLength(content, 'utf8'),
+      sha256: sha256(content),
+    });
+  };
+
+  const sgHistoryRows = buildHistoryRows(sgAnalytics, inputs.sgSeries);
+  register(
+    {
+      id: 'sg-history-csv',
+      market: 'SG',
+      format: 'csv',
+      title: 'Singapore full observation history (CSV)',
+      description:
+        'Complete immutable observation time series across all tracked Singapore mortgage products, preserving basis separation and evidence URLs.',
+      path: '/data/open/v1/sg-history.csv',
+      rows: sgHistoryRows.length,
+      updatedAt: sgAnalytics.generatedAt,
+    },
+    toCsv(HISTORY_CSV_HEADERS, sgHistoryRows),
+  );
+
+  const jpHistoryRows = buildHistoryRows(jpAnalytics, inputs.jpSeries);
+  register(
+    {
+      id: 'jp-history-csv',
+      market: 'JP',
+      format: 'csv',
+      title: 'Japan full observation history (CSV)',
+      description:
+        'Complete immutable observation time series across all tracked Japan mortgage products, separated by institution and pricing basis.',
+      path: '/data/open/v1/jp-history.csv',
+      rows: jpHistoryRows.length,
+      updatedAt: jpAnalytics.generatedAt,
+    },
+    toCsv(HISTORY_CSV_HEADERS, jpHistoryRows),
+  );
+
+  const health = buildOpenHealth({
+    sgAnalytics,
+    jpAnalytics,
+    sgAttempts: inputs.sgAttempts,
+    jpAttempts: inputs.jpAttempts,
+  });
+  const healthJson = JSON.stringify(health, null, 2) + '\n';
+  files['data/open/v1/health.json'] = healthJson;
+
+  const archiveManifest = OpenArchiveManifestSchema.parse({
+    schemaVersion: 1,
+    generatedAt: health.generatedAt,
+    datasets,
+  });
+  files['data/open/v1/archive-manifest.json'] = JSON.stringify(archiveManifest, null, 2) + '\n';
+
+  return { archiveManifest, files };
+}
+
+async function readSeriesForMarket(
+  publicDir: string,
+  market: Market,
+  index: ReturnType<typeof AnalyticsIndexSchema.parse>,
+): Promise<Map<string, TrendPoint[]>> {
+  const map = new Map<string, TrendPoint[]>();
+  for (const product of index.products) {
+    const all: TrendPoint[] = [];
+    for (const year of [...product.years].sort((a, b) => a - b)) {
+      const path = join(publicDir, 'data/analytics/v1', market, product.productId, `${year}.json`);
+      const parsed = SeriesSchema.parse(JSON.parse(await readFile(path, 'utf8')));
+      all.push(...parsed.points);
+    }
+    map.set(product.productId, all);
+  }
+  return map;
+}
+
+async function readAttemptsForMarket(publicDir: string, market: Market): Promise<Attempt[]> {
+  const dir = join(publicDir, 'data/history/v1', market, 'attempt');
+  const entries = await readdir(dir).catch(() => []);
+  const attempts: Attempt[] = [];
+  for (const name of entries.filter((f) => f.endsWith('.jsonl')).sort()) {
+    const raw = await readFile(join(dir, name), 'utf8');
+    for (const line of raw.split('\n')) {
+      const trimmed = line.trim();
+      if (!trimmed) continue;
+      attempts.push(AttemptSchema.parse(JSON.parse(trimmed)));
+    }
+  }
+  return attempts;
+}
+
 export async function writeOpenDataBundle(publicDir = 'public'): Promise<OpenDataManifest> {
   const readJson = async (rel: string) => JSON.parse(await readFile(join(publicDir, rel), 'utf8'));
+  const sgAnalyticsRaw = await readJson('data/analytics/v1/SG/index.json');
+  const jpAnalyticsRaw = await readJson('data/analytics/v1/JP/index.json');
+
   const { manifest, files } = generateOpenDataBundle({
     sgFeed: await readJson('data/rates.json'),
     sgSora: await readJson('data/benchmarks/v1/SG/sora.json'),
     jpFeed: await readJson('data/rates-jp.json'),
-    sgAnalytics: await readJson('data/analytics/v1/SG/index.json'),
-    jpAnalytics: await readJson('data/analytics/v1/JP/index.json'),
+    sgAnalytics: sgAnalyticsRaw,
+    jpAnalytics: jpAnalyticsRaw,
   });
 
-  for (const [rel, content] of Object.entries(files)) {
+  const sgAnalytics = AnalyticsIndexSchema.parse(sgAnalyticsRaw);
+  const jpAnalytics = AnalyticsIndexSchema.parse(jpAnalyticsRaw);
+  const { files: archiveFiles } = generateOpenArchiveBundle({
+    sgAnalytics,
+    jpAnalytics,
+    sgSeries: await readSeriesForMarket(publicDir, 'SG', sgAnalytics),
+    jpSeries: await readSeriesForMarket(publicDir, 'JP', jpAnalytics),
+    sgAttempts: await readAttemptsForMarket(publicDir, 'SG'),
+    jpAttempts: await readAttemptsForMarket(publicDir, 'JP'),
+  });
+
+  const combined = { ...files, ...archiveFiles };
+  for (const [rel, content] of Object.entries(combined)) {
     const dest = join(publicDir, rel);
     await mkdir(dirname(dest), { recursive: true });
     const existing = await readFile(dest, 'utf8').catch(() => null);
@@ -333,6 +538,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     JSON.stringify({
       generatedAt: manifest.generatedAt,
       datasets: manifest.datasets.length,
+      schemas: manifest.schemas.length,
       totalBytes: manifest.datasets.reduce((sum, d) => sum + d.bytes, 0),
     }),
   );

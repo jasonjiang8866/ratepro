@@ -44,7 +44,11 @@ const OPEN_DATA_INPUTS = {
   sgAnalytics: 'public/data/analytics/v1/SG/index.json',
   jpAnalytics: 'public/data/analytics/v1/JP/index.json',
 } as const;
-export const OPEN_DATA_PREFIXES = ['public/data/open/v1/', 'public/llms.txt'] as const;
+export const OPEN_DATA_PREFIXES = [
+  'public/data/open/v1/',
+  'public/llms.txt',
+  'public/llms-full.txt',
+] as const;
 
 async function readBaseFile(api: Api, path: string, ref: string) {
   const file = record(await api('GET', `/contents/${path}?ref=${ref}`));

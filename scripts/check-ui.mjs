@@ -251,9 +251,22 @@ try {
   const sgSavings = sgRefi.getByRole('img', { name: 'SGD cumulative savings, months 0 to 36' });
   await sgSavings.waitFor();
   assert.equal(await sgSavings.locator('[data-rate-reset-month="25"]').count(), 1);
-  for (const [metric, first, loss] of [['netEconomicSaving', 2, 35], ['cashFlowSaving', 3, 34]]) {
-    assert.equal(await sgSavings.locator(`[data-metric="${metric}"][data-event="break-even"][data-month="${first}"]`).count(), 1);
-    assert.equal(await sgSavings.locator(`[data-metric="${metric}"][data-event="return-to-loss"][data-month="${loss}"]`).count(), 1);
+  for (const [metric, first, loss] of [
+    ['netEconomicSaving', 2, 35],
+    ['cashFlowSaving', 3, 34],
+  ]) {
+    assert.equal(
+      await sgSavings
+        .locator(`[data-metric="${metric}"][data-event="break-even"][data-month="${first}"]`)
+        .count(),
+      1,
+    );
+    assert.equal(
+      await sgSavings
+        .locator(`[data-metric="${metric}"][data-event="return-to-loss"][data-month="${loss}"]`)
+        .count(),
+      1,
+    );
   }
   assert.match(await sgRefi.innerText(), /Return to loss: Month 35/);
   assert.match(await sgRefi.innerText(), /Return to loss: Month 34/);
@@ -280,11 +293,42 @@ try {
   await page.setViewportSize({ width: 1440, height: 1000 });
   await fits();
   await sgRefi.locator('summary').click();
+  // Verify SG native BUC progressive payment simulator, TDSR/MSR checker, and glossary.
+  const sgBuc = page.getByRole('region', { name: 'SGD BUC progressive payment simulator' });
+  await sgBuc.locator('summary').click();
+  assert.match(await sgBuc.innerText(), /TOP \(Temporary Occupation Permit\)/);
+  await fits();
+  await sgBuc.locator('summary').click();
+  const sgTdsr = page.getByRole('region', {
+    name: 'SGD TDSR, MSR and CPF OA indicative checker',
+  });
+  await sgTdsr.locator('summary').click();
+  assert.match(await sgTdsr.innerText(), /Stress-tested at 4\.00%/);
+  await sgTdsr.getByRole('button', { name: 'HDB / EC (MSR 30% + TDSR)', exact: true }).click();
+  assert.match(await sgTdsr.innerText(), /MSR /);
+  await fits();
+  await sgTdsr.locator('summary').click();
+  const sgGlossary = page.getByRole('region', { name: 'Singapore mortgage glossary' });
+  await sgGlossary.locator('summary').click();
+  await sgGlossary.getByLabel('Filter terms').fill('SORA');
+  assert.match(await sgGlossary.innerText(), /Singapore Overnight Rate Average/);
+  await sgGlossary.getByLabel('Filter terms').fill('');
+  await sgGlossary.locator('summary').click();
   await page.getByRole('link', { name: 'Our sources', exact: true }).click();
   await page.getByRole('heading', { name: 'Follow the information back.' }).waitFor();
+  const sgTransparency = page.getByRole('region', {
+    name: 'Singapore collector health and rate-sheet diff explorer',
+  });
+  await sgTransparency.locator('.health-card').first().waitFor();
+  assert.equal(await sgTransparency.locator('.health-card').count(), 8);
+  await sgTransparency.locator('summary').click();
+  await sgTransparency.getByLabel('Singapore diff start date').waitFor();
+  await fits();
+  await sgTransparency.locator('summary').click();
   const sgOpenData = page.getByRole('region', { name: 'Singapore open data downloads and feeds' });
   await sgOpenData.getByText('Singapore published home loan rates (CSV)').waitFor();
-  assert.equal(await sgOpenData.locator('.open-data-card').count(), 6);
+  await sgOpenData.getByText('Singapore full observation history (CSV)').waitFor();
+  assert.equal(await sgOpenData.locator('.open-data-card').count(), 7);
   assert.equal(await sgOpenData.locator('a[href*="/jp-"]').count(), 0);
   await fits();
   await page.getByRole('link', { name: 'RatePro home', exact: true }).click();
@@ -371,12 +415,20 @@ try {
       .annualRate.toFixed(3) + '%';
   const calculator = page.getByRole('region', { name: 'JPY repayment calculator' });
   const scenarioRate = calculator.getByLabel('Your assumed annual rate (%)');
-  for (const viewport of [{ width: 1440, height: 900 }, { width: 320, height: 740 }]) {
+  for (const viewport of [
+    { width: 1440, height: 900 },
+    { width: 320, height: 740 },
+  ]) {
     await page.setViewportSize(viewport);
     await page.evaluate(() => window.scrollTo(0, 0));
     const result = await calculator.locator('.payment strong').boundingBox();
-    assert.ok(result && result.y >= 0 && result.y + result.height <= viewport.height, 'Initial payment fits in the first viewport');
-    await page.screenshot({ path: `test-results/homepage/japan-initial-scenario-${viewport.width}.png` });
+    assert.ok(
+      result && result.y >= 0 && result.y + result.height <= viewport.height,
+      'Initial payment fits in the first viewport',
+    );
+    await page.screenshot({
+      path: `test-results/homepage/japan-initial-scenario-${viewport.width}.png`,
+    });
   }
   assert.equal((await scenarioRate.inputValue()) + '%', expectedFlat35);
   assert.match(
@@ -614,12 +666,56 @@ try {
   const jpSavings = jpRefi.getByRole('img', { name: 'JPY cumulative savings, months 0 to 72' });
   await jpSavings.waitFor();
   assert.equal(await jpSavings.locator('[data-rate-reset-month="61"]').count(), 1);
-  assert.equal(await jpSavings.locator('[data-metric="netEconomicSaving"][data-event="break-even"][data-month="50"]').count(), 1);
-  assert.equal(await jpSavings.locator('[data-metric="netEconomicSaving"][data-event="return-to-loss"][data-month="65"]').count(), 1);
+  assert.equal(
+    await jpSavings
+      .locator('[data-metric="netEconomicSaving"][data-event="break-even"][data-month="50"]')
+      .count(),
+    1,
+  );
+  assert.equal(
+    await jpSavings
+      .locator('[data-metric="netEconomicSaving"][data-event="return-to-loss"][data-month="65"]')
+      .count(),
+    1,
+  );
   assert.equal(await jpSavings.locator('[data-metric="cashFlowSaving"]').count(), 0);
   assert.match(await jpRefi.innerText(), /Return to loss: Month 65/);
   await fits();
   await jpRefi.locator('summary').click();
+  // Verify JP official BOJ/MOF macro benchmark bar, native 5Y/125% & tax credit tools, glossary, and EN/JA toggle.
+  const jpBench = page.getByRole('region', {
+    name: 'Official Japan macro benchmarks (BOJ Prime & MOF JGB)',
+  });
+  await jpBench.waitFor();
+  assert.match(await jpBench.innerText(), /BOJ Short-Term Prime/);
+  assert.match(await jpBench.innerText(), /10-Year JGB Yield/);
+  const jpFiveYear = page.getByRole('region', {
+    name: 'Japan 5-Year / 125% Rule and unpaid interest stress tester',
+  });
+  await jpFiveYear.locator('summary').click();
+  await jpFiveYear.getByRole('button', { name: '+300 bps', exact: true }).click();
+  assert.match(await jpFiveYear.innerText(), /Unpaid interest triggered|No unpaid interest/);
+  await fits();
+  await jpFiveYear.locator('summary').click();
+  const jpTax = page.getByRole('region', {
+    name: 'Japan Housing Loan Tax Deduction (0.7%) net cost estimator',
+  });
+  await jpTax.locator('summary').click();
+  assert.match(await jpTax.innerText(), /Est\. tax credits/);
+  await fits();
+  await jpTax.locator('summary').click();
+  const jpGlossary = page.getByRole('region', { name: 'Japan mortgage glossary' });
+  await jpGlossary.locator('summary').click();
+  await jpGlossary.getByLabel('Filter terms').fill('団信');
+  assert.match(await jpGlossary.innerText(), /Danshin Credit Life Insurance/);
+  await jpGlossary.getByLabel('Filter terms').fill('');
+  await jpGlossary.locator('summary').click();
+  await page.getByRole('button', { name: '日本語', exact: true }).click();
+  await page.getByRole('heading', { name: /日本の住宅ローン金利を比較する/ }).waitFor();
+  assert.match(await page.locator('.jp-benchmark-panel').innerText(), /短期プライムレート/);
+  await fits();
+  await page.getByRole('button', { name: 'EN', exact: true }).click();
+  await page.getByRole('heading', { name: /Compare Japan’s home loans\./ }).waitFor();
   await fits();
   // Verify Japan monthly rate-day diff bulletin and full History route.
   const jpDiff = page.getByRole('region', { name: 'Japan monthly rate-day changes' });
@@ -634,9 +730,19 @@ try {
   await fits();
   await page.getByRole('link', { name: 'Our sources', exact: true }).click();
   await page.getByRole('heading', { name: 'Follow Japan’s sources.' }).waitFor();
+  const jpTransparency = page.getByRole('region', {
+    name: 'Japan collector health and rate-sheet diff explorer',
+  });
+  await jpTransparency.locator('.health-card').first().waitFor();
+  assert.equal(await jpTransparency.locator('.health-card').count(), jpFeed.observations.length);
+  await jpTransparency.locator('summary').click();
+  await jpTransparency.getByLabel('Japan diff start date').waitFor();
+  await fits();
+  await jpTransparency.locator('summary').click();
   const jpOpenData = page.getByRole('region', { name: 'Japan open data downloads and feeds' });
   await jpOpenData.getByText('Japan published mortgage rates (CSV)').waitFor();
-  assert.equal(await jpOpenData.locator('.open-data-card').count(), 4);
+  await jpOpenData.getByText('Japan full observation history (CSV)').waitFor();
+  assert.equal(await jpOpenData.locator('.open-data-card').count(), 5);
   assert.equal(await jpOpenData.locator('a[href*="/sg-"]').count(), 0);
   await fits();
   assert.equal(await page.locator('.jp-tools a[href*=".sg"]').count(), 0);

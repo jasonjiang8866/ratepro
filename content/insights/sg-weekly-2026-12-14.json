@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "market": "SG",
+  "slug": "sg-weekly-2026-12-14",
+  "category": "market",
+  "title": "Singapore weekly: a 2027 housing-supply headline, with financing details still to verify",
+  "summary": "7–13 December: HDB announces around 20,000 BTO flats for 2027. This limited review separates that supply headline from existing quarterly rates and incomplete bank reward terms.",
+  "reportDate": "2026-12-14",
+  "edition": "weekly",
+  "eventKey": "sg-weekly-2026-12-07-to-13",
+  "supersedes": null,
+  "effectiveFrom": "2026-12-07",
+  "effectiveUntil": "2026-12-13",
+  "takeaways": [
+    {
+      "text": "HDB’s 9 December title announces around 20,000 BTO flats in 2027; detailed launch and financing conditions remain unverified here.",
+      "sourceIds": ["hdb"]
+    }
+  ],
+  "sections": [
+    {
+      "heading": "This week’s housing announcement",
+      "kind": "fact",
+      "text": "HDB’s official release title announces around 20,000 BTO flats for 2027 and gives a publication date of 9 December 2026. Only the title and date were readable in this review. Project allocations, launch dates, application conditions and financing details were not independently verified from the release body. No additional figures from search summaries are included.",
+      "sourceIds": ["hdb"]
+    },
+    {
+      "heading": "Existing financing context",
+      "kind": "fact",
+      "text": "CPF’s published October–December quarter remains OA 2.50% and HDB mortgage 2.60% per annum. These are background rates, not a new announcement this week. The historical bank-deposit input used in CPF’s calculation does not establish current bank funding costs. DBS’s rewards page still shows a 31 December 2026 headline deadline; complete reward exclusions and recovery terms remain unverified, so this review adds no confirmed promotion.",
+      "sourceIds": ["cpf", "dbs"]
+    },
+    {
+      "heading": "Practical implication",
+      "kind": "analysis",
+      "text": "The supply headline is a planning signal, not an application opening, loan approval or rate quote. Confirm the actual sales exercise and financing eligibility before budgeting. For bank offers, request the full fixed or SORA-linked stage schedule, tenor, spread, lock-in, loan limits, property and customer scope, fees and reward clawbacks. Neither US rate changes nor housing supply imply matching changes in Singapore mortgage rates.",
+      "sourceIds": ["hdb", "cpf", "dbs"]
+    },
+    {
+      "heading": "Evidence and dates",
+      "kind": "fact",
+      "text": "Review period: 7–13 December, Asia/Singapore. Prepared 14 December 2026; source checks are separate UTC timestamps. HDB’s title and publication date were read, but its body was not available. MAS’s interest-rate table returned an invalid-period message, so no current SORA fixing or weekly trend is asserted. Bank-page publication/revision dates are unknown. Evidence is insufficient for a broader claim of new market-wide pricing. Existing articles and their check times are unchanged.",
+      "sourceIds": ["hdb", "cpf", "dbs", "mas"]
+    }
+  ],
+  "sources": [
+    {
+      "id": "hdb",
+      "publisher": "Housing & Development Board",
+      "title": "HDB to Launch Around 20,000 BTO Flats in 2027",
+      "url": "https://www.hdb.gov.sg/hdb-pulse/news/2026/hdb-to-launch-around-20000-bto-flats-in-2027",
+      "checkedAt": "2026-12-14T01:58:17Z",
+      "documentDate": "2026-12-09"
+    },
+    {
+      "id": "cpf",
+      "publisher": "CPF Board",
+      "title": "How are CPF interest rates determined?",
+      "url": "https://www.cpf.gov.sg/service/article/how-are-cpf-interest-rates-determined",
+      "checkedAt": "2026-12-14T01:58:17Z",
+      "documentDate": null
+    },
+    {
+      "id": "dbs",
+      "publisher": "DBS",
+      "title": "Home Loan Exclusive Rewards",
+      "url": "https://www.dbs.com.sg/personal/loans/promotion/home-loan-promo",
+      "checkedAt": "2026-12-14T01:58:17Z",
+      "documentDate": null
+    },
+    {
+      "id": "mas",
+      "publisher": "Monetary Authority of Singapore",
+      "title": "Domestic Interest Rates — retrieval limitation",
+      "url": "https://eservices.mas.gov.sg/Statistics/dir/DomesticInterestRates.aspx",
+      "checkedAt": "2026-12-14T01:58:17Z",
+      "documentDate": null
+    }
+  ],
+  "package": null
+}

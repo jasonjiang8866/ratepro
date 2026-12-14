@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "market": "JP",
+  "slug": "jp-november-corporate-goods-prices-december-release",
+  "category": "market",
+  "title": "Japan's November producer prices add inflation context",
+  "summary": "BOJ's 10 December preliminary release reports domestic corporate goods prices up 7.7% annually. This adds macro context without establishing mortgage repricing.",
+  "reportDate": "2026-12-10",
+  "edition": "update",
+  "eventKey": "jp-cgpi-2026-11-release-2026-12-10",
+  "supersedes": null,
+  "effectiveFrom": null,
+  "effectiveUntil": null,
+  "takeaways": [
+    {
+      "text": "November domestic corporate goods prices rose 0.6% monthly and 7.7% annually.",
+      "sourceIds": ["boj-cgpi"]
+    }
+  ],
+  "sections": [
+    {
+      "heading": "New official data",
+      "kind": "fact",
+      "text": "BOJ's preliminary November release uses 2020=100. Yen-based import prices rose 2.7% monthly and 28.0% annually; on a contract-currency basis, the monthly rise was 2.1%. These are corporate goods and import-price measures, not consumer inflation or mortgage costs.",
+      "sourceIds": ["boj-cgpi"]
+    },
+    {
+      "heading": "Mortgage relevance",
+      "kind": "analysis",
+      "text": "Our interpretation: this is additional evidence for monitoring inflation pressures, not a BOJ policy decision or a bank repricing notice. For JPY borrowing, confirm funding-month pricing and contractual reset dates with the lender. No forecast, borrower-specific advice or confirmed promotion follows from these statistics.",
+      "sourceIds": ["boj-cgpi"]
+    },
+    {
+      "heading": "Dates and limits",
+      "kind": "fact",
+      "text": "Reference month: November 2026. Published 10 December at 08:50 JST; report written 2026-12-10T02:05:52Z (10 December in Asia/Tokyo). The actual UTC source check is separate. No later document revision time was established. No offer-validity period applies; preliminary figures can be revised.",
+      "sourceIds": ["boj-cgpi"]
+    }
+  ],
+  "sources": [
+    {
+      "id": "boj-cgpi",
+      "publisher": "Bank of Japan",
+      "title": "企業物価指数（2026年11月速報）",
+      "url": "https://www.boj.or.jp/statistics/pi/cgpi_release/cgpi2611.pdf",
+      "checkedAt": "2026-12-10T02:05:30Z",
+      "documentDate": "2026-12-10"
+    }
+  ],
+  "package": null
+}

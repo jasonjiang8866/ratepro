@@ -7,15 +7,15 @@
     "url": "https://eservices.mas.gov.sg/statistics/dir/DomesticInterestRates.aspx",
     "referenceUrl": "https://www.mas.gov.sg/monetary-policy/sora"
   },
-  "observedAt": "2026-12-08T01:28:14.991Z",
-  "csvSha256": "f95369dbf3c59bc1d6ac66a487f194d384661f27c83d000c8d5f9c9f8039dde6",
+  "observedAt": "2026-12-14T01:36:51.181Z",
+  "csvSha256": "ce0ed95a9bcb2282553ba54d04b358f970ee3b3f161dadc744c43183fe24cf59",
   "latest": {
-    "valueDate": "2026-12-07",
-    "publicationDate": "2026-12-08",
-    "sora": 1.5395,
-    "comp1m": 1.5631,
-    "comp3m": 1.4166,
-    "comp6m": 1.31
+    "valueDate": "2026-12-11",
+    "publicationDate": "2026-12-14",
+    "sora": 1.8134,
+    "comp1m": 1.5752,
+    "comp3m": 1.4539,
+    "comp6m": 1.3272
   },
   "recent": [
     {
@@ -393,6 +393,38 @@
       "comp1m": 1.5631,
       "comp3m": 1.4166,
       "comp6m": 1.31
+    },
+    {
+      "valueDate": "2026-12-08",
+      "publicationDate": "2026-12-09",
+      "sora": 1.6252,
+      "comp1m": 1.5591,
+      "comp3m": 1.4211,
+      "comp6m": 1.3123
+    },
+    {
+      "valueDate": "2026-12-09",
+      "publicationDate": "2026-12-10",
+      "sora": 1.5944,
+      "comp1m": 1.5541,
+      "comp3m": 1.4258,
+      "comp6m": 1.3138
+    },
+    {
+      "valueDate": "2026-12-10",
+      "publicationDate": "2026-12-11",
+      "sora": 1.7556,
+      "comp1m": 1.5596,
+      "comp3m": 1.4316,
+      "comp6m": 1.3166
+    },
+    {
+      "valueDate": "2026-12-11",
+      "publicationDate": "2026-12-14",
+      "sora": 1.8134,
+      "comp1m": 1.5752,
+      "comp3m": 1.4539,
+      "comp6m": 1.3272
     }
   ]
 }
