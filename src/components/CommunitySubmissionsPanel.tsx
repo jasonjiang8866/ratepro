@@ -1,5 +1,5 @@
 import { ArrowUpRight, ShieldAlert, Users } from 'lucide-react';
-import rawLedger from '../../content/community/submissions.json';
+import rawLedger from '../../config/community-submissions.json';
 import { CommunityLedgerSchema, communityIssueFormUrl } from '../lib/community-submissions';
 import { getMarketSpec } from '../lib/market-spec';
 import type { MarketCode } from '../lib/markets';

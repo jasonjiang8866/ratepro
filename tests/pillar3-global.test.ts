@@ -138,8 +138,8 @@ describe('Cross-Market Macro Explorer summaries', () => {
 });
 
 describe('Community-verified quote submissions schema & PII guard', () => {
-  it('validates the committed content/community/submissions.json ledger', () => {
-    const raw = JSON.parse(readFileSync('content/community/submissions.json', 'utf8'));
+  it('validates the committed config/community-submissions.json ledger', () => {
+    const raw = JSON.parse(readFileSync('config/community-submissions.json', 'utf8'));
     const parsed = CommunityLedgerSchema.parse(raw);
     expect(parsed.version).toBe(1);
     expect(communityIssueFormUrl('SG')).toContain('community-rate-submission.yml');

@@ -84,5 +84,5 @@ RatePro defines every active market through the unified **`MarketSpec`** contrac
 Many lenders (such as OCBC, HSBC Singapore, UOB Fixed, Mizuho, or Resona) omit actual mortgage packages from public web pages.
 
 - Borrowers can submit redacted Letters of Offer or official banker quotes via the **Community Rate Submission** GitHub Issue Form (`.github/ISSUE_TEMPLATE/community-rate-submission.yml`).
-- Verified submissions are stored in `content/community/submissions.json` with `method: "community-verified"`, a reviewer handle, and loan-size buckets (never personal identifying data), and validated via `npm run check:community`.
+- Verified submissions are stored in `config/community-submissions.json` with `method: "community-verified"`, a reviewer handle, and loan-size buckets (never personal identifying data), and validated via `npm run check:community`.
 - Community entries are **never mixed** into automated official `collector` observations.
