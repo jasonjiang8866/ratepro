@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "market": "SG",
+  "category": "market",
+  "reportDate": "2026-12-16",
+  "edition": "update",
+  "supersedes": null,
+  "package": null,
+  "slug": "sg-cpf-hdb-2027-first-quarter-announcement",
+  "title": "CPF confirms the HDB loan rate for January–March 2027",
+  "summary": "The 15 December announcement keeps CPF OA at 2.50% and HDB concessionary loans at 2.60% for the next quarter. This is a newly confirmed period, not a rate cut.",
+  "eventKey": "sg-cpf-hdb-2027-q1-announced-2026-12-15",
+  "effectiveFrom": "2027-01-01",
+  "effectiveUntil": "2027-03-31",
+  "takeaways": [
+    {
+      "text": "The announced quarter runs from 1 January through 31 March 2027, Singapore time.",
+      "sourceIds": ["cpf"]
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Newly confirmed quarter",
+      "kind": "fact",
+      "text": "CPF Board's 15 December release confirms annual OA interest of 2.50% and an HDB concessionary housing-loan rate of 2.60% for January–March 2027. HDB's rate remains 0.1 percentage point above OA. The rates are unchanged; the new information is confirmation of the next quarter.",
+      "sourceIds": ["cpf"]
+    },
+    {
+      "heading": "Historical calculation input",
+      "kind": "fact",
+      "text": "CPF's calculation page uses an August–October 2026 bank-interest average of 0.32%, below the OA floor. This is a historical input to the quarterly formula, not a measure of a bank's current total funding cost.",
+      "sourceIds": ["calculation"]
+    },
+    {
+      "heading": "Practical implication",
+      "kind": "analysis",
+      "text": "The announcement supplies a dated budgeting reference for eligible HDB concessionary borrowers. It does not establish an individual's eligibility or bank-loan pricing. Confirm financing approval and CPF housing-use limits separately; compare any bank offer's complete stage schedule, lock-in, fees and repayment conditions.",
+      "sourceIds": ["cpf", "calculation"]
+    },
+    {
+      "heading": "Dates and scope",
+      "kind": "fact",
+      "text": "Written on 16 December 2026 in Asia/Singapore. Both source pages state 15 December updates; exact revision times are unknown. UTC checks are separate from the future quarter. The existing October–December record retains its original expiry and evidence dates. No promotion or rate-feed update is created.",
+      "sourceIds": ["cpf", "calculation"]
+    }
+  ],
+  "sources": [
+    {
+      "id": "cpf",
+      "publisher": "CPF Board",
+      "title": "CPF interest rates from 1 January to 31 March 2027 and Basic Healthcare Sum for 2027",
+      "url": "https://www.cpf.gov.sg/member/infohub/news/news-releases/cpf-interest-rates-from-1-january-to-31-march-2027-and-basic-healthcare-sum-for-2027",
+      "checkedAt": "2026-12-16T02:02:39Z",
+      "documentDate": "2026-12-15"
+    },
+    {
+      "id": "calculation",
+      "publisher": "CPF Board",
+      "title": "How are CPF interest rates determined?",
+      "url": "https://www.cpf.gov.sg/service/article/how-are-cpf-interest-rates-determined",
+      "checkedAt": "2026-12-16T02:02:39Z",
+      "documentDate": "2026-12-15"
+    }
+  ]
+}
