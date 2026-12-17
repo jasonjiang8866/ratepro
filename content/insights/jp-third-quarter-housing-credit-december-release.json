@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "market": "JP",
+  "slug": "jp-third-quarter-housing-credit-december-release",
+  "category": "market",
+  "title": "Q3 housing credit: private-lender balances rise, public-lender balances fall",
+  "summary": "BOJ's 17 December preliminary release separates housing-loan balances by lender sector. These are September stocks, not December mortgage rates or new approvals.",
+  "reportDate": "2026-12-17",
+  "edition": "update",
+  "eventKey": "jp-flow-of-funds-2026-q3-release-2026-12-17",
+  "supersedes": null,
+  "effectiveFrom": null,
+  "effectiveUntil": null,
+  "takeaways": [
+    {
+      "text": "Private and public housing-credit stocks moved in different directions year on year.",
+      "sourceIds": ["tables"]
+    }
+  ],
+  "sections": [
+    {
+      "heading": "September housing-loan balances",
+      "kind": "fact",
+      "text": "BOJ's household tables report JPY 226.6424 trillion owed in housing loans to private financial institutions at end-September, up 3.3% year on year. Public-financial-institution housing loans were JPY 19.9407 trillion, down 2.3%. The source reports balances in JPY 100 million; these figures convert that unit to trillions. See printed pages 35–36, rows Cca/L and Cda/L.",
+      "sourceIds": ["tables"]
+    },
+    {
+      "heading": "What this means for comparisons",
+      "kind": "analysis",
+      "text": "Our interpretation: this is evidence about outstanding housing credit, not new lending volumes, approval standards, bank funding costs or repayment stress. It cannot establish a mortgage repricing. Compare a lender's funding-month quotation, variable/fixed structure, later stages, fees, insurance and reset conditions separately; no promotion or rate forecast follows from these balances.",
+      "sourceIds": ["tables"]
+    },
+    {
+      "heading": "Dates and limitations",
+      "kind": "fact",
+      "text": "BOJ published this preliminary Q3 release on 17 December 2026; the stock date is 30 September. Written on 17 December, Asia/Tokyo. Actual source checks are recorded in UTC. Exact publication and webpage revision times are unknown. No offer-validity period applies; no old observation is renewed.",
+      "sourceIds": ["release"]
+    }
+  ],
+  "sources": [
+    {
+      "id": "tables",
+      "publisher": "Bank of Japan",
+      "title": "２０２６年第３四半期の資金循環（速報）— 家計の金融資産・負債残高",
+      "url": "https://www.boj.or.jp/statistics/sj/sjall.pdf",
+      "checkedAt": "2026-12-17T01:59:37Z",
+      "documentDate": "2026-12-17"
+    },
+    {
+      "id": "release",
+      "publisher": "Bank of Japan",
+      "title": "資金循環統計（速報）（2026年第3四半期）",
+      "url": "https://www.boj.or.jp/statistics/sj/sj.htm",
+      "checkedAt": "2026-12-17T01:58:32Z",
+      "documentDate": "2026-12-17"
+    }
+  ],
+  "package": null
+}
