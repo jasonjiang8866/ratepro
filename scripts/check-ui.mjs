@@ -316,6 +316,11 @@ try {
   await sgGlossary.locator('summary').click();
   await page.getByRole('link', { name: 'Our sources', exact: true }).click();
   await page.getByRole('heading', { name: 'Follow the information back.' }).waitFor();
+  const sgCommunity = page.getByRole('region', {
+    name: 'Singapore community-verified quotes for quote-only banks',
+  });
+  await sgCommunity.getByText(/Redacted quotes for quote-only banks/).waitFor();
+  assert.match(await sgCommunity.innerText(), /OCBC/);
   const sgTransparency = page.getByRole('region', {
     name: 'Singapore collector health and rate-sheet diff explorer',
   });
@@ -730,6 +735,11 @@ try {
   await fits();
   await page.getByRole('link', { name: 'Our sources', exact: true }).click();
   await page.getByRole('heading', { name: 'Follow Japan’s sources.' }).waitFor();
+  const jpCommunity = page.getByRole('region', {
+    name: 'Japan community-verified quotes for quote-only banks',
+  });
+  await jpCommunity.getByText(/Redacted quotes for quote-only banks/).waitFor();
+  assert.match(await jpCommunity.innerText(), /Mizuho Bank/);
   const jpTransparency = page.getByRole('region', {
     name: 'Japan collector health and rate-sheet diff explorer',
   });
@@ -783,6 +793,17 @@ try {
   assert.equal(await page.locator('.brand-sg').innerText(), 'JP');
   await page.goForward();
   await page.getByText('THE SINGAPORE HOME LOAN JOURNAL', { exact: true }).waitFor();
+  // Verify Cross-Market Macro Explorer (#/macro) at both 1440px and 320px.
+  await page.getByRole('link', { name: 'Global Macro Explorer', exact: true }).click();
+  const macro = page.getByRole('region', { name: 'Cross-market mortgage macro explorer' });
+  await macro.getByText(/Official benchmarks vs\. verified mortgage schedules/).waitFor();
+  assert.match(await macro.innerText(), /MAS 1M \/ 3M SORA/);
+  assert.match(await macro.innerText(), /BOJ Short-Term Prime/);
+  assert.match(await macro.innerText(), /Help bring RatePro to Market #3/);
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await fits();
+  await page.setViewportSize({ width: 320, height: 844 });
+  await fits();
   // Saved JP never changes the meaning of an old Singapore hash link.
   await page.getByLabel('Country / market').selectOption('JP');
   await page.goto(`${base}/#/read/2026-11-hdb-quarter`);

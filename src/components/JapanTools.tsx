@@ -15,6 +15,7 @@ import { JapanBorrowingTools } from './JapanBorrowingTools';
 import { GlossaryDrawer } from './GlossaryDrawer';
 import { OpenDataPanel } from './OpenDataPanel';
 import { DataTransparencyPanel } from './DataTransparencyPanel';
+import { CommunitySubmissionsPanel } from './CommunitySubmissionsPanel';
 
 const JP_LANG_KEY = 'ratepro.jp.lang';
 
@@ -88,6 +89,7 @@ export function JapanTools({ tab, now }: { tab: string; now: Date }) {
         </p>
         <JapanBenchmarkBar lang={lang} />
         <JapanRates now={now} {...bankData} sourcesOnly />
+        <CommunitySubmissionsPanel market="JP" />
         <DataTransparencyPanel market="JP" />
         <OpenDataPanel market="JP" />
         <h2>{lang === 'ja' ? '解説・検証記事' : 'Editorial evidence'}</h2>

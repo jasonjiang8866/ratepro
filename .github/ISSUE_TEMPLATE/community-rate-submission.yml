@@ -1,0 +1,106 @@
+name: Community Quote Submission (Quote-Only Banks)
+description: Submit a redacted Letter of Offer or banker quote for a quote-only mortgage lender (e.g. OCBC, HSBC, UOB Fixed, Mizuho, Resona).
+title: "[Community Quote] <Market> <Bank> — <Package Summary>"
+labels: ["community-quote", "needs-review"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ### Provenance & Privacy Rules
+        - RatePro keeps **community-verified quotes strictly separate** from automated official bank pages (`method: "community-verified"`).
+        - **REDACT ALL PERSONAL DATA BEFORE UPLOADING** any screenshot or PDF: black out your full name, NRIC/FIN/MyNumber, home address, email, phone number, bank account number, and banker's personal mobile number.
+        - Loan amounts are published only as **broad buckets** (e.g., `S$500k–S$1M`, `¥30M–¥50M`).
+
+  - type: dropdown
+    id: market
+    attributes:
+      label: Market
+      options:
+        - SG (Singapore · SGD)
+        - JP (Japan · JPY)
+        - Other (Proposed Market #3)
+    validations:
+      required: true
+
+  - type: input
+    id: bank
+    attributes:
+      label: Lender / Bank Name
+      placeholder: "e.g. OCBC, HSBC Singapore, UOB Fixed, Mizuho Bank, Resona Bank"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: purpose
+    attributes:
+      label: Borrowing Purpose
+      options:
+        - Purchase
+        - Refinance
+        - Reprice
+    validations:
+      required: true
+
+  - type: input
+    id: property_type
+    attributes:
+      label: Property Type & Construction Stage
+      placeholder: "e.g. Completed Private Condo, HDB Resale, New Build (JP)"
+    validations:
+      required: true
+
+  - type: input
+    id: loan_bucket
+    attributes:
+      label: Loan Size Bucket (do NOT enter exact personal amount)
+      placeholder: "e.g. S$500k–S$1M, S$1M–S$2M, ¥30M–¥50M"
+    validations:
+      required: true
+
+  - type: input
+    id: quoted_date
+    attributes:
+      label: Quote / Letter of Offer Date (YYYY-MM-DD)
+      placeholder: "2026-12-15"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: rate_structure
+    attributes:
+      label: Rate Structure
+      options:
+        - Fixed
+        - SORA-linked
+        - Variable
+        - Initial fixed
+        - Board / Hybrid
+    validations:
+      required: true
+
+  - type: textarea
+    id: rate_summary
+    attributes:
+      label: Quoted Rate Schedule, Lock-in & Subsidies
+      description: Include Year 1–3 rates or spread, thereafter rate, lock-in period, free conversion window, and cash rebate / legal subsidy (with clawback period).
+      placeholder: "e.g. Year 1–2: 2.35% fixed; Year 3+: 3M SORA + 0.75%; 2-year lock-in; S$2,000 legal subsidy (3-year clawback)."
+    validations:
+      required: true
+
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Redacted Evidence & Caveats
+      description: Attach a fully redacted screenshot of the Letter of Offer or bank rate sheet, plus any eligibility caveats (e.g. Premier banking tier, minimum loan size, LTV ≤80%).
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: redaction_confirm
+    attributes:
+      label: Privacy & Verification Checklist
+      options:
+        - label: I have redacted all personal identifying information (name, ID numbers, address, phone, email, account numbers).
+          required: true
+        - label: I understand this quote is indicative for my profile and will be labelled `community-verified` rather than an official published bank schedule.
+          required: true

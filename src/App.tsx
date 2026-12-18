@@ -80,9 +80,11 @@ import { Home } from '@/components/Home';
 import { JapanTools } from '@/components/JapanTools';
 import { OpenDataPanel } from '@/components/OpenDataPanel';
 import { DataTransparencyPanel } from '@/components/DataTransparencyPanel';
+import { CommunitySubmissionsPanel } from '@/components/CommunitySubmissionsPanel';
 import { editorialClient, ContentError } from '@/lib/content';
 import { markets, marketInfo, resolveMarket, isMarket, type MarketCode } from '@/lib/markets';
 const TrendDashboard = lazy(() => import('@/components/TrendDashboard'));
+const MacroExplorer = lazy(() => import('@/components/MacroExplorer'));
 const money = (n: number) =>
   new Intl.NumberFormat('en-SG', {
     style: 'currency',
@@ -253,15 +255,17 @@ function MarketApp({
   const [clock, setClock] = useState(Date.now);
   const [route, setRoute] = useState(window.location.hash);
   const tab =
-    route === '#/trends'
-      ? 'Trends'
-      : route === '#/rates'
-        ? 'Rates'
-        : route === '#/sources'
-          ? 'Sources'
-          : route === '#/history'
-            ? 'History'
-            : 'Home';
+    route === '#/macro'
+      ? 'Macro'
+      : route === '#/trends'
+        ? 'Trends'
+        : route === '#/rates'
+          ? 'Rates'
+          : route === '#/sources'
+            ? 'Sources'
+            : route === '#/history'
+              ? 'History'
+              : 'Home';
   const setTab = (next: string) => {
     window.location.hash = `/${next.toLowerCase()}`;
   };
@@ -536,10 +540,15 @@ function MarketApp({
             <TrendDashboard market={market} onMarket={chooseMarket} />
           </Suspense>
         )}
-        {market === 'JP' && tab !== 'Home' && tab !== 'Trends' && (
+        {tab === 'Macro' && (
+          <Suspense fallback={<p role="status">Loading cross-market macro explorer…</p>}>
+            <MacroExplorer onSelectMarket={chooseMarket} />
+          </Suspense>
+        )}
+        {market === 'JP' && tab !== 'Home' && tab !== 'Trends' && tab !== 'Macro' && (
           <JapanTools tab={tab} now={new Date(clock)} />
         )}
-        {market === 'SG' && tab !== 'Home' && tab !== 'Trends' && (
+        {market === 'SG' && tab !== 'Home' && tab !== 'Trends' && tab !== 'Macro' && (
           <>
             <section className="hero">
               <div>
@@ -1284,6 +1293,7 @@ function MarketApp({
                 </a>
               </div>
             </div>
+            <CommunitySubmissionsPanel market="SG" />
             <DataTransparencyPanel market="SG" />
             <OpenDataPanel market="SG" />
           </section>
@@ -1341,7 +1351,10 @@ function MarketApp({
           </span>
           <p>
             Independent public information, not a lender or financial adviser. Confirm current rates
-            and full terms with the institution.
+            and full terms with the institution.{' '}
+            <a className="footer-macro-link" href="#/macro">
+              Global Macro Explorer
+            </a>
           </p>
         </footer>
       </main>
