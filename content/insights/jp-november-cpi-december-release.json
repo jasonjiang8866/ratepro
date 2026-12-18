@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "market": "JP",
+  "slug": "jp-november-cpi-december-release",
+  "category": "market",
+  "title": "November CPI: headline and fresh-food-excluding inflation rise",
+  "summary": "Japan's 18 December release reports November headline inflation of 2.5% and inflation excluding fresh food of 2.6%. The measure excluding fresh food and energy remains at 2.2%.",
+  "reportDate": "2026-12-18",
+  "edition": "update",
+  "eventKey": "jp-national-cpi-2026-11-release-2026-12-18",
+  "supersedes": null,
+  "effectiveFrom": null,
+  "effectiveUntil": null,
+  "takeaways": [
+    {
+      "text": "These are national consumer-price changes, not mortgage interest rates.",
+      "sourceIds": ["cpi"]
+    }
+  ],
+  "sections": [
+    {
+      "heading": "November results",
+      "kind": "fact",
+      "text": "Statistics Bureau of Japan reports annual headline CPI inflation of 2.5%, versus 2.3% in October. Excluding fresh food, inflation rose from 2.2% to 2.6%; excluding fresh food and energy, it stayed at 2.2%. November's seasonally adjusted monthly changes were +0.4%, +0.7% and +0.2%, respectively. The indices use 2025=100.",
+      "sourceIds": ["cpi"]
+    },
+    {
+      "heading": "Implications for mortgage planning",
+      "kind": "analysis",
+      "text": "Our interpretation: rising consumer prices matter for household spending capacity, but these measures do not establish a BOJ decision or a lender's repricing. Compare JPY loan offers using the funding-month rate, variable versus initial-period or full-term fixed structure, later-stage pricing, fees and insurance. Confirm reset and early-repayment rules with the lender; no deterministic rate forecast or promotion is inferred.",
+      "sourceIds": ["cpi"]
+    },
+    {
+      "heading": "Dates and scope",
+      "kind": "fact",
+      "text": "The reference month is November 2026; publication and this report's writing date are 18 December 2026, Asia/Tokyo. Actual source checks are recorded separately in UTC. Exact webpage revision times are unknown. No offer-validity period applies, and existing observation timestamps remain unchanged.",
+      "sourceIds": ["release"]
+    }
+  ],
+  "sources": [
+    {
+      "id": "cpi",
+      "publisher": "Statistics Bureau of Japan",
+      "title": "2025年基準 消費者物価指数 全国 2026年（令和8年）11月分",
+      "url": "https://www.stat.go.jp/data/cpi/sokuhou/tsuki/pdf/zenkoku.pdf",
+      "checkedAt": "2026-12-18T01:58:51Z",
+      "documentDate": "2026-12-18"
+    },
+    {
+      "id": "release",
+      "publisher": "Statistics Bureau of Japan",
+      "title": "消費者物価指数（CPI）全国（最新の月次結果の概要）— 2026年11月分",
+      "url": "https://www.stat.go.jp/data/cpi/sokuhou/tsuki/index-z.html",
+      "checkedAt": "2026-12-18T01:58:51Z",
+      "documentDate": "2026-12-18"
+    }
+  ],
+  "package": null
+}
