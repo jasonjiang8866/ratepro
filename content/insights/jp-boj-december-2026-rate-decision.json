@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 1,
+  "market": "JP",
+  "slug": "jp-boj-december-2026-rate-decision",
+  "category": "market",
+  "title": "BOJ raises its policy target; banks announce separate January and February changes",
+  "summary": "The 18 December decision raises the overnight target to about 1.50% from 21 December. Bank deposit and short-prime notices have different start dates and do not establish individual mortgage resets.",
+  "reportDate": "2026-12-19",
+  "edition": "update",
+  "eventKey": "jp-boj-policy-decision-2026-12-18",
+  "supersedes": null,
+  "effectiveFrom": "2026-12-18",
+  "effectiveUntil": null,
+  "takeaways": [
+    {
+      "text": "The decision date, policy implementation and lender implementation dates are separate.",
+      "sourceIds": ["boj", "netbk"]
+    }
+  ],
+  "sections": [
+    {
+      "heading": "The policy decision",
+      "kind": "fact",
+      "text": "On 18 December, BOJ voted 7–2 to target the uncollateralised overnight call rate at about 1.50%, up from about 1.25%. The new guideline starts on 21 December 2026 and runs until the next policy meeting. The supplementary deposit facility rate becomes 1.50% and the basic loan rate 1.75% on the same day. These are central-bank settings, not household mortgage rates.",
+      "sourceIds": ["boj", "boj-summary"]
+    },
+    {
+      "heading": "BOJ's assessment, not our forecast",
+      "kind": "fact",
+      "text": "BOJ describes underlying inflation as broadly consistent with its 2% objective and says further adjustment depends on economic, price and financial conditions. Its statement identifies risks from the Middle East, AI-related developments and exchange rates. The two dissenters favoured holding rates while assessing accumulated tightening effects.",
+      "sourceIds": ["boj"]
+    },
+    {
+      "heading": "DOCOMO SMTB: a January bank benchmark change",
+      "kind": "fact",
+      "text": "The bank's 18 December notice sets 1 January 2027 for its short-term prime rate to rise from 2.925% to 3.175%. Ordinary JPY deposits rise from 0.50% to 0.60%, and SBI Hybrid deposits from 0.51% to 0.61%. This notice does not specify a mortgage customer's new applied rate or payment-reset date.",
+      "sourceIds": ["netbk"]
+    },
+    {
+      "heading": "Other lenders announce February deposit changes",
+      "kind": "fact",
+      "text": "Separate 18 December notices from MUFG, SMBC and Mizuho set ordinary JPY deposit rates at 0.60%, versus 0.50%, from 1 February 2027. au Jibun Bank sets 0.61%, versus 0.51%, from the same date. Deposit pricing is one funding-cost component; these announcements do not measure each bank's total funding cost or announce a matching mortgage change.",
+      "sourceIds": ["mufg", "smbc", "mizuho", "au"]
+    },
+    {
+      "heading": "What mortgage borrowers still need to establish",
+      "kind": "analysis",
+      "text": "Our interpretation: verify the lender's contractual benchmark, discount and review dates before calculating a JPY payment change. DOCOMO SMTB's consultation-course page says the rate at disbursement applies, with monthly reviews and possible insurance, long-term and underwriting additions; its numerical rate fields were not readable here. Compare variable, initial fixed-period and full-term fixed structures separately. No confirmed promotion is added. Loan limits, LTV eligibility, residency/nationality, owner-occupancy scope, term, group life cover, fees, later-stage pricing and early-repayment terms remain to verify for an actual offer. Do not assume five-year/125% repayment arrangements apply universally or cap interest.",
+      "sourceIds": ["mortgage", "netbk"]
+    },
+    {
+      "heading": "Dates and evidence limits",
+      "kind": "fact",
+      "text": "Prepared on 19 December 2026, Asia/Tokyo. The record's start date denotes the 18 December decision/publication, not its 21 December implementation; lender dates are stated above. No single end date applies. UTC checks are separate. Exact webpage revision times are unknown. This is reviewed research; existing rate observations remain unchanged.",
+      "sourceIds": ["boj", "netbk", "mufg", "smbc", "mizuho", "au"]
+    }
+  ],
+  "sources": [
+    {
+      "id": "boj",
+      "publisher": "Bank of Japan",
+      "title": "金融市場調節方針の変更について",
+      "url": "https://www.boj.or.jp/mopo/mpmdeci/mpr_2026/k261218a.pdf",
+      "checkedAt": "2026-12-19T02:03:17Z",
+      "documentDate": "2026-12-18"
+    },
+    {
+      "id": "boj-summary",
+      "publisher": "Bank of Japan",
+      "title": "金融市場調節方針の変更（2026年12月金融政策決定会合）",
+      "url": "https://www.boj.or.jp/mopo/mpmdeci/mpr_2026/k261218b.pdf",
+      "checkedAt": "2026-12-19T02:03:17Z",
+      "documentDate": "2026-12-18"
+    },
+    {
+      "id": "netbk",
+      "publisher": "DOCOMO SMTB Net Bank",
+      "title": "円預金金利および短期プライムレートの改定について",
+      "url": "https://www.netbk.co.jp/contents/company/press/2026/1218_006797.html",
+      "checkedAt": "2026-12-19T02:03:17Z",
+      "documentDate": "2026-12-18"
+    },
+    {
+      "id": "mufg",
+      "publisher": "MUFG Bank",
+      "title": "円普通預金金利の改定について",
+      "url": "https://www.bk.mufg.jp/news/news2026/pdf/news1218_1.pdf",
+      "checkedAt": "2026-12-19T02:03:17Z",
+      "documentDate": "2026-12-18"
+    },
+    {
+      "id": "smbc",
+      "publisher": "Sumitomo Mitsui Banking Corporation",
+      "title": "各種預金金利の変更について",
+      "url": "https://www.smbc.co.jp/notice/letter_20261218_01.pdf",
+      "checkedAt": "2026-12-19T02:03:17Z",
+      "documentDate": "2026-12-18"
+    },
+    {
+      "id": "mizuho",
+      "publisher": "Mizuho Bank and Mizuho Trust & Banking",
+      "title": "円預金金利の改定について",
+      "url": "https://www.mizuhobank.co.jp/release/pdf/20261218_2release_jp.pdf",
+      "checkedAt": "2026-12-19T02:03:17Z",
+      "documentDate": "2026-12-18"
+    },
+    {
+      "id": "au",
+      "publisher": "au Jibun Bank",
+      "title": "円普通預金金利の改定について",
+      "url": "https://www.jibunbank.co.jp/announcement/2026/pdf/1218_01/20261218_01.pdf",
+      "checkedAt": "2026-12-19T02:03:17Z",
+      "documentDate": "2026-12-18"
+    },
+    {
+      "id": "mortgage",
+      "publisher": "DOCOMO SMTB Net Bank",
+      "title": "金利一覧 — 対面相談コース",
+      "url": "https://www.netbk.co.jp/contents/lineup/home-loan/real/kinri/",
+      "checkedAt": "2026-12-19T02:03:17Z",
+      "documentDate": null
+    }
+  ],
+  "package": null
+}

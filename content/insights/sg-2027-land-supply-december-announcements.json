@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "market": "SG",
+  "slug": "sg-2027-land-supply-december-announcements",
+  "category": "market",
+  "title": "Singapore land supply: earlier December announcements newly reviewed",
+  "summary": "URA's 1H2027 programme and two December land tenders add housing-supply context. This report newly verifies earlier announcements; it does not describe a 19 December launch or a mortgage offer.",
+  "reportDate": "2026-12-19",
+  "edition": "update",
+  "eventKey": "sg-1h2027-gls-announcement-2026-12-02",
+  "supersedes": null,
+  "effectiveFrom": null,
+  "effectiveUntil": null,
+  "takeaways": [
+    {
+      "text": "Land-tender dates are not dates when buyers can purchase completed homes.",
+      "sourceIds": ["programme", "tenders"]
+    }
+  ],
+  "sections": [
+    {
+      "heading": "The 2 December programme",
+      "kind": "fact",
+      "text": "URA's 1H2027 GLS announcement lists 10 Confirmed List sites with potential for 4,760 private residential units, including 650 EC units. Eleven Reserve List sites could add 4,440 units, bringing programme potential to 9,200. Reserve supply depends on developer activation; these figures are not completed homes available today.",
+      "sourceIds": ["programme"]
+    },
+    {
+      "heading": "Two earlier land tenders",
+      "kind": "fact",
+      "text": "On 10 December, URA released Holland Plain and Berlayar Close under the separate 2H2026 programme, with potential for about 610 and 695 residential units respectively. Tender deadlines are noon on 4 March and 18 March 2027, Singapore time. These are developer land tenders, not homebuyer application deadlines.",
+      "sourceIds": ["tenders"]
+    },
+    {
+      "heading": "Implications for financing plans",
+      "kind": "analysis",
+      "text": "Our interpretation: the announcements broaden the future supply pipeline but do not determine sale prices, completion dates, loan approval or mortgage rates. Confirm the actual project's sales and payment schedule before arranging financing. Neither additional land supply nor a US rate change establishes a simultaneous Singapore mortgage reset.",
+      "sourceIds": ["programme", "tenders"]
+    },
+    {
+      "heading": "New coverage of earlier events",
+      "kind": "fact",
+      "text": "Written and first verified for this report on 19 December 2026, Asia/Singapore. Publication dates remain 2 and 10 December. Both pages show a site footer updated 18 December; this does not establish a substantive article revision. Exact update times are unknown. UTC checks are separate; no common offer-validity period applies. No promotion or rate observation is renewed.",
+      "sourceIds": ["programme", "tenders"]
+    }
+  ],
+  "sources": [
+    {
+      "id": "programme",
+      "publisher": "Urban Redevelopment Authority",
+      "title": "Private housing supply under the Government Land Sales programme sustained at a high level in the first half of 2027",
+      "url": "https://www.ura.gov.sg/news/media/pr26-86/",
+      "documentDate": "2026-12-02",
+      "checkedAt": "2026-12-19T02:04:23Z"
+    },
+    {
+      "id": "tenders",
+      "publisher": "Urban Redevelopment Authority",
+      "title": "URA releases two sale sites at Holland Plain and Berlayar Close",
+      "url": "https://www.ura.gov.sg/news/media/pr26-89/",
+      "documentDate": "2026-12-10",
+      "checkedAt": "2026-12-19T02:04:23Z"
+    }
+  ],
+  "package": null
+}
