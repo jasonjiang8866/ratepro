@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "siteUrl": "https://isuperloan.com",
-  "generatedAt": "2026-12-18T01:45:22.925Z",
+  "generatedAt": "2026-12-19T01:27:30.220Z",
   "license": "Public factual observations (CC0-1.0 for RatePro compilation; verify product terms with original official institutions)",
   "llmsTxt": "/llms.txt",
   "llmsFullTxt": "/llms-full.txt",
@@ -32,8 +32,8 @@
       "path": "/data/open/v1/sg-rates.csv",
       "rows": 23,
       "bytes": 9275,
-      "sha256": "0b31ab5e7150a6002df2eae6786eb8fc3ef4de17561a031bf05d61742a951cfb",
-      "updatedAt": "2026-12-18T01:26:54.339Z"
+      "sha256": "bac44d6f29833c9e4720e0abc3fdfb3de517eb23eff2d25a481fb6890fc7dfc3",
+      "updatedAt": "2026-12-19T01:26:16.919Z"
     },
     {
       "id": "sg-rates-json",
@@ -44,8 +44,8 @@
       "path": "/data/open/v1/sg-rates.json",
       "rows": 23,
       "bytes": 23705,
-      "sha256": "3b2d9dab2c9bf13986b627d2bba59fe87e887c207e6df84282b47e3a9a1f4af3",
-      "updatedAt": "2026-12-18T01:26:54.339Z"
+      "sha256": "67cae3555f4bf80a279e64ef7940215079efe71c2d4bf09ea4403cb0056a9f71",
+      "updatedAt": "2026-12-19T01:26:16.919Z"
     },
     {
       "id": "sg-sora-csv",
@@ -57,7 +57,7 @@
       "rows": 55,
       "bytes": 6710,
       "sha256": "b6171beea0015d3914e033210abd5349634b4e27926da5f7949c9a1779f8e95f",
-      "updatedAt": "2026-12-18T01:28:03.707Z"
+      "updatedAt": "2026-12-19T01:27:27.130Z"
     },
     {
       "id": "sg-sora-json",
@@ -68,8 +68,8 @@
       "path": "/data/open/v1/sg-sora.json",
       "rows": 55,
       "bytes": 16732,
-      "sha256": "3b8675f5e37b6c6360e27338d74598fba1075b9fd428cebc6cec76daf842e1f3",
-      "updatedAt": "2026-12-18T01:28:03.707Z"
+      "sha256": "73fe1a1ff8c212452b81e4d4a6121ea61e1141a54f7358841daf5ccb44ae174c",
+      "updatedAt": "2026-12-19T01:27:27.130Z"
     },
     {
       "id": "sg-changes-csv",
@@ -81,7 +81,7 @@
       "rows": 3,
       "bytes": 743,
       "sha256": "1230b7e98450de56c545ecb7b311957c63b93c6b378366d284efd80f725ddf64",
-      "updatedAt": "2026-12-18T01:28:07.083Z"
+      "updatedAt": "2026-12-19T01:27:30.220Z"
     },
     {
       "id": "sg-changes-atom",
