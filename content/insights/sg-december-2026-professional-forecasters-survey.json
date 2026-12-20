@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "market": "SG",
+  "category": "market",
+  "reportDate": "2026-12-16",
+  "edition": "update",
+  "supersedes": null,
+  "package": null,
+  "slug": "sg-december-2026-professional-forecasters-survey",
+  "title": "December forecaster survey: stronger growth expectations with lower inflation",
+  "summary": "The latest MAS-hosted survey revises respondents' 2026 growth and inflation forecasts. Its SORA figures are survey estimates, not current fixings or mortgage quotations.",
+  "eventKey": "sg-mas-professional-forecasters-2026-12",
+  "effectiveFrom": null,
+  "effectiveUntil": null,
+  "takeaways": [
+    {
+      "text": "These are outside economists' views; the report explicitly says they are not MAS forecasts.",
+      "sourceIds": ["survey"]
+    }
+  ],
+  "sections": [
+    {
+      "heading": "What the survey reports",
+      "kind": "fact",
+      "text": "The survey was sent on 24 November to 25 economists and analysts; 20 responded. Their median 2026 GDP-growth forecast rose from 5.0% in September to 6.0%. Median headline/core inflation forecasts fell from 2.1%/1.9% to 1.9%/1.7%. The 2026 average-SORA forecast moved from 1.23% to 1.25%; the Q4 average forecast is 1.50% per annum.",
+      "sourceIds": ["survey"]
+    },
+    {
+      "heading": "Mortgage comparison implications",
+      "kind": "analysis",
+      "text": "Our interpretation: stronger growth expectations and lower inflation forecasts do not imply a matching change in a lender's next mortgage offer. A calendar-year or quarterly average-SORA forecast cannot replace the contracted compounded tenor, fixing date and spread. Obtain the full fixed/floating stage schedule and charges before comparing payments; no deterministic rate path is inferred.",
+      "sourceIds": ["survey"]
+    },
+    {
+      "heading": "Dates and evidence limits",
+      "kind": "fact",
+      "text": "Written on 16 December 2026, Asia/Singapore. The MAS landing page lists December as latest and states a 15 December update. The PDF is labelled December 2026 without a precise publication day established here, so its documentDate is null. Exact revision times and response closing date are unknown. Source checks are UTC timestamps. Forecast reference periods are not offer-validity periods.",
+      "sourceIds": ["landing", "survey"]
+    }
+  ],
+  "sources": [
+    {
+      "id": "survey",
+      "publisher": "Monetary Authority of Singapore",
+      "title": "Survey of Professional Forecasters: December 2026",
+      "url": "https://www.mas.gov.sg/-/media/mas-media-library/monetary-policy/mas-survey-of-professional-forecasters/2026/survey-writeup-dec-2026-web.pdf",
+      "checkedAt": "2026-12-16T02:02:39Z",
+      "documentDate": null
+    },
+    {
+      "id": "landing",
+      "publisher": "Monetary Authority of Singapore",
+      "title": "MAS Survey of Professional Forecasters",
+      "url": "https://www.mas.gov.sg/monetary-policy/mas-survey-of-professional-forecasters",
+      "checkedAt": "2026-12-16T02:02:39Z",
+      "documentDate": "2026-12-15"
+    }
+  ]
+}
