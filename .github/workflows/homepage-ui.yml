@@ -4,6 +4,8 @@ on:
     paths:
       - 'src/**'
       - 'content/**'
+      - 'config/community-submissions.json'
+      - 'scripts/check-community.ts'
       - 'scripts/check-content.ts'
       - 'scripts/check-ui.mjs'
       - 'scripts/check-trends-ui.mjs'

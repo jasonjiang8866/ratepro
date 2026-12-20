@@ -13,6 +13,13 @@ npm test
 npm run build
 ```
 
+## Community quotes
+
+**Submissions are closed.** Keep quotes, links, personal details and attachments out of
+GitHub issues, comments and pull requests. There is no private intake channel.
+See the [offline validation and review process](CONTRIBUTING_MARKETS.md#community-submissions-for-quote-only-banks)
+for a synthetic example. Community summaries appear only on the relevant Sources page.
+
 ## Public historical trends
 
 Open **Trends** for SG/JP product histories, compatible bank overlays, observed

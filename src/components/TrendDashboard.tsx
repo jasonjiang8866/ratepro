@@ -254,6 +254,9 @@ export default function TrendDashboard({
             <option>JP</option>
           </select>
         </label>
+        <a className="macro-link-pill" href="#/macro">
+          Cross-market macro (SG vs. JP) →
+        </a>
       </header>
       {error ? (
         <div role="alert" className="trend-empty">

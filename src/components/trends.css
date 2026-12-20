@@ -3,9 +3,10 @@
 }
 .trends-heading {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: end;
-  gap: 24px;
+  gap: 16px 24px;
   margin-bottom: 30px;
 }
 .trends h1 {
