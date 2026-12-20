@@ -1,6 +1,6 @@
 # Contributing Sources & New Markets to RatePro
 
-RatePro is a **zero-backend, Git-versioned, provenance-first open data platform** for home loan rates worldwide. Every rate shown in the UI and exported under `/data/open/v1/` traces back to an official publication, an immutable observation timestamp, and a fail-closed parser verified by saved fixtures.
+RatePro is a **zero-backend, Git-versioned, provenance-first open data platform** for home loan rates worldwide. Every official rate shown in the UI and exported under `/data/open/v1/` traces back to an official publication, an immutable observation timestamp, and a fail-closed parser verified by saved fixtures.
 
 ---
 
@@ -81,8 +81,66 @@ RatePro defines every active market through the unified **`MarketSpec`** contrac
 
 ## Community Submissions for Quote-Only Banks
 
-Many lenders (such as OCBC, HSBC Singapore, UOB Fixed, Mizuho, or Resona) omit actual mortgage packages from public web pages.
+**Intake is closed.** RatePro has no private receiver. Never put quotes, contact details,
+documents, screenshots, PDFs or evidence links in issues, comments, pull requests or commits.
+[GitHub uploads attachments immediately](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/attaching-files).
+A local check or a later CI failure cannot prevent that exposure. If anything sensitive
+appears publicly, do not copy it, quote it or fetch attachments. Request removal through
+the hosting platform. Never import it into the ledger.
 
-- Borrowers can submit redacted Letters of Offer or official banker quotes via the **Community Rate Submission** GitHub Issue Form (`.github/ISSUE_TEMPLATE/community-rate-submission.yml`).
-- Verified submissions are stored in `config/community-submissions.json` with `method: "community-verified"`, a reviewer handle, and loan-size buckets (never personal identifying data), and validated via `npm run check:community`.
-- Community entries are **never mixed** into automated official `collector` observations.
+### Local rehearsal
+
+Use synthetic values only. Run the following from the repository root after `npm ci`.
+The command reads one JSON object from stdin. It reports validity without writing,
+submitting, approving or echoing the input.
+
+```sh
+npm run check:community -- --draft <<'JSON'
+{
+  "market": "SG",
+  "bank": "OCBC",
+  "propertyType": "Private",
+  "purpose": "Refinance",
+  "loanAmountBucket": "S$500k–S$1M",
+  "quotedMonth": "2025-01",
+  "rateStructure": "3M SORA spread",
+  "ratePct": 0.75,
+  "lockInMonths": 24
+}
+JSON
+```
+
+Use the exact [market choices](src/lib/community-submissions.ts), [bands](src/lib/community-bands.ts) and a
+[quote-only lender](src/lib/market-spec.ts) for that market. A band includes its lower
+bound and excludes its upper bound. Supply the initial annual percentage or the spread
+alone for a SORA quote. Use up to three decimal places and an integer lock-in in months
+or `null` if unknown. Use plain UTF-8 JSON with unique keys and numbers as written by
+`JSON.stringify`. Exact amounts, day-level quote dates, free text, URLs and extra fields
+are rejected. Phone and ID checks are secondary safeguards.
+
+### Maintainer review
+
+1. Keep real intake closed until a restricted, consent-based channel with deletion controls
+   exists. Accept only the structured draft there. Never request or retain borrower documents.
+   Revalidate locally outside the checkout. Reject unsupported terms, unclear provenance or
+   any combination that could identify someone.
+2. Independently confirm the terms with the lender without sharing borrower information.
+   Confirm permission to publish the specific summary, including its persistence in public Git
+   history. Discard failed or withdrawn drafts. Never store a queue of pending records in Git.
+3. Only a maintainer may create a record. Wrap the unchanged draft as `quote`, assign a unique
+   sequential `id` such as `cq-000001` unrelated to any account, and set `method` to
+   `community-verified`. The `review` object requires `status` of `approved`, `reviewer` of
+   `ratepro-maintainer`, an ISO day in `reviewedOn`, and true values for `termsConfirmed`,
+   `privacyChecked` and `publicationConsent`. Check one record locally with
+   `npm run check:community -- --review < /path/outside/checkout/record.json`. Delete
+   temporary copies once the review is complete.
+4. Inspect the exact public diff before any push. Only approved summaries belong in
+   `config/community-submissions.json` (v2). Run `npm run check:community`, `npm test`,
+   `npm run history:validate`, `npm run build` and `npm run test:ui`. Review the final
+   diff independently through the repository's maintainer review process. The role and
+   flags cannot authenticate a reviewer or establish consent on their own. Recheck
+   any changed terms. A receipt can be traced through the ledger's Git history.
+
+The original v1 ledger was empty. Never migrate unreviewed entries. Restart the dev server
+after a ledger change. Only the display fields are bundled for Sources. Keep this data out
+of official collectors, rate feeds, comparisons, benchmarks, history and Open Data exports.

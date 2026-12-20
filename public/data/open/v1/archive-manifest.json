@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-14T16:44:51.447Z",
+  "generatedAt": "2026-12-20T01:44:51.822Z",
   "datasets": [
     {
       "id": "sg-history-csv",
@@ -9,10 +9,10 @@
       "title": "Singapore full observation history (CSV)",
       "description": "Complete immutable observation time series across all tracked Singapore mortgage products, preserving basis separation and evidence URLs.",
       "path": "/data/open/v1/sg-history.csv",
-      "rows": 614,
-      "bytes": 130133,
-      "sha256": "66b9a44172d5d0a8e34fb8ea89728854a225ddd23a72593c06bc36f8100bcace",
-      "updatedAt": "2026-12-14T01:36:54.477Z"
+      "rows": 698,
+      "bytes": 148853,
+      "sha256": "d52a4a996ff130df313404df06b8272e465e483a49a0886bece07af32f241c16",
+      "updatedAt": "2026-12-20T01:26:33.722Z"
     },
     {
       "id": "jp-history-csv",
@@ -21,10 +21,10 @@
       "title": "Japan full observation history (CSV)",
       "description": "Complete immutable observation time series across all tracked Japan mortgage products, separated by institution and pricing basis.",
       "path": "/data/open/v1/jp-history.csv",
-      "rows": 1768,
-      "bytes": 413651,
-      "sha256": "85473ba51a75d0b70301581ea8a00ca24c89bfb08cbbdbc5f99ad757def4cdf4",
-      "updatedAt": "2026-12-14T16:44:51.447Z"
+      "rows": 2078,
+      "bytes": 489341,
+      "sha256": "fb039d45d2a4aa42f517aa0baea8c472c61cf3a5af2a3b8951c577d2d2199597",
+      "updatedAt": "2026-12-20T01:44:51.822Z"
     }
   ]
 }

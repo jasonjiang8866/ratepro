@@ -3,16 +3,23 @@
   <id>https://isuperloan.com/data/open/v1/feeds/sg-changes.xml</id>
   <title>RatePro Singapore — Observed Home Loan Rate Changes</title>
   <subtitle>Publicly observed Singapore home loan rate and SORA spread changes from official bank and statutory sources.</subtitle>
-  <updated>2026-11-20T01:26:08.957Z</updated>
+  <updated>2026-12-15T01:31:57.130Z</updated>
   <link rel="self" type="application/atom+xml" href="https://isuperloan.com/data/open/v1/feeds/sg-changes.xml"/>
   <link rel="alternate" type="text/html" href="https://isuperloan.com/?market=SG#/trends"/>
   <author><name>RatePro Open Data</name></author>
+  <entry>
+    <id>urn:ratepro:event:SG:8f991e8943378c696494401c4329f7bd28525ee6f908a2411c1923581501a0fb</id>
+    <title>DBS · Green Home Loan · FHR6: +15 bps</title>
+    <updated>2026-12-15T01:31:57.130Z</updated>
+    <link rel="alternate" type="text/html" href="https://isuperloan.com/?market=SG#/trends"/>
+    <summary type="text">Market: SG · Kind: rate-up · Rate basis: published-rate · Delta: +0.150 percentage points (+15 bps) · Latest observed rate: 1.750% · Observed: 2026-12-15T01:31:57.130Z</summary>
+  </entry>
   <entry>
     <id>urn:ratepro:event:SG:b51fca0d65085ce3c156aa0b80bd0b99f61a4da7d44f4f7c3bb2a33dcdac9642</id>
     <title>DBS · Green Home Loan · FHR6: +12 bps</title>
     <updated>2026-11-20T01:26:08.957Z</updated>
     <link rel="alternate" type="text/html" href="https://isuperloan.com/?market=SG#/trends"/>
-    <summary type="text">Market: SG · Kind: rate-up · Rate basis: published-rate · Delta: +0.120 percentage points (+12 bps) · Latest observed rate: 1.600% · Observed: 2026-11-20T01:26:08.957Z</summary>
+    <summary type="text">Market: SG · Kind: rate-up · Rate basis: published-rate · Delta: +0.120 percentage points (+12 bps) · Latest observed rate: 1.750% · Observed: 2026-11-20T01:26:08.957Z</summary>
   </entry>
   <entry>
     <id>urn:ratepro:event:SG:55043117fc04e2dec4905944e6d2a2618d74295483e1fb16f34c168811c52779</id>

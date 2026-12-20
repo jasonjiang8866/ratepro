@@ -11,11 +11,16 @@ export const ScaffoldOptionsSchema = z
     id: z
       .string()
       .regex(
-        /^[a-z0-9][a-z0-9-]{2,40}$/,
+        /^(?=.{3,41}$)[a-z0-9]+(?:-[a-z0-9]+)*$/,
         'Source ID must be kebab-case (e.g. jp-sony-bank, my-maybank)',
       ),
-    name: z.string().min(2).max(80),
-    url: z.url().refine((u) => u.startsWith('https://'), 'Official source URL must use https://'),
+    name: z.string().trim().min(2).max(80),
+    url: z
+      .url({ protocol: /^https$/, error: 'Official source URL must use https://' })
+      .refine((u) => {
+        const url = URL.parse(u);
+        return url !== null && !url.username && !url.password;
+      }, 'Official source URLs cannot contain credentials'),
     outDir: z.string().min(1).default('.'),
     force: z.boolean().default(false),
   })
@@ -60,13 +65,17 @@ export function scaffoldSource(rawOptions: ScaffoldOptions): ScaffoldResult {
     }
   }
 
+  const htmlName = opts.name
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;');
   const parserSource = `import { load } from 'cheerio';
 
 export const SOURCE_META = {
   id: '${opts.id}',
   market: '${opts.market}',
-  name: '${opts.name.replace(/'/g, "\\'")}',
-  url: '${opts.url}',
+  name: ${JSON.stringify(opts.name)},
+  url: ${JSON.stringify(opts.url)},
 } as const;
 
 export interface ParsedRateRow {
@@ -85,7 +94,7 @@ export interface ParsedSourceObservation {
 }
 
 /**
- * Fail-closed parser for ${opts.name} (${opts.market}).
+ * Fail-closed parser for ${opts.id} (${opts.market}).
  * Rules:
  * 1. Never guess or interpolate missing numeric rates.
  * 2. Keep spreads separate from live benchmark fixings.
@@ -100,13 +109,16 @@ export function ${fnName}(bytes: Uint8Array, observedAt: string): ParsedSourceOb
     throw new Error('${opts.id}: missing HTML title — page structure may have changed');
   }
 
-  // TODO: Replace this placeholder selector with strict table/heading assertions for ${opts.name}.
+  // TODO: Replace this placeholder selector with strict table/heading assertions for ${opts.id}.
   const rates: ParsedRateRow[] = [];
   $('[data-rate-id]').each((_, el) => {
     const id = $(el).attr('data-rate-id')?.trim();
     const label = $(el).attr('data-rate-label')?.trim();
-    const rawPct = $(el).text().trim().replace('%', '');
-    const parsed = Number(rawPct);
+    const rawPct = $(el).text().trim();
+    if (!/^[0-9]+(?:[.][0-9]+)?%$/.test(rawPct)) {
+      throw new Error('${opts.id}: missing or invalid percentage');
+    }
+    const parsed = Number(rawPct.slice(0, -1));
     if (!id || !label || !Number.isFinite(parsed) || parsed < 0 || parsed > 30) {
       throw new Error(\`${opts.id}: malformed rate row (\${id ?? 'unknown'})\`);
     }
@@ -131,10 +143,10 @@ export function ${fnName}(bytes: Uint8Array, observedAt: string): ParsedSourceOb
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <title>${opts.name} Official Home Loan Rates (Replace with real saved HTML)</title>
+    <title>${htmlName} — synthetic parser example</title>
   </head>
   <body>
-    <!-- Replace this placeholder with a real verbatim HTML/CSV snapshot from ${opts.url} -->
+    <!-- Replace this placeholder with a real verbatim HTML/CSV snapshot for ${opts.id} -->
     <main>
       <div data-rate-id="${opts.id}-sample-fixed" data-rate-label="Sample 2Y Fixed">2.500%</div>
     </main>
@@ -148,7 +160,7 @@ import { ${fnName}, SOURCE_META } from '../scripts/sources/${marketLower}/${opts
 
 const FIXTURE = readFileSync('tests/fixtures/${marketLower}/${opts.id}.html');
 
-describe('${opts.name} (${opts.id}) parser', () => {
+describe(SOURCE_META.name + ' (${opts.id}) parser', () => {
   it('parses the saved official fixture with strict provenance', () => {
     const observedAt = '2026-12-15T00:00:00.000Z';
     const result = ${fnName}(FIXTURE, observedAt);
@@ -161,6 +173,10 @@ describe('${opts.name} (${opts.id}) parser', () => {
   it('fails closed when the official page markup is missing or tampered', () => {
     const observedAt = '2026-12-15T00:00:00.000Z';
     expect(() => ${fnName}(Buffer.from('<html><body>empty</body></html>'), observedAt)).toThrow();
+    for (const value of ['', '%', '2.50', '2%5']) {
+      const html = '<title>Bad</title><div data-rate-id="x" data-rate-label="Bad">' + value + '</div>';
+      expect(() => ${fnName}(Buffer.from(html), observedAt)).toThrow();
+    }
     expect(() =>
       ${fnName}(
         Buffer.from(

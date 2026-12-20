@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "market": "JP",
+  "slug": "jp-december-tankan-borrowing-conditions",
+  "category": "market",
+  "title": "December Tankan: borrowing-rate pressure rises while lending attitudes hold steady",
+  "summary": "BOJ's 14 December corporate survey shows the borrowing-rate DI rising from 68 to 70. Lending-attitude and cash-flow balances are unchanged; these are business perceptions, not mortgage rates.",
+  "reportDate": "2026-12-15",
+  "edition": "update",
+  "eventKey": "jp-tankan-2026-12-release-2026-12-14",
+  "supersedes": null,
+  "effectiveFrom": null,
+  "effectiveUntil": null,
+  "takeaways": [
+    {
+      "text": "The borrowing-rate DI increased by two points; it does not measure a mortgage interest rate.",
+      "sourceIds": ["tankan"]
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Corporate financing indicators",
+      "kind": "fact",
+      "text": "Across all industries and firm sizes, December's borrowing-interest-rate DI was 70, versus 68 in September: the share reporting rising rates minus the share reporting falling rates, in percentage points. The lending-attitude DI (accommodative minus severe) stayed at 13; the cash-flow DI (easy minus difficult) stayed at 11. A reading of 70 is neither a 70% interest rate nor the share of firms reporting increases.",
+      "sourceIds": ["tankan"]
+    },
+    {
+      "heading": "Implications for a home-loan comparison",
+      "kind": "analysis",
+      "text": "Our interpretation: the survey adds evidence of corporate borrowing-rate pressure without an aggregate deterioration in perceived lending attitudes. It does not establish household approval conditions, bank funding costs or a BOJ policy change. For a JPY mortgage comparison, obtain the lender's funding-month quote and contract reset schedule; distinguish variable, initial fixed-period and full-term fixed borrowing. Check later-stage pricing, fees, insurance and early-repayment terms against the actual offer. This release alone cannot predict the next mortgage-rate move or confirm a promotion.",
+      "sourceIds": ["tankan"]
+    },
+    {
+      "heading": "Event, publication and review dates",
+      "kind": "fact",
+      "text": "BOJ published the December Tankan on 14 December 2026 at 08:50 JST, based on responses collected from 10 November to 11 December. This report was written on 15 December in Asia/Tokyo. Source checks are recorded separately in UTC. Exact webpage revision times are unknown; publication is not an offer-validity period. No bank package or automated rate observation is added or renewed.",
+      "sourceIds": ["overview"]
+    }
+  ],
+  "sources": [
+    {
+      "id": "tankan",
+      "publisher": "Bank of Japan",
+      "title": "短観（要旨）（2026年12月）",
+      "url": "https://www.boj.or.jp/statistics/tk/yoshi/tk2612.htm",
+      "checkedAt": "2026-12-15T01:59:19Z",
+      "documentDate": "2026-12-14"
+    },
+    {
+      "id": "overview",
+      "publisher": "Bank of Japan",
+      "title": "短観（概要）2026年12月 — 第211回全国企業短期経済観測調査",
+      "url": "https://www.boj.or.jp/statistics/tk/gaiyo/2026/tka2612.pdf",
+      "checkedAt": "2026-12-15T01:59:19Z",
+      "documentDate": "2026-12-14"
+    }
+  ],
+  "package": null
+}

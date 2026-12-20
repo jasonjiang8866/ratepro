@@ -68,6 +68,39 @@ try {
         ),
       )}`,
     );
+  const checkCommunity = async (market, name, bank, band, otherBand) => {
+    const panel = page.getByRole('region', { name: name + ' community quotes' });
+    await panel.getByText('Submissions closed').waitFor();
+    assert.match(await panel.innerText(), /Never post quotes/);
+    assert.match(await panel.innerText(), /separate from official feeds/);
+    assert.equal(
+      await panel.locator('a, input, form, textarea, button, [contenteditable]').count(),
+      0,
+    );
+    assert.equal(await page.locator('a[href*="community-rate-submission"]').count(), 0);
+    const rows = JSON.parse(
+      readFileSync('config/community-submissions.json', 'utf8'),
+    ).submissions.filter((item) => item.quote.market === market);
+    const cards = panel.locator('.community-quote-card');
+    assert.equal(await cards.count(), rows.length);
+    if (!rows.length) assert.match(await panel.getByRole('status').innerText(), /No reviewed/);
+    for (const [i, row] of rows.entries()) {
+      const text = await cards.nth(i).innerText();
+      assert.ok(text.includes(row.id) && text.includes(row.quote.loanAmountBucket));
+      assert.match(text, /community-verified/);
+    }
+    const original = page.viewportSize();
+    await panel.locator('summary').click();
+    const expanded = await panel.innerText();
+    assert.ok(expanded.includes(bank) && expanded.includes(band) && !expanded.includes(otherBand));
+    for (const width of [1440, 320]) {
+      await page.setViewportSize({ width, height: 900 });
+      await fits();
+      assert.ok(await panel.evaluate((el) => el.scrollWidth <= el.clientWidth));
+    }
+    await panel.locator('summary').click();
+    await page.setViewportSize(original);
+  };
   await page.goto(base);
   await page.getByRole('heading', { name: 'Singapore mortgage monitor' }).waitFor();
   await page.getByRole('slider', { name: 'Inspect SORA fixing' }).waitFor();
@@ -140,6 +173,7 @@ try {
   assert.match(page.url(), /#\/rates$/);
   assert.equal(await page.evaluate(() => document.activeElement?.id), 'main');
   await page.locator('.offer-card').first().waitFor();
+  assert.equal(await page.locator('.community-panel').count(), 0);
   assert.equal(
     await page.locator('.offer-card').count(),
     JSON.parse(readFileSync('public/data/rates.json', 'utf8')).offers.length,
@@ -316,11 +350,7 @@ try {
   await sgGlossary.locator('summary').click();
   await page.getByRole('link', { name: 'Our sources', exact: true }).click();
   await page.getByRole('heading', { name: 'Follow the information back.' }).waitFor();
-  const sgCommunity = page.getByRole('region', {
-    name: 'Singapore community-verified quotes for quote-only banks',
-  });
-  await sgCommunity.getByText(/Redacted quotes for quote-only banks/).waitFor();
-  assert.match(await sgCommunity.innerText(), /OCBC/);
+  await checkCommunity('SG', 'Singapore', 'OCBC', 'S$500k–S$1M', '¥30M–¥50M');
   const sgTransparency = page.getByRole('region', {
     name: 'Singapore collector health and rate-sheet diff explorer',
   });
@@ -454,7 +484,10 @@ try {
     .locator('.jp-bank-card')
     .filter({ has: page.getByText('DOCOMO SMTB Net Bank', { exact: true }) });
   assert.match(await docomo.innerText(), /SBI Sumishin Net Bank.*住信SBIネット銀行/);
-  await docomo.locator('summary').first().click();
+  // A retained observation can have a separate Collection details section first.
+  const rateDisclosure = (card) =>
+    card.locator('summary').filter({ hasText: /^(Purchase|Refinance) · \d+ published rates$/ });
+  await rateDisclosure(docomo).click();
   const docomoRates = jpFeed.observations.find((o) => o.sourceId === 'jp-docomo-smtb').rates;
   const docomoPurchase = docomoRates.find((r) => r.purpose === 'Purchase' && r.term === 'LTV ≤80%');
   const docomoButton = (row) =>
@@ -472,7 +505,7 @@ try {
     .locator('.jp-bank-card')
     .filter({ has: page.getByText('au Jibun Bank', { exact: true }) });
   const auRates = jpFeed.observations.find((o) => o.sourceId === 'jp-au-jibun').rates;
-  await au.locator('summary').first().click();
+  await rateDisclosure(au).click();
   const useAu = au.getByRole('button', { name: /^Use au Jibun Bank/ });
   await useAu.click();
   const purchaseAu = auRates.find((r) => r.purpose === 'Purchase');
@@ -488,12 +521,11 @@ try {
     await page.locator('.jp-bank-card').first().innerText(),
     new RegExp(expectedRate('Purchase').replace('.', '\\.')),
   );
-  await page.locator('.jp-bank-card').nth(2).locator('summary').first().click();
-  assert.match(
-    await page.locator('.jp-bank-card').nth(2).innerText(),
-    new RegExp(expectedFlat35.replace('.', '\\.')),
-  );
-  await page.locator('.jp-bank-card').nth(2).locator('summary').first().click();
+  const flatCard = (view) =>
+    view.locator('.jp-bank-card').filter({ has: view.getByText('JHF Flat 35', { exact: true }) });
+  await rateDisclosure(flatCard(page)).click();
+  assert.match(await flatCard(page).innerText(), new RegExp(expectedFlat35.replace('.', '\\.')));
+  await rateDisclosure(flatCard(page)).click();
   await page.getByLabel('Japan borrowing purpose').selectOption('Refinance');
   await page.getByRole('button', { name: 'Variable rates', exact: true }).click();
   assert.equal(await page.locator('.jp-bank-card').first().getByRole('checkbox').count(), 1);
@@ -550,7 +582,7 @@ try {
     false,
   );
   await jpChecks.nth(1).check();
-  await page.locator('.jp-bank-card').nth(1).locator('summary').first().click();
+  await rateDisclosure(page.locator('.jp-bank-card').nth(1)).click();
   await page.locator('.jp-bank-card').nth(1).getByRole('checkbox').first().check();
   assert.equal(await jpChecks.nth(2).isEnabled(), false, 'Selection capped at three');
   await fits();
@@ -725,6 +757,7 @@ try {
   // Verify Japan monthly rate-day diff bulletin and full History route.
   const jpDiff = page.getByRole('region', { name: 'Japan monthly rate-day changes' });
   await jpDiff.getByText(/Latest rate-day moves/).waitFor();
+  assert.equal(await page.locator('.community-panel').count(), 0);
   assert.match(await jpDiff.innerText(), /\+25 bps/);
   assert.match(await jpDiff.innerText(), /JHF Flat 35/);
   await jpDiff.getByRole('button', { name: 'Refinance', exact: true }).click();
@@ -735,11 +768,15 @@ try {
   await fits();
   await page.getByRole('link', { name: 'Our sources', exact: true }).click();
   await page.getByRole('heading', { name: 'Follow Japan’s sources.' }).waitFor();
-  const jpCommunity = page.getByRole('region', {
-    name: 'Japan community-verified quotes for quote-only banks',
-  });
-  await jpCommunity.getByText(/Redacted quotes for quote-only banks/).waitFor();
-  assert.match(await jpCommunity.innerText(), /Mizuho Bank/);
+  await checkCommunity('JP', 'Japan', 'Mizuho Bank', '¥30M–¥50M', 'S$500k–S$1M');
+  await page.getByRole('button', { name: '日本語', exact: true }).click();
+  const jpCommunity = page.getByRole('region', { name: '日本のコミュニティ見積もり' });
+  await jpCommunity.getByText('受付停止中').waitFor();
+  assert.match(await jpCommunity.innerText(), /投稿しないでください/);
+  await jpCommunity.locator('summary').press('Enter');
+  await jpCommunity.getByText('3,000万円未満', { exact: true }).waitFor();
+  await jpCommunity.locator('summary').press('Enter');
+  await page.getByRole('button', { name: 'EN', exact: true }).click();
   const jpTransparency = page.getByRole('region', {
     name: 'Japan collector health and rate-sheet diff explorer',
   });
@@ -772,6 +809,20 @@ try {
     (await offline.locator('.jp-bank-card').first().innerText()).includes(expectedRate('Purchase')),
   );
   await offline.close();
+
+  const retained = await context.newPage();
+  const failedJhf = structuredClone(jpFeed);
+  const jhfStatus = failedJhf.sources.find((s) => s.sourceId === 'jp-flat35');
+  jhfStatus.status = 'error';
+  jhfStatus.message = 'Last observation retained. HTTP 403';
+  await retained.route('**/data/rates-jp.json', (route) => route.fulfill({ json: failedJhf }));
+  await retained.goto(`${base}/?market=JP#/rates`);
+  const retainedCard = flatCard(retained);
+  await retainedCard.getByText('Collection details', { exact: true }).waitFor();
+  await rateDisclosure(retainedCard).click();
+  assert.ok((await retainedCard.innerText()).includes(expectedFlat35));
+  assert.equal(await retainedCard.getByText(jhfStatus.message, { exact: true }).isVisible(), false);
+  await retained.close();
 
   await page.getByRole('link', { name: 'RatePro home', exact: true }).click();
   await page.setViewportSize({ width: 1440, height: 1000 });

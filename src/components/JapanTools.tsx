@@ -89,7 +89,7 @@ export function JapanTools({ tab, now }: { tab: string; now: Date }) {
         </p>
         <JapanBenchmarkBar lang={lang} />
         <JapanRates now={now} {...bankData} sourcesOnly />
-        <CommunitySubmissionsPanel market="JP" />
+        <CommunitySubmissionsPanel market="JP" lang={lang} />
         <DataTransparencyPanel market="JP" />
         <OpenDataPanel market="JP" />
         <h2>{lang === 'ja' ? '解説・検証記事' : 'Editorial evidence'}</h2>

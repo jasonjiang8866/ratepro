@@ -1,85 +1,91 @@
 import { z } from 'zod';
-import { MARKET_CODES, type MarketCode } from './markets';
+import { LOAN_BUCKETS } from './community-bands';
+import { getMarketSpec } from './market-spec';
+import { marketDay } from './markets';
 
-const ISO_DAY = z
-  .string()
-  .regex(/^\d{4}-\d{2}-\d{2}$/, 'Expected YYYY-MM-DD')
-  .refine(
-    (v) => !Number.isNaN(Date.parse(v)) && new Date(v).toISOString().startsWith(v),
-    'Invalid calendar date',
-  );
-
-const PII_PATTERNS = [
-  /[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i, // email
-  /\b[STFGM]\d{7}[A-Z]\b/i, // SG NRIC/FIN
-  /(?:\+65|\+81)[\s-]?\d{4}[\s-]?\d{4}/, // SG/JP phone numbers
-];
-
+// An extra tripwire for the local check, never a way to make free text safe.
+// Collapse common SG/JP separators, full-width forms and invisible formatting.
 export function containsPii(text: string): boolean {
-  return PII_PATTERNS.some((re) => re.test(text));
+  const compact = text.normalize('NFKC').replace(/[\s\p{Cf}\p{Pd}()./・ー−]/gu, '');
+  return (
+    compact.includes('@') ||
+    /[STFGM]\d{7}[A-Z]/i.test(compact) ||
+    // SG local numbers and longer runs (country codes, JP landlines, mobiles, My Number).
+    /(?:^|\D)(?:[3689]\d{7}|\d{9,})(?!\d)/.test(compact)
+  );
 }
 
-const safeText = (max: number) =>
-  z
-    .string()
-    .trim()
-    .min(1)
-    .max(max)
-    .refine((v) => !containsPii(v), 'Submission text must not contain personal contact or ID data');
+const terms = {
+  quotedMonth: z.string().regex(/^20\d{2}-(0[1-9]|1[0-2])$/),
+  // Initial percentage or quoted SORA spread. Never infer an all-in floating rate.
+  ratePct: z
+    .number()
+    .positive()
+    .max(30)
+    .refine((n) => Number(n.toFixed(3)) === n),
+  lockInMonths: z.number().int().min(0).max(120).nullable(),
+};
 
-export const CommunitySubmissionSchema = z
-  .object({
-    id: z.string().regex(/^[a-z0-9][a-z0-9-]{3,60}$/),
-    market: z.enum(MARKET_CODES),
-    method: z.literal('community-verified'),
-    bank: safeText(80),
-    propertyType: safeText(80),
+// Submitters cannot supply review fields, identity, URLs or attachments.
+export const CommunityDraftSchema = z.discriminatedUnion('market', [
+  z.strictObject({
+    market: z.literal('SG'),
+    bank: z.enum(getMarketSpec('SG').quoteOnlyInstitutions),
+    loanAmountBucket: z.enum(LOAN_BUCKETS.SG),
     purpose: z.enum(['Purchase', 'Refinance', 'Reprice']),
-    loanAmountBucket: safeText(40),
-    quotedDate: ISO_DAY,
-    rateStructure: z.enum(['Fixed', 'SORA-linked', 'Variable', 'Initial fixed', 'Board / Hybrid']),
-    rateSummary: safeText(160),
-    lockInMonths: z.number().int().min(0).max(120).nullable(),
-    subsidyOrCashback: safeText(120).nullable(),
-    redactedEvidenceRef: z
-      .string()
-      .regex(
-        /^https:\/\/github\.com\/jasonjiang8866\/ratepro\/(issues|pull)\/\d+$/,
-        'Evidence reference must link to a reviewed GitHub issue or PR',
-      ),
-    reviewerHandle: z.string().regex(/^@[A-Za-z0-9-]+$/, 'Reviewer handle must start with @'),
-    reviewedAt: z.string().datetime({ offset: true }),
-    caveats: safeText(280),
+    propertyType: z.enum(['HDB', 'Private']),
+    rateStructure: z.enum(['Fixed', 'Initial fixed', '1M SORA spread', '3M SORA spread']),
+    ...terms,
+  }),
+  z.strictObject({
+    market: z.literal('JP'),
+    bank: z.enum(getMarketSpec('JP').quoteOnlyInstitutions),
+    loanAmountBucket: z.enum(LOAN_BUCKETS.JP),
+    purpose: z.enum(['Purchase', 'Refinance']),
+    propertyType: z.enum(['New build', 'Existing']),
+    rateStructure: z.enum(['Fixed', 'Initial fixed', 'Variable']),
+    ...terms,
+  }),
+]);
+
+// The receipt identifies a maintainer decision, never a borrower or evidence URL.
+// Repository review establishes who approved it. A schema cannot authenticate a reviewer.
+export const CommunitySubmissionSchema = z
+  .strictObject({
+    id: z.string().regex(/^cq-[0-9]{6}$/),
+    method: z.literal('community-verified'),
+    quote: CommunityDraftSchema,
+    review: z.strictObject({
+      status: z.literal('approved'),
+      reviewer: z.literal('ratepro-maintainer'),
+      reviewedOn: z.iso.date(),
+      termsConfirmed: z.literal(true),
+      privacyChecked: z.literal(true),
+      publicationConsent: z.literal(true),
+    }),
   })
-  .strict();
+  .refine(
+    ({ quote, review }) =>
+      quote.quotedMonth <= review.reviewedOn.slice(0, 7) &&
+      review.reviewedOn <= marketDay(new Date(), quote.market),
+    'Review must be on or after the quote month and no later than today',
+  );
 
 export const CommunityLedgerSchema = z
-  .object({
-    version: z.literal(1),
-    policyNote: z.string().min(10).max(320),
+  .strictObject({
+    version: z.literal(2),
     submissions: z.array(CommunitySubmissionSchema),
   })
-  .strict()
-  .superRefine((doc, ctx) => {
-    const seen = new Set<string>();
-    for (const item of doc.submissions) {
-      if (seen.has(item.id)) {
-        ctx.addIssue({
-          code: 'custom',
-          message: `Duplicate community submission id: ${item.id}`,
-        });
-      }
-      seen.add(item.id);
-    }
-  });
+  .refine(
+    ({ submissions }) => new Set(submissions.map((item) => item.id)).size === submissions.length,
+    'Duplicate community review receipt',
+  );
 
 export type CommunitySubmission = z.infer<typeof CommunitySubmissionSchema>;
 export type CommunityLedger = z.infer<typeof CommunityLedgerSchema>;
 
-export function communityIssueFormUrl(market: MarketCode): string {
-  const params = new URLSearchParams({
-    template: 'community-rate-submission.yml',
-    title: `[Community Quote · ${market}] <Bank> — <Package Summary>`,
-  });
-  return `https://github.com/jasonjiang8866/ratepro/issues/new?${params.toString()}`;
+export function communitySummary({ id, method, quote, review }: CommunitySubmission) {
+  return { id, method, quote, reviewedOn: review.reviewedOn };
 }
+
+export type CommunitySummary = ReturnType<typeof communitySummary>;

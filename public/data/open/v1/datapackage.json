@@ -5,7 +5,7 @@
   "description": "Publicly observed residential mortgage rate schedules, official benchmark fixings, and change events for Singapore (SGD) and Japan (JPY).",
   "homepage": "https://isuperloan.com",
   "version": "1.0.0",
-  "created": "2026-12-14T16:44:51.447Z",
+  "created": "2026-12-20T01:44:51.822Z",
   "licenses": [
     {
       "name": "CC0-1.0",
@@ -32,8 +32,8 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
-      "bytes": 9274,
-      "hash": "sha256:3323ecc79b50f6c13c5dd6ffe4e886ad4819c152021d1de90671f09440b222cd",
+      "bytes": 9275,
+      "hash": "sha256:9424ae46bac6b7f237633f8515b90061be08ca0fa7829f565e35cfbd3eb7947b",
       "schema": {
         "fields": [
           {
@@ -147,8 +147,8 @@
       "format": "json",
       "mediatype": "application/json",
       "encoding": "utf-8",
-      "bytes": 23704,
-      "hash": "sha256:9aa1c73243b497338065606b69869edceeab3301e0b2145fd2ed7b371f350bc1"
+      "bytes": 23705,
+      "hash": "sha256:7c1bf337a6966401483e8788f0eb2db107890be16b0d83b58a1538f0cc9e6bd5"
     },
     {
       "name": "sg-sora-csv",
@@ -158,8 +158,8 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
-      "bytes": 6226,
-      "hash": "sha256:4b4ae67caccb75022eac29d68dc756c9520c7dc90dbf6bfc588cd7917af6b5db",
+      "bytes": 6710,
+      "hash": "sha256:b6171beea0015d3914e033210abd5349634b4e27926da5f7949c9a1779f8e95f",
       "schema": {
         "fields": [
           {
@@ -201,8 +201,8 @@
       "format": "json",
       "mediatype": "application/json",
       "encoding": "utf-8",
-      "bytes": 15560,
-      "hash": "sha256:20bd4524cfc5edbee058a04166d75bc963997ef63989b9eed2176e4a80c6008a"
+      "bytes": 16732,
+      "hash": "sha256:c35ba888a0b2f0f256d2efe99af61be1e16bc0315db3602bda643081d702909a"
     },
     {
       "name": "sg-changes-csv",
@@ -212,8 +212,8 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
-      "bytes": 540,
-      "hash": "sha256:0a0a49a7455a065a4ce35ac8e0dd93224614f72fdb04f2cef8161d90eb05e0cc",
+      "bytes": 743,
+      "hash": "sha256:1230b7e98450de56c545ecb7b311957c63b93c6b378366d284efd80f725ddf64",
       "schema": {
         "fields": [
           {
@@ -283,8 +283,8 @@
       "format": "atom",
       "mediatype": "application/atom+xml",
       "encoding": "utf-8",
-      "bytes": 1685,
-      "hash": "sha256:970eaf707b8e107c32ecb250fbf258b44e463a859c3ee926abeb7c970b1e3fed"
+      "bytes": 2214,
+      "hash": "sha256:48e5b76e1f348573bcbd8c66122cb0b50caf69451accc6714a07b3676a8c7e73"
     },
     {
       "name": "jp-rates-csv",
@@ -295,7 +295,7 @@
       "mediatype": "text/csv",
       "encoding": "utf-8",
       "bytes": 14229,
-      "hash": "sha256:27b3da76629f6c16fbd82700bd1112c11535ae841011439228c238fd32fd3b8e",
+      "hash": "sha256:bdec92a910953b0d2c2cdb75b8e36cf2be4484ac8325a4696f56e6a44e25013d",
       "schema": {
         "fields": [
           {
@@ -366,7 +366,7 @@
       "mediatype": "application/json",
       "encoding": "utf-8",
       "bytes": 31845,
-      "hash": "sha256:8bb27f2922ce4aead48ae39ef3422ce3dd785bb4732d230d1dfdbb39bb29b1b8"
+      "hash": "sha256:f91008537e3a1ad9efb4802d2cfbdb8eccd681771d8c62ac12054cb58c3b4c1f"
     },
     {
       "name": "jp-changes-csv",

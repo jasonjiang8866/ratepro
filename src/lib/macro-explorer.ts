@@ -1,7 +1,8 @@
 import type { SoraBenchmark } from './benchmarks';
 import { latestShortTermMostFrequent, type JpBenchmark } from './japan-benchmarks';
-import { JP_SOURCES, type JpFeed } from './japan-rates';
-import type { Feed } from './schema';
+import { JP_SOURCES, jpFreshness, type JpFeed } from './japan-rates';
+import { marketDay } from './markets';
+import { isStale, singaporeDay, type Feed } from './schema';
 
 export interface RateBand {
   min: number;
@@ -16,6 +17,8 @@ export interface SgMacroSummary {
   sora3m: number;
   soraDate: string;
   soraSourceUrl: string;
+  asOf: string;
+  excludedCount: number;
   institutionCount: number;
   packageCount: number;
   fixedBankBand: RateBand | null;
@@ -30,12 +33,15 @@ export interface JpMacroSummary {
   bojShortTermPrime: number | null;
   bojShortTermDate: string;
   bojLongTermPrime: number;
+  bojLongTermDate: string;
   bojSourceUrl: string;
   jgb10y: number;
   jgb20y: number;
   jgb30y: number;
   jgbDate: string;
   jgbSourceUrl: string;
+  asOf: string;
+  excludedCount: number;
   institutionCount: number;
   packageCount: number;
   appliedVariableBand: RateBand | null;
@@ -79,14 +85,6 @@ function bandFrom(values: number[]): RateBand | null {
   };
 }
 
-function parseSpreadPct(formula: string | undefined): number | null {
-  if (!formula) return null;
-  const m = formula.match(/\+\s*(\d+(?:\.\d+)?)\s*%/);
-  if (!m) return null;
-  const val = Number(m[1]);
-  return Number.isFinite(val) ? val : null;
-}
-
 export function summarizeSgMacro(sora: SoraBenchmark, feed: Feed): SgMacroSummary {
   const bankFixedRates: number[] = [];
   const soraSpreads: number[] = [];
@@ -94,7 +92,19 @@ export function summarizeSgMacro(sora: SoraBenchmark, feed: Feed): SgMacroSummar
   const institutions = new Set<string>();
   let latestObservedAt: string | null = null;
 
-  for (const offer of feed.offers) {
+  // Summarise each published snapshot at its own cutoff. The feed also stores
+  // last-known records after a failed collection. Keep those out of rate ranges.
+  const cutoff = Date.parse(feed.generatedAt);
+  const asOf = singaporeDay(cutoff);
+  const healthy = new Set(feed.sources.filter((s) => s.status === 'ok').map((s) => s.sourceId));
+  const eligible = feed.offers.filter(
+    (o) =>
+      healthy.has(o.sourceId) &&
+      Date.parse(o.observedAt) <= cutoff &&
+      !isStale(o, cutoff) &&
+      (!o.effectiveFrom || o.effectiveFrom <= asOf),
+  );
+  for (const offer of eligible) {
     institutions.add(offer.bank);
     if (!latestObservedAt || offer.observedAt > latestObservedAt) {
       latestObservedAt = offer.observedAt;
@@ -106,9 +116,8 @@ export function summarizeSgMacro(sora: SoraBenchmark, feed: Feed): SgMacroSummar
     }
     if (offer.kind === 'Fixed' && stage0?.rate !== null && stage0?.rate !== undefined) {
       bankFixedRates.push(stage0.rate);
-    } else if (offer.kind === 'Floating' && stage0?.formula?.includes('SORA')) {
-      const spread = parseSpreadPct(stage0.formula);
-      if (spread !== null) soraSpreads.push(spread);
+    } else if (offer.kind === 'Floating' && stage0?.benchmark?.name === 'SORA') {
+      soraSpreads.push(stage0.benchmark.spread);
     }
   }
 
@@ -120,7 +129,9 @@ export function summarizeSgMacro(sora: SoraBenchmark, feed: Feed): SgMacroSummar
     soraDate: sora.latest.valueDate,
     soraSourceUrl: sora.source.url,
     institutionCount: institutions.size,
-    packageCount: feed.offers.length,
+    asOf,
+    excludedCount: feed.offers.length - eligible.length,
+    packageCount: eligible.length,
     fixedBankBand: bandFrom(bankFixedRates),
     hdbConcessionary,
     soraSpreadBand: bandFrom(soraSpreads),
@@ -137,7 +148,12 @@ export function summarizeJpMacro(bench: JpBenchmark, feed: JpFeed): JpMacroSumma
   let packageCount = 0;
   let latestObservedAt: string | null = null;
 
-  for (const obs of feed.observations) {
+  const cutoff = new Date(feed.generatedAt);
+  const healthy = new Set(feed.sources.filter((s) => s.status === 'ok').map((s) => s.sourceId));
+  const eligible = feed.observations.filter(
+    (obs) => healthy.has(obs.sourceId) && jpFreshness(obs, cutoff) === 'Observed this month',
+  );
+  for (const obs of eligible) {
     if (!latestObservedAt || obs.observedAt > latestObservedAt) {
       latestObservedAt = obs.observedAt;
     }
@@ -156,7 +172,7 @@ export function summarizeJpMacro(bench: JpBenchmark, feed: JpFeed): JpMacroSumma
       }
       if (rate.kind === 'Variable') {
         appliedVar.push(rate.annualRate);
-      } else if (rate.kind === 'Initial fixed' && rate.term.includes('10')) {
+      } else if (rate.kind === 'Initial fixed' && rate.term === '10年') {
         applied10y.push(rate.annualRate);
       }
     }
@@ -168,13 +184,16 @@ export function summarizeJpMacro(bench: JpBenchmark, feed: JpFeed): JpMacroSumma
     bojShortTermPrime: stPrime?.rate ?? null,
     bojShortTermDate: stPrime?.effectiveDate ?? bench.bojPrime.latest.effectiveDate,
     bojLongTermPrime: bench.bojPrime.latest.longTermPrime,
+    bojLongTermDate: bench.bojPrime.latest.effectiveDate,
     bojSourceUrl: bench.bojPrime.source.url,
     jgb10y: bench.mofJgb.latest.y10,
     jgb20y: bench.mofJgb.latest.y20,
     jgb30y: bench.mofJgb.latest.y30,
     jgbDate: bench.mofJgb.latest.valueDate,
     jgbSourceUrl: bench.mofJgb.source.url,
-    institutionCount: feed.observations.length,
+    asOf: marketDay(cutoff, 'JP'),
+    excludedCount: feed.observations.length - eligible.length,
+    institutionCount: eligible.length,
     packageCount,
     appliedVariableBand: bandFrom(appliedVar),
     appliedFixed10yBand: bandFrom(applied10y),
@@ -205,7 +224,7 @@ export function buildCrossMarketComparison(
       id: 'sg-bank-fixed',
       market: 'SG',
       label: 'SG · Published Bank Fixed',
-      basisNote: `All-in published (${sg.fixedBankBand.count} pkgs)`,
+      basisNote: `Initial fixed rates (${sg.fixedBankBand.count} pkgs)`,
       minPct: sg.fixedBankBand.min,
       maxPct: sg.fixedBankBand.max,
       isBenchmark: false,
@@ -247,7 +266,7 @@ export function buildCrossMarketComparison(
       id: 'jp-applied-var',
       market: 'JP',
       label: 'JP · Applied Variable',
-      basisNote: `After discount (${jp.appliedVariableBand.count} rates)`,
+      basisNote: `Published applied rates (${jp.appliedVariableBand.count} rates)`,
       minPct: jp.appliedVariableBand.min,
       maxPct: jp.appliedVariableBand.max,
       isBenchmark: false,

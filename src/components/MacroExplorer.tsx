@@ -14,6 +14,10 @@ import {
 } from '../lib/macro-explorer';
 import type { MarketCode } from '../lib/markets';
 
+function formatPct(rate: number | null | undefined): string {
+  return rate == null ? '—' : rate.toFixed(3) + '%';
+}
+
 function formatBand(band: RateBand | null): string {
   if (!band) return '—';
   if (Math.abs(band.min - band.max) < 1e-6) return `${band.min.toFixed(3)}%`;
@@ -72,11 +76,11 @@ export default function MacroExplorer({
     <section className="macro-explorer" aria-label="Cross-market mortgage macro explorer">
       <div className="eyebrow">GLOBAL OPEN DATA · CROSS-MARKET MACRO</div>
       <h1>
-        Compare policy benchmarks <em>across markets.</em>
+        Compare interest rates <em>across markets.</em>
       </h1>
       <p className="reader-deck">
-        Official central-bank and treasury benchmarks alongside verified published mortgage rate
-        ranges across Singapore (SGD) and Japan (JPY). Rate bases and currencies are never blended.
+        Singapore (SGD) and Japan (JPY) publish different benchmarks and loan terms. The gaps below
+        compare annual rates across tenors and currencies. They do not measure borrower savings.
       </p>
 
       {error && (
@@ -89,6 +93,12 @@ export default function MacroExplorer({
 
       {snapshot && (
         <>
+          <p className="calc-footnote">
+            Mortgage snapshots as of {snapshot.sg.asOf} (SG) and {snapshot.jp.asOf} (JP). Ranges
+            exclude failed sources and out-of-date or upcoming terms at each cutoff (
+            {snapshot.sg.excludedCount} SG packages and {snapshot.jp.excludedCount} JP lender
+            observations excluded). Confirm availability with each lender.
+          </p>
           <div className="macro-gap-grid">
             <article className="watch-card macro-kpi-card">
               <span className="eyebrow">BENCHMARK GAP · SHORT-TERM</span>
@@ -102,7 +112,7 @@ export default function MacroExplorer({
               </p>
             </article>
             <article className="watch-card macro-kpi-card">
-              <span className="eyebrow">BENCHMARK GAP · 10Y SOVEREIGN</span>
+              <span className="eyebrow">3M SORA VS. 10Y JGB</span>
               <strong>{formatBps(snapshot.gaps.sora3mMinusJgb10yBps)}</strong>
               <p>
                 SG MAS 3M SORA ({snapshot.sg.sora3m.toFixed(3)}%) minus JP MOF 10Y JGB (
@@ -110,19 +120,19 @@ export default function MacroExplorer({
               </p>
             </article>
             <article className="watch-card macro-kpi-card">
-              <span className="eyebrow">FIXED VS. FLAT 35 FLOOR</span>
+              <span className="eyebrow">INITIAL FIXED VS. FLAT 35</span>
               <strong>{formatBps(snapshot.gaps.sgFixedMinMinusJpFlat35Bps)}</strong>
               <p>
-                SG lowest published bank fixed ({snapshot.sg.fixedBankBand?.min.toFixed(3) ?? '—'}%)
-                vs. JP JHF Flat 35 LTV ≤90% ({snapshot.jp.flat35Ltv90?.toFixed(3) ?? '—'}%)
+                SG lowest initial fixed rate ({formatPct(snapshot.sg.fixedBankBand?.min)}) vs. JP
+                JHF Flat 35 LTV ≤90% ({formatPct(snapshot.jp.flat35Ltv90)})
               </p>
             </article>
             <article className="watch-card macro-kpi-card">
               <span className="eyebrow">FIXED VS. JP APPLIED VARIABLE</span>
               <strong>{formatBps(snapshot.gaps.sgFixedMinMinusJpAppliedVarMinBps)}</strong>
               <p>
-                SG lowest published bank fixed vs. JP lowest applied variable (
-                {snapshot.jp.appliedVariableBand?.min.toFixed(3) ?? '—'}%)
+                SG lowest initial fixed rate vs. JP lowest applied variable (
+                {formatPct(snapshot.jp.appliedVariableBand?.min)})
               </p>
             </article>
           </div>
@@ -185,9 +195,9 @@ export default function MacroExplorer({
             <p className="calc-footnote">
               Nominal annual interest rates in each market’s own local currency (SGD vs. JPY).
               Comparing rates across currencies does not account for FX risk, hedging costs, tax
-              treatment (e.g. Japan’s 0.7% housing loan tax credit), or upfront fee structures.
-              Singapore floating SORA spreads are excluded from this all-in rate chart and shown
-              separately below.
+              treatment or upfront fee structures. Ranges cover different borrower profiles,
+              purchase and refinance terms. Singapore floating SORA spreads are excluded from the
+              chart and shown separately below.
             </p>
           </section>
 
@@ -217,7 +227,7 @@ export default function MacroExplorer({
                   </dd>
                 </div>
                 <div>
-                  <dt>Published Bank Fixed (all-in)</dt>
+                  <dt>Bank fixed rates (initial period)</dt>
                   <dd>{formatBand(snapshot.sg.fixedBankBand)}</dd>
                 </div>
                 <div>
@@ -237,7 +247,7 @@ export default function MacroExplorer({
                   </dd>
                 </div>
                 <div>
-                  <dt>Verified Coverage</dt>
+                  <dt>Included in snapshot</dt>
                   <dd>
                     {snapshot.sg.institutionCount} institutions · {snapshot.sg.packageCount}{' '}
                     packages
@@ -287,7 +297,7 @@ export default function MacroExplorer({
                     {snapshot.jp.bojShortTermPrime !== null
                       ? `${snapshot.jp.bojShortTermPrime.toFixed(3)}%`
                       : '—'}{' '}
-                    (LT: {snapshot.jp.bojLongTermPrime.toFixed(3)}%)
+                    (LT {snapshot.jp.bojLongTermDate} · {snapshot.jp.bojLongTermPrime.toFixed(3)}%)
                   </dd>
                 </div>
                 <div>
@@ -298,7 +308,7 @@ export default function MacroExplorer({
                   </dd>
                 </div>
                 <div>
-                  <dt>Applied Variable (after discount)</dt>
+                  <dt>Applied variable rates</dt>
                   <dd>{formatBand(snapshot.jp.appliedVariableBand)}</dd>
                 </div>
                 <div>
@@ -318,7 +328,7 @@ export default function MacroExplorer({
                   <dd>{formatBand(snapshot.jp.standardVariableBand)}</dd>
                 </div>
                 <div>
-                  <dt>Verified Coverage</dt>
+                  <dt>Included in snapshot</dt>
                   <dd>
                     {snapshot.jp.institutionCount} institutions · {snapshot.jp.packageCount} rates
                   </dd>
