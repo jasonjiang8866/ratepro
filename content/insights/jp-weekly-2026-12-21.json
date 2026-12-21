@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 1,
+  "market": "JP",
+  "slug": "jp-weekly-2026-12-21",
+  "category": "market",
+  "title": "Japan weekly: BOJ raises its policy target as inflation and borrowing pressure rise",
+  "summary": "14–20 December: Tankan borrowing-pressure indicators rise, November CPI accelerates, and BOJ lifts its overnight target. Bank benchmark changes remain distinct from mortgage quotes.",
+  "reportDate": "2026-12-21",
+  "edition": "weekly",
+  "eventKey": "jp-weekly-2026-12-14-to-20",
+  "supersedes": null,
+  "effectiveFrom": "2026-12-14",
+  "effectiveUntil": "2026-12-20",
+  "takeaways": [
+    {
+      "text": "BOJ's new overnight target starts on 21 December; it is not a household mortgage rate.",
+      "sourceIds": [
+        "boj"
+      ]
+    },
+    {
+      "text": "The week's business survey, CPI release and lender notices have different subjects and effective dates.",
+      "sourceIds": [
+        "tankan",
+        "cpi",
+        "netbk"
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Corporate borrowing pressure increased",
+      "kind": "fact",
+      "text": "BOJ's 14 December Tankan shows the borrowing-interest-rate DI for all industries and firm sizes rising from 68 in September to 70 in December. The lending-attitude DI stayed at 13 and the cash-flow DI stayed at 11. These are corporate survey balances in percentage points, not household mortgage rates, approval standards or interest percentages.",
+      "sourceIds": [
+        "tankan"
+      ]
+    },
+    {
+      "heading": "November consumer inflation accelerated",
+      "kind": "fact",
+      "text": "The Statistics Bureau's 18 December release reports November headline CPI inflation of 2.5% year on year, up from 2.3% in October. Inflation excluding fresh food rose from 2.2% to 2.6%, while the measure excluding fresh food and energy remained at 2.2%. These data describe consumer prices and household purchasing pressure, not a lender's mortgage reset.",
+      "sourceIds": [
+        "cpi"
+      ]
+    },
+    {
+      "heading": "Policy and lender dates are separate",
+      "kind": "fact",
+      "text": "On 18 December, BOJ voted 7–2 to target the uncollateralised overnight call rate at about 1.50%, up from about 1.25%, from 21 December. DOCOMO SMTB Net Bank separately announced that its short-term prime rate will rise from 2.925% to 3.175% on 1 January 2027. That notice does not specify any mortgage customer's new applied rate, discount or payment-reset date.",
+      "sourceIds": [
+        "boj",
+        "netbk"
+      ]
+    },
+    {
+      "heading": "What borrowers need to verify",
+      "kind": "analysis",
+      "text": "Our interpretation: this week's releases strengthen the case for checking contract-specific repricing, but they do not support a deterministic mortgage forecast. Compare variable, initial fixed-period and full-term fixed structures separately. Confirm the funding month, JPY loan amount and LTV, later-stage pricing, residence and nationality eligibility, owner-occupancy scope, term, group credit life insurance, fees, guarantee charges and early-repayment rules. Five-year and 125% repayment arrangements are lender- and method-specific, not universal interest-rate caps.",
+      "sourceIds": [
+        "tankan",
+        "cpi",
+        "boj",
+        "netbk"
+      ]
+    },
+    {
+      "heading": "Promotion and evidence limits",
+      "kind": "fact",
+      "text": "No confirmed promotion is added. Public example or minimum rates reviewed during the week did not establish a complete, generally applicable offer with all eligibility and contract terms. This synthesis covers 14–20 December in Asia/Tokyo and was prepared on 21 December 2026. Publication, implementation and UTC check times are distinct. Existing rate observations are unchanged, and reviewed research does not establish automated collection recovery or website publication.",
+      "sourceIds": [
+        "boj",
+        "netbk"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "tankan",
+      "publisher": "Bank of Japan",
+      "title": "短観（要旨）（2026年12月）",
+      "url": "https://www.boj.or.jp/statistics/tk/yoshi/tk2612.htm",
+      "checkedAt": "2026-12-21T02:01:05Z",
+      "documentDate": "2026-12-14"
+    },
+    {
+      "id": "cpi",
+      "publisher": "Statistics Bureau of Japan",
+      "title": "2025年基準 消費者物価指数 全国 2026年（令和8年）11月分",
+      "url": "https://www.stat.go.jp/data/cpi/sokuhou/tsuki/pdf/zenkoku.pdf",
+      "checkedAt": "2026-12-21T02:01:05Z",
+      "documentDate": "2026-12-18"
+    },
+    {
+      "id": "boj",
+      "publisher": "Bank of Japan",
+      "title": "金融市場調節方針の変更について",
+      "url": "https://www.boj.or.jp/mopo/mpmdeci/mpr_2026/k261218a.pdf",
+      "checkedAt": "2026-12-21T02:01:05Z",
+      "documentDate": "2026-12-18"
+    },
+    {
+      "id": "netbk",
+      "publisher": "DOCOMO SMTB Net Bank",
+      "title": "円預金金利および短期プライムレートの改定について",
+      "url": "https://www.netbk.co.jp/contents/company/press/2026/1218_006797.html",
+      "checkedAt": "2026-12-21T02:01:05Z",
+      "documentDate": "2026-12-18"
+    }
+  ],
+  "package": null
+}
