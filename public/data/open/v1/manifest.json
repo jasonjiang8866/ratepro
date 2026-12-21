@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "siteUrl": "https://isuperloan.com",
-  "generatedAt": "2026-12-21T01:30:31.966Z",
+  "generatedAt": "2026-12-21T01:49:24.123Z",
   "license": "Public factual observations (CC0-1.0 for RatePro compilation; verify product terms with original official institutions)",
   "llmsTxt": "/llms.txt",
   "llmsFullTxt": "/llms-full.txt",
@@ -104,8 +104,8 @@
       "path": "/data/open/v1/jp-rates.csv",
       "rows": 53,
       "bytes": 14229,
-      "sha256": "bdec92a910953b0d2c2cdb75b8e36cf2be4484ac8325a4696f56e6a44e25013d",
-      "updatedAt": "2026-12-20T01:44:45.829Z"
+      "sha256": "537fa74bd938eee17b7bc2566464548fd26ba0591c941d43df965c11d4076b1e",
+      "updatedAt": "2026-12-21T01:49:19.092Z"
     },
     {
       "id": "jp-rates-json",
@@ -116,8 +116,8 @@
       "path": "/data/open/v1/jp-rates.json",
       "rows": 53,
       "bytes": 31845,
-      "sha256": "f91008537e3a1ad9efb4802d2cfbdb8eccd681771d8c62ac12054cb58c3b4c1f",
-      "updatedAt": "2026-12-20T01:44:45.829Z"
+      "sha256": "9521faf431b0633342ba83e264261440e897ba3ff70065b847fcc76d9c9b65d7",
+      "updatedAt": "2026-12-21T01:49:19.092Z"
     },
     {
       "id": "jp-changes-csv",
@@ -129,7 +129,7 @@
       "rows": 39,
       "bytes": 9771,
       "sha256": "604b881873f108e4ce2a1f6d247fe2556f29a411947c1e96dd1126377bf0fc49",
-      "updatedAt": "2026-12-20T01:44:51.822Z"
+      "updatedAt": "2026-12-21T01:49:24.123Z"
     },
     {
       "id": "jp-changes-atom",
