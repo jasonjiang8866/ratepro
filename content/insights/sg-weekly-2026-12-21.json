@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 1,
+  "market": "SG",
+  "slug": "sg-weekly-2026-12-21",
+  "category": "market",
+  "title": "Singapore weekly: next-quarter HDB rate confirmed while forecasts remain separate from quotes",
+  "summary": "14–20 December: CPF confirms the January–March HDB concessionary rate, and MAS publishes a forecaster survey. Current bank reward pages add no newly verified mortgage package.",
+  "reportDate": "2026-12-21",
+  "edition": "weekly",
+  "eventKey": "sg-weekly-2026-12-14-to-20",
+  "supersedes": null,
+  "effectiveFrom": "2026-12-14",
+  "effectiveUntil": "2026-12-20",
+  "takeaways": [
+    {
+      "text": "CPF confirms an unchanged 2.60% annual HDB concessionary rate for 1 January–31 March 2027.",
+      "sourceIds": [
+        "cpf"
+      ]
+    },
+    {
+      "text": "The MAS survey reports outside economists' forecasts, not MAS forecasts, current SORA fixings or mortgage quotations.",
+      "sourceIds": [
+        "survey"
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "heading": "The next HDB quarter is now confirmed",
+      "kind": "fact",
+      "text": "CPF Board's 15 December announcement keeps Ordinary Account interest at 2.50% and the HDB concessionary housing-loan rate at 2.60% per annum for 1 January through 31 March 2027. The HDB rate remains 0.1 percentage point above the OA rate. This is confirmation of a new quarter, not a rate cut or an individual loan approval.",
+      "sourceIds": [
+        "cpf"
+      ]
+    },
+    {
+      "heading": "Forecaster estimates are not mortgage inputs",
+      "kind": "fact",
+      "text": "MAS's December survey was sent to 25 economists and analysts and received 20 responses. The median 2026 GDP-growth forecast increased from 5.0% to 6.0%, while headline and core inflation forecasts moved from 2.1% and 1.9% to 1.9% and 1.7%. The median 2026 average-SORA forecast moved from 1.23% to 1.25%, and the Q4 average forecast is 1.50% per annum. The report states that these are respondents' views and do not represent MAS forecasts.",
+      "sourceIds": [
+        "survey"
+      ]
+    },
+    {
+      "heading": "Limited promotion check",
+      "kind": "fact",
+      "text": "The bank pages checked for this review continue to show existing reward windows rather than an in-week launch. DBS states a 31 December 2026 deadline for its home-loan rewards. UOB states that its private-home-loan online promotion runs through 31 March 2027, with the related letter of offer accepted by 7 April 2027. Because these checks do not establish a newly launched full rate schedule, lock-in, fees and all reward recovery conditions, this weekly review creates no confirmed package record.",
+      "sourceIds": [
+        "dbs",
+        "uob"
+      ]
+    },
+    {
+      "heading": "Practical implication",
+      "kind": "analysis",
+      "text": "Our interpretation: eligible HDB borrowers now have a dated first-quarter reference, while bank borrowers still need the contracted fixed or floating schedule. A survey average for SORA cannot replace the applicable compounded tenor, fixing period and spread. Compare loan limits, property and purchase/refinance scope, customer eligibility, lock-in, fees, cash-reward clawbacks and later-stage pricing before relying on a headline. US rate moves do not imply simultaneous Singapore mortgage changes.",
+      "sourceIds": [
+        "cpf",
+        "survey",
+        "dbs",
+        "uob"
+      ]
+    },
+    {
+      "heading": "Review period and evidence limits",
+      "kind": "fact",
+      "text": "This synthesis covers 14–20 December in Asia/Singapore and was prepared on 21 December 2026. Event dates, source publication dates and UTC source-check times are recorded separately. It summarises separately published event reports without renewing their evidence timestamps. No current SORA fixing, market-wide bank repricing, personalised recommendation or rate-feed update is asserted.",
+      "sourceIds": [
+        "cpf",
+        "survey",
+        "dbs",
+        "uob"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "cpf",
+      "publisher": "CPF Board",
+      "title": "CPF interest rates from 1 January to 31 March 2027 and Basic Healthcare Sum for 2027",
+      "url": "https://www.cpf.gov.sg/member/infohub/news/news-releases/cpf-interest-rates-from-1-january-to-31-march-2027-and-basic-healthcare-sum-for-2027",
+      "checkedAt": "2026-12-21T02:01:05Z",
+      "documentDate": "2026-12-15"
+    },
+    {
+      "id": "survey",
+      "publisher": "Monetary Authority of Singapore",
+      "title": "Survey of Professional Forecasters: December 2026",
+      "url": "https://www.mas.gov.sg/-/media/mas-media-library/monetary-policy/mas-survey-of-professional-forecasters/2026/survey-writeup-dec-2026-web.pdf",
+      "checkedAt": "2026-12-21T02:01:05Z",
+      "documentDate": "2026-12-15"
+    },
+    {
+      "id": "dbs",
+      "publisher": "DBS",
+      "title": "Home Loan Exclusive Rewards",
+      "url": "https://www.dbs.com.sg/personal/loans/promotion/home-loan-promo",
+      "checkedAt": "2026-12-21T02:01:05Z",
+      "documentDate": null
+    },
+    {
+      "id": "uob",
+      "publisher": "United Overseas Bank",
+      "title": "Private Home Loan",
+      "url": "https://www.uobgroup.com/personal/borrow/property-loans/private-home-loan.page",
+      "checkedAt": "2026-12-21T02:01:05Z",
+      "documentDate": null
+    }
+  ],
+  "package": null
+}
