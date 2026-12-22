@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "siteUrl": "https://isuperloan.com",
-  "generatedAt": "2026-12-22T01:45:14.317Z",
+  "generatedAt": "2026-12-22T11:40:55.682Z",
   "license": "Public factual observations (CC0-1.0 for RatePro compilation; verify product terms with original official institutions)",
   "llmsTxt": "/llms.txt",
   "llmsFullTxt": "/llms-full.txt",
@@ -32,8 +32,8 @@
       "path": "/data/open/v1/sg-rates.csv",
       "rows": 23,
       "bytes": 9275,
-      "sha256": "148f8070874de555a638f4d1f486ba1bc2916ff3da33640f79b6f7707d2a7dab",
-      "updatedAt": "2026-12-22T01:25:52.716Z"
+      "sha256": "685c3055871744f00e9fdc842b77395cb035e79ae52d3389ead28268cd739fdc",
+      "updatedAt": "2026-12-22T11:40:55.682Z"
     },
     {
       "id": "sg-rates-json",
@@ -44,8 +44,8 @@
       "path": "/data/open/v1/sg-rates.json",
       "rows": 23,
       "bytes": 23705,
-      "sha256": "b06b3d560f3b9599223cbe0a9a0ff806c82f47bef61ad374f5b1afadb9d2a83d",
-      "updatedAt": "2026-12-22T01:25:52.716Z"
+      "sha256": "e2a521a6779aee890d66824975d7aaf59852991b2864df187ac0f9c0bc4f6dba",
+      "updatedAt": "2026-12-22T11:40:55.682Z"
     },
     {
       "id": "sg-sora-csv",
