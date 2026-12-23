@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "market": "JP",
+  "category": "market",
+  "reportDate": "2026-12-23",
+  "edition": "update",
+  "supersedes": null,
+  "effectiveFrom": "2027-02-01",
+  "effectiveUntil": null,
+  "package": null,
+  "slug": "jp-mufg-february-2027-variable-benchmark-review",
+  "eventKey": "jp-mufg-variable-benchmark-review-2026-12-19",
+  "title": "MUFG schedules a February review of variable mortgage benchmark rates",
+  "summary": "MUFG will revise its variable mortgage benchmark from 1 February 2027, but the February figure is due on 29 January. Existing borrowers face different timing by contract type.",
+  "takeaways": [
+    {
+      "text": "MUFG has announced the review date, not the February mortgage benchmark figure; the bank says that figure will be published on 29 January 2027.",
+      "sourceIds": [
+        "mortgage-notice"
+      ]
+    },
+    {
+      "text": "For loans already disbursed by 31 January, the new-rate payment timing differs between monthly-review and twice-yearly-review variable contracts.",
+      "sourceIds": [
+        "mortgage-notice"
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "heading": "What MUFG announced",
+      "kind": "fact",
+      "text": "MUFG says it will review the benchmark rate for its variable-rate housing loans from 1 February 2027 following its 18 December short-prime-rate decision. The bank's separate release raises the short prime rate from 2.625% to 2.875% on that date. MUFG has not said on this page that every borrower's applied mortgage rate will equal the short prime rate or rise by the same amount.",
+      "sourceIds": [
+        "mortgage-notice",
+        "prime-release"
+      ]
+    },
+    {
+      "heading": "Loans disbursed from 1 February",
+      "kind": "fact",
+      "text": "For MUFG housing loans disbursed on or after 1 February 2027, the February benchmark rate is scheduled for publication on 29 January. MUFG says it will then review the variable benchmark monthly using the first day of each month as the reference date. The eventual applied rate can still depend on the borrower's contract and discount terms.",
+      "sourceIds": [
+        "mortgage-notice"
+      ]
+    },
+    {
+      "heading": "Existing monthly-review contracts",
+      "kind": "fact",
+      "text": "For loans disbursed by 31 January 2027 and identified by MUFG as monthly-review variable contracts, the next review reference date is 1 February. The new rate starts on the day after the March repayment date and is reflected from the April scheduled repayment; the new-rate notice is expected around early March.",
+      "sourceIds": [
+        "mortgage-notice"
+      ]
+    },
+    {
+      "heading": "Existing twice-yearly-review contracts",
+      "kind": "fact",
+      "text": "For loans disbursed by 31 January and identified as twice-yearly-review variable contracts, the next review reference date is 1 April. The new rate starts on the day after the June repayment date and is reflected from the July scheduled repayment; the notice is expected around early May. MUFG warns that a switch to variable pricing when a fixed-rate period ends may follow a different rule.",
+      "sourceIds": [
+        "mortgage-notice"
+      ]
+    },
+    {
+      "heading": "Payment rules are contract-specific",
+      "kind": "analysis",
+      "text": "MUFG states that borrowers on variable rates with equal principal-and-interest repayment keep the scheduled payment amount unchanged for five years measured from 1 October, while the principal-versus-interest split can change. It also states that equal-principal repayment has neither the five-year rule nor the 125% rule. These are MUFG-specific mechanics, not a nationwide cap on mortgage rates, and they do not stop interest accrual. Borrowers should confirm the rate type and repayment method shown in their own repayment notice.",
+      "sourceIds": [
+        "mortgage-notice"
+      ]
+    },
+    {
+      "heading": "Reader impact and limits",
+      "kind": "analysis",
+      "text": "The practical first step is to identify whether the contract is monthly-review or twice-yearly-review, then check the personalised notice for the applied rate, payment split and effective repayment month. Eligibility, residence status, LTV, term, group credit life insurance, fees, discounts and early-repayment conditions are not established by these notices. This is a benchmark-reset observation, not a confirmed promotion, a universal quote or a forecast. Source checks were completed at 2026-12-23T02:05:46Z; the report was prepared at 2026-12-23T02:08:00Z. Dates in the report use Asia/Tokyo. Website publication is not established.",
+      "sourceIds": [
+        "mortgage-notice",
+        "prime-release"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "mortgage-notice",
+      "publisher": "MUFG Bank",
+      "title": "【住宅ローン】変動金利の基準金利見直しについて",
+      "url": "https://www.bk.mufg.jp/info/hendoukinri6.html",
+      "documentDate": "2026-12-19",
+      "checkedAt": "2026-12-23T02:05:46Z"
+    },
+    {
+      "id": "prime-release",
+      "publisher": "MUFG Bank",
+      "title": "短期プライムレートの改定について",
+      "url": "https://www.bk.mufg.jp/news/news2026/pdf/news1218.pdf",
+      "documentDate": "2026-12-18",
+      "checkedAt": "2026-12-23T02:05:46Z"
+    }
+  ]
+}
