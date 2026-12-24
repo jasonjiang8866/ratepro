@@ -1,4 +1,5 @@
 event_id,market,observed_at,calendar_date,source_id,bank,product_id,product_name,rate_type,basis,kind,delta_pct,delta_bps,latest_rate_pct
+fe5e4e0f1714e2830ac9cbc98a4c09335c71329ac98150dfe1ce6d83140ce0be,SG,2026-12-24T01:27:22.037Z,2026-12-24,dbs-hdb,DBS,dbs-hdb-cpf-oa,3-Year CPF-OA HDB Loan,Floating,published-rate,rate-up,0.1,10,1.88
 8f991e8943378c696494401c4329f7bd28525ee6f908a2411c1923581501a0fb,SG,2026-12-15T01:31:57.130Z,2026-12-15,dbs-green,DBS,dbs-green-fhr6,Green Home Loan · FHR6,Floating,published-rate,rate-up,0.15,15,1.75
 b51fca0d65085ce3c156aa0b80bd0b99f61a4da7d44f4f7c3bb2a33dcdac9642,SG,2026-11-20T01:26:08.957Z,2026-11-20,dbs-green,DBS,dbs-green-fhr6,Green Home Loan · FHR6,Floating,published-rate,rate-up,0.12,12,1.75
 55043117fc04e2dec4905944e6d2a2618d74295483e1fb16f34c168811c52779,SG,2026-11-10T01:25:15.386Z,2026-11-10,hdb,HDB,hdb-concessionary,HDB concessionary loan,Concessionary,published-rate,terms-change,,,2.6
