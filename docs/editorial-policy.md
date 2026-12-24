@@ -40,10 +40,25 @@ briefing shows an empty state instead of promoting an expired or upcoming report
 Expired, upcoming and superseded reports retain their original reading-room
 entries, source metadata and reader URLs. Package-watchlist selection is unchanged.
 
+### Upcoming deadlines
+
+A market report may include one optional `actionDeadline` with a local ISO
+`date`, short `title` (90 characters), plain-English `text` (260 characters)
+and a `sourceId` referring to an official source in that report. Describe the
+required action, conditions and any separate effective date. Omit the field when
+the source gives no cutoff. Never infer one from effective dates or package expiry.
+
+The journal shows up to three reminders per market, earliest date then slug,
+from seven calendar days before the deadline through the deadline day inclusive,
+starting no earlier than publication. A published correction retires the prior
+reminder. The action date may precede the effective period and must fall between
+publication and any known event end. Reminders leave briefing eligibility,
+reading-room status, source checks and package selection unchanged.
+
 ## JSON format (version 1)
 
 Supported research markets are listed in `config/markets.json` (currently SG and JP). The executable schema is `src/lib/editorial.ts`. See the three initial files for
-complete examples. New records must explicitly include `market: "SG"` or `market: "JP"`. Legacy version-1 records without a market decode as SG, including existing content PRs. Other fields are required, including explicit `null` values.
+complete examples. New records must explicitly include `market: "SG"` or `market: "JP"`. Legacy version-1 records without a market decode as SG, including existing content PRs. Except for `actionDeadline`, other fields are required, including explicit `null` values.
 Unknown keys are rejected. Filename must be `<slug>.json` with lowercase kebab
 case. Use `content/insights/` for `market` and `guide`, `content/promotions/` for
 `package`. No Markdown, HTML, JSX, executable content or arbitrary embedded links.

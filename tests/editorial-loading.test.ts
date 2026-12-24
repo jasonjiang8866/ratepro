@@ -26,6 +26,37 @@ const mocked = (directory = output) =>
   });
 afterAll(() => rmSync(root, { recursive: true, force: true }));
 describe('static editorial generation', () => {
+  it('creates deadline-only calendars and rotates a cached home separately in Tokyo and Singapore', async () => {
+    const directory = join(root, 'deadlines');
+    const update = articles.find(
+      (a) => a.slug === 'jp-docomo-smtb-january-2027-variable-rates-update',
+    )!;
+    // No weekly or effective dates to supply the December or January calendar boundaries.
+    const jp = { ...update, supersedes: null, effectiveFrom: null, effectiveUntil: null };
+    const sg = { ...jp, market: 'SG' as const, slug: 'sg-synthetic-cutoff' };
+    generateEditorial([jp, sg], directory);
+    const fetcher = mocked(directory);
+    const client = createEditorialClient(fetcher);
+    for (const [at, japan, singapore] of [
+      ['2026-12-23T14:59:59.999Z', false, false],
+      ['2026-12-23T15:00:00Z', true, false],
+      ['2026-12-23T16:00:00Z', true, true],
+      ['2026-12-31T14:59:59.999Z', true, true],
+      ['2026-12-31T15:00:00Z', false, true],
+      ['2026-12-31T16:00:00Z', false, false],
+      ['2027-02-01T00:00:00Z', false, false],
+    ] as const) {
+      for (const [article, visible] of [
+        [jp, japan],
+        [sg, singapore],
+      ] as const) {
+        const home = await client.home(article.market, new Date(at), signal());
+        expect(home.deadlines.map((d) => d.slug)).toEqual(visible ? [article.slug] : []);
+      }
+    }
+    expect(fetcher.mock.calls.some(([url]) => String(url).includes('/articles/'))).toBe(false);
+  });
+
   it('starts each weekly home calendar on the report date, even for a delayed review', async () => {
     const directory = join(root, 'weekly');
     const weeklies = articles

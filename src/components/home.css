@@ -120,6 +120,84 @@
 .journal-divider > span:last-child {
   color: var(--muted);
 }
+.journal-deadlines {
+  --deadline-ink: #854414;
+  background: #fff6e7;
+  border: 1px solid #ecd6b6;
+  border-radius: 9px;
+  margin-bottom: 16px;
+}
+.dark .journal-deadlines {
+  --deadline-ink: #ffcd91;
+  background: #30271d;
+  border-color: #674a2f;
+}
+.journal-deadlines article {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 12px 32px;
+  padding: 20px clamp(18px, 3vw, 38px);
+  overflow-wrap: anywhere;
+}
+.journal-deadlines article + article {
+  border-top: 1px solid var(--border);
+}
+.deadline-date {
+  color: var(--deadline-ink);
+}
+.deadline-date span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 5px;
+}
+.deadline-date time {
+  font:
+    23px Georgia,
+    serif;
+}
+.deadline-date small {
+  font:
+    600 11px system-ui,
+    sans-serif;
+}
+.journal-deadlines h2 {
+  font-size: 17px;
+  font-weight: 650;
+}
+.journal-deadlines p {
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 5px 0 10px;
+  max-width: 80ch;
+}
+.deadline-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  color: var(--deadline-ink);
+}
+@media (max-width: 680px) {
+  .journal-deadlines article {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .deadline-date {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 12px;
+  }
+  .deadline-date span {
+    margin-bottom: 0;
+  }
+  .deadline-date time {
+    font-size: 20px;
+  }
+}
 .briefing {
   display: grid;
   grid-template-columns: 1.45fr 1fr;

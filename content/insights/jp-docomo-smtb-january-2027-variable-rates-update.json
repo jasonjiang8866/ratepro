@@ -12,6 +12,12 @@
   "supersedes": "jp-docomo-smtb-january-2027-ltv-discounts",
   "effectiveFrom": "2027-01-01",
   "effectiveUntil": "2027-01-31",
+  "actionDeadline": {
+    "date": "2026-12-31",
+    "title": "DOCOMO SMTB signing deadline",
+    "text": "If the discount would shrink, eligible borrowers who complete their contract by this date can keep December’s discount for drawdowns from 1 Jan 2027. The rate is set at drawdown. Existing loans and the WEB course are excluded.",
+    "sourceId": "notice"
+  },
   "takeaways": [
     {
       "text": "The updated January examples are 1.750%, 2.000%, 2.250% and 2.500% per year across the four loan-to-value bands for the consultation course.",

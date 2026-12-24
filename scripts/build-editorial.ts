@@ -3,6 +3,8 @@ import { readdirSync, readFileSync, mkdirSync, writeFileSync, rmSync } from 'nod
 import { resolve, join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
+  deadlineWindow,
+  selectUpcomingDeadlines,
   editorialWindow,
   validateArticles,
   selectFeaturedArticle,
@@ -46,6 +48,7 @@ export function homeData(
     schemaVersion: 1,
     revision,
     market,
+    deadlines: selectUpcomingDeadlines(articles, market, now),
     featured: selected
       ? {
           ...summarize(selected, articles),
@@ -78,7 +81,7 @@ export function homeData(
 }
 export function generateEditorial(articles: Article[], output: string) {
   articles = validateArticles(articles);
-  const revision = hash({ format: 2, articles });
+  const revision = hash({ format: 3, articles });
   const generated = new Map<string, string>();
   const put = (path: string, value: unknown, limit = 128 * 1024) => {
     const data = JSON.stringify(value) + '\n';
@@ -119,10 +122,18 @@ export function generateEditorial(articles: Article[], output: string) {
           }),
         );
     }
-    // Only period boundaries can change the selected briefing. Calendars contain at most 31 hash pointers, never bodies.
+    // Deadline reminders can start before any effective period and end in another month.
+    // Include publication dates of corrections so they retire earlier reminders on time.
     const boundaries = articles
       .filter((a) => a.market === market && a.category === 'market')
-      .map(editorialWindow)
+      .flatMap((a) => {
+        const deadline = deadlineWindow(a);
+        return [
+          editorialWindow(a),
+          ...(deadline ? [deadline] : []),
+          ...(a.supersedes ? [{ start: a.reportDate, end: null }] : []),
+        ];
+      })
       .flatMap(({ start, end }) => [
         ...(start ? [start] : []),
         ...(end ? [new Date(Date.parse(end) + 86400000).toISOString().slice(0, 10)] : []),
