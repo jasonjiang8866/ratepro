@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-24T01:28:35.938Z",
+  "generatedAt": "2026-12-24T01:45:20.087Z",
   "datasets": [
     {
       "id": "sg-history-csv",
@@ -21,10 +21,10 @@
       "title": "Japan full observation history (CSV)",
       "description": "Complete immutable observation time series across all tracked Japan mortgage products, separated by institution and pricing basis.",
       "path": "/data/open/v1/jp-history.csv",
-      "rows": 2237,
-      "bytes": 528410,
-      "sha256": "754e062e6fca401fe41961bb2ae70747cbe1887d93c9182fd5025639e02667f1",
-      "updatedAt": "2026-12-23T01:44:53.782Z"
+      "rows": 2290,
+      "bytes": 541433,
+      "sha256": "66263d133021a061f95950aaa8b21001083b6d51ee7b1972b3c98c84954a3b41",
+      "updatedAt": "2026-12-24T01:45:20.087Z"
     }
   ]
 }
