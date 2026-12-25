@@ -18,6 +18,7 @@ export function syntheticCorpus(seed: Article[], count = 1000): Article[] {
     ).join(' ');
     records.push({
       ...seed[0],
+      actionDeadline: undefined,
       market: i % 2 ? 'SG' : 'JP',
       slug: `stress-report-${i}`,
       eventKey: `stress-event-${i}`,

@@ -8,6 +8,8 @@ import {
   editorialPeriod,
   editorialStatus,
   selectFeaturedArticle,
+  selectUpcomingDeadlines,
+  validateArticles,
   type Article,
 } from '../src/lib/editorial';
 import { articleHref, type MarketCode } from '../src/lib/markets';
@@ -20,7 +22,7 @@ import { JournalView, Failure } from '../src/components/Home';
 import Reader from '../src/components/ArticleReader';
 import { ContentError } from '../src/lib/content';
 import { homeData } from '../scripts/build-editorial';
-import { summarize } from '../src/lib/editorial-data';
+import { summarize, HomeDataSchema } from '../src/lib/editorial-data';
 
 const bto = ArticleSchema.parse(btoRecord);
 const baseline = ArticleSchema.parse(baselineRecord);
@@ -73,6 +75,110 @@ const render = (now: Date, market: MarketCode = 'SG', slug?: string) => {
 
 beforeEach(() => {
   content.articles = [...corpus];
+});
+
+describe('action deadlines independent of the briefing', () => {
+  const update = corpus.find(
+    (a) => a.slug === 'jp-docomo-smtb-january-2027-variable-rates-update',
+  )!;
+  const old = corpus.find((a) => a.slug === update.supersedes)!;
+  const review = corpus.find((a) => a.slug === 'jp-weekly-2026-12-21')!;
+  const cpi = corpus.find((a) => a.slug === 'sg-november-cpi-december-2026-release')!;
+  const notice = update.sources.find((s) => s.id === 'notice')!;
+  const due = update.actionDeadline!;
+  beforeEach(() => {
+    content.articles = [update, cpi, review, old];
+  });
+
+  it.each([
+    ['2026-12-23T15:00:00Z', 'Due by'],
+    ['2026-12-31T14:59:59.999Z', 'Due today'],
+  ])('links to the correction and bank separately at %s', (at, label) => {
+    const now = new Date(at);
+    const $ = render(now, 'JP');
+    expect($('.journal-deadlines article')).toHaveLength(1);
+    expect($('.journal-deadlines time').attr('datetime')).toBe('2026-12-31');
+    expect($('.journal-deadlines time').text()).toBe('31 Dec 2026 JST');
+    expect($('.deadline-date span').text()).toBe(label);
+    expect($('.deadline-links a').first().attr('href')).toBe(articleHref(update));
+    expect($('.deadline-links a').last().attr('href')).toBe(notice.url);
+    expect($('.briefing h2 a').attr('href')).toBe(articleHref(review));
+    expect(
+      $('.story-status')
+        .toArray()
+        .map((n) => $(n).text()),
+    ).toEqual(expect.arrayContaining(['Upcoming period', 'Superseded report']));
+    expect($('.package-watch').text()).not.toContain('DOCOMO');
+    const sg = render(now, 'SG');
+    expect(sg('.journal-deadlines')).toHaveLength(0);
+    expect(sg('.briefing h2 a').attr('href')).toBe(articleHref(cpi));
+  });
+
+  it('retires the reminder at Tokyo midnight, preserves age and never revives the old report', () => {
+    for (const [at, expected] of [
+      ['2026-12-31T15:00:00Z', update],
+      ['2027-01-31T14:59:59.999Z', update],
+      ['2027-01-31T15:00:00Z', review],
+    ] as const) {
+      const $ = render(new Date(at), 'JP');
+      expect($('.journal-deadlines')).toHaveLength(0);
+      expect($('.briefing h2 a').attr('href')).toBe(articleHref(expected));
+      expect($('.briefing .story-status').text()).toBe('Recheck needed');
+    }
+  });
+
+  it('works without a briefing and rejects a mixed-market home payload', () => {
+    const now = new Date('2026-12-24T09:00:00Z');
+    content.articles = [update, old];
+    const $ = render(now, 'JP');
+    expect($('.journal-deadlines h2').text()).toBe(due.title);
+    expect($('.briefing')).toHaveLength(0);
+    const home = homeData(content.articles, 'JP', now, 'a'.repeat(64));
+    expect(HomeDataSchema.safeParse({ ...home, market: 'SG' }).success).toBe(false);
+    expect(HomeDataSchema.parse({ ...home, deadlines: undefined }).deadlines).toEqual([]);
+  });
+
+  it('orders by local date then slug, caps results and respects publication and replacement', () => {
+    const dated = (slug: string, date: string) => ({
+      ...update,
+      slug,
+      supersedes: null,
+      reportDate: '2026-12-09',
+      actionDeadline: { ...due, date },
+    });
+    const records = Object.freeze([
+      dated('z', '2026-12-31'),
+      dated('b', '2026-12-30'),
+      dated('a', '2026-12-30'),
+      dated('c', '2026-12-29'),
+      { ...dated('future', '2026-12-29'), reportDate: '2026-12-26' },
+      { ...dated('other', '2026-12-29'), market: 'SG' as const, supersedes: 'a' },
+      { ...dated('retired', '2026-12-29'), slug: old.slug },
+      update,
+      review,
+    ]);
+    const select = (at: string) =>
+      selectUpcomingDeadlines(records, 'JP', new Date(at)).map((d) => d.slug);
+    expect(select('2026-12-21T14:59:59.999Z')).toEqual([]);
+    expect(select('2026-12-21T15:00:00Z')).toEqual(['c', old.slug]);
+    expect(select('2026-12-24T09:00:00Z')).toEqual(['c', 'a', 'b']);
+  });
+
+  it('requires a valid sourced market deadline within publication and event bounds', () => {
+    for (const patch of [
+      { date: '2026-12-32' },
+      { date: '2026-12-23' },
+      { date: '2027-02-01' },
+      { sourceId: 'unknown' },
+      { title: ' ' },
+      { url: notice.url },
+    ]) {
+      expect(() =>
+        validateArticles([old, { ...update, actionDeadline: { ...due, ...patch } }]),
+      ).toThrow();
+    }
+    expect(() => validateArticles([old, { ...update, category: 'guide' }])).toThrow(/deadline/);
+  });
 });
 
 describe('deadline-aware briefing selection', () => {

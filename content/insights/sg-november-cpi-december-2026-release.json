@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "category": "market",
+  "reportDate": "2026-12-24",
+  "edition": "update",
+  "package": null,
+  "market": "SG",
+  "slug": "sg-november-cpi-december-2026-release",
+  "eventKey": "sg-november-2026-cpi-release-2026-12-23",
+  "title": "Singapore’s November inflation picks up as housing rents rise faster",
+  "summary": "November core inflation rose to 1.9% and headline inflation to 2.3% year on year. Accommodation inflation edged up to 1.0%. SORA resets and HDB loan terms follow separate benchmarks.",
+  "supersedes": null,
+  "effectiveFrom": "2026-12-23",
+  "effectiveUntil": null,
+  "takeaways": [
+    {
+      "text": "November core inflation rose to 1.9% from 1.5% in October. Headline inflation rose to 2.3% from 1.9%.",
+      "sourceIds": [
+        "cpi"
+      ]
+    },
+    {
+      "text": "Accommodation inflation increased from 0.9% to 1.0% as housing rents rose faster.",
+      "sourceIds": [
+        "cpi"
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "heading": "November price developments",
+      "kind": "fact",
+      "text": "MAS and METI reported faster services and food inflation, which drove the rise in core inflation. Private transport also lifted the headline rate. Month on month, core prices rose 0.3% and headline prices 0.6%. SingStat’s CPI measures household consumption and excludes home purchases and loan repayments.",
+      "sourceIds": [
+        "cpi",
+        "singstat"
+      ]
+    },
+    {
+      "heading": "Official outlook",
+      "kind": "fact",
+      "text": "MAS and METI expect core inflation to pick up in the first quarter of 2027 before easing especially from mid-year. They project both core and headline inflation to average 1.5%–2.5% in 2027 and see upside risks. This is the agencies’ consumer-price outlook.",
+      "sourceIds": [
+        "cpi"
+      ]
+    },
+    {
+      "heading": "What the release changes for borrowers",
+      "kind": "analysis",
+      "text": "Faster consumer inflation is relevant to household budgeting. A floating-rate mortgage uses the contract’s compounded SORA tenor, spread and reset date. SORA reflects eligible overnight SGD interbank transactions. For fixed-rate loans, check when the fixed period ends, the pricing that follows, and any lock-in, fees or subsidy clawback. The CPI release gives neither a SORA fixing nor a bank funding-cost or mortgage pricing update.",
+      "sourceIds": [
+        "cpi",
+        "sora"
+      ]
+    },
+    {
+      "heading": "HDB rate for the next quarter",
+      "kind": "fact",
+      "text": "CPF’s separate announcement keeps the Ordinary Account floor rate at 2.50% and the HDB concessionary housing-loan rate at 2.60% per annum for 1 January through 31 March 2027. The HDB rate is pegged 0.1 percentage point above the Ordinary Account rate.",
+      "sourceIds": [
+        "cpf"
+      ]
+    },
+    {
+      "heading": "Reference month and publication",
+      "kind": "fact",
+      "text": "November 2026 is the CPI reference month. MAS and METI published the release on 23 December, and MAS separately dates its webpage update to 23 December. Report prepared on 24 December in Asia/Singapore at 2026-12-24T02:07:18Z. The source reads below are recorded in UTC. The CPI release has no offer expiry.",
+      "sourceIds": [
+        "cpi",
+        "mas-release",
+        "singstat"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "cpi",
+      "publisher": "Monetary Authority of Singapore and Ministry of Energy, Trade and Industry",
+      "title": "Consumer Price Developments in November 2026",
+      "url": "https://www.mas.gov.sg/-/media/mas-media-library/news/consumer-price-developments/2026/consumer-price-developments-in-november-2026.pdf",
+      "documentDate": "2026-12-23",
+      "checkedAt": "2026-12-24T02:07:02Z"
+    },
+    {
+      "id": "mas-release",
+      "publisher": "Monetary Authority of Singapore",
+      "title": "Consumer Price Developments in November 2026 — release page",
+      "url": "https://www.mas.gov.sg/news/consumer-price-developments/2026/consumer-price-developments-in-november-2026",
+      "documentDate": "2026-12-23",
+      "checkedAt": "2026-12-24T02:07:02Z"
+    },
+    {
+      "id": "singstat",
+      "publisher": "Singapore Department of Statistics",
+      "title": "Singapore Consumer Price Index, Nov 2026",
+      "url": "https://www.singstat.gov.sg/news/singapore-consumer-price-index-nov2026",
+      "documentDate": "2026-12-23",
+      "checkedAt": "2026-12-24T02:07:02Z"
+    },
+    {
+      "id": "sora",
+      "publisher": "Monetary Authority of Singapore",
+      "title": "SORA Interest Rate Benchmark",
+      "url": "https://www.mas.gov.sg/monetary-policy/sora",
+      "documentDate": "2026-10-13",
+      "checkedAt": "2026-12-24T02:07:02Z"
+    },
+    {
+      "id": "cpf",
+      "publisher": "Central Provident Fund Board",
+      "title": "CPF interest rates from 1 January to 31 March 2027 and Basic Healthcare Sum for 2027",
+      "url": "https://www.cpf.gov.sg/member/infohub/news/news-releases/cpf-interest-rates-from-1-january-to-31-march-2027-and-basic-healthcare-sum-for-2027",
+      "documentDate": "2026-12-15",
+      "checkedAt": "2026-12-24T02:07:02Z"
+    }
+  ]
+}

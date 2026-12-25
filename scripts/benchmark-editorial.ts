@@ -62,7 +62,10 @@ try {
       symlinkSync(join(root, 'node_modules'), join(dir, 'node_modules'), 'dir');
       if (count === 1000) {
         rmSync(join(dir, 'content'), { recursive: true });
-        writeCorpus(join(dir, 'content'), stress);
+        // The pinned pre-index build strictly rejects later optional fields.
+        const records =
+          version === 'before' ? stress.map(({ actionDeadline, ...record }) => record) : stress;
+        writeCorpus(join(dir, 'content'), records);
       }
       execFileSync('npm', ['run', 'build'], { cwd: dir, stdio: 'inherit' });
       const dist = join(dir, 'dist');

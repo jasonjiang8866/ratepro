@@ -4,7 +4,7 @@ import { MARKET_CODES, marketDay, type MarketCode } from './markets';
 const text = z.string().trim().min(1).max(3000);
 const id = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
 const day = z.iso.date();
-const source = z
+export const EditorialSourceSchema = z
   .object({
     id,
     publisher: text,
@@ -15,6 +15,14 @@ const source = z
     }, 'Use a public HTTPS source URL'),
     checkedAt: z.iso.datetime(),
     documentDate: day.nullable(),
+  })
+  .strict();
+export const ActionDeadlineSchema = z
+  .object({
+    date: day,
+    title: z.string().trim().min(1).max(90),
+    text: z.string().trim().min(1).max(260),
+    sourceId: id,
   })
   .strict();
 const claim = z.object({ text, sourceIds: z.array(id).min(1) }).strict();
@@ -42,9 +50,10 @@ export const ArticleSchema = z
     supersedes: id.nullable(),
     effectiveFrom: day.nullable(),
     effectiveUntil: day.nullable(),
+    actionDeadline: ActionDeadlineSchema.optional(),
     takeaways: z.array(claim).min(1).max(3),
     sections: z.array(section).min(1).max(12),
-    sources: z.array(source).min(1).max(12),
+    sources: z.array(EditorialSourceSchema).min(1).max(12),
     package: z
       .object({
         lender: text,
@@ -89,6 +98,13 @@ export function validateArticles(raw: unknown[], now = new Date()): Article[] {
     if (a.package?.expiry && a.effectiveFrom && a.package.expiry < a.effectiveFrom)
       throw new Error(`Inverted package period: ${a.slug}`);
     const refs = new Set(a.sources.map((s) => s.id));
+    if (a.actionDeadline) {
+      const { date, sourceId } = a.actionDeadline;
+      const { end } = editorialWindow(a);
+      if (a.category !== 'market' || date < a.reportDate || (end && date > end))
+        throw new Error(`Invalid action deadline: ${a.slug}`);
+      if (!refs.has(sourceId)) throw new Error(`Unknown deadline evidence: ${a.slug}`);
+    }
     if (
       refs.size !== a.sources.length ||
       new Set(a.sources.map((s) => s.url)).size !== a.sources.length
@@ -147,6 +163,36 @@ export function editorialPeriod(
   // No stated end means no known expiry, not confirmed ongoing availability.
   return 'current';
 }
+// Date-only arithmetic. The caller compares these labels in the market's own calendar.
+export function deadlineWindow(a: Article) {
+  if (!a.actionDeadline) return null;
+  const end = a.actionDeadline.date;
+  const weekBefore = new Date(Date.parse(end) - 7 * 86400000).toISOString().slice(0, 10);
+  return { start: a.reportDate > weekBefore ? a.reportDate : weekBefore, end };
+}
+
+export const MAX_DEADLINES = 3;
+export function selectUpcomingDeadlines(
+  articles: readonly Article[],
+  market: MarketCode,
+  now = new Date(),
+) {
+  const today = marketDay(now, market);
+  const records = articles.filter((a) => a.market === market && a.reportDate <= today);
+  const superseded = new Set(records.map((a) => a.supersedes));
+  return records
+    .flatMap((a) => {
+      if (a.category !== 'market' || !a.actionDeadline || superseded.has(a.slug)) return [];
+      const window = deadlineWindow(a)!;
+      if (today < window.start || today > window.end) return [];
+      const { sourceId, ...action } = a.actionDeadline;
+      const { publisher, url } = a.sources.find((s) => s.id === sourceId)!;
+      return [{ ...action, market, slug: a.slug, source: { publisher, url } }];
+    })
+    .sort((a, b) => a.date.localeCompare(b.date) || a.slug.localeCompare(b.slug))
+    .slice(0, MAX_DEADLINES);
+}
+
 export function selectFeaturedArticle(
   articles: readonly Article[],
   market: MarketCode,

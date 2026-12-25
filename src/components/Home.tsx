@@ -3,6 +3,7 @@ import {
   ArrowRight,
   ArrowUpRight,
   BookOpen,
+  CalendarDays,
   ChevronLeft,
   Clock3,
   ExternalLink,
@@ -70,6 +71,36 @@ export function JournalView({
         <span>THE BRIEFING</span>
         <span>{info.name.toUpperCase()} · INDEPENDENT PERSPECTIVE</span>
       </div>
+      {data.deadlines.length > 0 && (
+        <section className="journal-deadlines" aria-label="Upcoming deadlines">
+          {data.deadlines.map((item) => (
+            <article key={item.slug}>
+              <div className="deadline-date">
+                <span>
+                  <CalendarDays size={15} aria-hidden="true" />
+                  {item.date === marketDay(now, market) ? 'Due today' : 'Due by'}
+                </span>
+                <time dateTime={item.date}>
+                  {date(item.date, market)} <small>{info.timeZoneLabel}</small>
+                </time>
+              </div>
+              <div>
+                <h2>{item.title}</h2>
+                <p>{item.text}</p>
+                <div className="deadline-links">
+                  <a className="text-link" href={href(item)}>
+                    Read conditions <ArrowRight size={15} aria-hidden="true" />
+                  </a>
+                  <a className="text-link" href={item.source.url} target="_blank" rel="noreferrer">
+                    {item.source.publisher} <ArrowUpRight size={14} aria-hidden="true" />
+                    <span className="sr-only"> (opens in a new tab)</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+          ))}
+        </section>
+      )}
       {featured ? (
         <section className="briefing" aria-labelledby="briefing-title">
           <div className="briefing-main">

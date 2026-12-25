@@ -1,5 +1,12 @@
 import { z } from 'zod';
-import { ArticleSchema, type Article, readingMinutes } from './editorial';
+import {
+  EditorialSourceSchema,
+  ActionDeadlineSchema,
+  MAX_DEADLINES,
+  ArticleSchema,
+  type Article,
+  readingMinutes,
+} from './editorial';
 export const PAGE_SIZE = 20;
 export const FILTERS = ['all', 'market', 'guide', 'package'] as const;
 export type EditorialFilter = (typeof FILTERS)[number];
@@ -44,6 +51,16 @@ export const HomeDataSchema = z
   .object({
     ...base,
     market,
+    deadlines: z
+      .array(
+        ActionDeadlineSchema.omit({ sourceId: true }).extend({
+          market,
+          slug,
+          source: EditorialSourceSchema.pick({ publisher: true, url: true }),
+        }),
+      )
+      .max(MAX_DEADLINES)
+      .default([]),
     featured: SummarySchema.extend({
       takeaways: z
         .array(
@@ -62,7 +79,11 @@ export const HomeDataSchema = z
       )
       .max(3),
   })
-  .strict();
+  .strict()
+  .refine(
+    (home) => home.deadlines.every((item) => item.market === home.market),
+    'Deadline market mismatch',
+  );
 export type HomeData = z.infer<typeof HomeDataSchema>;
 export const CalendarSchema = z
   .object({
