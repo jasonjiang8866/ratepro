@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 1,
+  "market": "JP",
+  "slug": "jp-tokyo-december-cpi-2026-12-25",
+  "category": "market",
+  "title": "Tokyo ward-area inflation rises to 3.1% in December preliminary data",
+  "summary": "Tokyo’s 23 wards recorded 3.1% annual inflation both overall and excluding fresh food. Energy accounted for 0.15 percentage point of the acceleration in headline inflation.",
+  "reportDate": "2026-12-25",
+  "edition": "update",
+  "eventKey": "jp-tokyo-cpi-december-2026-release",
+  "supersedes": null,
+  "effectiveFrom": "2026-12-25",
+  "effectiveUntil": null,
+  "takeaways": [
+    {
+      "text": "December inflation was 3.1% overall, 3.1% excluding fresh food and 2.6% excluding fresh food and energy, year on year.",
+      "sourceIds": [
+        "december"
+      ]
+    },
+    {
+      "text": "Private rent in the Tokyo ward-area CPI rose 1.8% year on year. The measure tracks rents and does not establish home sale prices or mortgage charges.",
+      "sourceIds": [
+        "december"
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "heading": "December prices",
+      "kind": "fact",
+      "text": "The Statistics Bureau’s mid-month estimate covers Tokyo’s 23 wards. Headline inflation rose from 2.8% in the December release’s November comparison. Energy inflation rose from 9.5% to 12.9% and accounted for 0.15 percentage point of the increase in headline inflation. The three headline and exclusion measures each rose 0.2% month on month after seasonal adjustment.",
+      "sourceIds": [
+        "december"
+      ]
+    },
+    {
+      "heading": "Comparing the November publications",
+      "kind": "fact",
+      "text": "The November preliminary PDF reported 2.9% excluding fresh food. The December PDF lists 2.8% for November for the same measure. This article uses the December table for its comparison of the two annual inflation readings and retains the earlier release as the record of what was initially published.",
+      "sourceIds": [
+        "december",
+        "november"
+      ]
+    },
+    {
+      "heading": "Borrower implications",
+      "kind": "analysis",
+      "text": "For a household budget, consider the energy and rent readings separately from the cost of borrowing. BOJ’s roughly 1.5% overnight target has applied since 21 December. A yen variable loan follows its lender’s benchmark, contracted discount and reset schedule. MUFG, for example, has announced a February benchmark review and says it will publish the February figure on 29 January. For an initial fixed period, compare the follow-on pricing as well as the initial rate. For full-term fixed borrowing, check the terms applicable at drawdown. Individual pricing, eligibility, insurance and fees depend on the lender and contract.",
+      "sourceIds": [
+        "december",
+        "boj",
+        "mufg"
+      ]
+    },
+    {
+      "heading": "Dates and coverage",
+      "kind": "fact",
+      "text": "The price reference is December 2026, mid-month. The official PDF is dated 25 December in Japan. The report was prepared at 2026-12-25T01:59:13Z on 25 December in Asia/Tokyo. Actual source checks are recorded in UTC. No separate revision timestamp or offer end date is stated by the CPI release.",
+      "sourceIds": [
+        "december"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "december",
+      "publisher": "Statistics Bureau of Japan / e-Stat",
+      "title": "2025年基準 消費者物価指数 東京都区部 2026年12月分（中旬速報値）",
+      "url": "https://www.e-stat.go.jp/stat-search/file-download?fileKind=2&statInfId=000040541437",
+      "documentDate": "2026-12-25",
+      "checkedAt": "2026-12-25T01:58:36Z"
+    },
+    {
+      "id": "november",
+      "publisher": "Statistics Bureau of Japan / e-Stat",
+      "title": "2025年基準 消費者物価指数 東京都区部 2026年11月分（中旬速報値）",
+      "url": "https://www.e-stat.go.jp/stat-search/file-download?fileKind=2&statInfId=000040525998",
+      "documentDate": "2026-11-27",
+      "checkedAt": "2026-12-25T01:58:36Z"
+    },
+    {
+      "id": "boj",
+      "publisher": "Bank of Japan",
+      "title": "金融市場調節方針の変更について",
+      "url": "https://www.boj.or.jp/mopo/mpmdeci/mpr_2026/k261218a.pdf",
+      "documentDate": "2026-12-18",
+      "checkedAt": "2026-12-25T01:58:36Z"
+    },
+    {
+      "id": "mufg",
+      "publisher": "MUFG Bank",
+      "title": "【住宅ローン】変動金利の基準金利見直しについて",
+      "url": "https://www.bk.mufg.jp/info/hendoukinri6.html",
+      "documentDate": "2026-12-19",
+      "checkedAt": "2026-12-25T01:58:48Z"
+    }
+  ],
+  "package": null
+}
