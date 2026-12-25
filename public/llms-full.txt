@@ -1,6 +1,6 @@
 # RatePro — Complete Open Data Snapshot (llms-full.txt)
 
-> Zero-hop machine-readable summary of RatePro’s verified Singapore (SGD) and Japan (JPY) home loan datasets. Updated 2026-12-24T11:23:33.873Z.
+> Zero-hop machine-readable summary of RatePro’s verified Singapore (SGD) and Japan (JPY) home loan datasets. Updated 2026-12-25T01:27:29.144Z.
 
 ## Mandatory Interpretation Rules
 
@@ -11,7 +11,7 @@
 
 ## Singapore — Official MAS SORA Benchmark
 
-- Value date: 2026-12-23 (MAS published 2026-12-24, observed 2026-12-24T01:28:33.210Z)
+- Value date: 2026-12-23 (MAS published 2026-12-24, observed 2026-12-25T01:27:26.120Z)
 - Overnight SORA: 1.7994%
 - 1M Compounded SORA: 1.6159%
 - 3M Compounded SORA: 1.5105%
@@ -21,18 +21,18 @@
 
 | Bank | Package | Kind | Initial rate / formula | Lock-in | Min loan (SGD) | Observed |
 | --- | --- | --- | --- | --- | --- | --- |
-| Citi | Citibanking · 2-year fixed · upper loan band | Fixed | 2.15% | 2y | 1,000,000 | 2026-12-24 |
-| Citi | Citibanking · 2-year fixed · lower loan band | Fixed | 2.25% | 2y | 100,000 | 2026-12-24 |
-| Citi | Citibanking · 1M SORA · upper loan band | Floating | 1M Compounded SORA + 0.95% | 2y | 1,000,000 | 2026-12-24 |
-| Citi | Citibanking · 1M SORA · lower loan band | Floating | 1M Compounded SORA + 1.00% | 2y | 100,000 | 2026-12-24 |
-| Citi | Citigold · 2-year fixed · upper loan band | Fixed | 2.10% | 2y | 1,000,000 | 2026-12-24 |
-| Citi | Citigold · 2-year fixed · lower loan band | Fixed | 2.00% | 2y | 100,000 | 2026-12-24 |
-| Citi | Citigold · 1M SORA · building under construction | Floating | 1M Compounded SORA + 1.00% | 0y | 1,500,000 | 2026-12-24 |
-| Citi | Citigold · 1M SORA · upper loan band | Floating | 1M Compounded SORA + 0.45% | 2y | 1,000,000 | 2026-12-24 |
-| Citi | Citigold · 1M SORA · lower loan band | Floating | 1M Compounded SORA + 0.55% | 2y | 100,000 | 2026-12-24 |
-| DBS | Green Home Loan · FHR6 | Floating | 1.75% | Check | 1,000,000 | 2026-12-24 |
-| DBS | 3-Year CPF-OA HDB Loan | Floating | 1.88% | 3y | 100,000 | 2026-12-24 |
-| HDB | HDB concessionary loan | Concessionary | 2.60% | Check | — | 2026-12-24 |
+| Citi | Citibanking · 2-year fixed · upper loan band | Fixed | 2.15% | 2y | 1,000,000 | 2026-12-25 |
+| Citi | Citibanking · 2-year fixed · lower loan band | Fixed | 2.25% | 2y | 100,000 | 2026-12-25 |
+| Citi | Citibanking · 1M SORA · upper loan band | Floating | 1M Compounded SORA + 0.95% | 2y | 1,000,000 | 2026-12-25 |
+| Citi | Citibanking · 1M SORA · lower loan band | Floating | 1M Compounded SORA + 1.00% | 2y | 100,000 | 2026-12-25 |
+| Citi | Citigold · 2-year fixed · upper loan band | Fixed | 2.10% | 2y | 1,000,000 | 2026-12-25 |
+| Citi | Citigold · 2-year fixed · lower loan band | Fixed | 2.00% | 2y | 100,000 | 2026-12-25 |
+| Citi | Citigold · 1M SORA · building under construction | Floating | 1M Compounded SORA + 1.00% | 0y | 1,500,000 | 2026-12-25 |
+| Citi | Citigold · 1M SORA · upper loan band | Floating | 1M Compounded SORA + 0.45% | 2y | 1,000,000 | 2026-12-25 |
+| Citi | Citigold · 1M SORA · lower loan band | Floating | 1M Compounded SORA + 0.55% | 2y | 100,000 | 2026-12-25 |
+| DBS | Green Home Loan · FHR6 | Floating | 1.75% | Check | 1,000,000 | 2026-12-25 |
+| DBS | 3-Year CPF-OA HDB Loan | Floating | 1.88% | 3y | 100,000 | 2026-12-25 |
+| HDB | HDB concessionary loan | Concessionary | 2.60% | Check | — | 2026-12-25 |
 | Maybank | 2-year fixed · completed property | Fixed | 3.30% | 2y | 100,000 | 2026-12-24 |
 | Maybank | 3-year fixed · completed property | Fixed | 3.75% | 3y | 100,000 | 2026-12-24 |
 | Maybank | 1M SORA · completed property | Floating | 1M Compounded SORA + 0.80% | 2y | 100,000 | 2026-12-24 |
@@ -42,8 +42,8 @@
 | SBI | 2-year fixed · completed property | Fixed | 2.25% | 2y | 400,000 | 2026-12-09 |
 | SBI | 3M SORA · 2-year lock-in | Floating | 3M Compounded SORA + 0.50% | 2y | 250,000 | 2026-12-09 |
 | SBI | 3M SORA · 3-year lock-in | Floating | 3M Compounded SORA + 0.75% | 3y | 250,000 | 2026-12-09 |
-| Standard Chartered | 3M SORA · published package | Floating | 3M Compounded SORA + 1.00% | 2y | 100,000 | 2026-12-24 |
-| UOB | 3M SORA · new direct-to-bank customers | Floating | 3M Compounded SORA + 0.70% | 2y | 250,000 | 2026-12-24 |
+| Standard Chartered | 3M SORA · published package | Floating | 3M Compounded SORA + 1.00% | 2y | 100,000 | 2026-12-25 |
+| UOB | 3M SORA · new direct-to-bank customers | Floating | 3M Compounded SORA + 0.70% | 2y | 250,000 | 2026-12-25 |
 
 ### Recent Singapore Rate Changes
 
