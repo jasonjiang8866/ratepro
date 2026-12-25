@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "market": "JP",
+  "slug": "jp-mirai-eco-additional-intake-2027",
+  "category": "market",
+  "title": "Japan adds a January–March intake for selected eco-housing subsidies",
+  "summary": "MLIT will accept additional applications for qualifying long-term quality and ZEH-level new homes from 1 January 2027. GX homes, ZEH custom builds and renovations are excluded.",
+  "reportDate": "2026-12-22",
+  "edition": "update",
+  "eventKey": "jp-mirai-eco-additional-intake-2026-12-21",
+  "supersedes": null,
+  "effectiveFrom": "2027-01-01",
+  "effectiveUntil": "2027-03-31",
+  "takeaways": [
+    {
+      "text": "The additional application window is scheduled for 1 January–31 March 2027, but can close earlier when its budget ceiling is reached.",
+      "sourceIds": [
+        "mlit"
+      ]
+    },
+    {
+      "text": "The extension covers selected long-term quality and ZEH-level new homes; it does not extend GX-oriented homes, ZEH-level custom builds or renovations.",
+      "sourceIds": [
+        "mlit"
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "heading": "What the 21 December announcement changes",
+      "kind": "fact",
+      "text": "MLIT announced an additional application intake beginning 1 January 2027 for new long-term quality homes built to order, purchased from a developer or built for rent, and for new ZEH-level homes purchased from a developer or built for rent. ZEH-level custom builds, GX-oriented homes and renovations are excluded. The latest deadline is 31 March 2027, Japan time, or earlier when the budget ceiling is reached. No reservation system is available for this additional intake.",
+      "sourceIds": [
+        "mlit"
+      ]
+    },
+    {
+      "heading": "Conditions for a purchased new home",
+      "kind": "fact",
+      "text": "For a purchased new home, the buyer must be a child-rearing household or young-couple household, contract with a registered Mirai Eco housing provider and occupy the home. The dwelling must meet the stated long-term quality or ZEH-level standard, have 50–240 square metres of floor area and avoid the listed location exclusions. It must be new and unused at the sale contract, and foundation work must have started on or after 28 November 2025. The official page defines the household age tests and requires documentary evidence; this report does not determine an individual's eligibility.",
+      "sourceIds": [
+        "purchase"
+      ]
+    },
+    {
+      "heading": "Published support amounts and process",
+      "kind": "fact",
+      "text": "For purchased homes, the published support is JPY800,000 per long-term quality dwelling in energy regions 1–4 and JPY750,000 in regions 5–8. ZEH-level amounts are JPY400,000 and JPY350,000 respectively. A qualifying demolition of a home owned by the buyer or a relative can add up to JPY200,000, subject to the detailed conditions. The registered seller, not the buyer, submits the application and returns the benefit through the transaction. Applications can be filed after foundation completion; incomplete submissions and the required construction-progress evidence have a final 30 April 2027 deadline.",
+      "sourceIds": [
+        "purchase",
+        "procedure"
+      ]
+    },
+    {
+      "heading": "Implications for purchase financing",
+      "kind": "analysis",
+      "text": "Our interpretation: treat the subsidy as conditional until the registered seller confirms eligibility, filing, award and how the benefit will be returned. The official timetable lists payment around the end of June 2027 or after completion-report review, whichever is earlier, so the benefit should not automatically be counted as cash available for deposit or completion funding. Confirm the sale and construction schedule with the seller and the loan drawdown schedule with the lender. Mortgage rate type, LTV, JPY limits, residence and nationality eligibility, group credit life cover, fees and early-repayment terms remain separate checks.",
+      "sourceIds": [
+        "purchase",
+        "procedure"
+      ]
+    },
+    {
+      "heading": "Dates and scope",
+      "kind": "fact",
+      "text": "MLIT published the announcement on 21 December 2026. This report was prepared on 22 December in Asia/Tokyo; actual source checks are recorded separately in UTC. The 1 January start, 31 March application deadline, 30 April correction and progress deadline, and later completion-report dates have different meanings. This is a policy and purchase-funding update, not a mortgage promotion, rate quote or evidence of automated bank collection recovery. It does not renew the earlier GX budget observation, whose category and deadline remain separate.",
+      "sourceIds": [
+        "mlit",
+        "purchase",
+        "procedure"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "mlit",
+      "publisher": "Ministry of Land, Infrastructure, Transport and Tourism",
+      "title": "「みらいエコ住宅2026事業」（長期優良住宅・ZEH水準住宅）の交付申請の追加受付を開始します！",
+      "url": "https://www.mlit.go.jp/report/press/house04_hh_001384.html",
+      "checkedAt": "2026-12-22T02:04:45Z",
+      "documentDate": "2026-12-21"
+    },
+    {
+      "id": "purchase",
+      "publisher": "みらいエコ住宅2026事業（国土交通省・環境省）",
+      "title": "対象要件の詳細【新築分譲住宅の購入】（追加受付）",
+      "url": "https://mirai-eco2026.mlit.go.jp/additional/housing-purchase/",
+      "checkedAt": "2026-12-22T02:04:45Z",
+      "documentDate": null
+    },
+    {
+      "id": "procedure",
+      "publisher": "みらいエコ住宅2026事業（国土交通省・環境省）",
+      "title": "申請手続きの詳細【新築分譲住宅の購入】（通常の交付申請・追加受付）",
+      "url": "https://mirai-eco2026.mlit.go.jp/additional/housing-purchase/application-1.html",
+      "checkedAt": "2026-12-22T02:04:45Z",
+      "documentDate": null
+    }
+  ],
+  "package": null
+}
