@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "market": "JP",
+  "slug": "jp-november-housing-starts-december-2026-release",
+  "category": "market",
+  "title": "Japan’s November housing starts rose 4.9% as builders broke ground on more homes for sale",
+  "summary": "Starts on homes built for sale rose 15.3% year on year, while starts on homes built by owners for their own use edged down 0.1%. Separate September price data show why the national average can mislead buyers.",
+  "reportDate": "2026-12-26",
+  "edition": "update",
+  "eventKey": "jp-housing-starts-2026-11-release-2026-12-25",
+  "supersedes": null,
+  "effectiveFrom": null,
+  "effectiveUntil": null,
+  "takeaways": [
+    {
+      "text": "Japan recorded 62,434 housing starts in November. Condominium starts for sale rose 30.7% year on year, much faster than the 7.0% increase for detached homes built for sale.",
+      "sourceIds": ["starts"]
+    },
+    {
+      "text": "September’s national residential price index slipped 0.1% from August even as both detached house and condominium prices rose.",
+      "sourceIds": ["prices"]
+    }
+  ],
+  "sections": [
+    {
+      "heading": "What builders started in November",
+      "kind": "fact",
+      "text": "On 25 December, Japan’s Ministry of Land, Infrastructure, Transport and Tourism (MLIT) reported a 4.9% rise in housing starts from November 2025. The seasonally adjusted annual rate reached 751,000 homes, up 5.1% from October.",
+      "sourceIds": ["release", "starts"]
+    },
+    {
+      "heading": "Who the homes were built for",
+      "kind": "fact",
+      "text": "Builders started 18,564 homes for sale, up 15.3% year on year, including 7,253 condominium units and 11,118 detached houses. Rental starts rose 1.8% to 25,708. In the separate category for owners building for their own use (持家), starts fell 0.1% to 17,875.",
+      "sourceIds": ["starts"]
+    },
+    {
+      "heading": "September prices varied by property type",
+      "kind": "fact",
+      "text": "MLIT also released preliminary September prices on 25 December. After seasonal adjustment, the national residential index fell 0.1% from August. Residential land fell 1.6%, while detached houses rose 1.1% and condominium units rose 0.2%. MLIT revises these figures for three months after initial publication.",
+      "sourceIds": ["prices"]
+    },
+    {
+      "heading": "What to check before financing a purchase",
+      "kind": "analysis",
+      "text": "A household buying a newly built condominium to live in should look at homes built for sale as well as the local supply of completed units. The small decline in the owner-built category alone tells little about that market. The September index predates the November starts, so it cannot show how those projects affected prices. For a specific purchase, ask the lender what value it uses for the loan-to-value calculation and when it sets the rate if completion is months away.",
+      "sourceIds": ["starts", "prices"]
+    }
+  ],
+  "sources": [
+    {
+      "id": "release",
+      "publisher": "Ministry of Land, Infrastructure, Transport and Tourism (Japan)",
+      "title": "建築着工統計調査報告（令和８年１１月分）",
+      "url": "https://www.mlit.go.jp/report/press/joho04_hh_001405.html",
+      "checkedAt": "2026-12-26T02:01:40Z",
+      "documentDate": "2026-12-25"
+    },
+    {
+      "id": "starts",
+      "publisher": "Ministry of Land, Infrastructure, Transport and Tourism (Japan)",
+      "title": "令和8年11月の新設住宅着工戸数（概要）資料1・1頁",
+      "url": "https://www.mlit.go.jp/report/press/content/kencha811.pdf",
+      "checkedAt": "2026-12-26T02:02:07Z",
+      "documentDate": "2026-12-25"
+    },
+    {
+      "id": "prices",
+      "publisher": "Ministry of Land, Infrastructure, Transport and Tourism (Japan)",
+      "title": "不動産価格指数（令和８年９月・令和８年第３四半期分）を公表",
+      "url": "https://www.mlit.go.jp/report/press/tochi_fudousan_kensetsugyo05_hh_000001_00289.html",
+      "checkedAt": "2026-12-26T02:01:40Z",
+      "documentDate": "2026-12-25"
+    }
+  ],
+  "package": null
+}
