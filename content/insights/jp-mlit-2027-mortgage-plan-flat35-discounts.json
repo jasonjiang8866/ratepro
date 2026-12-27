@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "market": "JP",
+  "slug": "jp-mlit-2027-mortgage-plan-flat35-discounts",
+  "category": "market",
+  "title": "Japan plans a 10-year fixed mortgage pilot and larger Flat 35 discounts",
+  "summary": "Japan proposes raising the maximum Flat 35 discount for the first five years from 1 to 1.5 percentage points. A separate pilot would fix the base rate for ten years. Lenders have yet to set the terms.",
+  "reportDate": "2026-12-27",
+  "edition": "update",
+  "eventKey": "jp-mlit-mortgage-policy-package-2026-12-25",
+  "supersedes": null,
+  "effectiveFrom": null,
+  "effectiveUntil": null,
+  "takeaways": [
+    {
+      "text": "The ministry plans to phase in the measures from spring 2027 and aims to have the full package in place by autumn. It gave no exact opening date for the pilot.",
+      "sourceIds": ["release"]
+    },
+    {
+      "text": "The minister used 1.85% as an illustration. The actual pilot rate and eligibility rules remain open.",
+      "sourceIds": ["briefing", "annex"]
+    }
+  ],
+  "sections": [
+    {
+      "heading": "How the ten-year pilot would work",
+      "kind": "fact",
+      "text": "On 25 December 2026, Japan’s Ministry of Land, Infrastructure, Transport and Tourism (MLIT) outlined a pilot using more varied funding sources, including Japan Housing Finance Agency bonds, and shorter funding terms. MLIT estimates that this could bring the initial ten-year rate about 0.5 to 1 percentage point below Flat 35 before policy discounts. After year ten, the lender would reset the fixed rate periodically. MLIT has yet to set the interval.",
+      "sourceIds": ["release", "annex", "briefing"]
+    },
+    {
+      "heading": "Why the minister mentioned 1.85%",
+      "kind": "fact",
+      "text": "The minister started with a 3.85% Flat 35 reference, applied a 0.5 percentage point funding reduction and assumed the maximum 1.5 percentage point policy discount. The resulting 1.85% illustrates the opening period only. The ministry’s diagram shows the discount ending after five years, while the underlying rate stays fixed through year ten. Final pricing depends on market rates and talks with lenders.",
+      "sourceIds": ["briefing", "annex"]
+    },
+    {
+      "heading": "Who might qualify for a larger Flat 35 discount",
+      "kind": "fact",
+      "text": "For full-term fixed Flat 35 loans, the fiscal 2027 proposal raises the maximum reduction in years one to five from 1 to 1.5 percentage points. One proposed component would cut 0.25 percentage points for qualifying existing homes. It requires a household raising children or a young couple, child safety measures, participation in a programme such as Flat 35 中古プラス and at least 70 m² for a detached house or 50 m² for an apartment. Meeting these conditions alone would not secure the full reduction.",
+      "sourceIds": ["annex", "briefing"]
+    },
+    {
+      "heading": "An April proposal for mixed loans and refinancing",
+      "kind": "fact",
+      "text": "From April 2027, MLIT plans to add a 30% fixed and 70% variable option alongside the 90/10 and 50/50 splits for loans combining Flat 35 with a private variable mortgage. It also plans to extend Flat 35 refinancing to cover renovation loans taken out alongside the refinance.",
+      "sourceIds": ["annex"]
+    },
+    {
+      "heading": "What to ask before comparing payments",
+      "kind": "analysis",
+      "text": "Ask for separate payment estimates for years one to five, years six to ten and the first reset. For a mixed loan, check how the variable portion reprices. The announcement leaves the pilot’s eligible funding months, JPY loan limits, term, loan-to-value bands, residency and occupancy rules, insurance, fees, discount points and prepayment terms unconfirmed. A buyer with a completion date already set should check which terms the lender can commit to in writing.",
+      "sourceIds": ["annex", "briefing", "release"]
+    }
+  ],
+  "sources": [
+    {
+      "id": "release",
+      "publisher": "Ministry of Land, Infrastructure, Transport and Tourism (Japan)",
+      "title": "金利上昇局面における住宅ローンの選択肢が拡がります！～「住宅ローン対策パッケージ」をとりまとめ～",
+      "url": "https://www.mlit.go.jp/report/press/house02_hh_000252.html",
+      "checkedAt": "2026-12-27T02:05:54Z",
+      "documentDate": "2026-12-25"
+    },
+    {
+      "id": "annex",
+      "publisher": "Ministry of Land, Infrastructure, Transport and Tourism (Japan)",
+      "title": "住宅ローン対策パッケージ（別紙、2・4・5頁）",
+      "url": "https://www.mlit.go.jp/report/press/content/002052809.pdf",
+      "checkedAt": "2026-12-27T02:06:10Z",
+      "documentDate": "2026-12-25"
+    },
+    {
+      "id": "briefing",
+      "publisher": "Ministry of Land, Infrastructure, Transport and Tourism (Japan)",
+      "title": "井林大臣会見要旨（住宅ローン対策パッケージについて）",
+      "url": "https://www.mlit.go.jp/report/interview/daijin261225.html",
+      "checkedAt": "2026-12-27T02:06:47Z",
+      "documentDate": "2026-12-25"
+    }
+  ],
+  "package": null
+}
