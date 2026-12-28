@@ -5,7 +5,7 @@
   "description": "Publicly observed residential mortgage rate schedules, official benchmark fixings, and change events for Singapore (SGD) and Japan (JPY).",
   "homepage": "https://isuperloan.com",
   "version": "1.0.0",
-  "created": "2026-12-27T09:51:37.416Z",
+  "created": "2026-12-28T01:27:18.353Z",
   "licenses": [
     {
       "name": "CC0-1.0",
@@ -33,7 +33,7 @@
       "mediatype": "text/csv",
       "encoding": "utf-8",
       "bytes": 9275,
-      "hash": "sha256:e76b57ffd3676c05fa33c50c63f1d22eb2099918454bca49aab921f697577755",
+      "hash": "sha256:b4d34224501c9368738f68e014dac1e535bf9f3d7ce61c6bd488489ed1ecf29d",
       "schema": {
         "fields": [
           {
@@ -148,7 +148,7 @@
       "mediatype": "application/json",
       "encoding": "utf-8",
       "bytes": 23705,
-      "hash": "sha256:397597be5b1cc75de4981a0058f658f44bddda0ab2f3a74af2ac850326b84d88"
+      "hash": "sha256:adc1c4017d2944132ecfc38986ed14b411b1e110852abb1459c3521027d16c10"
     },
     {
       "name": "sg-sora-csv",
@@ -158,8 +158,8 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
-      "bytes": 7193,
-      "hash": "sha256:d2b08d8ddacb771e875e05602ab6ca2b56a6876ebb888a3c79056083aef85bc4",
+      "bytes": 7314,
+      "hash": "sha256:240a1c2bc9a21d7c023c4f329c54d217a8bd85c01bd9b597318a638705928c7d",
       "schema": {
         "fields": [
           {
@@ -201,8 +201,8 @@
       "format": "json",
       "mediatype": "application/json",
       "encoding": "utf-8",
-      "bytes": 17903,
-      "hash": "sha256:fb134ad83cc81b08e4b3baf0edfca292aa7dbb02f96236d5fb195dbabc7157ef"
+      "bytes": 18196,
+      "hash": "sha256:88bffc3021ca2c5d13c5fb8df7db49f3876d4e0bcaa3db78f32e0e9fc94711b6"
     },
     {
       "name": "sg-changes-csv",

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "siteUrl": "https://isuperloan.com",
-  "generatedAt": "2026-12-27T09:51:37.416Z",
+  "generatedAt": "2026-12-28T01:27:18.353Z",
   "license": "Public factual observations (CC0-1.0 for RatePro compilation; verify product terms with original official institutions)",
   "llmsTxt": "/llms.txt",
   "llmsFullTxt": "/llms-full.txt",
@@ -32,8 +32,8 @@
       "path": "/data/open/v1/sg-rates.csv",
       "rows": 23,
       "bytes": 9275,
-      "sha256": "e76b57ffd3676c05fa33c50c63f1d22eb2099918454bca49aab921f697577755",
-      "updatedAt": "2026-12-27T09:51:37.416Z"
+      "sha256": "b4d34224501c9368738f68e014dac1e535bf9f3d7ce61c6bd488489ed1ecf29d",
+      "updatedAt": "2026-12-28T01:26:06.352Z"
     },
     {
       "id": "sg-rates-json",
@@ -44,8 +44,8 @@
       "path": "/data/open/v1/sg-rates.json",
       "rows": 23,
       "bytes": 23705,
-      "sha256": "397597be5b1cc75de4981a0058f658f44bddda0ab2f3a74af2ac850326b84d88",
-      "updatedAt": "2026-12-27T09:51:37.416Z"
+      "sha256": "adc1c4017d2944132ecfc38986ed14b411b1e110852abb1459c3521027d16c10",
+      "updatedAt": "2026-12-28T01:26:06.352Z"
     },
     {
       "id": "sg-sora-csv",
@@ -54,10 +54,10 @@
       "title": "MAS SORA benchmark fixings (CSV)",
       "description": "Official Monetary Authority of Singapore daily Overnight SORA and 1M/3M/6M Compounded SORA fixings archived from MAS Domestic Interest Rates.",
       "path": "/data/open/v1/sg-sora.csv",
-      "rows": 59,
-      "bytes": 7193,
-      "sha256": "d2b08d8ddacb771e875e05602ab6ca2b56a6876ebb888a3c79056083aef85bc4",
-      "updatedAt": "2026-12-27T01:26:45.431Z"
+      "rows": 60,
+      "bytes": 7314,
+      "sha256": "240a1c2bc9a21d7c023c4f329c54d217a8bd85c01bd9b597318a638705928c7d",
+      "updatedAt": "2026-12-28T01:27:14.673Z"
     },
     {
       "id": "sg-sora-json",
@@ -66,10 +66,10 @@
       "title": "MAS SORA benchmark fixings (JSON)",
       "description": "Structured MAS SORA benchmark time series with latest fixing metadata and raw MAS CSV SHA-256 checksum.",
       "path": "/data/open/v1/sg-sora.json",
-      "rows": 59,
-      "bytes": 17903,
-      "sha256": "fb134ad83cc81b08e4b3baf0edfca292aa7dbb02f96236d5fb195dbabc7157ef",
-      "updatedAt": "2026-12-27T01:26:45.431Z"
+      "rows": 60,
+      "bytes": 18196,
+      "sha256": "88bffc3021ca2c5d13c5fb8df7db49f3876d4e0bcaa3db78f32e0e9fc94711b6",
+      "updatedAt": "2026-12-28T01:27:14.673Z"
     },
     {
       "id": "sg-changes-csv",
@@ -81,7 +81,7 @@
       "rows": 4,
       "bytes": 941,
       "sha256": "7b029c111452bebccf5a276e02855aa13918adf0bc46e0d3754b0e7c505de509",
-      "updatedAt": "2026-12-27T01:26:48.098Z"
+      "updatedAt": "2026-12-28T01:27:18.353Z"
     },
     {
       "id": "sg-changes-atom",
