@@ -2,7 +2,7 @@
 
 > Independent, zero-backend open data platform tracking publicly published residential mortgage rates, official benchmark fixings, and immutable rate-change history in Singapore (SGD) and Japan (JPY).
 
-Last dataset update: 2026-12-29T01:37:28.758Z
+Last dataset update: 2026-12-29T01:46:30.981Z
 Full inline snapshot for AI agents: https://isuperloan.com/llms-full.txt
 Catalog manifest: https://isuperloan.com/data/open/v1/manifest.json
 Frictionless Data Package: https://isuperloan.com/data/open/v1/datapackage.json
@@ -19,8 +19,8 @@ Combined SG+JP Atom feed: https://isuperloan.com/data/open/v1/feeds/all-changes.
 ## Singapore (SG · SGD)
 
 - Latest MAS SORA fixing (2026-12-28, published 2026-12-29): Overnight 1.9660%, 1M Compounded 1.7365%, 3M Compounded 1.5525%
-- [Singapore published home loan rates (CSV)](https://isuperloan.com/data/open/v1/sg-rates.csv) (CSV, 23 rows, updated 2026-12-29T01:36:17.656Z): Flat table of validated Singapore bank and HDB observations. SORA spread-only packages keep initial_rate_pct empty so spreads are never mixed with all-in rates.
-- [Singapore published home loan rates (JSON)](https://isuperloan.com/data/open/v1/sg-rates.json) (JSON, 23 rows, updated 2026-12-29T01:36:17.656Z): Structured JSON export of validated Singapore mortgage packages with full stage summaries, lock-in, loan size, and official evidence URLs.
+- [Singapore published home loan rates (CSV)](https://isuperloan.com/data/open/v1/sg-rates.csv) (CSV, 23 rows, updated 2026-12-29T01:46:30.981Z): Flat table of validated Singapore bank and HDB observations. SORA spread-only packages keep initial_rate_pct empty so spreads are never mixed with all-in rates.
+- [Singapore published home loan rates (JSON)](https://isuperloan.com/data/open/v1/sg-rates.json) (JSON, 23 rows, updated 2026-12-29T01:46:30.981Z): Structured JSON export of validated Singapore mortgage packages with full stage summaries, lock-in, loan size, and official evidence URLs.
 - [MAS SORA benchmark fixings (CSV)](https://isuperloan.com/data/open/v1/sg-sora.csv) (CSV, 60 rows, updated 2026-12-29T01:37:25.136Z): Official Monetary Authority of Singapore daily Overnight SORA and 1M/3M/6M Compounded SORA fixings archived from MAS Domestic Interest Rates.
 - [MAS SORA benchmark fixings (JSON)](https://isuperloan.com/data/open/v1/sg-sora.json) (JSON, 60 rows, updated 2026-12-29T01:37:25.136Z): Structured MAS SORA benchmark time series with latest fixing metadata and raw MAS CSV SHA-256 checksum.
 - [Singapore observed rate changes (CSV)](https://isuperloan.com/data/open/v1/sg-changes.csv) (CSV, 4 rows, updated 2026-12-29T01:37:28.758Z): Recorded rate and spread change events derived from Singapore’s immutable observation ledger.
