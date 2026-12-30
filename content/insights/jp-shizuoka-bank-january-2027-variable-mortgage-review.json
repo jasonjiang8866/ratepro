@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "market": "JP",
+  "slug": "jp-shizuoka-bank-january-2027-variable-mortgage-review",
+  "category": "market",
+  "title": "Shizuoka Bank raises its variable mortgage benchmark on 4 January. When do existing loans reset?",
+  "summary": "The standard rate rises from 3.375% to 3.625%. For loans drawn by 3 January, the bank schedules an April review and applies the revised rate after the June repayment. The monthly payment can follow a different timetable.",
+  "reportDate": "2026-12-30",
+  "edition": "update",
+  "eventKey": "jp-shizuoka-variable-standard-rate-2027-01-04",
+  "supersedes": null,
+  "effectiveFrom": "2027-01-04",
+  "effectiveUntil": null,
+  "takeaways": [
+    {
+      "text": "The drawdown date determines which timetable applies. The 25 basis point increase is in Shizuoka Bank’s standard variable rate. Your own rate depends on your agreement.",
+      "sourceIds": ["notice", "product"]
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Which rate changes on 4 January?",
+      "kind": "fact",
+      "text": "On 28 December 2026, Shizuoka Bank announced a rise in its standard variable rate from 3.375% to 3.625% a year on 4 January 2027. It linked the change to its 24 September short-term prime rate announcement. The notice covers housing and renovation loans and leaves fixed rates unchanged. The bank will use the new standard rate to determine pricing for mortgages drawn from 4 January.",
+      "sourceIds": ["notice"]
+    },
+    {
+      "heading": "For loans drawn by 3 January",
+      "kind": "fact",
+      "text": "The bank will review existing variable rates on 1 April 2027 and issue loan statements in stages from June. The new rate starts on the day after the scheduled June repayment and first affects the July instalment.",
+      "sourceIds": ["notice"]
+    },
+    {
+      "heading": "Why the July debit may look familiar",
+      "kind": "fact",
+      "text": "For the bank’s variable mortgage guaranteed by 静銀信用保証 with level principal-and-interest repayments, the bank’s undated guide describes April and October rate reviews. Between five-year payment reviews, a higher interest charge leaves less of the same payment for principal. At review, the instalment can rise by at most 25% of the previous amount. That limit applies to the payment, not the interest rate. A balance left at maturity is normally due in full.",
+      "sourceIds": ["product", "mechanics"]
+    },
+    {
+      "heading": "What the example product covers",
+      "kind": "fact",
+      "text": "The October product sheet covers owner-occupied housing, including purchases and refinancing. It lists a usual ceiling of JPY 300 million and terms up to 50 years, subject to approval. Guarantee approval and group credit life insurance eligibility are required. Some insurance options increase the rate. LTV, residence, nationality and permanent residence requirements remain unverified here.",
+      "sourceIds": ["product"]
+    },
+    {
+      "heading": "Costs to check separately",
+      "kind": "fact",
+      "text": "For this product the bank quotes a JPY 228,400 guarantee fee example for JPY 10 million over 30 years. Paying for the guarantee through interest adds 0.2–0.4 percentage points to the posted rate and is required for terms over 35 years. The standard in-branch handling fee is JPY 110,000, waived for loans below JPY 3 million or terms under one year. The sheet lists JPY 11,000 for full or partial prepayment, waived if the balance is below JPY 2 million or less than a year has elapsed since borrowing.",
+      "sourceIds": ["product"]
+    },
+    {
+      "heading": "The national comparison has a different scope",
+      "kind": "fact",
+      "text": "On 29 December the Bank of Japan reported that the average rate on new long-term loans at domestically licensed banks rose from 2.209% in October to 2.328% in November 2026. This series includes rollovers and covers lending beyond mortgages.",
+      "sourceIds": ["boj"]
+    },
+    {
+      "heading": "What to look for on the statement",
+      "kind": "analysis",
+      "text": "Compare any contractual discount and any insurance or guarantee charges with the revised rate when the statement arrives. For July, check both the interest portion and the remaining principal. Neither the national average nor the bank’s standard rate establishes an individual quote.",
+      "sourceIds": ["notice", "product", "boj"]
+    }
+  ],
+  "sources": [
+    {
+      "id": "notice",
+      "publisher": "Shizuoka Bank",
+      "title": "住宅ローン変動金利の標準金利の見直しについて",
+      "url": "https://www.shizuokabank.co.jp/notice/detail/20261228_OQf/",
+      "checkedAt": "2026-12-30T02:01:28Z",
+      "documentDate": "2026-12-28"
+    },
+    {
+      "id": "product",
+      "publisher": "Shizuoka Bank",
+      "title": "住宅ローン（変動金利型）（静銀信用保証扱）",
+      "url": "https://www.shizuokabank.co.jp/pdf.php?id=5849",
+      "checkedAt": "2026-12-30T02:02:23Z",
+      "documentDate": "2026-10-19"
+    },
+    {
+      "id": "mechanics",
+      "publisher": "Shizuoka Bank",
+      "title": "住宅ローンの変動金利のしくみと返済額の変化",
+      "url": "https://www.shizuokabank.co.jp/personal/loan/jyutaku/rates/repayment.html",
+      "checkedAt": "2026-12-30T02:01:47Z",
+      "documentDate": null
+    },
+    {
+      "id": "boj",
+      "publisher": "Bank of Japan",
+      "title": "貸出約定平均金利の推移（2026年11月）",
+      "url": "https://www.boj.or.jp/statistics/dl/loan/yaku/yaku2611.pdf",
+      "checkedAt": "2026-12-30T02:01:47Z",
+      "documentDate": "2026-12-29"
+    }
+  ],
+  "package": null
+}
