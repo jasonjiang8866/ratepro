@@ -4,8 +4,8 @@
   "slug": "jp-flat35-year-end-income-documents-2026",
   "category": "market",
   "title": "Flat 35 income checks and two bank mortgage portals face year-end interruptions",
-  "summary": "From 29 December, Flat 35 applicants may have trouble retrieving proof of income online. Mizuho and SMBC plan separate closures on 30 December. Check which service you need and when it is due back.",
-  "reportDate": "2026-12-29",
+  "summary": "JHF’s app and 住・My Note close at 18:00 JST on 30 December, ahead of the year-end shutdown. Flat 35 income retrieval, Mizuho and SMBC have separate schedules.",
+  "reportDate": "2026-12-30",
   "edition": "update",
   "eventKey": "jp-jhf-year-end-mortgage-services-2026-12-28",
   "supersedes": null,
@@ -19,9 +19,15 @@
   ],
   "sections": [
     {
+      "heading": "Earlier closing time for selected JHF services",
+      "kind": "fact",
+      "text": "On 29 December 2026, the Japan Housing Finance Agency (JHF) announced an 18:00 JST close on both 29 and 30 December for its app, 住・My Note and selected online services, including disaster recovery and green renovation loan applications. The notice lists those services individually. It gives no general Flat 35 application deadline.",
+      "sourceIds": ["early-close"]
+    },
+    {
       "heading": "Flat 35 income records from 29 December",
       "kind": "fact",
-      "text": "On 28 December, the Japan Housing Finance Agency (JHF) warned that its My Number card service for retrieving income information through Mynaportal may be unavailable from about 00:00 on 29 December 2026 until about 08:30 on 4 January 2027. This warning covers a document retrieval step in applications including Flat 35.",
+      "text": "On 28 December, JHF warned that its My Number card service for retrieving income information through Mynaportal may be unavailable from about 00:00 on 29 December 2026 until about 08:30 on 4 January 2027. This warning covers a document retrieval step in applications including Flat 35.",
       "sourceIds": ["income"]
     },
     {
@@ -89,6 +95,14 @@
       "url": "https://www.jhf.go.jp/topics/topics_system28.html",
       "checkedAt": "2026-12-29T02:02:50Z",
       "documentDate": "2026-12-28"
+    },
+    {
+      "id": "early-close",
+      "publisher": "Japan Housing Finance Agency",
+      "title": "令和８年12月29日（火）、30日（水）のサービス終了時間変更のお知らせ",
+      "url": "https://www.jhf.go.jp/topics/topics_system01.html",
+      "checkedAt": "2026-12-30T02:01:28Z",
+      "documentDate": "2026-12-29"
     }
   ],
   "package": null
