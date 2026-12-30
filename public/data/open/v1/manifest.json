@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "siteUrl": "https://isuperloan.com",
-  "generatedAt": "2026-12-29T01:51:08.585Z",
+  "generatedAt": "2026-12-30T01:27:17.304Z",
   "license": "Public factual observations (CC0-1.0 for RatePro compilation; verify product terms with original official institutions)",
   "llmsTxt": "/llms.txt",
   "llmsFullTxt": "/llms-full.txt",
@@ -32,8 +32,8 @@
       "path": "/data/open/v1/sg-rates.csv",
       "rows": 23,
       "bytes": 9275,
-      "sha256": "8cefde290f9bdde08a1c7b18ec019c7433e57cfa18f1ddbdfa19c7dbb44b622b",
-      "updatedAt": "2026-12-29T01:36:17.656Z"
+      "sha256": "52f2cc2825a1395219ab00915238b81deb142bcb6ba4de1aad04f78033e9e908",
+      "updatedAt": "2026-12-30T01:26:05.883Z"
     },
     {
       "id": "sg-rates-json",
@@ -44,8 +44,8 @@
       "path": "/data/open/v1/sg-rates.json",
       "rows": 23,
       "bytes": 23705,
-      "sha256": "1a931afa0a14c2511309b17397112a3a485c8fb4d36b1c6e123a7a432d041da7",
-      "updatedAt": "2026-12-29T01:36:17.656Z"
+      "sha256": "8a0d2872200c92fe0289f9e5d1c7ecec019f0f71f7819378505e9d7ab80a160a",
+      "updatedAt": "2026-12-30T01:26:05.883Z"
     },
     {
       "id": "sg-sora-csv",
@@ -55,9 +55,9 @@
       "description": "Official Monetary Authority of Singapore daily Overnight SORA and 1M/3M/6M Compounded SORA fixings archived from MAS Domestic Interest Rates.",
       "path": "/data/open/v1/sg-sora.csv",
       "rows": 60,
-      "bytes": 7313,
-      "sha256": "4df525d171ae01191ed0bf8fd902a1b07e0d4a53e911c8670c53b70e179ed28d",
-      "updatedAt": "2026-12-29T01:37:25.136Z"
+      "bytes": 7312,
+      "sha256": "545e61b56a9a1188218c3f34c24c6659470a4ce76fea9be9f5d95d77239b3b14",
+      "updatedAt": "2026-12-30T01:27:14.034Z"
     },
     {
       "id": "sg-sora-json",
@@ -67,9 +67,9 @@
       "description": "Structured MAS SORA benchmark time series with latest fixing metadata and raw MAS CSV SHA-256 checksum.",
       "path": "/data/open/v1/sg-sora.json",
       "rows": 60,
-      "bytes": 18194,
-      "sha256": "947c3b0b1ff51b7e628a2f70d1afad40034e820f8795287acfe451bc25de62ac",
-      "updatedAt": "2026-12-29T01:37:25.136Z"
+      "bytes": 18193,
+      "sha256": "441da88a0598056d5e3fe0c3cd5fb3818170b9c26abd72a35d396f59b860302a",
+      "updatedAt": "2026-12-30T01:27:14.034Z"
     },
     {
       "id": "sg-changes-csv",
@@ -81,7 +81,7 @@
       "rows": 4,
       "bytes": 941,
       "sha256": "7b029c111452bebccf5a276e02855aa13918adf0bc46e0d3754b0e7c505de509",
-      "updatedAt": "2026-12-29T01:37:28.758Z"
+      "updatedAt": "2026-12-30T01:27:17.304Z"
     },
     {
       "id": "sg-changes-atom",
