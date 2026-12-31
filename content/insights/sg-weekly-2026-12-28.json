@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 1,
+  "market": "SG",
+  "slug": "sg-weekly-2026-12-28",
+  "category": "market",
+  "title": "Singapore weekly: higher inflation and a year-three difference in SORA loans",
+  "summary": "21–27 December 2026. November inflation picked up. Maybank and UOB publish the same initial spread on two floating loans but diverge in year three. Standard Chartered has separate referral and acceptance deadlines.",
+  "reportDate": "2026-12-28",
+  "edition": "weekly",
+  "eventKey": "sg-weekly-2026-12-21-to-27",
+  "supersedes": null,
+  "effectiveFrom": "2026-12-21",
+  "effectiveUntil": "2026-12-27",
+  "actionDeadline": {
+    "date": "2026-12-31",
+    "title": "Standard Chartered mortgage referral and application cutoff",
+    "text": "Obtain consent before referring. The bank must receive the referral and the applicants must apply by 31 December. Eligibility and approval are required. Accept the offer by 15 January 2027.",
+    "sourceId": "sc"
+  },
+  "takeaways": [
+    {
+      "text": "November headline inflation rose to 2.3% and MAS core inflation to 1.9% year on year. Higher rents contributed to a small rise in accommodation inflation.",
+      "sourceIds": ["cpi"]
+    },
+    {
+      "text": "Two completed-home loans start at three-month compounded SORA plus 0.70 percentage points. Their spreads differ by 0.10 percentage points in year three.",
+      "sourceIds": ["maybank", "uob"]
+    }
+  ],
+  "sections": [
+    {
+      "heading": "What the housing figures measure",
+      "kind": "fact",
+      "text": "On 23 December, MAS and the Ministry of Energy, Trade and Industry reported that annual headline inflation rose from 1.9% in October to 2.3% in November. Core inflation rose from 1.5% to 1.9%, mainly on services and food. Accommodation includes actual and estimated rents and housing upkeep. The CPI excludes the purchase price of a home.",
+      "sourceIds": ["cpi"]
+    },
+    {
+      "heading": "A land tender in Jurong East",
+      "kind": "fact",
+      "text": "On 22 December HDB launched a tender for a 99-year executive condominium site at Jurong East Avenue 1. HDB estimates 735 homes, subject to the developer’s proposal. The tender covers land for development.",
+      "sourceIds": ["land", "annex"]
+    },
+    {
+      "heading": "Which number affects a repayment?",
+      "kind": "fact",
+      "text": "SORA measures unsecured overnight borrowing in the Singapore dollar interbank market. MAS publishes compounded rates for several periods. For HDB concessionary loans, the CPF Board had already confirmed on 15 December that the rate stays at 2.60% a year for January–March 2027, 0.10 percentage points above the Ordinary Account rate.",
+      "sourceIds": ["sora", "cpf"]
+    },
+    {
+      "heading": "Maybank’s completed-home terms",
+      "kind": "fact",
+      "text": "For purchases or refinancing from another financial institution, Maybank shows a S$100,000 minimum loan and a five-year minimum term. Its three-month compounded SORA loan adds 0.70 percentage points in years one to three and 1.00 point thereafter, with quarterly resets. The two-year fixed option charges 3.30% a year for both years, then switches to one-month compounded SORA plus 1.00 point. Both have two-year lock-ins.",
+      "sourceIds": ["maybank"]
+    },
+    {
+      "heading": "Where UOB diverges",
+      "kind": "fact",
+      "text": "UOB’s limited allocation for new direct customers covers completed-home purchases and refinancing from another bank or HDB. The minimum is S$250,000 with a two-year lock-in. The three-month compounded SORA spread is 0.70 percentage points in years one and two, 0.80 in year three and 1.00 from year four. UOB waives the prepayment penalty for the first request each year during lock-in, capped at 20% of the original loan. Its letter of offer controls the terms.",
+      "sourceIds": ["uob"]
+    },
+    {
+      "heading": "Compare the reset dates as well as the spreads",
+      "kind": "analysis",
+      "text": "The bank pages give indicative schedules without publication dates. For the same fixing, the year-three spread difference is 10 basis points. Different reset dates can change the comparison. Ask for the actual fixing date, remaining balance, switching fees and subsidy recovery terms. Maximum loan amounts, fees, subsidies and allocation end dates remain unconfirmed. Neither CPI nor a quoted spread alone gives the rate payable.",
+      "sourceIds": ["cpi", "sora", "maybank", "uob"]
+    },
+    {
+      "heading": "Two deadlines for a referral",
+      "kind": "fact",
+      "text": "Standard Chartered’s existing personal banking customer must secure consent before referring. The terms specify a 4–31 December 2026 window for referral and application but give no publication date. Each applicant must be at least 21, have no active mortgage with the bank and meet the 12-month loan redemption restriction. Approval and acceptance of the letter of offer by 15 January 2027 are required. The fee goes to the referrer. The bank can withhold or recover rewards for breaches.",
+      "sourceIds": ["sc"]
+    }
+  ],
+  "sources": [
+    {
+      "id": "cpi",
+      "publisher": "MAS and Ministry of Energy, Trade and Industry",
+      "title": "Consumer Price Developments in November 2026",
+      "url": "https://www.mas.gov.sg/-/media/mas-media-library/news/consumer-price-developments/2026/consumer-price-developments-in-november-2026.pdf",
+      "checkedAt": "2026-12-28T02:03:30Z",
+      "documentDate": "2026-12-23"
+    },
+    {
+      "id": "land",
+      "publisher": "Housing & Development Board",
+      "title": "HDB launches tender for sale site at Jurong East Avenue 1",
+      "url": "https://www.hdb.gov.sg/hdb-pulse/news/2026/hdb-launches-tender-for-sale-site-at-jurong-east-avenue-1",
+      "checkedAt": "2026-12-28T02:04:14Z",
+      "documentDate": "2026-12-22"
+    },
+    {
+      "id": "annex",
+      "publisher": "Housing & Development Board",
+      "title": "Jurong East Avenue 1 — details of land parcel, annex to the 22 December tender",
+      "url": "https://www.hdb.gov.sg/-/media/hdb-pulse/news/2026/20261222-HDB-Launches-Tender-For-Sale-Site-At-Jurong-East-Avenue-1/jurong-east-avenue-1-land-parcel.pdf",
+      "checkedAt": "2026-12-28T02:06:02Z",
+      "documentDate": "2026-12-22"
+    },
+    {
+      "id": "sora",
+      "publisher": "Monetary Authority of Singapore",
+      "title": "SORA Interest Rate Benchmark",
+      "url": "https://www.mas.gov.sg/monetary-policy/sora",
+      "checkedAt": "2026-12-28T02:03:30Z",
+      "documentDate": "2026-10-13"
+    },
+    {
+      "id": "cpf",
+      "publisher": "Central Provident Fund Board",
+      "title": "CPF interest rates from 1 January to 31 March 2027 and Basic Healthcare Sum for 2027",
+      "url": "https://www.cpf.gov.sg/member/infohub/news/news-releases/cpf-interest-rates-from-1-january-to-31-march-2027-and-basic-healthcare-sum-for-2027",
+      "checkedAt": "2026-12-28T02:03:30Z",
+      "documentDate": "2026-12-15"
+    },
+    {
+      "id": "maybank",
+      "publisher": "Maybank Singapore",
+      "title": "Fixed and floating home loan packages",
+      "url": "https://www.maybank2u.com.sg/en/rates/rates-sora.page",
+      "checkedAt": "2026-12-28T02:03:31Z",
+      "documentDate": null
+    },
+    {
+      "id": "uob",
+      "publisher": "UOB",
+      "title": "3-Month Compounded SORA Package",
+      "url": "https://www.uob.com.sg/personal/borrow/property-loans/about-sora.page",
+      "checkedAt": "2026-12-28T02:03:48Z",
+      "documentDate": null
+    },
+    {
+      "id": "sc",
+      "publisher": "Standard Chartered Bank (Singapore)",
+      "title": "Home Loan Member-Get-Member Referral Promotion Terms and Conditions",
+      "url": "https://www.sc.com/content/dam/sc/sg/en/documents/sg-home-loan-mgm-referral-promo-tc.pdf",
+      "checkedAt": "2026-12-28T02:03:31Z",
+      "documentDate": null
+    }
+  ],
+  "package": null
+}
