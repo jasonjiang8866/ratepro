@@ -1,14 +1,14 @@
 {
   "version": 1,
   "market": "JP",
-  "observedAt": "2026-12-28T01:45:14.168Z",
+  "observedAt": "2026-12-31T01:44:52.286Z",
   "bojPrime": {
     "source": {
       "id": "boj-prime",
       "name": "Bank of Japan · Prime Lending Rates (Principal Banks)",
       "url": "https://www.boj.or.jp/en/statistics/dl/loan/prime/prime.htm"
     },
-    "htmlSha256": "fa266fabca302b1630208ce686531ab7584bcba2dacf81ff4d5f1ad61a3be208",
+    "htmlSha256": "ad3f66b80e50dd95b15eefe699456285394f1d7ca758a0a3b2401ab8716ec5e2",
     "latest": {
       "effectiveDate": "2026-12-10",
       "shortTermMostFrequent": 2.625,

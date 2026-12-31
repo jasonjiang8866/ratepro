@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-29T01:37:28.758Z",
+  "generatedAt": "2026-12-31T01:44:53.941Z",
   "windowDays": 30,
-  "windowStart": "2026-11-30",
-  "windowEnd": "2026-12-29",
+  "windowStart": "2026-12-02",
+  "windowEnd": "2026-12-31",
   "notes": [
     "Each day reflects recorded automated collection attempts in the immutable ledger; days with no recorded run are marked no-run rather than filled.",
     "Fallback status indicates the primary source was unreachable and RatePro verified rates via a pre-approved official fallback (for example, CPF official quarterly releases for HDB).",
@@ -12,42 +12,28 @@
   "markets": {
     "SG": {
       "market": "SG",
-      "lastSuccessfulCollection": "2026-12-29T01:36:17.656Z",
-      "totalObservations": 838,
+      "lastSuccessfulCollection": "2026-12-31T01:25:52.219Z",
+      "totalObservations": 864,
       "sources": [
         {
           "sourceId": "dbs-hdb",
           "name": "DBS · HDB home loan",
           "url": "https://www.dbs.com.sg/personal/loans/home-loans/hdb-loan",
-          "observations": 60,
-          "attempts": 60,
-          "successes": 60,
+          "observations": 62,
+          "attempts": 62,
+          "successes": 62,
           "successRate": 1,
           "windowAttempts": 30,
           "windowSuccesses": 30,
           "windowFallbacks": 0,
           "windowErrors": 0,
-          "lastAttempt": "2026-12-29T01:36:17.656Z",
-          "lastSuccess": "2026-12-29T01:36:17.656Z",
-          "lastObservationAt": "2026-12-29T01:36:17.656Z",
+          "lastAttempt": "2026-12-31T01:25:52.219Z",
+          "lastSuccess": "2026-12-31T01:25:52.219Z",
+          "lastObservationAt": "2026-12-31T01:25:52.219Z",
           "latestStatus": "ok",
           "latestFallbackSourceId": null,
           "latestMessage": "Collected from official public page",
           "daily": [
-            {
-              "date": "2026-11-30",
-              "status": "ok",
-              "attempts": 1,
-              "successes": 1,
-              "fallbackSourceId": null
-            },
-            {
-              "date": "2026-12-01",
-              "status": "ok",
-              "attempts": 1,
-              "successes": 1,
-              "fallbackSourceId": null
-            },
             {
               "date": "2026-12-02",
               "status": "ok",
@@ -239,6 +225,20 @@
             },
             {
               "date": "2026-12-29",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-12-30",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-12-31",
               "status": "ok",
               "attempts": 1,
               "successes": 1,
@@ -250,35 +250,21 @@
           "sourceId": "dbs-green",
           "name": "DBS · Green home loan",
           "url": "https://www.dbs.com.sg/personal/loans/home-loans/dbs-green-home-loan",
-          "observations": 60,
-          "attempts": 60,
-          "successes": 60,
+          "observations": 62,
+          "attempts": 62,
+          "successes": 62,
           "successRate": 1,
           "windowAttempts": 30,
           "windowSuccesses": 30,
           "windowFallbacks": 0,
           "windowErrors": 0,
-          "lastAttempt": "2026-12-29T01:36:17.656Z",
-          "lastSuccess": "2026-12-29T01:36:17.656Z",
-          "lastObservationAt": "2026-12-29T01:36:17.656Z",
+          "lastAttempt": "2026-12-31T01:25:52.219Z",
+          "lastSuccess": "2026-12-31T01:25:52.219Z",
+          "lastObservationAt": "2026-12-31T01:25:52.219Z",
           "latestStatus": "ok",
           "latestFallbackSourceId": null,
           "latestMessage": "Collected from official public page",
           "daily": [
-            {
-              "date": "2026-11-30",
-              "status": "ok",
-              "attempts": 1,
-              "successes": 1,
-              "fallbackSourceId": null
-            },
-            {
-              "date": "2026-12-01",
-              "status": "ok",
-              "attempts": 1,
-              "successes": 1,
-              "fallbackSourceId": null
-            },
             {
               "date": "2026-12-02",
               "status": "ok",
@@ -470,6 +456,20 @@
             },
             {
               "date": "2026-12-29",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-12-30",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-12-31",
               "status": "ok",
               "attempts": 1,
               "successes": 1,
@@ -481,35 +481,21 @@
           "sourceId": "hdb",
           "name": "HDB · Concessionary loan",
           "url": "https://www.hdb.gov.sg/managing-my-home/finances/loan-matters/interest-rate",
-          "observations": 47,
-          "attempts": 59,
-          "successes": 46,
-          "successRate": 0.7796610169491526,
+          "observations": 49,
+          "attempts": 61,
+          "successes": 48,
+          "successRate": 0.7868852459016393,
           "windowAttempts": 30,
           "windowSuccesses": 30,
           "windowFallbacks": 30,
           "windowErrors": 0,
-          "lastAttempt": "2026-12-29T01:36:17.656Z",
-          "lastSuccess": "2026-12-29T01:36:17.656Z",
-          "lastObservationAt": "2026-12-29T01:36:17.656Z",
+          "lastAttempt": "2026-12-31T01:25:52.219Z",
+          "lastSuccess": "2026-12-31T01:25:52.219Z",
+          "lastObservationAt": "2026-12-31T01:25:52.219Z",
           "latestStatus": "fallback",
           "latestFallbackSourceId": "cpf-release",
           "latestMessage": "Collected from official CPF Board · Quarterly announcement; HDB primary page unavailable.",
           "daily": [
-            {
-              "date": "2026-11-30",
-              "status": "fallback",
-              "attempts": 1,
-              "successes": 1,
-              "fallbackSourceId": "cpf-release"
-            },
-            {
-              "date": "2026-12-01",
-              "status": "fallback",
-              "attempts": 1,
-              "successes": 1,
-              "fallbackSourceId": "cpf-release"
-            },
             {
               "date": "2026-12-02",
               "status": "fallback",
@@ -701,6 +687,20 @@
             },
             {
               "date": "2026-12-29",
+              "status": "fallback",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": "cpf-release"
+            },
+            {
+              "date": "2026-12-30",
+              "status": "fallback",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": "cpf-release"
+            },
+            {
+              "date": "2026-12-31",
               "status": "fallback",
               "attempts": 1,
               "successes": 1,
@@ -713,34 +713,20 @@
           "name": "Maybank · Published home loan packages",
           "url": "https://www.maybank2u.com.sg/en/rates/rates-sora.page",
           "observations": 70,
-          "attempts": 57,
+          "attempts": 59,
           "successes": 0,
           "successRate": 0,
           "windowAttempts": 30,
           "windowSuccesses": 0,
           "windowFallbacks": 0,
           "windowErrors": 30,
-          "lastAttempt": "2026-12-29T01:36:17.656Z",
+          "lastAttempt": "2026-12-31T01:25:52.219Z",
           "lastSuccess": null,
           "lastObservationAt": "2026-12-27T09:51:37.384Z",
           "latestStatus": "error",
           "latestFallbackSourceId": null,
           "latestMessage": "Collection failed; last observation retained. Request timed out",
           "daily": [
-            {
-              "date": "2026-11-30",
-              "status": "error",
-              "attempts": 1,
-              "successes": 0,
-              "fallbackSourceId": null
-            },
-            {
-              "date": "2026-12-01",
-              "status": "error",
-              "attempts": 1,
-              "successes": 0,
-              "fallbackSourceId": null
-            },
             {
               "date": "2026-12-02",
               "status": "error",
@@ -932,6 +918,20 @@
             },
             {
               "date": "2026-12-29",
+              "status": "error",
+              "attempts": 1,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-12-30",
+              "status": "error",
+              "attempts": 1,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-12-31",
               "status": "error",
               "attempts": 1,
               "successes": 0,
@@ -943,35 +943,21 @@
           "sourceId": "sc-sora",
           "name": "Standard Chartered · Published SORA package",
           "url": "https://www.sc.com/sg/borrow/mortgages/sora/",
-          "observations": 57,
-          "attempts": 57,
-          "successes": 57,
+          "observations": 59,
+          "attempts": 59,
+          "successes": 59,
           "successRate": 1,
           "windowAttempts": 30,
           "windowSuccesses": 30,
           "windowFallbacks": 0,
           "windowErrors": 0,
-          "lastAttempt": "2026-12-29T01:36:17.656Z",
-          "lastSuccess": "2026-12-29T01:36:17.656Z",
-          "lastObservationAt": "2026-12-29T01:36:17.656Z",
+          "lastAttempt": "2026-12-31T01:25:52.219Z",
+          "lastSuccess": "2026-12-31T01:25:52.219Z",
+          "lastObservationAt": "2026-12-31T01:25:52.219Z",
           "latestStatus": "ok",
           "latestFallbackSourceId": null,
           "latestMessage": "Collected from official public page",
           "daily": [
-            {
-              "date": "2026-11-30",
-              "status": "ok",
-              "attempts": 1,
-              "successes": 1,
-              "fallbackSourceId": null
-            },
-            {
-              "date": "2026-12-01",
-              "status": "ok",
-              "attempts": 1,
-              "successes": 1,
-              "fallbackSourceId": null
-            },
             {
               "date": "2026-12-02",
               "status": "ok",
@@ -1163,6 +1149,20 @@
             },
             {
               "date": "2026-12-29",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-12-30",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-12-31",
               "status": "ok",
               "attempts": 1,
               "successes": 1,
@@ -1175,34 +1175,20 @@
           "name": "UOB · Published SORA package",
           "url": "https://www.uob.com.sg/personal/borrow/property-loans/about-sora.page",
           "observations": 52,
-          "attempts": 56,
+          "attempts": 58,
           "successes": 52,
-          "successRate": 0.9285714285714286,
+          "successRate": 0.896551724137931,
           "windowAttempts": 30,
-          "windowSuccesses": 26,
+          "windowSuccesses": 24,
           "windowFallbacks": 0,
-          "windowErrors": 4,
-          "lastAttempt": "2026-12-29T01:36:17.656Z",
+          "windowErrors": 6,
+          "lastAttempt": "2026-12-31T01:25:52.219Z",
           "lastSuccess": "2026-12-25T01:26:16.898Z",
           "lastObservationAt": "2026-12-25T01:26:16.898Z",
           "latestStatus": "error",
           "latestFallbackSourceId": null,
           "latestMessage": "Collection failed; last observation retained. Redirect rejected",
           "daily": [
-            {
-              "date": "2026-11-30",
-              "status": "ok",
-              "attempts": 1,
-              "successes": 1,
-              "fallbackSourceId": null
-            },
-            {
-              "date": "2026-12-01",
-              "status": "ok",
-              "attempts": 1,
-              "successes": 1,
-              "fallbackSourceId": null
-            },
             {
               "date": "2026-12-02",
               "status": "ok",
@@ -1394,6 +1380,20 @@
             },
             {
               "date": "2026-12-29",
+              "status": "error",
+              "attempts": 1,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-12-30",
+              "status": "error",
+              "attempts": 1,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-12-31",
               "status": "error",
               "attempts": 1,
               "successes": 0,
@@ -1406,34 +1406,20 @@
           "name": "SBI Singapore · Published home loan packages",
           "url": "https://sg.statebank/en/home-loans",
           "observations": 63,
-          "attempts": 41,
+          "attempts": 43,
           "successes": 21,
-          "successRate": 0.5121951219512195,
+          "successRate": 0.4883720930232558,
           "windowAttempts": 30,
-          "windowSuccesses": 10,
+          "windowSuccesses": 8,
           "windowFallbacks": 0,
-          "windowErrors": 20,
-          "lastAttempt": "2026-12-29T01:36:17.656Z",
+          "windowErrors": 22,
+          "lastAttempt": "2026-12-31T01:25:52.219Z",
           "lastSuccess": "2026-12-09T01:26:01.739Z",
           "lastObservationAt": "2026-12-09T01:26:01.739Z",
           "latestStatus": "error",
           "latestFallbackSourceId": null,
           "latestMessage": "Collection failed; last observation retained. HTTP 403",
           "daily": [
-            {
-              "date": "2026-11-30",
-              "status": "ok",
-              "attempts": 1,
-              "successes": 1,
-              "fallbackSourceId": null
-            },
-            {
-              "date": "2026-12-01",
-              "status": "ok",
-              "attempts": 1,
-              "successes": 1,
-              "fallbackSourceId": null
-            },
             {
               "date": "2026-12-02",
               "status": "ok",
@@ -1625,6 +1611,20 @@
             },
             {
               "date": "2026-12-29",
+              "status": "error",
+              "attempts": 1,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-12-30",
+              "status": "error",
+              "attempts": 1,
+              "successes": 0,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-12-31",
               "status": "error",
               "attempts": 1,
               "successes": 0,
@@ -1636,35 +1636,21 @@
           "sourceId": "citi",
           "name": "Citi · Published pricing PDF",
           "url": "https://www.citibank.com.sg/global_docs/pdf/Pricing-Packages.pdf",
-          "observations": 429,
-          "attempts": 56,
-          "successes": 56,
+          "observations": 447,
+          "attempts": 58,
+          "successes": 58,
           "successRate": 1,
           "windowAttempts": 30,
           "windowSuccesses": 30,
           "windowFallbacks": 0,
           "windowErrors": 0,
-          "lastAttempt": "2026-12-29T01:36:17.656Z",
-          "lastSuccess": "2026-12-29T01:36:17.656Z",
-          "lastObservationAt": "2026-12-29T01:36:17.656Z",
+          "lastAttempt": "2026-12-31T01:25:52.219Z",
+          "lastSuccess": "2026-12-31T01:25:52.219Z",
+          "lastObservationAt": "2026-12-31T01:25:52.219Z",
           "latestStatus": "ok",
           "latestFallbackSourceId": null,
           "latestMessage": "Collected from official public page",
           "daily": [
-            {
-              "date": "2026-11-30",
-              "status": "ok",
-              "attempts": 1,
-              "successes": 1,
-              "fallbackSourceId": null
-            },
-            {
-              "date": "2026-12-01",
-              "status": "ok",
-              "attempts": 1,
-              "successes": 1,
-              "fallbackSourceId": null
-            },
             {
               "date": "2026-12-02",
               "status": "ok",
@@ -1856,6 +1842,20 @@
             },
             {
               "date": "2026-12-29",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-12-30",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-12-31",
               "status": "ok",
               "attempts": 1,
               "successes": 1,
@@ -1867,42 +1867,28 @@
     },
     "JP": {
       "market": "JP",
-      "lastSuccessfulCollection": "2026-12-28T01:45:10.376Z",
-      "totalObservations": 2502,
+      "lastSuccessfulCollection": "2026-12-31T01:44:47.655Z",
+      "totalObservations": 2639,
       "sources": [
         {
           "sourceId": "jp-mufg",
           "name": "MUFG Bank",
           "url": "https://www.bk.mufg.jp/kariru/jutaku/yuuguu/",
-          "observations": 896,
-          "attempts": 56,
-          "successes": 56,
-          "successRate": 1,
-          "windowAttempts": 30,
+          "observations": 928,
+          "attempts": 59,
+          "successes": 58,
+          "successRate": 0.9830508474576272,
+          "windowAttempts": 31,
           "windowSuccesses": 30,
           "windowFallbacks": 0,
-          "windowErrors": 0,
-          "lastAttempt": "2026-12-28T01:45:10.376Z",
-          "lastSuccess": "2026-12-28T01:45:10.376Z",
-          "lastObservationAt": "2026-12-28T01:45:10.376Z",
-          "latestStatus": "ok",
+          "windowErrors": 1,
+          "lastAttempt": "2026-12-31T01:44:47.655Z",
+          "lastSuccess": "2026-12-30T01:44:46.915Z",
+          "lastObservationAt": "2026-12-30T01:44:46.915Z",
+          "latestStatus": "error",
           "latestFallbackSourceId": null,
-          "latestMessage": "Validated 16 rates; publication 2026-12",
+          "latestMessage": "Last observation retained. [\n  {\n    \"code\": \"custom\",\n    \"message\": \"Future publication month\",\n    \"path\": []\n  }\n]",
           "daily": [
-            {
-              "date": "2026-11-30",
-              "status": "ok",
-              "attempts": 1,
-              "successes": 1,
-              "fallbackSourceId": null
-            },
-            {
-              "date": "2026-12-01",
-              "status": "ok",
-              "attempts": 1,
-              "successes": 1,
-              "fallbackSourceId": null
-            },
             {
               "date": "2026-12-02",
               "status": "ok",
@@ -2094,8 +2080,22 @@
             },
             {
               "date": "2026-12-29",
-              "status": "no-run",
-              "attempts": 0,
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-12-30",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-12-31",
+              "status": "error",
+              "attempts": 1,
               "successes": 0,
               "fallbackSourceId": null
             }
@@ -2105,35 +2105,21 @@
           "sourceId": "jp-smbc",
           "name": "SMBC",
           "url": "https://www.smbc.co.jp/kojin/kinri/loan.html",
-          "observations": 1288,
-          "attempts": 56,
-          "successes": 56,
+          "observations": 1357,
+          "attempts": 59,
+          "successes": 59,
           "successRate": 1,
-          "windowAttempts": 30,
-          "windowSuccesses": 30,
+          "windowAttempts": 31,
+          "windowSuccesses": 31,
           "windowFallbacks": 0,
           "windowErrors": 0,
-          "lastAttempt": "2026-12-28T01:45:10.376Z",
-          "lastSuccess": "2026-12-28T01:45:10.376Z",
-          "lastObservationAt": "2026-12-28T01:45:10.376Z",
+          "lastAttempt": "2026-12-31T01:44:47.655Z",
+          "lastSuccess": "2026-12-31T01:44:47.655Z",
+          "lastObservationAt": "2026-12-31T01:44:47.655Z",
           "latestStatus": "ok",
           "latestFallbackSourceId": null,
           "latestMessage": "Validated 23 rates; publication 2026-12",
           "daily": [
-            {
-              "date": "2026-11-30",
-              "status": "ok",
-              "attempts": 1,
-              "successes": 1,
-              "fallbackSourceId": null
-            },
-            {
-              "date": "2026-12-01",
-              "status": "ok",
-              "attempts": 1,
-              "successes": 1,
-              "fallbackSourceId": null
-            },
             {
               "date": "2026-12-02",
               "status": "ok",
@@ -2325,9 +2311,23 @@
             },
             {
               "date": "2026-12-29",
-              "status": "no-run",
-              "attempts": 0,
-              "successes": 0,
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-12-30",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-12-31",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
               "fallbackSourceId": null
             }
           ]
@@ -2336,35 +2336,21 @@
           "sourceId": "jp-flat35",
           "name": "JHF Flat 35",
           "url": "https://www.simulation.jhf.go.jp/flat35/kinri/index.php/rates/top",
-          "observations": 216,
-          "attempts": 28,
-          "successes": 27,
-          "successRate": 0.9642857142857143,
-          "windowAttempts": 28,
-          "windowSuccesses": 27,
+          "observations": 240,
+          "attempts": 31,
+          "successes": 30,
+          "successRate": 0.967741935483871,
+          "windowAttempts": 31,
+          "windowSuccesses": 30,
           "windowFallbacks": 0,
           "windowErrors": 1,
-          "lastAttempt": "2026-12-28T01:45:10.376Z",
-          "lastSuccess": "2026-12-28T01:45:10.376Z",
-          "lastObservationAt": "2026-12-28T01:45:10.376Z",
+          "lastAttempt": "2026-12-31T01:44:47.655Z",
+          "lastSuccess": "2026-12-31T01:44:47.655Z",
+          "lastObservationAt": "2026-12-31T01:44:47.655Z",
           "latestStatus": "ok",
           "latestFallbackSourceId": null,
           "latestMessage": "Validated 8 rates; publication 2026-12",
           "daily": [
-            {
-              "date": "2026-11-30",
-              "status": "no-run",
-              "attempts": 0,
-              "successes": 0,
-              "fallbackSourceId": null
-            },
-            {
-              "date": "2026-12-01",
-              "status": "no-run",
-              "attempts": 0,
-              "successes": 0,
-              "fallbackSourceId": null
-            },
             {
               "date": "2026-12-02",
               "status": "ok",
@@ -2556,9 +2542,23 @@
             },
             {
               "date": "2026-12-29",
-              "status": "no-run",
-              "attempts": 0,
-              "successes": 0,
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-12-30",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-12-31",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
               "fallbackSourceId": null
             }
           ]
@@ -2567,35 +2567,21 @@
           "sourceId": "jp-au-jibun",
           "name": "au Jibun Bank",
           "url": "https://www.jibunbank.co.jp/products/homeloan/rate/",
-          "observations": 42,
-          "attempts": 21,
-          "successes": 21,
-          "successRate": 1,
-          "windowAttempts": 21,
-          "windowSuccesses": 21,
+          "observations": 46,
+          "attempts": 24,
+          "successes": 23,
+          "successRate": 0.9583333333333334,
+          "windowAttempts": 24,
+          "windowSuccesses": 23,
           "windowFallbacks": 0,
-          "windowErrors": 0,
-          "lastAttempt": "2026-12-28T01:45:10.376Z",
-          "lastSuccess": "2026-12-28T01:45:10.376Z",
-          "lastObservationAt": "2026-12-28T01:45:10.376Z",
-          "latestStatus": "ok",
+          "windowErrors": 1,
+          "lastAttempt": "2026-12-31T01:44:47.655Z",
+          "lastSuccess": "2026-12-30T01:44:46.915Z",
+          "lastObservationAt": "2026-12-30T01:44:46.915Z",
+          "latestStatus": "error",
           "latestFallbackSourceId": null,
-          "latestMessage": "Validated 2 rates; publication 2026-12",
+          "latestMessage": "Last observation retained. [\n  {\n    \"code\": \"custom\",\n    \"message\": \"Future publication month\",\n    \"path\": []\n  }\n]",
           "daily": [
-            {
-              "date": "2026-11-30",
-              "status": "no-run",
-              "attempts": 0,
-              "successes": 0,
-              "fallbackSourceId": null
-            },
-            {
-              "date": "2026-12-01",
-              "status": "no-run",
-              "attempts": 0,
-              "successes": 0,
-              "fallbackSourceId": null
-            },
             {
               "date": "2026-12-02",
               "status": "no-run",
@@ -2787,8 +2773,22 @@
             },
             {
               "date": "2026-12-29",
-              "status": "no-run",
-              "attempts": 0,
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-12-30",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-12-31",
+              "status": "error",
+              "attempts": 1,
               "successes": 0,
               "fallbackSourceId": null
             }
@@ -2798,35 +2798,21 @@
           "sourceId": "jp-docomo-smtb",
           "name": "DOCOMO SMTB Net Bank",
           "url": "https://www.netbk.co.jp/contents/lineup/home-loan/real/kinri/",
-          "observations": 60,
-          "attempts": 15,
-          "successes": 15,
-          "successRate": 1,
-          "windowAttempts": 15,
-          "windowSuccesses": 15,
+          "observations": 68,
+          "attempts": 18,
+          "successes": 17,
+          "successRate": 0.9444444444444444,
+          "windowAttempts": 18,
+          "windowSuccesses": 17,
           "windowFallbacks": 0,
-          "windowErrors": 0,
-          "lastAttempt": "2026-12-28T01:45:10.376Z",
-          "lastSuccess": "2026-12-28T01:45:10.376Z",
-          "lastObservationAt": "2026-12-28T01:45:10.376Z",
-          "latestStatus": "ok",
+          "windowErrors": 1,
+          "lastAttempt": "2026-12-31T01:44:47.655Z",
+          "lastSuccess": "2026-12-30T01:44:46.915Z",
+          "lastObservationAt": "2026-12-30T01:44:46.915Z",
+          "latestStatus": "error",
           "latestFallbackSourceId": null,
-          "latestMessage": "Validated 4 rates; publication 2026-12",
+          "latestMessage": "Last observation retained. DOCOMO SMTB rate schedule: missing or ambiguous full-period variable schedule",
           "daily": [
-            {
-              "date": "2026-11-30",
-              "status": "no-run",
-              "attempts": 0,
-              "successes": 0,
-              "fallbackSourceId": null
-            },
-            {
-              "date": "2026-12-01",
-              "status": "no-run",
-              "attempts": 0,
-              "successes": 0,
-              "fallbackSourceId": null
-            },
             {
               "date": "2026-12-02",
               "status": "no-run",
@@ -3018,8 +3004,22 @@
             },
             {
               "date": "2026-12-29",
-              "status": "no-run",
-              "attempts": 0,
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-12-30",
+              "status": "ok",
+              "attempts": 1,
+              "successes": 1,
+              "fallbackSourceId": null
+            },
+            {
+              "date": "2026-12-31",
+              "status": "error",
+              "attempts": 1,
               "successes": 0,
               "fallbackSourceId": null
             }

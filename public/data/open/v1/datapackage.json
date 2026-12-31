@@ -5,7 +5,7 @@
   "description": "Publicly observed residential mortgage rate schedules, official benchmark fixings, and change events for Singapore (SGD) and Japan (JPY).",
   "homepage": "https://isuperloan.com",
   "version": "1.0.0",
-  "created": "2026-12-29T01:46:30.981Z",
+  "created": "2026-12-31T01:44:53.941Z",
   "licenses": [
     {
       "name": "CC0-1.0",
@@ -33,7 +33,7 @@
       "mediatype": "text/csv",
       "encoding": "utf-8",
       "bytes": 9275,
-      "hash": "sha256:3294a03688aed051c5b030456fdaf55e3e6bc11bd2985ec9fa47820ba1b2e69e",
+      "hash": "sha256:3b67f82c2433a6d0cde64714909bc2096a683460bbf146069ab219a5016a5edc",
       "schema": {
         "fields": [
           {
@@ -148,7 +148,7 @@
       "mediatype": "application/json",
       "encoding": "utf-8",
       "bytes": 23705,
-      "hash": "sha256:a71d99d85e2ddea18649873f757ab47c85229ebb0172a5755cd284c1be7d07e0"
+      "hash": "sha256:a1909149860ba77c05bff356dd2090f14c8e3ccb4aac7593803fc751cf3003ce"
     },
     {
       "name": "sg-sora-csv",
@@ -158,8 +158,8 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
-      "bytes": 7313,
-      "hash": "sha256:4df525d171ae01191ed0bf8fd902a1b07e0d4a53e911c8670c53b70e179ed28d",
+      "bytes": 7312,
+      "hash": "sha256:9f7f877abec2d0fb2eb0036a3b0de4d585281503a7ec65b7b31d48b1d856cdd1",
       "schema": {
         "fields": [
           {
@@ -202,7 +202,7 @@
       "mediatype": "application/json",
       "encoding": "utf-8",
       "bytes": 18194,
-      "hash": "sha256:947c3b0b1ff51b7e628a2f70d1afad40034e820f8795287acfe451bc25de62ac"
+      "hash": "sha256:5a92416ca2e8be7f387c24b652d003810c067ad42e2072c15d76890823fd921a"
     },
     {
       "name": "sg-changes-csv",
@@ -295,7 +295,7 @@
       "mediatype": "text/csv",
       "encoding": "utf-8",
       "bytes": 14229,
-      "hash": "sha256:45ce3d052c505324f6fb84885a10374bb29416fe7fd56da1b56389b3873abf7e",
+      "hash": "sha256:88b710e0046b5e498c4b950965b4abdf95a1542838887716b4a4de295e6a88cb",
       "schema": {
         "fields": [
           {
@@ -366,7 +366,7 @@
       "mediatype": "application/json",
       "encoding": "utf-8",
       "bytes": 31845,
-      "hash": "sha256:be1c92a33e290addf7934c5db5eb664a14d7753f9900162305f7c2bc4d1c2e46"
+      "hash": "sha256:71b8f2f0da37bd3af05577b126e33624be27f22718dd605b559a0438ef25dfe0"
     },
     {
       "name": "jp-changes-csv",
