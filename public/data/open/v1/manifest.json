@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "siteUrl": "https://isuperloan.com",
-  "generatedAt": "2026-12-30T01:44:53.976Z",
+  "generatedAt": "2026-12-31T01:27:13.556Z",
   "license": "Public factual observations (CC0-1.0 for RatePro compilation; verify product terms with original official institutions)",
   "llmsTxt": "/llms.txt",
   "llmsFullTxt": "/llms-full.txt",
@@ -32,8 +32,8 @@
       "path": "/data/open/v1/sg-rates.csv",
       "rows": 23,
       "bytes": 9275,
-      "sha256": "52f2cc2825a1395219ab00915238b81deb142bcb6ba4de1aad04f78033e9e908",
-      "updatedAt": "2026-12-30T01:26:05.883Z"
+      "sha256": "a99a7b552d70328f09bd01063cfce555a88bf5fed83e13a8a9e99f2971dc8036",
+      "updatedAt": "2026-12-31T01:25:52.219Z"
     },
     {
       "id": "sg-rates-json",
@@ -44,8 +44,8 @@
       "path": "/data/open/v1/sg-rates.json",
       "rows": 23,
       "bytes": 23705,
-      "sha256": "8a0d2872200c92fe0289f9e5d1c7ecec019f0f71f7819378505e9d7ab80a160a",
-      "updatedAt": "2026-12-30T01:26:05.883Z"
+      "sha256": "f02452ca24d6ff3fa4d7b8624c582b46e3c237a60d15a6ea04537105b8fae5ec",
+      "updatedAt": "2026-12-31T01:25:52.219Z"
     },
     {
       "id": "sg-sora-csv",
@@ -56,8 +56,8 @@
       "path": "/data/open/v1/sg-sora.csv",
       "rows": 60,
       "bytes": 7312,
-      "sha256": "545e61b56a9a1188218c3f34c24c6659470a4ce76fea9be9f5d95d77239b3b14",
-      "updatedAt": "2026-12-30T01:27:14.034Z"
+      "sha256": "9f7f877abec2d0fb2eb0036a3b0de4d585281503a7ec65b7b31d48b1d856cdd1",
+      "updatedAt": "2026-12-31T01:27:11.114Z"
     },
     {
       "id": "sg-sora-json",
@@ -67,9 +67,9 @@
       "description": "Structured MAS SORA benchmark time series with latest fixing metadata and raw MAS CSV SHA-256 checksum.",
       "path": "/data/open/v1/sg-sora.json",
       "rows": 60,
-      "bytes": 18193,
-      "sha256": "441da88a0598056d5e3fe0c3cd5fb3818170b9c26abd72a35d396f59b860302a",
-      "updatedAt": "2026-12-30T01:27:14.034Z"
+      "bytes": 18194,
+      "sha256": "5a92416ca2e8be7f387c24b652d003810c067ad42e2072c15d76890823fd921a",
+      "updatedAt": "2026-12-31T01:27:11.114Z"
     },
     {
       "id": "sg-changes-csv",
@@ -81,7 +81,7 @@
       "rows": 4,
       "bytes": 941,
       "sha256": "7b029c111452bebccf5a276e02855aa13918adf0bc46e0d3754b0e7c505de509",
-      "updatedAt": "2026-12-30T01:27:17.304Z"
+      "updatedAt": "2026-12-31T01:27:13.556Z"
     },
     {
       "id": "sg-changes-atom",
