@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 1,
+  "market": "JP",
+  "slug": "jp-flat35-year-end-income-documents-2026",
+  "category": "market",
+  "title": "Flat 35 income checks and two bank mortgage portals face year-end interruptions",
+  "summary": "JHF’s app and 住・My Note close at 18:00 JST on 30 December, ahead of the year-end shutdown. Flat 35 income retrieval, Mizuho and SMBC have separate schedules.",
+  "reportDate": "2026-12-30",
+  "edition": "update",
+  "eventKey": "jp-jhf-year-end-mortgage-services-2026-12-28",
+  "supersedes": null,
+  "effectiveFrom": "2026-12-29",
+  "effectiveUntil": "2027-01-04",
+  "takeaways": [
+    {
+      "text": "Flat 35 applicants who cannot retrieve income data can ask their lender about a municipal tax certificate. The bank portals have separate schedules. All times below are Japan time.",
+      "sourceIds": ["income", "proof", "mizuho", "smbc"]
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Earlier closing time for selected JHF services",
+      "kind": "fact",
+      "text": "On 29 December 2026, the Japan Housing Finance Agency (JHF) announced an 18:00 JST close on both 29 and 30 December for its app, 住・My Note and selected online services, including disaster recovery and green renovation loan applications. The notice lists those services individually. It gives no general Flat 35 application deadline.",
+      "sourceIds": ["early-close"]
+    },
+    {
+      "heading": "Flat 35 income records from 29 December",
+      "kind": "fact",
+      "text": "On 28 December, JHF warned that its My Number card service for retrieving income information through Mynaportal may be unavailable from about 00:00 on 29 December 2026 until about 08:30 on 4 January 2027. This warning covers a document retrieval step in applications including Flat 35.",
+      "sourceIds": ["income"]
+    },
+    {
+      "heading": "Which proof of income counts?",
+      "kind": "fact",
+      "text": "JHF’s undated Flat 35 guide says it accepts the income record from this service in place of a resident tax assessment certificate (住民税課税証明書). A file downloaded from Mynaportal’s general ‘My Information’ section is different. JHF may still request other evidence such as a copy of a tax return.",
+      "sourceIds": ["proof"]
+    },
+    {
+      "heading": "Two bank portals close on 30 December",
+      "kind": "fact",
+      "text": "Mizuho plans to suspend its online home loan application board from about 08:00 on 30 December to about 08:00 on 4 January. SMBC lists its mortgage My Page as unavailable from 17:00 on 30 December to 09:00 on 4 January, subject to maintenance progress. Mizuho dates the page as of 29 December. Neither bank gives a separate posting date for the notice.",
+      "sourceIds": ["mizuho", "smbc"]
+    },
+    {
+      "heading": "Other JHF services from 31 December to 3 January",
+      "kind": "fact",
+      "text": "JHF lists a separate shutdown for those four days. It includes the JHF app, 住・My Note and the フラットすまい・るポイント application site. The notice gives calendar dates only.",
+      "sourceIds": ["services"]
+    },
+    {
+      "heading": "If a document is due during the break",
+      "kind": "analysis",
+      "text": "Ask the lender which tax year and document format it accepts, whether it has received earlier uploads and how to submit anything outstanding. Confirm the original deadline directly. These notices give no automatic extension and do not establish a blanket suspension of Flat 35 applications.",
+      "sourceIds": ["income", "proof", "mizuho", "smbc", "services"]
+    }
+  ],
+  "sources": [
+    {
+      "id": "income",
+      "publisher": "Japan Housing Finance Agency",
+      "title": "「マイナポータル連携による収入情報取得サービス」のメンテナンスのご案内（2026年12月・2027年1月）",
+      "url": "https://www.jhf.go.jp/topics/topics_system15.html",
+      "checkedAt": "2026-12-29T02:02:50Z",
+      "documentDate": "2026-12-28"
+    },
+    {
+      "id": "proof",
+      "publisher": "Japan Housing Finance Agency",
+      "title": "マイナポータル連携による収入情報取得サービス",
+      "url": "https://www.flat35.com/maina/index.html",
+      "checkedAt": "2026-12-29T02:03:38Z",
+      "documentDate": null
+    },
+    {
+      "id": "mizuho",
+      "publisher": "Mizuho Bank",
+      "title": "みずほ銀行ネット住宅ローンにおける申込ボードの一時停止のお知らせ",
+      "url": "https://www.mizuhobank.co.jp/loan_housing/index.html",
+      "checkedAt": "2026-12-29T02:01:57Z",
+      "documentDate": "2026-12-29"
+    },
+    {
+      "id": "smbc",
+      "publisher": "Sumitomo Mitsui Banking Corporation",
+      "title": "住宅ローン｜お知らせ（住宅ローンマイページ）",
+      "url": "https://www.smbc.co.jp/kojin/jutaku_loan/",
+      "checkedAt": "2026-12-29T02:01:57Z",
+      "documentDate": null
+    },
+    {
+      "id": "services",
+      "publisher": "Japan Housing Finance Agency",
+      "title": "【重要】年末年始のサービス停止のお知らせ",
+      "url": "https://www.jhf.go.jp/topics/topics_system28.html",
+      "checkedAt": "2026-12-29T02:02:50Z",
+      "documentDate": "2026-12-28"
+    },
+    {
+      "id": "early-close",
+      "publisher": "Japan Housing Finance Agency",
+      "title": "令和８年12月29日（火）、30日（水）のサービス終了時間変更のお知らせ",
+      "url": "https://www.jhf.go.jp/topics/topics_system01.html",
+      "checkedAt": "2026-12-30T02:01:28Z",
+      "documentDate": "2026-12-29"
+    }
+  ],
+  "package": null
+}

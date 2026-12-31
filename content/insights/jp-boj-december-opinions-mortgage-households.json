@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "market": "JP",
+  "slug": "jp-boj-december-opinions-mortgage-households",
+  "category": "market",
+  "title": "Japan’s Cabinet Office flags the impact of rate rises on mortgage borrowers",
+  "summary": "The BOJ’s 28 December summary shows why officials disagreed over the timing of a rate rise. A separate government comment singles out households with mortgages. What should borrowers look for on their next statement?",
+  "reportDate": "2026-12-29",
+  "edition": "update",
+  "eventKey": "jp-boj-2026-12-17-18-opinions-2026-12-28",
+  "supersedes": null,
+  "effectiveFrom": null,
+  "effectiveUntil": null,
+  "takeaways": [
+    {
+      "text": "The Cabinet Office asked for closer monitoring of mortgage households. The meeting summary sets no new rate or repayment date.",
+      "sourceIds": ["opinions", "decision"]
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Who raised the mortgage question?",
+      "kind": "fact",
+      "text": "At 08:50 JST on 28 December, the Bank of Japan published opinions from its 17–18 December meeting. In the government section, the Cabinet Office called for a clear explanation of the policy outlook and close attention to how the decision affects different groups, including households paying a mortgage. Participants summarise their own remarks and the governor groups them by topic.",
+      "sourceIds": ["opinions"]
+    },
+    {
+      "heading": "Why timing divided opinion",
+      "kind": "fact",
+      "text": "One view favoured holding rates in December to see how earlier increases worked through the economy and to look for more sustained wage gains and stronger consumption. Another saw room for further increases given corporate financing and bank lending conditions. A further comment urged deciding at each meeting without assuming a pace in advance.",
+      "sourceIds": ["opinions"]
+    },
+    {
+      "heading": "What the board actually decided",
+      "kind": "fact",
+      "text": "The board voted 7–2 on 18 December to guide the uncollateralised overnight call rate to around 1.50% from 21 December until the next meeting. That target applies to overnight funding between financial institutions.",
+      "sourceIds": ["decision"]
+    },
+    {
+      "heading": "How a payment can stay level as interest changes",
+      "kind": "fact",
+      "text": "MUFG explains that for its variable loans with level principal-and-interest payments, the instalment stays the same between five-year reviews. The interest and principal portions can change. At review, the new instalment cannot exceed 125% of the previous one. The interest rate itself has no such cap under this rule. MUFG excludes equal-principal repayments from both rules.",
+      "sourceIds": ["mufg"]
+    },
+    {
+      "heading": "What to compare on two statements",
+      "kind": "analysis",
+      "text": "If the monthly debit is unchanged, compare the applied rate, interest charged and principal repaid. A larger interest share leaves less of the same payment to reduce the balance. Ask the lender when your rate resets and when it recalculates the instalment. The BOJ publication date tells you neither.",
+      "sourceIds": ["mufg", "opinions"]
+    }
+  ],
+  "sources": [
+    {
+      "id": "opinions",
+      "publisher": "Bank of Japan",
+      "title": "金融政策決定会合における主な意見（2026年12月17、18日開催分）",
+      "url": "https://www.boj.or.jp/mopo/mpmsche_minu/opinion_2026/opi261218.pdf",
+      "checkedAt": "2026-12-29T02:01:57Z",
+      "documentDate": "2026-12-28"
+    },
+    {
+      "id": "decision",
+      "publisher": "Bank of Japan",
+      "title": "金融市場調節方針の変更について",
+      "url": "https://www.boj.or.jp/mopo/mpmdeci/mpr_2026/k261218a.pdf",
+      "checkedAt": "2026-12-29T02:01:57Z",
+      "documentDate": "2026-12-18"
+    },
+    {
+      "id": "mufg",
+      "publisher": "MUFG Bank",
+      "title": "住宅ローンの5年ルール・125%ルールについて知りたい。",
+      "url": "https://faq01.bk.mufg.jp/faq/show/5787?site_domain=default",
+      "checkedAt": "2026-12-29T02:02:50Z",
+      "documentDate": "2026-10-01"
+    }
+  ],
+  "package": null
+}
