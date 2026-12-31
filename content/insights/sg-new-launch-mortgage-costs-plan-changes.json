@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "market": "SG",
+  "slug": "sg-new-launch-mortgage-costs-plan-changes",
+  "category": "market",
+  "title": "Singapore’s new sale contracts cover some mortgage costs if a developer annuls the sale",
+  "summary": "From 31 December, the first option issued in a project determines which sale forms apply. Under the new Form 5, buyers can recover certain loan and legal costs if the developer annuls the sale after a qualifying objection.",
+  "reportDate": "2026-12-31",
+  "edition": "update",
+  "eventKey": "sg-housing-developers-rules-form-5-2026-12-31",
+  "supersedes": null,
+  "effectiveFrom": "2026-12-31",
+  "effectiveUntil": null,
+  "takeaways": [
+    {
+      "text": "Check whether the developer issued an option for any unit in the project before 31 December 2026. Your own signing date alone cannot settle which contract applies.",
+      "sourceIds": ["circular", "rules"]
+    },
+    {
+      "text": "The new Form 5 caps the combined reimbursement for qualifying interest, loan cancellation charges and legal fees at 5% of the purchase price.",
+      "sourceIds": ["rules"]
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Start with the project’s first option",
+      "kind": "fact",
+      "text": "URA and BCA announced the changes on 30 October 2026. For uncompleted private residential projects where a licensed developer issued no Option to Purchase before 31 December 2026, the new prescribed forms apply from that date. Rule 12 preserves the previous forms for projects with an earlier option, including remaining unsold units. Executive condominiums have corresponding forms under separate regulations.",
+      "sourceIds": ["circular", "rules"]
+    },
+    {
+      "heading": "How a written objection can lead to annulment",
+      "kind": "fact",
+      "text": "Under the new Form 5 sale agreement for strata units, clause 14.1(b), substantive changes to plans for key common facilities can trigger a notice process. Examples include relocating or resizing a swimming pool. Buyers covered by the notice have 21 days after its date to object in writing. An exception covers changes required by authorities because of new rules or requirements introduced after the option was granted.",
+      "sourceIds": ["rules"]
+    },
+    {
+      "heading": "The developer must take a separate step",
+      "kind": "fact",
+      "text": "Under clauses 14.4–14.6, the developer may respond to a qualifying written objection with at least 21 days’ written notice of its intention to annul the agreement. Annulment takes effect when that period expires unless the buyer withdraws the objection in writing before then. The buyer cannot trigger reimbursement simply by walking away.",
+      "sourceIds": ["rules"]
+    },
+    {
+      "heading": "What the 5% ceiling covers",
+      "kind": "fact",
+      "text": "Clause 14.7(c) combines interest already paid on the purchase loan, any loan cancellation charge and legal fees paid towards the purchase. The ceiling applies to those costs together. The refund of amounts paid under the agreement is separate. Stamp duty has its own provisions, including an exception where the buyer is entitled to a duty refund.",
+      "sourceIds": ["rules", "circular"]
+    },
+    {
+      "heading": "When the money is due",
+      "kind": "fact",
+      "text": "The developer has up to 21 days from the latest applicable event under clause 14.7. Those events are annulment, receipt of evidence that the last mortgage, caveat or other encumbrance has been removed, and return of vacant possession if the buyer already received it.",
+      "sourceIds": ["rules"]
+    },
+    {
+      "heading": "What to keep in the loan file",
+      "kind": "analysis",
+      "text": "For a S$1.5 million purchase, the combined ceiling is S$75,000. Eligible costs of S$12,000 would still amount to S$12,000. Keep the original plans, dated notices, bank interest statements, cancellation quote and legal invoices. Ask the conveyancing lawyer to confirm the applicable form and the lender’s discharge timetable before counting on the refund.",
+      "sourceIds": ["rules", "circular"]
+    }
+  ],
+  "sources": [
+    {
+      "id": "circular",
+      "publisher": "Urban Redevelopment Authority and Building and Construction Authority",
+      "title": "Strengthening the Housing Developers Rules to enhance protection of home buyers’ interests",
+      "url": "https://www.ura.gov.sg/guidelines/circulars/coh26-03/",
+      "checkedAt": "2026-12-31T02:01:19Z",
+      "documentDate": "2026-10-30"
+    },
+    {
+      "id": "rules",
+      "publisher": "Singapore Government Gazette",
+      "title": "Housing Developers (Amendment) Rules 2026, S 813/2026, rules 1, 10(h) and 12, Form 5 clause 14",
+      "url": "https://assets.egazette.gov.sg/2026/Legislative%20Supplements/Subsidiary%20Legislation%20Supplement/26sls813.pdf",
+      "checkedAt": "2026-12-31T02:04:30Z",
+      "documentDate": "2026-10-30"
+    }
+  ],
+  "package": null
+}

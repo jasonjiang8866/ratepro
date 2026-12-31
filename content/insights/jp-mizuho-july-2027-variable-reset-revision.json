@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "market": "JP",
+  "slug": "jp-mizuho-july-2027-variable-reset-revision",
+  "category": "market",
+  "title": "Mizuho revises its July 2027 variable mortgage example and moves the drawdown cutoff",
+  "summary": "Mizuho now illustrates a starting rate from 1.275% for borrowing by 28 February and a rate from 1.775% for July repayments. A further benchmark change by 1 April could alter that figure.",
+  "reportDate": "2026-12-31",
+  "edition": "update",
+  "eventKey": "jp-mizuho-february-prime-july-reset-2027",
+  "supersedes": "jp-mizuho-november-variable-reset-notice",
+  "effectiveFrom": null,
+  "effectiveUntil": "2027-02-28",
+  "takeaways": [
+    {
+      "text": "The revised illustration covers loans drawn by 28 February 2027. Applying by then does not lock in the rate. Check the funding date and repayment method in the offer.",
+      "sourceIds": ["rates", "product"]
+    }
+  ],
+  "sections": [
+    {
+      "heading": "What changed since November",
+      "kind": "fact",
+      "text": "Our November report described a conditional July rate from 1.525% for borrowing by 31 March 2027. Mizuho’s revised example now shows borrowing by 28 February 2027 at a variable rate from 1.275% per year, followed by a rate from 1.775% for the July 2027 repayment. The bank gives no publication date for this note. We checked it on 31 December 2026. The note does not establish the same starting rate for March drawdowns.",
+      "sourceIds": ["rates"]
+    },
+    {
+      "heading": "Why the July figure can still change",
+      "kind": "fact",
+      "text": "On 18 December, Mizuho announced that its short-term prime rate would rise from 2.625% to 2.875% on 1 February 2027. The mortgage example incorporates that change. Mizuho says further short-term prime revisions by 1 April would also feed into the July rate. The bank determines the discount after reviewing the application.",
+      "sourceIds": ["prime", "rates"]
+    },
+    {
+      "heading": "A rate review and a payment review are different",
+      "kind": "fact",
+      "text": "Mizuho reviews existing variable rates in April and October for July and January repayments respectively. On its online mortgage with level principal-and-interest payments, it recalculates the payment every five years, counting each 1 October after drawdown as one year. The new payment cannot exceed 125% of the previous one. This limit applies to the payment. Interest can take a larger share meanwhile. With equal principal repayments, the total paid varies with interest each month.",
+      "sourceIds": ["reset", "product"]
+    },
+    {
+      "heading": "Who can use the online purchase product?",
+      "kind": "fact",
+      "text": "For owner-occupied purchases and construction, Mizuho lists JPY 500,000 to JPY 300 million for a single borrower and variable terms of one to 35 years. Rental use is excluded. Applicants must be at least 18 and under 71, finish repayment before age 81, have stable income and qualify for a guarantee and group credit life insurance. The bank generally requires Japanese citizenship or Japanese permanent residence. Non-residents face additional account and in-person requirements.",
+      "sourceIds": ["product"]
+    },
+    {
+      "heading": "Fees and pricing conditions",
+      "kind": "fact",
+      "text": "The handling-fee option includes the guarantee cost in the rate and charges 2.2% of principal at drawdown, with no refund of that fee on prepayment. Partial prepayment via Mizuho Direct is free. Branch prepayment costs JPY 44,000 and full early payoff requires a branch. The best advertised pricing calls for Mizuho Mileage Club membership, Mizuho Direct and generally salary deposits, subject to underwriting.",
+      "sourceIds": ["product", "rates"]
+    },
+    {
+      "heading": "What to request before comparing offers",
+      "kind": "analysis",
+      "text": "Ask the bank for the rate at your planned drawdown and a July breakdown showing interest, principal and the monthly debit. Confirm the fee option and insurance additions. The cited illustration does not establish a universal loan-to-value threshold, a refinancing quote or a rate for an initial fixed period or a fully fixed loan. The February cutoff defines the group in this example. It does not end the loan or its July review.",
+      "sourceIds": ["rates", "product", "reset"]
+    }
+  ],
+  "sources": [
+    {
+      "id": "rates",
+      "publisher": "Mizuho Bank",
+      "title": "住宅ローンの金利一覧（変動金利の注意事項）",
+      "url": "https://www.mizuhobank.co.jp/loan_housing/housingloancost/index.html",
+      "checkedAt": "2026-12-31T02:01:19Z",
+      "documentDate": null
+    },
+    {
+      "id": "prime",
+      "publisher": "Mizuho Bank and Mizuho Trust & Banking",
+      "title": "短期プライムレートの改定について",
+      "url": "https://www.mizuhobank.co.jp/release/pdf/20261218release_jp.pdf",
+      "checkedAt": "2026-12-31T02:03:05Z",
+      "documentDate": "2026-12-18"
+    },
+    {
+      "id": "reset",
+      "publisher": "Mizuho Bank",
+      "title": "変動金利方式の仕組み",
+      "url": "https://www.mizuhobank.co.jp/loan_housing/housingloancost/structure.html",
+      "checkedAt": "2026-12-31T02:02:48Z",
+      "documentDate": "2026-09-03"
+    },
+    {
+      "id": "product",
+      "publisher": "Mizuho Bank",
+      "title": "みずほネット住宅ローン商品概要",
+      "url": "https://www.mizuhobank.co.jp/loan_housing/lineup/nethousingloan_lineup/index.html",
+      "checkedAt": "2026-12-31T02:03:41Z",
+      "documentDate": "2026-12-21"
+    }
+  ],
+  "package": null
+}
