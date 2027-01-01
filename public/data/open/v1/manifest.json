@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "siteUrl": "https://isuperloan.com",
-  "generatedAt": "2027-01-01T01:27:40.731Z",
+  "generatedAt": "2027-01-01T01:45:21.878Z",
   "license": "Public factual observations (CC0-1.0 for RatePro compilation; verify product terms with original official institutions)",
   "llmsTxt": "/llms.txt",
   "llmsFullTxt": "/llms-full.txt",
@@ -103,9 +103,9 @@
       "description": "Published purchase and refinance rates with the institution, rate basis, borrowing terms and official source on each row.",
       "path": "/data/open/v1/jp-rates.csv",
       "rows": 53,
-      "bytes": 14229,
-      "sha256": "88b710e0046b5e498c4b950965b4abdf95a1542838887716b4a4de295e6a88cb",
-      "updatedAt": "2026-12-31T01:44:47.655Z"
+      "bytes": 14227,
+      "sha256": "f86d393c4212bfcddc3f58858f7b49a31cd6b076bbf0ec6bf20aea588d3761bb",
+      "updatedAt": "2027-01-01T01:45:14.412Z"
     },
     {
       "id": "jp-rates-json",
@@ -115,9 +115,9 @@
       "description": "Validated Japan purchase and refinance observations with the rate basis, official source and any separately published reference rate.",
       "path": "/data/open/v1/jp-rates.json",
       "rows": 53,
-      "bytes": 31845,
-      "sha256": "71b8f2f0da37bd3af05577b126e33624be27f22718dd605b559a0438ef25dfe0",
-      "updatedAt": "2026-12-31T01:44:47.655Z"
+      "bytes": 31843,
+      "sha256": "ed787742f021e323c956165df91095c3e753ee7c9914843f4517377e090b262e",
+      "updatedAt": "2027-01-01T01:45:14.412Z"
     },
     {
       "id": "jp-changes-csv",
@@ -126,10 +126,10 @@
       "title": "Japan monthly rate-day changes (CSV)",
       "description": "Observed month-over-month Japan mortgage rate deltas in percentage points and basis points, tagged by institution and rate basis.",
       "path": "/data/open/v1/jp-changes.csv",
-      "rows": 39,
-      "bytes": 9771,
-      "sha256": "604b881873f108e4ce2a1f6d247fe2556f29a411947c1e96dd1126377bf0fc49",
-      "updatedAt": "2026-12-31T01:44:53.941Z"
+      "rows": 53,
+      "bytes": 13175,
+      "sha256": "690a09136868acd95acb0e47ce316be84c612dde7567ac416d99182102f715cc",
+      "updatedAt": "2027-01-01T01:45:21.878Z"
     },
     {
       "id": "jp-changes-atom",
@@ -138,10 +138,10 @@
       "title": "Japan rate-day changes feed (Atom XML)",
       "description": "Subscribe to monthly Japan mortgage rate changes (1st-of-month resets) in any RSS/Atom reader.",
       "path": "/data/open/v1/feeds/jp-changes.xml",
-      "rows": 39,
-      "bytes": 22069,
-      "sha256": "5dcea39238866d5b181ca19fdf29d690a272df80deb6c65fc9e110b7393b3f75",
-      "updatedAt": "2026-12-01T01:53:50.945Z"
+      "rows": 50,
+      "bytes": 28045,
+      "sha256": "c36172b926564a7f3dc9ffb575d64c29ed0bd679af9dffaaeedf989fd0baa6c0",
+      "updatedAt": "2027-01-01T01:45:14.412Z"
     }
   ]
 }
