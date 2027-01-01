@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-31T01:25:52.219Z",
+  "generatedAt": "2027-01-01T01:26:30.755Z",
   "offers": [
     {
       "id": "maybank-fixed-2y",
@@ -624,7 +624,7 @@
       "lockYears": 2,
       "minLoan": 100000,
       "terms": "The source states this schedule is valid from 27 February 2021; a recent observation does not mean a new promotion. Confirm current availability with Standard Chartered. Applies to completed or under-construction HDB/private homes for purchase or refinancing. SORA plus spread is a formula, not an all-in quote. Fees and subsidies are not extracted.",
-      "observedAt": "2026-12-31T01:25:52.219Z",
+      "observedAt": "2027-01-01T01:26:30.755Z",
       "effectiveFrom": "2021-02-27",
       "method": "collector"
     },
@@ -688,7 +688,7 @@
       "rateFloor": 0.85,
       "documentDate": "2026-09-30",
       "terms": "Published new-home-loan PDF; completed-property variable schedule only. Confirm HDB/private eligibility, purchase/refinance purpose and availability with Citi. Tier and loan-band conditions apply. The document print date is not an observation or effective date. The SORA formula is subject to the stated minimum effective rate; no current fixing is collected.",
-      "observedAt": "2026-12-31T01:25:52.219Z",
+      "observedAt": "2027-01-01T01:26:30.755Z",
       "method": "collector"
     },
     {
@@ -752,7 +752,7 @@
       "rateFloor": 0.85,
       "documentDate": "2026-09-30",
       "terms": "Published new-home-loan PDF; completed-property variable schedule only. Confirm HDB/private eligibility, purchase/refinance purpose and availability with Citi. Tier and loan-band conditions apply. The document print date is not an observation or effective date. The SORA formula is subject to the stated minimum effective rate; no current fixing is collected.",
-      "observedAt": "2026-12-31T01:25:52.219Z",
+      "observedAt": "2027-01-01T01:26:30.755Z",
       "method": "collector"
     },
     {
@@ -805,7 +805,7 @@
       "rateFloor": 0.85,
       "documentDate": "2026-09-30",
       "terms": "Limited-tranche two-year fixed schedule, then 1M Compounded SORA plus the published spread. Confirm property type, construction stage, purchase/refinance eligibility and availability with Citi; these are not specified in this table. Tier and loan-band conditions apply. The SORA floor applies to floating stages. Print date is not an effective date. Fees and subsidies are not extracted.",
-      "observedAt": "2026-12-31T01:25:52.219Z",
+      "observedAt": "2027-01-01T01:26:30.755Z",
       "method": "collector"
     },
     {
@@ -859,7 +859,7 @@
       "rateFloor": 0.85,
       "documentDate": "2026-09-30",
       "terms": "Limited-tranche two-year fixed schedule, then 1M Compounded SORA plus the published spread. Confirm property type, construction stage, purchase/refinance eligibility and availability with Citi; these are not specified in this table. Tier and loan-band conditions apply. The SORA floor applies to floating stages. Print date is not an effective date. Fees and subsidies are not extracted.",
-      "observedAt": "2026-12-31T01:25:52.219Z",
+      "observedAt": "2027-01-01T01:26:30.755Z",
       "method": "collector"
     },
     {
@@ -932,7 +932,7 @@
       "rateFloor": 0.85,
       "documentDate": "2026-09-30",
       "terms": "Published building-under-construction package with no lock-in. Confirm HDB/private eligibility, purpose and availability with Citi. Citigold relationship and minimum loan apply. Progressive drawdowns are not modelled. SORA floor applies; print date is not an effective date. Fees and subsidies are not extracted.",
-      "observedAt": "2026-12-31T01:25:52.219Z",
+      "observedAt": "2027-01-01T01:26:30.755Z",
       "method": "collector"
     },
     {
@@ -994,7 +994,7 @@
       "rateFloor": 0.85,
       "documentDate": "2026-09-30",
       "terms": "Published new-home-loan PDF; completed-property variable schedule only. Confirm HDB/private eligibility, purchase/refinance purpose and availability with Citi. Tier and loan-band conditions apply. The document print date is not an observation or effective date. The SORA formula is subject to the stated minimum effective rate; no current fixing is collected.",
-      "observedAt": "2026-12-31T01:25:52.219Z",
+      "observedAt": "2027-01-01T01:26:30.755Z",
       "method": "collector"
     },
     {
@@ -1057,7 +1057,7 @@
       "rateFloor": 0.85,
       "documentDate": "2026-09-30",
       "terms": "Published new-home-loan PDF; completed-property variable schedule only. Confirm HDB/private eligibility, purchase/refinance purpose and availability with Citi. Tier and loan-band conditions apply. The document print date is not an observation or effective date. The SORA formula is subject to the stated minimum effective rate; no current fixing is collected.",
-      "observedAt": "2026-12-31T01:25:52.219Z",
+      "observedAt": "2027-01-01T01:26:30.755Z",
       "method": "collector"
     },
     {
@@ -1109,7 +1109,7 @@
       "rateFloor": 0.85,
       "documentDate": "2026-09-30",
       "terms": "Limited-tranche two-year fixed schedule, then 1M Compounded SORA plus the published spread. Confirm property type, construction stage, purchase/refinance eligibility and availability with Citi; these are not specified in this table. Tier and loan-band conditions apply. The SORA floor applies to floating stages. Print date is not an effective date. Fees and subsidies are not extracted.",
-      "observedAt": "2026-12-31T01:25:52.219Z",
+      "observedAt": "2027-01-01T01:26:30.755Z",
       "method": "collector"
     },
     {
@@ -1162,44 +1162,41 @@
       "rateFloor": 0.85,
       "documentDate": "2026-09-30",
       "terms": "Limited-tranche two-year fixed schedule, then 1M Compounded SORA plus the published spread. Confirm property type, construction stage, purchase/refinance eligibility and availability with Citi; these are not specified in this table. Tier and loan-band conditions apply. The SORA floor applies to floating stages. Print date is not an effective date. Fees and subsidies are not extracted.",
-      "observedAt": "2026-12-31T01:25:52.219Z",
+      "observedAt": "2027-01-01T01:26:30.755Z",
       "method": "collector"
     }
   ],
   "sources": [
     {
       "sourceId": "dbs-hdb",
-      "attemptedAt": "2026-12-31T01:25:52.219Z",
+      "attemptedAt": "2027-01-01T01:26:30.755Z",
       "successAt": "2026-12-31T01:25:52.219Z",
-      "status": "ok",
-      "message": "Collected from official public page",
+      "status": "error",
+      "message": "Collection failed; last observation retained. HTTP 403",
+      "failureKind": "http",
+      "httpStatus": 403,
       "attempts": 1
     },
     {
       "sourceId": "dbs-green",
-      "attemptedAt": "2026-12-31T01:25:52.219Z",
+      "attemptedAt": "2027-01-01T01:26:30.755Z",
       "successAt": "2026-12-31T01:25:52.219Z",
-      "status": "ok",
-      "message": "Collected from official public page",
+      "status": "error",
+      "message": "Collection failed; last observation retained. HTTP 403",
+      "failureKind": "http",
+      "httpStatus": 403,
       "attempts": 1
     },
     {
       "sourceId": "hdb",
-      "attemptedAt": "2026-12-31T01:25:52.219Z",
+      "attemptedAt": "2027-01-01T01:26:30.755Z",
       "successAt": "2026-12-31T01:25:52.219Z",
-      "status": "ok",
-      "message": "Collected from official CPF Board · Quarterly announcement; HDB primary page unavailable.",
+      "status": "error",
+      "message": "Collection failed (CPF / AskGov · HDB quarterly rate); last observation retained. HTTP 403",
+      "failureKind": "http",
+      "httpStatus": 403,
       "attempts": 1,
-      "fallbackSourceId": "cpf-release",
-      "fallbackFailures": [
-        {
-          "failureKind": "http",
-          "httpStatus": 403,
-          "attempts": 1,
-          "message": "HTTP 403",
-          "sourceId": "cpf-askgov"
-        }
-      ],
+      "fallbackSourceId": "cpf-askgov",
       "primaryFailure": {
         "failureKind": "http",
         "httpStatus": 403,
@@ -1209,7 +1206,7 @@
     },
     {
       "sourceId": "maybank",
-      "attemptedAt": "2026-12-31T01:25:52.219Z",
+      "attemptedAt": "2027-01-01T01:26:30.755Z",
       "successAt": "2026-11-14T11:59:37.734Z",
       "status": "error",
       "message": "Collection failed; last observation retained. Request timed out",
@@ -1218,24 +1215,24 @@
     },
     {
       "sourceId": "sc-sora",
-      "attemptedAt": "2026-12-31T01:25:52.219Z",
-      "successAt": "2026-12-31T01:25:52.219Z",
+      "attemptedAt": "2027-01-01T01:26:30.755Z",
+      "successAt": "2027-01-01T01:26:30.755Z",
       "status": "ok",
       "message": "Collected from official public page",
       "attempts": 1
     },
     {
       "sourceId": "uob-sora",
-      "attemptedAt": "2026-12-31T01:25:52.219Z",
+      "attemptedAt": "2027-01-01T01:26:30.755Z",
       "successAt": "2026-12-25T01:26:16.898Z",
       "status": "error",
       "message": "Collection failed; last observation retained. Redirect rejected",
       "failureKind": "response",
-      "attempts": 2
+      "attempts": 1
     },
     {
       "sourceId": "sbi",
-      "attemptedAt": "2026-12-31T01:25:52.219Z",
+      "attemptedAt": "2027-01-01T01:26:30.755Z",
       "successAt": "2026-12-09T01:26:01.739Z",
       "status": "error",
       "message": "Collection failed; last observation retained. HTTP 403",
@@ -1245,8 +1242,8 @@
     },
     {
       "sourceId": "citi",
-      "attemptedAt": "2026-12-31T01:25:52.219Z",
-      "successAt": "2026-12-31T01:25:52.219Z",
+      "attemptedAt": "2027-01-01T01:26:30.755Z",
+      "successAt": "2027-01-01T01:26:30.755Z",
       "status": "ok",
       "message": "Collected from official public page",
       "attempts": 1
