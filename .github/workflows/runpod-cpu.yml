@@ -39,24 +39,23 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
-      - name: Test the controller without credentials
-        run: python3 -B -m unittest discover -s collectors/sg/runpod -p 'test_*.py'
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '22'
+      - name: Test encrypted return and cleanup without credentials
+        run: /usr/bin/python3 -I -B -m unittest discover -s collectors/sg/runpod -p 'test_*.py'
       - name: Check inventory and quote, then run only if confirmed
         env:
           RUNPOD: ${{ secrets.RUNPOD }}
           MODE: ${{ inputs.mode }}
           EXPECTED_SHA: ${{ inputs.expected_sha }}
           CONFIRM_PAID: ${{ inputs.confirm_paid }}
-        run: python3 -I collectors/sg/runpod/trial.py "$MODE"
+        run: /usr/bin/python3 -I collectors/sg/runpod/trial.py "$MODE"
       - name: Repeat the ownership and removal check
         if: always() && inputs.mode == 'trial'
         env:
           RUNPOD: ${{ secrets.RUNPOD }}
-        run: python3 -I collectors/sg/runpod/trial.py sweep
-      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
-        if: inputs.mode == 'trial'
-        with:
-          node-version: '22'
+        run: /usr/bin/python3 -I collectors/sg/runpod/trial.py sweep
       - name: Validate against the reviewed public snapshot without credentials
         if: inputs.mode == 'trial'
         run: |
@@ -94,4 +93,4 @@ jobs:
       - name: Independently verify inventory for this run only
         env:
           RUNPOD: ${{ secrets.RUNPOD }}
-        run: python3 -I collectors/sg/runpod/trial.py sweep
+        run: /usr/bin/python3 -I collectors/sg/runpod/trial.py sweep

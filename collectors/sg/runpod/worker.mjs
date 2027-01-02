@@ -1,8 +1,8 @@
-// Standalone, dependency-free Node worker. The controller passes only the
-// digest of a one-use grant. The RunPod key and GitHub token stay off the Pod.
-import { createHash, timingSafeEqual } from 'node:crypto';
-import { createServer } from 'node:http';
+// One outbound capture. Only the runner has the private decryption key.
+import { createCipheriv, createPublicKey, publicEncrypt, randomBytes } from 'node:crypto';
+import { setTimeout as delay } from 'node:timers/promises';
 import { pathToFileURL } from 'node:url';
+import { gzipSync } from 'node:zlib';
 
 const sources = [
   ['sbi', 'https://sg.statebank/en/home-loans'],
@@ -56,42 +56,85 @@ async function read([source, url], fetcher) {
   }
 }
 
-export function createWorker(digest, fetcher = fetch) {
-  if (typeof digest !== 'string' || !/^[0-9a-f]{64}$/.test(digest))
-    throw Error('Invalid grant configuration');
-  const expected = Buffer.from(digest, 'hex');
-  let used = false;
-  const server = createServer({ headersTimeout: 8000, requestTimeout: 10000 }, (req, res) => {
-    const send = (status, data) => {
-      res.writeHead(status, { 'cache-control': 'no-store', 'content-type': 'application/json' });
-      res.end(JSON.stringify(data));
-    };
-    if (!used && req.method === 'GET' && req.url === '/health') return send(200, { ready: true });
-
-    const values = req.headersDistinct.authorization;
-    const token = values?.length === 1 && /^Bearer ([a-f0-9]{64})$/.exec(values[0])?.[1];
-    if (
-      used ||
-      req.method !== 'POST' ||
-      req.url !== '/capture' ||
-      req.headers['transfer-encoding'] ||
-      (req.headers['content-length'] ?? '0') !== '0' ||
-      !token ||
-      !timingSafeEqual(expected, createHash('sha256').update(token).digest())
-    )
-      return send(404, {});
-
-    // Burn before yielding. A client disconnect, timeout or concurrent request
-    // must never cause a second attempt. Keep the process alive until deletion.
-    used = true;
-    Promise.all(sources.map((source) => read(source, fetcher))).then(
-      (entries) => send(200, { entries }),
-      () => send(500, {}),
-    );
-  });
-  server.setTimeout(45_000);
-  return server;
+export async function capture(fetcher = fetch) {
+  return { entries: await Promise.all(sources.map((source) => read(source, fetcher))) };
 }
 
-if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url)
-  createWorker(process.env.RATEPRO_GRANT_SHA256).listen(8080, '0.0.0.0');
+const spki = { type: 'spki', format: 'der' };
+
+function settings(env) {
+  const {
+    RATEPRO_RUN: run,
+    RATEPRO_SHA: sha,
+    RATEPRO_WORKER: worker,
+    RATEPRO_RECIPIENT: key,
+  } = env;
+  if (
+    !/^ratepro-sg-cpu-[0-9]+$/.test(run) ||
+    !/^[a-f0-9]{40}$/.test(sha) ||
+    !/^[a-f0-9]{64}$/.test(worker) ||
+    typeof key !== 'string' ||
+    key.length > 1024
+  )
+    throw Error('Invalid run configuration');
+  const recipient = createPublicKey({ ...spki, key: Buffer.from(key, 'base64') });
+  if (
+    recipient.asymmetricKeyType !== 'rsa' ||
+    recipient.asymmetricKeyDetails.modulusLength !== 2048 ||
+    recipient.export(spki).toString('base64') !== key
+  )
+    throw Error('Invalid recipient');
+  return { recipient, aad: Buffer.from(['ratepro-v1', run, sha, worker].join('|')) };
+}
+
+function seal(envelope, { recipient, aad }) {
+  const data = Buffer.from(JSON.stringify(envelope));
+  if (data.length > 10_670_000) throw Error('Oversized envelope');
+  const key = randomBytes(32);
+  const iv = randomBytes(12);
+  try {
+    const wrapped = publicEncrypt({ key: recipient, oaepHash: 'sha256' }, key);
+    const cipher = createCipheriv('aes-256-gcm', key, iv);
+    cipher.setAAD(aad);
+    const ciphertext = Buffer.concat([cipher.update(gzipSync(data)), cipher.final()]);
+    // A single authenticated message, split only for the container log transport.
+    const encoded = Buffer.concat([wrapped, iv, cipher.getAuthTag(), ciphertext]).toString(
+      'base64',
+    );
+    const total = Math.ceil(encoded.length / 3000);
+    if (total > 4000) throw Error('Too many frames');
+    return Array.from({ length: total }, (_, index) =>
+      ['RP1', index, total, encoded.slice(index * 3000, (index + 1) * 3000)].join(':'),
+    );
+  } finally {
+    key.fill(0);
+  }
+}
+
+export function frames(envelope, env) {
+  return seal(envelope, settings(env));
+}
+
+function writeLine(line) {
+  return new Promise((resolve, reject) =>
+    process.stdout.write(line + '\n', (error) => (error ? reject(error) : resolve())),
+  );
+}
+
+if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {
+  // The write callback handles stream errors without printing exception details.
+  process.stdout.on('error', () => {});
+  try {
+    const config = settings(process.env);
+    await writeLine('RP1-START');
+    const lines = seal(await capture(), config);
+    for (const line of lines) {
+      await writeLine(line);
+      await delay(8);
+    }
+    await writeLine('RP1-DONE');
+  } catch {
+    await writeLine('RP1-ERROR').catch(() => {});
+  }
+  // The launcher's watchdog keeps the Pod alive while the runner receives the frames.
+}

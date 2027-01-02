@@ -2,7 +2,7 @@
 
 [RunPod CPU source trial](https://github.com/jasonjiang8866/ratepro/actions/workflows/runpod-cpu.yml)
 is manual and owner-only. It tests one anonymous read per public page (SBI,
-Maybank, DBS HDB and DBS Green). It has no schedule or write permission.
+Maybank, DBS HDB and DBS Green). It has no schedule or repository write permission.
 The existing collectors, snapshots and manual publication process are unchanged.
 
 ## Run
@@ -34,11 +34,11 @@ The existing collectors, snapshots and manual publication process are unchanged.
   the disk. With a conservative 28-day month this is at most USD 0.015187 for
   15 minutes. The trial ceiling is USD 0.10 including cleanup. This estimate
   is a guard in the controller, not a provider billing guarantee.
-- The controller allows 270 seconds for readiness. It sends a random
-  one-use bearer grant to the Pod over HTTPS. Only its digest is in the Pod.
-  The official Node 22 Bookworm slim Linux amd64 image is pinned by digest.
-  Only the reviewed worker is embedded. Bank requests never follow redirects
-  or repeat. A blocked response is recorded as a failure.
+- The official Node 22 Bookworm slim Linux amd64 image is pinned by digest.
+  The embedded worker starts once at boot. It has no inbound listener, exposed
+  ports, GitHub token, RunPod key or upload credentials. Each request uses a
+  fixed public URL with no cookies, redirects or retries. Collection can start
+  before the runner observes placement and even if the create reply is lost.
 - The process exits after six minutes with termination on exit and no restart.
   An independent provider stop is set for eight minutes after submission.
   The controller deletes on exit, including lost replies, and checks paginated
@@ -53,14 +53,38 @@ The existing collectors, snapshots and manual publication process are unchanged.
   are excluded from logs. [Review procedures](../../../docs/REVIEW.md) remain
   separate.
 
+## Encrypted return
+
+1. The controller generates an ephemeral RSA-2048 key pair in memory before
+   creating the Pod. Only its public key goes to the worker.
+2. The worker gzips one bounded JSON envelope and encrypts it with a fresh
+   AES-256-GCM key. Associated data binds the run name, revision and worker
+   digest. RSA-OAEP with SHA-256 wraps the AES key. Container stdout contains
+   fixed status markers and numbered ciphertext chunks. Treat provider logs
+   as retained even after Pod deletion. The private key is never persisted.
+3. The runner validates ownership, price, image, placement, recipient and
+   absence of exposed ports before reading the exact Pod's
+   [container log stream](https://docs.runpod.io/api-reference-v2/pods/stream-pod-logs).
+   Only this authenticated RunPod API endpoint receives the log request.
+   Reconnecting reads the backlog and accepts identical duplicates. A missing
+   chunk, conflicting frame, wrong context or invalid tag prevents validation.
+4. The runner authenticates the envelope before bounded decompression. An
+   encrypted document is still untrusted. The offline verifier checks the full
+   source set, observation times and parser evidence within the final two
+   minutes before receipt, bounded by the run start. It publishes only a
+   diagnostic summary in the workflow. No plaintext page enters an artifact.
+
 ## Local checks
 
-Use Python 3.12 and Node 22.12 or later with the repository lockfile.
+Use Node 22.12 or later with the repository lockfile and Python 3.12 with
+`cryptography`. Ubuntu runners use the system interpreter and its
+`python3-cryptography` package. The offline launcher test substitutes a
+synthetic fetch function and passes only the generated Pod environment.
 
 ```sh
-python3 -B -m unittest discover -s collectors/sg/runpod -p 'test_*.py'
+/usr/bin/python3 -I -B -m unittest discover -s collectors/sg/runpod -p 'test_*.py'
 npm test -- tests/runpod-worker.test.ts tests/runpod-verify.test.ts
-actionlint .github/workflows/runpod-cpu.yml
+actionlint .github/workflows/checks.yml .github/workflows/runpod-cpu.yml
 ```
 
 See the [RunPod API v2](https://docs.runpod.io/api-reference-v2/overview),
@@ -74,29 +98,28 @@ A refusal reports a fixed stage, HTTP status and response format. For example,
 existing access for the affected stage. The controller neither changes
 permissions nor retries a denial.
 
-| Stage                     | RunPod API v2 scope |
-| ------------------------- | ------------------- |
-| inventory, pod-status     | pods:read           |
-| cpu-catalog, disk-catalog | catalog:read        |
-| create, delete            | pods:write          |
+| Stage                       | RunPod API v2 scope |
+| --------------------------- | ------------------- |
+| inventory, pod-status, logs | pods:read           |
+| cpu-catalog, disk-catalog   | catalog:read        |
+| create, delete              | pods:write          |
 
 An HTML denial alone does not identify which permission is missing. A denied
 preflight does not create a Pod.
 
-## Diagnosing a startup timeout
+## Diagnosing an incomplete return
 
-If the 270-second readiness window expires the controller emits a single
-`readiness` event before cleanup. `lastState` and `placed` describe the last
-validated Pod response. `healthChecks` counts requests to the worker.
+The runner waits up to 270 seconds for the encrypted result. On timeout it
+reports only the last validated Pod state, placement match, poll and stream
+counts, worker start marker and received chunk count.
 
-- Zero checks means the controller never observed a running Pod at the
-  requested location. Check `polls` and `lastState` before investigating HTTP.
-- A positive count means the controller tried the HTTP proxy. `lastHealth`
-  reports only the final HTTP status or a fixed error category. A failure
-  here occurs before any bank request.
+- Zero streams means the runner did not see a running Pod at the selected
+  site. The worker may still have started.
+- Zero chunks after opening the stream means no result frame was received.
+  Inspect the start marker and stream count. Do not assume a bank failure.
+- An interrupted or denied stream cannot trigger another bank read or Pod
+  creation. A 401 or 403 stops the trial and starts cleanup.
 
-An interruption during a health check triggers cleanup immediately. The
-controller allows up to 350 seconds for startup and capture together, then
-reserves 90 seconds for cleanup before the eight-minute provider stop.
-Review both inventory checks even after a timeout. A timeout does not
-authorize a second launch.
+The controller has a 350-second hard limit before cleanup and allows 90
+seconds for deletion before the independent eight-minute provider stop.
+Always verify the final inventory. A timeout does not authorize a second launch.

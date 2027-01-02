@@ -6,9 +6,9 @@ import hashlib
 import json
 import math
 import os
+from http.client import HTTPException
 from pathlib import Path
 import re
-import secrets
 import signal
 import sys
 import time
@@ -22,9 +22,9 @@ PREFIX = "ratepro-sg-cpu-"
 DISK = 5
 CAP = 0.10
 WINDOW_MINUTES = 15
-STARTUP_SECONDS = 270
-# Allow for the last status/health requests and capture before the 360 s worker exit.
-ACTIVE_SECONDS = STARTUP_SECONDS + 80
+RETURN_SECONDS = 270
+# Hard ceiling even for a stalled API or a stream that never stops.
+ACTIVE_SECONDS = 350
 API = "https://api.runpod.io/v2"
 WORKER = (HERE / "worker.mjs").read_bytes()
 WORKER_HASH = hashlib.sha256(WORKER).hexdigest()
@@ -157,9 +157,8 @@ def inventory(api):
     raise Error("inventory-truncated")
 
 
-def spec(name, sha, offer, grant):
-    # The Pod gets only public worker code and a one-use grant digest. Its
-    # process exits independently even if the runner disappears after creation.
+def spec(name, sha, offer, recipient):
+    # Only a one-run public key goes to the worker. No inbound listener or credentials.
     encoded = base64.b64encode(gzip.compress(WORKER, mtime=0)).decode("ascii")
     command = (
         "const fs=require('node:fs');"
@@ -170,13 +169,13 @@ def spec(name, sha, offer, grant):
         "process.argv[1]='/tmp/worker.mjs';import('file:///tmp/worker.mjs');"
     )
     return dict(name=name, cloud="SECURE", cpu={"id": offer["flavor"], "vcpuCount": 2},
-                dataCenterIds=[offer["dc"]], disk=DISK, image=IMAGE, ports=["8080/http"],
+                dataCenterIds=[offer["dc"]], disk=DISK, image=IMAGE, ports=[],
                 startSsh=False, startJupyter=False, entrypoint=["/usr/local/bin/node"], cmd=["-e", command],
                 stopAt=stamp(now() + dt.timedelta(minutes=8)),
                 restarts={"policy": "NEVER", "terminateOnExit": True},
                 env={"RATEPRO_JS": encoded, "RATEPRO_SHA": sha, "RATEPRO_RUN": name,
                      "RATEPRO_WORKER": WORKER_HASH,
-                     "RATEPRO_GRANT_SHA256": hashlib.sha256(grant.encode("ascii")).hexdigest()})
+                     "RATEPRO_RECIPIENT": recipient})
 
 
 def owned(pod, name, sha, pod_id=None):
@@ -216,7 +215,8 @@ def validate(pod, payload, offer, pod_id):
             and pod["cpu"]["id"] == offer["flavor"] and pod["cpu"]["vcpuCount"] == 2
             and pod["disk"] == DISK and not any((pod.get("mounts") or {}).values())
             and pod["restarts"]["policy"] == "NEVER" and pod["restarts"]["terminateOnExit"] is True
-            and pod["ports"] == ["8080/http"] and 0 < amount(pod["cost"]) <= offer["compute"] + 1e-8,
+            and pod["ports"] == [] and pod["env"].get("RATEPRO_RECIPIENT") == payload["env"]["RATEPRO_RECIPIENT"]
+            and 0 < amount(pod["cost"]) <= offer["compute"] + 1e-8,
             "allocation-mismatch")
     require(pod.get("stopAt") and dt.datetime.fromisoformat(pod["stopAt"]) <=
             dt.datetime.fromisoformat(payload["stopAt"]) + dt.timedelta(seconds=1), "stop-mismatch")
@@ -224,52 +224,94 @@ def validate(pod, payload, offer, pod_id):
     require(pod["dataCenterId"] in (None, offer["dc"]), "placement-mismatch")
 
 
-def collect(api, pod_id, payload, offer, grant, deadline, folder):
-    require(re.fullmatch("[a-z0-9-]{3,55}", pod_id), "invalid-proxy-id")
-    url = "https://" + pod_id + "-8080.proxy.runpod.net"
-    polls = checks = 0
-    state, placed, health = "not-polled", False, "not-attempted"
+def read_events(stream, receiver, deadline):
+    # RunPod v2 puts one JSON object on each SSE data line. Ignore event IDs,
+    # heartbeats and unrelated output. Never print the stream or follow links.
+    # Even a heartbeat-only stream must yield to a fresh status check and backfill.
+    deadline = min(deadline, time.monotonic() + 45)
+    for _ in range(25_000):
+        if time.monotonic() >= deadline:
+            return None
+        line = stream.readline(16_385)
+        if not line:
+            return None
+        require(len(line) <= 16_384, "log-event-too-large")
+        if not line.startswith(b"data:"):
+            continue
+        try:
+            event = json.loads(line[5:])
+        except (ValueError, RecursionError):
+            raise Error("log-event-invalid") from None
+        if isinstance(event, dict) and event.get("source") == "container":
+            entry = event.get("line")
+            result = receiver.feed(entry)
+            if result is not None:
+                return result
+            if entry.strip() == "RP1-DONE" and receiver.count:
+                return None  # Missing frames. Request backfill, never restart the worker.
+    raise Error("log-stream-limit")
+
+
+def receive(pod_id, receiver, deadline):
+    # Only a GET against the authenticated control plane for the validated ID.
+    # Re-read historical lines on disconnect. Receiver deduplicates exact frames.
+    require(re.fullmatch(r"[a-zA-Z0-9_-]{3,64}", pod_id), "invalid-log-id")
+    req = Request(API + "/pods/" + pod_id + "/logs?source=container&tail=5000",
+                  headers={"Authorization": "Bearer " + os.environ["RUNPOD"],
+                           "Accept": "text/event-stream", "User-Agent": "ratepro-actions/1.0"})
+    try:
+        with build_opener(NoRedirect).open(req, timeout=20) as response:
+            require(response.status == 200 and response.headers.get_content_type() == "text/event-stream",
+                    "logs-bad-response")
+            return read_events(response, receiver, deadline)
+    except HTTPError as exc:
+        with exc:
+            if exc.code not in (404, 502, 503, 504):
+                raise Error(f"logs-http-{exc.code}") from None
+    except (OSError, HTTPException):
+        pass
+    return None
+
+
+def collect(api, pod_id, payload, offer, receiver, deadline, folder, created):
+    polls = streams = 0
+    state, placed = "not-polled", False
     while time.monotonic() < deadline:
         pod = api("/pods/" + pod_id)
         validate(pod, payload, offer, pod_id)
-        # Only record values after validate() enforces the state allowlist.
         polls += 1
         state, placed = pod["status"], pod["dataCenterId"] == offer["dc"]
         if state == "RUNNING" and placed:
-            checks += 1
-            try:
-                code, raw = request(url + "/health", "GET", {}, timeout=5, limit=4096)
-                if code != 200:
-                    health = f"http-{code}" if type(code) is int and 100 <= code <= 599 else "invalid-status"
-                elif json.loads(raw) == {"ready": True}:
-                    break
-                else:
-                    health = "unexpected-payload"
-            except Error as exc:
-                if str(exc) == "interrupted":
-                    raise
-                health = "oversized" if str(exc) == "oversized" else "transport"
-            except (ValueError, RecursionError):
-                health = "invalid-json"
+            streams += 1
+            raw = receive(pod_id, receiver, deadline)
+            if raw is not None:
+                # Both bounds come from the runner. Limit eligible observations
+                # to this Pod lifetime and the final two minutes before receipt.
+                end = dt.datetime.now(dt.timezone.utc)
+                start = max(created, end - dt.timedelta(seconds=120))
+                with (folder / "input").open("xb") as out:
+                    out.write(raw)
+                (folder / "bounds").write_text(stamp(start) + "\n" + stamp(end) + "\n")
+                emit(phase="received", polls=polls, streams=streams, chunks=receiver.count)
+                return
         time.sleep(5)
-    else:
-        # Never log the proxy URL, headers, response body or exception text.
-        emit(phase="readiness", polls=polls, lastState=state, placed=placed,
-             healthChecks=checks, lastHealth=health)
-        raise Error("startup-timeout")
-    start = stamp(now())
-    code, raw = request(url + "/capture", "POST", {"Authorization": "Bearer " + grant},
-                        b"", timeout=55, limit=10_670_000)
-    end = stamp(dt.datetime.now(dt.timezone.utc))
-    require(code == 200, "worker-" + str(code))
-    with (folder / "input").open("xb") as out:
-        out.write(raw)
-    (folder / "bounds").write_text(start + "\n" + end + "\n")
+    emit(phase="return-timeout", polls=polls, lastState=state, placed=placed,
+         streams=streams, started=receiver.started, chunks=receiver.count)
+    raise Error("incomplete-return" if streams else "startup-timeout")
 
 
 def launch(api, name, sha, offer, folder):
-    grant = secrets.token_hex(32)
-    payload = spec(name, sha, offer, grant)
+    # Import only for launch. A sweep must work without the crypto dependency.
+    if __package__:
+        from . import return_channel
+    else:
+        # -I excludes the script directory. Add only this reviewed sibling path.
+        if str(HERE) not in sys.path:
+            sys.path.append(str(HERE))
+        import return_channel
+    receiver = return_channel.Receiver(name, sha, WORKER_HASH)
+    payload = spec(name, sha, offer, receiver.recipient)
+    created = now()
     start = time.monotonic()
     pod_id = None
     try:
@@ -279,7 +321,9 @@ def launch(api, name, sha, offer, folder):
         pod_id = pod["id"]
         emit(phase="created", pod=pod_id, stopAt=payload["stopAt"])
         validate(pod, payload, offer, pod_id)
-        collect(api, pod_id, payload, offer, grant, start + STARTUP_SECONDS, folder)
+        collect(api, pod_id, payload, offer, receiver, start + RETURN_SECONDS, folder, created)
+    except return_channel.ChannelError as exc:
+        raise Error(str(exc)) from None
     finally:
         signal.alarm(90)
         if pod_id is None:
