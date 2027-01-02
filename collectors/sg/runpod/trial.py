@@ -22,6 +22,9 @@ PREFIX = "ratepro-sg-cpu-"
 DISK = 5
 CAP = 0.10
 WINDOW_MINUTES = 15
+STARTUP_SECONDS = 270
+# Allow for the last status/health requests and capture before the 360 s worker exit.
+ACTIVE_SECONDS = STARTUP_SECONDS + 80
 API = "https://api.runpod.io/v2"
 WORKER = (HERE / "worker.mjs").read_bytes()
 WORKER_HASH = hashlib.sha256(WORKER).hexdigest()
@@ -243,6 +246,8 @@ def collect(api, pod_id, payload, offer, grant, deadline, folder):
                 else:
                     health = "unexpected-payload"
             except Error as exc:
+                if str(exc) == "interrupted":
+                    raise
                 health = "oversized" if str(exc) == "oversized" else "transport"
             except (ValueError, RecursionError):
                 health = "invalid-json"
@@ -274,7 +279,7 @@ def launch(api, name, sha, offer, folder):
         pod_id = pod["id"]
         emit(phase="created", pod=pod_id, stopAt=payload["stopAt"])
         validate(pod, payload, offer, pod_id)
-        collect(api, pod_id, payload, offer, grant, start + 225, folder)
+        collect(api, pod_id, payload, offer, grant, start + STARTUP_SECONDS, folder)
     finally:
         signal.alarm(90)
         if pod_id is None:
@@ -321,7 +326,7 @@ def main(mode):
                 "paid-consent")
         folder = Path(os.environ["RUNNER_TEMP"]) / "ratepro-private"
         folder.mkdir(mode=0o700)
-        signal.alarm(330)
+        signal.alarm(ACTIVE_SECONDS)
         launch(api, name, sha, offer, folder)
 
 

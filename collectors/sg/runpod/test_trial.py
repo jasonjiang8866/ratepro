@@ -355,6 +355,24 @@ class TrialTests(unittest.TestCase):
                 output.assert_called_once_with(phase="readiness", polls=2, lastState="RUNNING",
                                                placed=True, healthChecks=2, lastHealth=category)
 
+    def test_interrupt_during_health_check_goes_straight_to_cleanup(self):
+        offer = trial.quote(self.api)
+
+        def simulated(path, method="GET", body=None, key=None):
+            if method == "POST":
+                self.api.pods = [{**body, "status": "RUNNING", "id": "pod123", "cost": 0.06, "dataCenterId": DC}]
+                return self.api.pods[0]
+            return self.api(path, method, body, key)
+
+        with (patch.object(trial, "request", side_effect=lambda *a, **kw: trial.stop()) as send,
+              patch.object(trial.time, "monotonic", side_effect=[0, 0, 1]),
+              patch.object(trial, "emit") as output, self.assertRaisesRegex(trial.Error, "interrupted")):
+            trial.launch(simulated, NAME, SHA, offer, None)
+        send.assert_called_once()
+        self.assertEqual(send.call_args.args[1:], ("GET", {}))
+        self.assertEqual(self.api.deleted, ["pod123"])
+        self.assertEqual([c.kwargs["phase"] for c in output.call_args_list], ["created", "cleanup"])
+
     def test_timeout_still_cleans_up_without_a_second_create(self):
         offer = trial.quote(self.api)
         creates = []
@@ -367,13 +385,14 @@ class TrialTests(unittest.TestCase):
                 return pod
             return self.api(path, method, body, key)
 
-        with (patch.object(trial.time, "monotonic", side_effect=[0, 0, 225, 230]),
+        with (patch.object(trial.time, "monotonic", side_effect=[0, 0, 225, 270, 275]),
               patch.object(trial, "emit") as output, self.assertRaisesRegex(trial.Error, "startup-timeout")):
             trial.launch(simulated, NAME, SHA, offer, None)
         self.assertEqual(creates, [("/pods", NAME)])
         self.assertEqual(self.api.deleted, ["pod123"])
         self.assertEqual(self.api.pods, [])
         self.assertEqual([c.kwargs["phase"] for c in output.call_args_list], ["created", "readiness", "cleanup"])
+        self.assertEqual(output.call_args_list[1].kwargs["polls"], 2)
 
     def test_worker_transfer_and_cleanup(self):
         calls = []
