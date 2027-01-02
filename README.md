@@ -204,8 +204,11 @@ Run `npm run test:ui` after building to exercise both markets and retry paths.
 For SBI and Maybank, [local review](docs/REVIEW.md) accepts complete evidence
 from the public page only. On a network with ordinary access, `npm run capture:sbi`
 can prepare the three SBI schedules for review from a single fresh request.
-After review, `stage --with-exports` also produces a
-candidate data bundle under `review-output/`. This never updates the live feed.
+For a trusted Linux host, [`npm run capture:sg`](docs/REVIEW.md#daily-capture-on-a-trusted-linux-host)
+prepares both banks against public main, once per Singapore day, with an
+optional cron schedule and private per-bank review packages. After review,
+`stage --with-exports` also produces a candidate data bundle under
+`review-output/`. Neither command updates the live feed.
 
 ### Extend sources
 

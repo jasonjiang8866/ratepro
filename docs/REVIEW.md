@@ -49,6 +49,65 @@ permits exact SBI service contacts listed on the [loan page](https://sg.stateban
 These checks cannot guarantee that a file is public. If a page is flagged,
 stop and review the source. Do not edit its contents to pass the checks.
 
+### Daily capture on a trusted Linux host
+
+Run `npm run --silent capture:sg` from a dedicated checkout with Node 22.12+,
+`npm ci`, util-linux `flock`, and ordinary public access. Use an unprivileged
+account and persistent local storage. No token or arguments are needed. Use one
+host and avoid overlapping an existing Maybank schedule. The job reads the
+public GitHub main commit, obtains its SG snapshot, and makes one anonymous
+request to each bank. It uses 12 seconds for SBI and 30 seconds for Maybank,
+2 MB each, with no retry or redirect. A changed main invalidates the batch.
+
+For daily operation, this optional user crontab entry assumes the host uses
+Singapore time and Node and npm are on cron's PATH. Adjust the checkout path.
+Use `15 5` for the same time on a UTC host. Installation is manual.
+
+```cron
+15 13 * * * cd /opt/ratepro && umask 077 && npm run --silent capture:sg
+```
+
+For a Mac, use the [launchd template](../collectors/sg/com.ratepro.sg-capture.plist)
+instead of cron. In a local copy set the absolute checkout and Node 22.12+
+executable paths. Run `npm ci` first. The template runs the same Node entry
+point directly at 13:15 in the host's time zone. The atomic Singapore-day
+directory guard applies on both platforms. The additional `flock` guard and
+exit code 75 are specific to the Linux npm wrapper. Validate the copy with
+`plutil -lint` before installing it as a user LaunchAgent. Follow Apple's
+[launchd guide](https://developer.apple.com/library/archive/documentation/MacOSX/Conceptual/BPSystemStartup/Chapters/ScheduledJobs.html).
+Use only one scheduler. Nothing installs or enables itself.
+
+For a completed run the JSON result on stdout is also in
+`review-output/sg-YYYY-MM-DD/run.json`. The date is the Singapore start day.
+
+| Exit | Result                                                                        |
+| ---- | ----------------------------------------------------------------------------- |
+| 0    | Both banks prepared for review.                                               |
+| 2    | One bank prepared. The other has a failure category and optional HTTP status. |
+| 1    | No usable batch, a previous attempt that day, or a setup error.               |
+| 75   | Another run holds the checkout lock. No requests made.                        |
+
+A failed bank has a fixed code. For `source-url`, check the bank's canonical
+public URL. For `private-or-restricted`, stop and confirm anonymous public
+availability. Never remove a challenge or edit the response to pass. For
+`parse` or `product-group`, review the current table format or product set
+before changing the parser. For `not-current`, verify the clock, observation
+time and document validity against main. Other validation errors use
+`evidence-rejected`. Transport errors use `http`, `timeout`, `network` or
+`response`. Leave the retained rates unchanged and avoid automatic retries.
+
+Only process a completed receipt with `pending-review` entries. Review each
+bank's `official.html`, `candidate.json` and `review.md` in its `sbi/` or
+`maybank/` subdirectory. Follow the stage procedure below on a clean checkout
+whose SG feed matches `baseSha256`. Keep candidates separate. If one bank is
+published first or the feed changes, prepare and review the other again with
+the original evidence and time. Never copy an old staged snapshot over a newer one.
+
+An interrupted run can leave a directory without a receipt. Ignore it. The
+directory reserves that day even after a crash. The next Singapore day gets a
+new directory. Keep the current day intact and retire older evidence according
+to local retention requirements. No files are uploaded or automatically deleted.
+
 ### One-shot SBI capture in a trusted environment
 
 Run `npm run capture:sbi` without arguments from a clean checkout where ordinary

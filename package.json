@@ -26,6 +26,7 @@
     "test:ui": "node scripts/check-ui.mjs && node scripts/check-trends-ui.mjs && node tests/source-health-ui.mjs",
     "research:cpf": "node --import tsx scripts/cpf-browser.ts",
     "research:maybank": "node --import tsx scripts/maybank-diagnostics.ts",
+    "capture:sg": "flock -n -E 75 . node --import tsx scripts/capture-sg.ts",
     "capture:sbi": "node --import tsx scripts/capture-sbi.ts",
     "capture:maybank": "node --import tsx scripts/capture-maybank.ts",
     "job:maybank": "node --import tsx scripts/maybank-job.ts",
