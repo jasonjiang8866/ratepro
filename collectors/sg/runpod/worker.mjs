@@ -56,8 +56,10 @@ async function read([source, url], fetcher) {
   }
 }
 
-export async function capture(fetcher = fetch) {
-  return { entries: await Promise.all(sources.map((source) => read(source, fetcher))) };
+export async function capture(fetcher = fetch, target = 'all') {
+  if (!['maybank', 'sbi', 'all'].includes(target)) throw Error('Invalid target');
+  const selected = target === 'all' ? sources : sources.filter(([id]) => id === target);
+  return { entries: await Promise.all(selected.map((source) => read(source, fetcher))) };
 }
 
 const spki = { type: 'spki', format: 'der' };
@@ -77,14 +79,22 @@ function settings(env) {
     key.length > 1024
   )
     throw Error('Invalid run configuration');
+  return {
+    recipient: publicRecipient(key),
+    aad: Buffer.from(['ratepro-v1', run, sha, worker].join('|')),
+  };
+}
+
+function publicRecipient(key) {
   const recipient = createPublicKey({ ...spki, key: Buffer.from(key, 'base64') });
   if (
     recipient.asymmetricKeyType !== 'rsa' ||
     recipient.asymmetricKeyDetails.modulusLength !== 2048 ||
+    recipient.asymmetricKeyDetails.publicExponent !== 65537n ||
     recipient.export(spki).toString('base64') !== key
   )
     throw Error('Invalid recipient');
-  return { recipient, aad: Buffer.from(['ratepro-v1', run, sha, worker].join('|')) };
+  return recipient;
 }
 
 function seal(envelope, { recipient, aad }) {
@@ -98,21 +108,25 @@ function seal(envelope, { recipient, aad }) {
     cipher.setAAD(aad);
     const ciphertext = Buffer.concat([cipher.update(gzipSync(data)), cipher.final()]);
     // A single authenticated message, split only for the container log transport.
-    const encoded = Buffer.concat([wrapped, iv, cipher.getAuthTag(), ciphertext]).toString(
-      'base64',
-    );
-    const total = Math.ceil(encoded.length / 3000);
-    if (total > 4000) throw Error('Too many frames');
-    return Array.from({ length: total }, (_, index) =>
-      ['RP1', index, total, encoded.slice(index * 3000, (index + 1) * 3000)].join(':'),
-    );
+    return Buffer.concat([wrapped, iv, cipher.getAuthTag(), ciphertext]);
   } finally {
     key.fill(0);
   }
 }
 
+// Called only by the credential-free verifier on the runner after validation.
+// The reviewer's public key never goes to the Pod.
+export function sealReview(envelope, key, aad) {
+  return seal(envelope, { recipient: publicRecipient(key), aad });
+}
+
 export function frames(envelope, env) {
-  return seal(envelope, settings(env));
+  const encoded = seal(envelope, settings(env)).toString('base64');
+  const total = Math.ceil(encoded.length / 3000);
+  if (total > 4000) throw Error('Too many frames');
+  return Array.from({ length: total }, (_, index) =>
+    ['RP1', index, total, encoded.slice(index * 3000, (index + 1) * 3000)].join(':'),
+  );
 }
 
 function writeLine(line) {
@@ -125,9 +139,11 @@ if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) 
   // The write callback handles stream errors without printing exception details.
   process.stdout.on('error', () => {});
   try {
-    const config = settings(process.env);
+    settings(process.env);
+    const target = process.env.RATEPRO_TARGET;
+    if (!target) throw Error('Missing target');
     await writeLine('RP1-START');
-    const lines = seal(await capture(), config);
+    const lines = frames(await capture(fetch, target), process.env);
     for (const line of lines) {
       await writeLine(line);
       await delay(8);

@@ -12,7 +12,7 @@ const {
   capture,
   frames,
 }: {
-  capture: (fetcher: typeof fetch) => Promise<{ entries: unknown[] }>;
+  capture: (fetcher: typeof fetch, target?: string) => Promise<{ entries: unknown[] }>;
   frames: (envelope: unknown, env: NodeJS.ProcessEnv) => string[];
 } = await import(workerPath);
 const ids = ['sbi', 'maybank', 'dbs-hdb', 'dbs-green'] as const;
@@ -21,6 +21,7 @@ const { publicKey, privateKey } = generateKeyPairSync('rsa', { modulusLength: 20
 const env = {
   RATEPRO_RECIPIENT: publicKey.export({ type: 'spki', format: 'der' }).toString('base64'),
   RATEPRO_RUN: 'ratepro-sg-cpu-12345',
+  RATEPRO_TARGET: 'all',
   RATEPRO_SHA: 'a'.repeat(40),
   RATEPRO_WORKER: 'b'.repeat(64),
 };
@@ -84,6 +85,21 @@ describe('isolated RunPod CPU worker', () => {
         },
       });
     }
+  });
+
+  it('limits a single-source request to one fixed URL and rejects unknown scopes before fetch', async () => {
+    const calls: string[] = [];
+    const fetcher: typeof fetch = async (url) => {
+      calls.push(String(url));
+      return response(String(url), 'denied', 403);
+    };
+    for (const source of ['maybank', 'sbi'] as const)
+      expect(await capture(fetcher, source)).toEqual({
+        entries: [{ source, reason: 'http', httpStatus: 403 }],
+      });
+    await expect(capture(fetcher, 'dbs-green')).rejects.toThrow('Invalid target');
+    await expect(capture(fetcher, 'https://example.invalid')).rejects.toThrow('Invalid target');
+    expect(calls).toEqual([urls[1], urls[0]]);
   });
 
   it('redacts unsuccessful responses and network exceptions without retrying any of them', async () => {

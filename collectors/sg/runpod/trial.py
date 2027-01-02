@@ -157,7 +157,89 @@ def inventory(api):
     raise Error("inventory-truncated")
 
 
-def spec(name, sha, offer, recipient):
+def maybank_gate(feed, at):
+    """Only a fresh, exhausted transient failure can justify a second environment."""
+    def instant(value):
+        parsed = dt.datetime.fromisoformat(value)
+        if parsed.tzinfo is None:
+            raise ValueError()
+        return parsed
+
+    try:
+        if feed["version"] != 1:
+            return "invalid-snapshot"
+        status, = [s for s in feed["sources"] if s["sourceId"] == "maybank"]
+        if status["status"] == "ok":
+            return "primary-healthy"
+        if status["status"] != "error" or status.get("attempts") != 2:
+            return "no-exhausted-failure"
+        # Keep in sync with scripts/retrieval.ts. Denials and rate limits stop here.
+        kind = status.get("failureKind")
+        if not ((kind in ("network", "timeout") and "httpStatus" not in status)
+                or (kind == "http" and status.get("httpStatus") in (408, 500, 502, 503, 504))):
+            return "not-transient"
+        attempted = instant(status["attemptedAt"])
+        generated = instant(feed["generatedAt"])
+        if not attempted <= generated <= at or at - attempted >= dt.timedelta(days=1):
+            return "outside-window"
+        if "successAt" in status and instant(status["successAt"]) >= attempted:
+            return "already-covered"
+        offers = [o for o in feed["offers"] if o["sourceId"] == "maybank"]
+        if any(instant(o["observedAt"]) >= attempted for o in offers):
+            return "already-covered"
+        if len(offers) != 6 or {o["id"] for o in offers} != {
+            "maybank-fixed-2y", "maybank-fixed-3y", "maybank-sora-1m", "maybank-sora-3m",
+            "maybank-sora-1m-buc", "maybank-sora-3m-buc",
+        }:
+            return "product-group"
+    except (KeyError, TypeError, ValueError, OverflowError):
+        return "invalid-snapshot"
+    return "eligible"
+
+
+def check_main(sha):
+    # Public metadata only. Never forward the RunPod key or follow a redirect.
+    def metadata(path):
+        status, data = request("https://api.github.com/repos/jasonjiang8866/ratepro" + path,
+                               "GET", {"Accept": "application/vnd.github+json",
+                                       "User-Agent": "ratepro-actions/1.0"})
+        require(status == 200, "github-state-unavailable")
+        return json.loads(data)
+
+    prs = metadata("/pulls?state=open&per_page=100")
+    require(isinstance(prs, list) and len(prs) < 100, "github-state-unavailable")
+    for pr in prs:
+        head = pr["head"]
+        if (head["ref"].startswith("data/maybank-")
+                and head["repo"]["full_name"] == "jasonjiang8866/ratepro"):
+            raise Error("pending-maybank-pr")
+    require(metadata("/git/ref/heads/main")["object"]["sha"] == sha, "main-changed")
+
+
+def check_reviewer(encoded):
+    # Validate the offline reviewer's public key before any allocation.
+    from cryptography.hazmat.primitives import serialization
+    from cryptography.hazmat.primitives.asymmetric import rsa
+    try:
+        require(0 < len(encoded) <= 1024, "review-public-key")
+        key = serialization.load_der_public_key(base64.b64decode(encoded, validate=True))
+        require(isinstance(key, rsa.RSAPublicKey) and key.key_size == 2048
+                and key.public_numbers().e == 65537, "review-public-key")
+        der = key.public_bytes(serialization.Encoding.DER, serialization.PublicFormat.SubjectPublicKeyInfo)
+        require(base64.b64encode(der).decode("ascii") == encoded, "review-public-key")
+    except (ValueError, TypeError):
+        raise Error("review-public-key") from None
+
+
+def plan(snapshot):
+    try:
+        return maybank_gate(json.loads(snapshot), now())
+    except (ValueError, RecursionError):
+        return "invalid-snapshot"
+
+
+def spec(name, sha, offer, recipient, target="all"):
+    require(target in ("maybank", "sbi", "all"), "invalid-target")
     # Only a one-run public key goes to the worker. No inbound listener or credentials.
     encoded = base64.b64encode(gzip.compress(WORKER, mtime=0)).decode("ascii")
     command = (
@@ -175,7 +257,7 @@ def spec(name, sha, offer, recipient):
                 restarts={"policy": "NEVER", "terminateOnExit": True},
                 env={"RATEPRO_JS": encoded, "RATEPRO_SHA": sha, "RATEPRO_RUN": name,
                      "RATEPRO_WORKER": WORKER_HASH,
-                     "RATEPRO_RECIPIENT": recipient})
+                     "RATEPRO_RECIPIENT": recipient, "RATEPRO_TARGET": target})
 
 
 def owned(pod, name, sha, pod_id=None):
@@ -215,6 +297,7 @@ def validate(pod, payload, offer, pod_id):
             and pod["cpu"]["id"] == offer["flavor"] and pod["cpu"]["vcpuCount"] == 2
             and pod["disk"] == DISK and not any((pod.get("mounts") or {}).values())
             and pod["restarts"]["policy"] == "NEVER" and pod["restarts"]["terminateOnExit"] is True
+            and pod["env"].get("RATEPRO_TARGET") == payload["env"]["RATEPRO_TARGET"]
             and pod["ports"] == [] and pod["env"].get("RATEPRO_RECIPIENT") == payload["env"]["RATEPRO_RECIPIENT"]
             and 0 < amount(pod["cost"]) <= offer["compute"] + 1e-8,
             "allocation-mismatch")
@@ -300,7 +383,7 @@ def collect(api, pod_id, payload, offer, receiver, deadline, folder, created):
     raise Error("incomplete-return" if streams else "startup-timeout")
 
 
-def launch(api, name, sha, offer, folder):
+def launch(api, name, sha, offer, folder, target="all"):
     # Import only for launch. A sweep must work without the crypto dependency.
     if __package__:
         from . import return_channel
@@ -310,7 +393,7 @@ def launch(api, name, sha, offer, folder):
             sys.path.append(str(HERE))
         import return_channel
     receiver = return_channel.Receiver(name, sha, WORKER_HASH)
-    payload = spec(name, sha, offer, receiver.recipient)
+    payload = spec(name, sha, offer, receiver.recipient, target)
     created = now()
     start = time.monotonic()
     pod_id = None
@@ -342,6 +425,10 @@ def stop(*_args):
 
 def main(mode):
     os.umask(0o077)
+    source = HERE.parents[2] / "public/data/rates.json"
+    if mode == "plan":
+        emit(phase="maybank-plan", decision=plan(source.read_bytes()))
+        return
     sha = os.environ["GITHUB_SHA"]
     run = os.environ["GITHUB_RUN_ID"]
     require(os.environ.get("GITHUB_REPOSITORY") == "jasonjiang8866/ratepro"
@@ -360,18 +447,41 @@ def main(mode):
         emit(phase="independent-inventory", run=run, inventory="absent")
         return
     require(mode in ("preflight", "trial") and os.environ.get("EXPECTED_SHA") == sha, "revision")
-    require(not any(p["name"].startswith(PREFIX) for p in inventory(api)), "existing-trial")
-    offer = quote(api)
-    emit(phase="preflight", sha=sha, worker=WORKER_HASH, image=IMAGE, vcpu=2, diskGB=DISK,
-         snapshot=hashlib.sha256((HERE.parents[2] / "public/data/rates.json").read_bytes()).hexdigest(),
-         **offer)
+    target = os.environ.get("TARGET")
+    require(target in ("maybank", "sbi", "all"), "invalid-target")
+    recipient = os.environ.get("REVIEW_PUBLIC_KEY", "")
+    require(not recipient or target == "maybank", "unexpected-review-key")
     if mode == "trial":
         require(os.environ.get("CONFIRM_PAID") == "true" and os.environ.get("GITHUB_RUN_ATTEMPT") == "1",
                 "paid-consent")
+    snapshot = source.read_bytes()
+    if target != "sbi":
+        decision = plan(snapshot)
+        emit(phase="maybank-plan", decision=decision)
+        if decision != "eligible":
+            if mode == "preflight":
+                return
+            raise Error("ineligible-maybank")
+        if target == "maybank" and (mode == "trial" or recipient):
+            check_reviewer(recipient)
+        check_main(sha)
+    require(not any(p["name"].startswith(PREFIX) for p in inventory(api)), "existing-trial")
+    offer = quote(api)
+    emit(phase="preflight", sha=sha, worker=WORKER_HASH, image=IMAGE, vcpu=2, diskGB=DISK,
+         snapshot=hashlib.sha256(snapshot).hexdigest(), target=target,
+         reviewerConfigured=bool(recipient), **offer)
+    if mode == "trial":
+        # A slow inventory or catalog request can take us past the freshness limit.
+        if target != "sbi":
+            require(plan(snapshot) == "eligible", "ineligible-maybank")
         folder = Path(os.environ["RUNNER_TEMP"]) / "ratepro-private"
         folder.mkdir(mode=0o700)
         signal.alarm(ACTIVE_SECONDS)
-        launch(api, name, sha, offer, folder)
+        launch(api, name, sha, offer, folder, target)
+        if target != "sbi":
+            signal.alarm(60)
+            check_main(sha)
+            require(source.read_bytes() == snapshot and plan(snapshot) == "eligible", "base-changed")
 
 
 if __name__ == "__main__":

@@ -49,6 +49,16 @@ permits exact SBI service contacts listed on the [loan page](https://sg.stateban
 These checks cannot guarantee that a file is public. If a page is flagged,
 stop and review the source. Do not edit its contents to pass the checks.
 
+### Manual Maybank fallback after a transient failure
+
+The [CPU fallback](../collectors/sg/runpod/README.md#check-eligibility) is
+owner-dispatched after a recent exhausted primary failure. It cannot publish
+rates. Follow the [offline handoff](../collectors/sg/runpod/README.md#offline-maybank-review)
+to verify and open a sealed file locally. Read the original and the before/after
+review, then use the explicit staging step below with the reviewed candidate
+hash. Use a separate `data/maybank-*` branch for the data PR so other
+recovery checks can detect it. A diagnostic-only run provides no evidence file.
+
 ### Daily capture on a trusted Linux host
 
 Run `npm run --silent capture:sg` from a dedicated checkout with Node 22.12+,

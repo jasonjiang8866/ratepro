@@ -1,14 +1,16 @@
-import { constants } from 'node:fs';
-import { open, readFile } from 'node:fs/promises';
-import { resolve } from 'node:path';
+import { readFile } from 'node:fs/promises';
+import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { z } from 'zod';
 import { prepareReview } from '../../../scripts/review-file';
+import { rejectionDiagnostic } from '../../../scripts/review-rejection';
+import { boundedInput } from './input';
+import { sealCandidate, type ReviewTarget } from './review';
 import { MAX_BYTES } from '../../../src/lib/data';
 import { FeedSchema } from '../../../src/lib/schema';
 
 // The worker is untrusted. Reject extra fields, repeated sites and arbitrary
-// failure text. Only re-parsed counts and locally computed digests can leave.
+// failure text. Only validated Maybank evidence can enter a sealed review file.
 const maxEnvelope = 10_670_000;
 const sources = ['sbi', 'maybank', 'dbs-hdb', 'dbs-green'] as const;
 const source = z.enum(sources);
@@ -33,39 +35,31 @@ const entry = z.union([
   }),
   z.strictObject({ source, reason: z.enum(['response', 'network', 'timeout']) }),
 ]);
-const envelope = z.strictObject({ entries: z.tuple([entry, entry, entry, entry]) });
+const envelope = z.strictObject({ entries: z.array(entry).min(1).max(sources.length) });
 const stamp = z.iso.datetime().transform((s) => Date.parse(s));
 
-async function loadEnvelope(path: string) {
-  const file = await open(path, constants.O_RDONLY | constants.O_NOFOLLOW | constants.O_NONBLOCK);
-  try {
-    const stats = await file.stat();
-    if (
-      !stats.isFile() ||
-      stats.uid !== process.getuid?.() ||
-      stats.nlink !== 1 ||
-      (stats.mode & 0o7777) !== 0o600 ||
-      stats.size < 1 ||
-      stats.size > maxEnvelope
-    )
-      throw Error('Invalid private input');
-    // Bound the actual read even if the file grows after stat.
-    const bytes = Buffer.alloc(stats.size + 1);
-    let used = 0;
-    while (used < bytes.length) {
-      const { bytesRead } = await file.read(bytes, used, bytes.length - used);
-      if (!bytesRead) break;
-      used += bytesRead;
-    }
-    if (used !== stats.size) throw Error('Unstable input');
-    const text = new TextDecoder('utf-8', { fatal: true }).decode(bytes.subarray(0, used));
-    return envelope.parse(JSON.parse(text));
-  } finally {
-    await file.close();
-  }
+type Scope = { target: 'sbi' | 'all' } | ReviewTarget;
+
+function scope(env: NodeJS.ProcessEnv): Scope {
+  const target = env.TARGET;
+  if ((target === 'sbi' || target === 'all') && !env.REVIEW_PUBLIC_KEY) return { target };
+  if (target === 'maybank' && env.REVIEW_PUBLIC_KEY && env.GITHUB_RUN_ID && env.GITHUB_SHA)
+    return {
+      target,
+      recipient: env.REVIEW_PUBLIC_KEY,
+      run: env.GITHUB_RUN_ID,
+      revision: env.GITHUB_SHA,
+    };
+  throw Error('Invalid verification scope');
 }
 
-export async function verifyCapture(path: string, started: string, finished: string, base: string) {
+export async function verifyCapture(
+  path: string,
+  started: string,
+  finished: string,
+  base: string,
+  options: Scope = { target: 'all' },
+) {
   const start = stamp.parse(started);
   const end = stamp.parse(finished);
   const now = new Date().toISOString();
@@ -79,12 +73,21 @@ export async function verifyCapture(path: string, started: string, finished: str
   )
     throw Error('Invalid capture window');
 
-  const payload = await loadEnvelope(path);
+  const bytes = await boundedInput(path, maxEnvelope);
+  const payload = envelope.parse(
+    JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes)),
+  );
+  const requested = options.target === 'all' ? sources : [options.target];
+  if (
+    payload.entries.length !== requested.length ||
+    payload.entries.some((item, i) => item.source !== requested[i])
+  )
+    throw Error('Unexpected source');
+  let review;
   const entries = [];
   let validated = 0;
-  for (const [index, item] of payload.entries.entries()) {
-    const source = sources[index];
-    if (item.source !== source) throw Error('Unexpected source');
+  for (const item of payload.entries) {
+    const source = item.source;
     if ('reason' in item) {
       entries.push({
         source,
@@ -95,7 +98,12 @@ export async function verifyCapture(path: string, started: string, finished: str
       continue;
     }
     const at = Date.parse(item.observedAt);
-    if (at < start - 10_000 || at > end + 10_000 || at > Date.parse(now))
+    if (
+      at < start - 10_000 ||
+      at > end + 10_000 ||
+      at > Date.parse(now) ||
+      (source === 'maybank' && at <= Date.parse(feed.generatedAt))
+    )
       throw Error('Invalid observation time');
     const document = Buffer.from(item.documentBase64, 'base64');
     if (
@@ -104,10 +112,11 @@ export async function verifyCapture(path: string, started: string, finished: str
       document.toString('base64') !== item.documentBase64
     )
       throw Error('Invalid document encoding');
+    let candidate;
     try {
       // Reuse the full group, freshness, source and evidence guards. SBI and
       // Maybank also pass through the existing private-page tripwires.
-      const candidate = await prepareReview({
+      candidate = await prepareReview({
         source,
         format: 'html',
         document,
@@ -115,19 +124,24 @@ export async function verifyCapture(path: string, started: string, finished: str
         base,
         now,
       });
-      entries.push({
-        source,
-        status: 'validated',
-        products: candidate.offers.length,
-        sha256: candidate.documentSha256,
-      });
-      validated++;
-    } catch {
-      entries.push({ source, status: 'failed', reason: 'evidence-rejected' });
+    } catch (error) {
+      entries.push({ source, status: 'failed', ...rejectionDiagnostic(source, error) });
+      continue;
     }
+    // A sealing failure must fail the whole handoff, never report "ready".
+    if (options.target === 'maybank')
+      review = await sealCandidate(dirname(path), options, candidate, item.documentBase64);
+    entries.push({
+      source,
+      status: 'validated',
+      products: candidate.offers.length,
+      sha256: candidate.documentSha256,
+    });
+    validated++;
   }
   return {
-    status: validated === sources.length ? 'ready' : validated ? 'partial' : 'failed',
+    status: validated === requested.length ? 'ready' : validated ? 'partial' : 'failed',
+    ...(review ? { review } : {}),
     entries,
   };
 }
@@ -139,7 +153,13 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
       new URL('../../../public/data/rates.json', import.meta.url),
       'utf8',
     );
-    const report = await verifyCapture(process.argv[2], process.argv[3], process.argv[4], base);
+    const report = await verifyCapture(
+      process.argv[2],
+      process.argv[3],
+      process.argv[4],
+      base,
+      scope(process.env),
+    );
     console.log(JSON.stringify(report));
   } catch {
     // Do not leak parser messages, rejected values, filenames or the response.

@@ -20,6 +20,7 @@ import { nodePage } from './collect';
 import { parseCiti, pdfText } from './citi';
 import { parseHdbAskGov } from './hdb-askgov';
 import { CPF_URL, parseCpfBoard, sha256 } from './cpf-browser';
+import { RestrictedPageError } from './review-rejection';
 import { validateCollectedGroup } from './source-health';
 import { generateOpenDataBundle } from './build-open-data';
 import { OPEN_DATA_INPUTS, OPEN_DATA_PREFIXES } from './maybank-job';
@@ -93,13 +94,17 @@ function checkOfficialPage(html: string, source: 'sbi' | 'maybank') {
     ) ||
     /<input\b[^>]*\b(?:type|name)\s*=\s*["']?(?:password|csrf[_-]?token|access[_-]?token|session[_-]?id)\b/i.test(
       text,
-    ) ||
+    )
+  )
+    throw new RestrictedPageError('private-fields');
+  if (
     /\b[STFGM]\d{7}[A-Z]\b/i.test(text) ||
     /\b[\w.+-]{1,64}@[\w.-]{1,200}\.[a-z]{2,}\b/i.test(contacts) ||
-    /\b[3689]\d{3}[\s-]?\d{4}\b/.test(phones) ||
-    /\b(?:access denied|verify you are human|sign out|log out)\b/i.test(body)
+    /\b[3689]\d{3}[\s-]?\d{4}\b/.test(phones)
   )
-    throw Error('Possible private or restricted content; obtain a clean public source');
+    throw new RestrictedPageError('contact-or-id');
+  if (/\b(?:access denied|verify you are human|sign out|log out)\b/i.test(body))
+    throw new RestrictedPageError('restricted-page');
 }
 export async function prepareReview(input: {
   source: ReviewSource;
