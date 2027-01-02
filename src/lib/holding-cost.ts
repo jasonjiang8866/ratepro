@@ -54,6 +54,7 @@ export function calculateHoldingCosts(
     newInitialRate: repriceRate,
     newThereafterRate: repriceRate,
     initialPeriodYears: 0,
+    additionalResets: undefined,
     rateAddonBps: 0,
     upfrontFees: repriceFee,
     cashRebate: 0,

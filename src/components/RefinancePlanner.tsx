@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useImperativeHandle, useRef, useState, type Ref } from 'react';
+import type { OfferResult, RefinanceQuote } from '../lib/refinance-offer';
 import { marketInfo, marketMoney, type MarketCode } from '../lib/markets';
 import {
   defaultRefinanceDraft,
@@ -10,7 +11,10 @@ import { defaultTerms, exitTerms, HoldingCostComparison } from './HoldingCostCom
 import { Input } from './ui/input';
 import { BreakEvenDetails, RefinanceSavings } from './RefinanceSavings';
 
+export type RefinanceActions = { select: (quote: RefinanceQuote) => void };
 type Props = {
+  ref: Ref<RefinanceActions>;
+  resolveOffer: (id: string) => OfferResult;
   market: MarketCode;
   principal: string;
   years: string;
@@ -27,7 +31,7 @@ function parseField(raw: string): number {
   return Number(raw.replaceAll(',', ''));
 }
 
-export function RefinancePlanner({ market, principal, years }: Props) {
+export function RefinancePlanner({ market, principal, years, ref, resolveOffer }: Props) {
   const currency = marketInfo(market).currency;
   const principalNum = parseField(principal);
   const yearsNum = parseField(years);
@@ -35,8 +39,11 @@ export function RefinancePlanner({ market, principal, years }: Props) {
     defaultRefinanceDraft(market, principalNum),
   );
 
-  const setField = (key: keyof MarketRefinanceDefaults, value: string) =>
+  const rebateEdited = useRef(false);
+  function setField(key: keyof MarketRefinanceDefaults, value: string) {
+    if (key === 'cashRebate') rebateEdited.current = true;
     setDraft((prev) => ({ ...prev, [key]: value }));
+  }
 
   const clampedHorizon =
     Number.isFinite(yearsNum) && yearsNum >= 1
@@ -49,27 +56,91 @@ export function RefinancePlanner({ market, principal, years }: Props) {
       ? defaultRefinanceDraft('JP', principalNum).upfrontFees
       : draft.upfrontFees;
   const [terms, setTerms] = useState(() => defaultTerms(market));
-  const { plan, costs } = calculateHoldingCosts(
-    {
-      market,
-      principal: principalNum,
-      years: yearsNum,
-      horizonYears: clampedHorizon,
-      currentRate: parseField(draft.currentRate),
-      newInitialRate: parseField(draft.newInitialRate),
-      initialPeriodYears: parseField(draft.initialPeriodYears),
-      newThereafterRate: parseField(draft.newThereafterRate),
-      rateAddonBps: parseField(draft.rateAddonBps),
-      upfrontFees: parseField(upfrontFees),
-      cashRebate: parseField(draft.cashRebate),
-      clawbackOrPenalty: parseField(draft.clawbackOrPenalty),
+  const disclosure = useRef<HTMLDetailsElement>(null);
+  const summary = useRef<HTMLElement>(null);
+  const [selected, setSelected] = useState<{
+    quote: RefinanceQuote;
+    manual: RefinanceQuote['fields'];
+    manualLock: string;
+    manualRebate: string;
+  }>();
+  const quote = selected?.quote;
+  const latest = quote && resolveOffer(quote.id);
+  const invalid = latest && (!latest.ok || JSON.stringify(latest.quote) !== JSON.stringify(quote));
+
+  useImperativeHandle(ref, () => ({
+    select(next) {
+      if (next.market !== market || !disclosure.current) return;
+      const { newInitialRate, initialPeriodYears, newThereafterRate, rateAddonBps } = draft;
+      setSelected({
+        quote: next,
+        manual: selected?.manual ?? {
+          newInitialRate,
+          initialPeriodYears,
+          newThereafterRate,
+          rateAddonBps,
+        },
+        manualLock: selected?.manualLock ?? terms.refinanceMonths,
+        manualRebate: selected?.manualRebate ?? draft.cashRebate,
+      });
+      setDraft((d) => ({
+        ...d,
+        ...next.fields,
+        cashRebate: rebateEdited.current ? d.cashRebate : '0',
+      }));
+      setTerms((t) => ({
+        ...t,
+        refinanceMonths:
+          next.lockMonths !== null
+            ? String(next.lockMonths)
+            : selected && selected.quote.lockMonths !== null
+              ? selected.manualLock
+              : t.refinanceMonths,
+      }));
+      disclosure.current.open = true;
+      summary.current?.focus({ preventScroll: true });
+      summary.current?.scrollIntoView({ block: 'start' });
     },
-    parseField(terms.repriceRate),
-    parseField(terms.repriceFee),
-    exitTerms(terms),
-  );
+  }));
+
+  function detach() {
+    if (!selected) return;
+    setDraft((d) => ({
+      ...d,
+      ...selected.manual,
+      cashRebate: rebateEdited.current ? d.cashRebate : selected.manualRebate,
+    }));
+    setTerms((t) => ({ ...t, refinanceMonths: selected.manualLock }));
+    setSelected(undefined);
+    summary.current?.focus({ preventScroll: true });
+  }
+
+  const { plan, costs } = invalid
+    ? { plan: null, costs: null }
+    : calculateHoldingCosts(
+        {
+          market,
+          principal: principalNum,
+          years: yearsNum,
+          horizonYears: clampedHorizon,
+          currentRate: parseField(draft.currentRate),
+          newInitialRate: parseField(draft.newInitialRate),
+          initialPeriodYears: parseField(draft.initialPeriodYears),
+          newThereafterRate: parseField(draft.newThereafterRate),
+          rateAddonBps: parseField(draft.rateAddonBps),
+          additionalResets: quote?.resets?.slice(1),
+          upfrontFees: parseField(upfrontFees),
+          cashRebate: parseField(draft.cashRebate),
+          clawbackOrPenalty: parseField(draft.clawbackOrPenalty),
+        },
+        parseField(terms.repriceRate),
+        parseField(terms.repriceFee),
+        exitTerms(terms),
+      );
 
   const prefix = market === 'SG' ? 'sg-refi' : 'jp-refi';
+  const assumption = parseField(draft.newThereafterRate);
+  const validAssumption = assumption >= 0 && assumption <= 30;
   const showThereafter = parseField(draft.initialPeriodYears) > 0;
 
   return (
@@ -77,8 +148,8 @@ export function RefinancePlanner({ market, principal, years }: Props) {
       className="watch-card refinance-planner"
       aria-label={`${currency} total-cost and refinance break-even planner`}
     >
-      <details className="refi-details">
-        <summary className="refi-summary">
+      <details ref={disclosure} className="refi-details">
+        <summary ref={summary} className="refi-summary">
           <span className="eyebrow">TOTAL COST &amp; REFINANCE · {currency}</span>
           <strong>Will refinancing break even?</strong>
           <small>
@@ -89,6 +160,94 @@ export function RefinancePlanner({ market, principal, years }: Props) {
         </summary>
 
         <div className="refi-body">
+          {quote && (
+            <div className="linked-rate" data-linked-offer={quote.id}>
+              <div className="eyebrow">Refinance scenario · {currency}</div>
+              <strong>{quote.title}</strong>
+              {invalid ? (
+                <p role="alert">
+                  {latest && !latest.ok ? latest.reason : 'The terms or benchmark changed.'} Select
+                  a current offer to recalculate.
+                </p>
+              ) : (
+                <>
+                  {plan && costs && (
+                    <button
+                      type="button"
+                      className="linked-saving"
+                      onClick={() => {
+                        const result =
+                          disclosure.current?.querySelector<HTMLElement>('.holding-result');
+                        result?.focus({ preventScroll: true });
+                        result?.scrollIntoView({ block: 'center' });
+                      }}
+                    >
+                      <b>{signedMoney(costs.refinance.saved, market)}</b>
+                      <span>
+                        Estimated savings vs staying · {plan.horizonMonths / 12} yr
+                        {terms.payOff ? ' · full payoff' : ''}
+                      </span>
+                      <u>Compare all three options ↓</u>
+                    </button>
+                  )}
+                  <p>{quote.note}</p>
+                  {plan && Number(draft.rateAddonBps) !== 0 && (
+                    <p>
+                      Calculation applies an additional {Number(draft.rateAddonBps) > 0 ? '+' : ''}
+                      {Number(draft.rateAddonBps)} bps to each rate below (0–30% range).
+                    </p>
+                  )}
+                  <div className="linked-steps">
+                    <span>
+                      Start <b>{quote.fields.newInitialRate}%</b>
+                    </span>
+                    {(
+                      quote.resets ??
+                      (showThereafter
+                        ? [
+                            {
+                              afterYears: Number(quote.fields.initialPeriodYears),
+                              rate: quote.fields.newThereafterRate,
+                            },
+                          ]
+                        : [])
+                    ).map((step) => (
+                      <span key={step.afterYears}>
+                        Year {step.afterYears + 1}{' '}
+                        {step.rate !== '' ? (
+                          <b>{step.rate}%</b>
+                        ) : validAssumption ? (
+                          <b>Assumed {assumption}%</b>
+                        ) : (
+                          <button
+                            type="button"
+                            onClick={() => document.getElementById(prefix + '-thereafter')?.focus()}
+                          >
+                            Enter rate
+                          </button>
+                        )}
+                      </span>
+                    ))}
+                  </div>
+                  <p>
+                    {quote.lockMonths === null
+                      ? 'Lock-in is a scenario input. Confirm it with the bank.'
+                      : 'Published lock-in · ' + quote.lockMonths + ' months.'}{' '}
+                    Fees, rebates, penalties and any extra stress below are scenario inputs. Check
+                    eligibility with the bank.
+                  </p>
+                </>
+              )}
+              <div className="linked-actions">
+                <a href={quote.url} target="_blank" rel="noreferrer">
+                  Source ↗
+                </a>
+                <button type="button" onClick={detach}>
+                  Restore manual rates
+                </button>
+              </div>
+            </div>
+          )}
           <p className="calc-footnote">
             Use your outstanding balance and remaining term above. These examples are editable.
             Include legal and valuation costs in refinance fees. Enter any penalty and subsidy
@@ -111,13 +270,14 @@ export function RefinancePlanner({ market, principal, years }: Props) {
                 </button>
                 <button
                   type="button"
-                  onClick={() =>
+                  onClick={() => {
+                    rebateEdited.current = true;
                     setDraft((d) => ({
                       ...d,
                       upfrontFees: '2500',
                       cashRebate: '2000',
-                    }))
-                  }
+                    }));
+                  }}
                 >
                   Refinance (S$2.5k · S$2k rebate)
                 </button>
@@ -189,6 +349,7 @@ export function RefinancePlanner({ market, principal, years }: Props) {
                 min="0"
                 max="30"
                 step="0.01"
+                readOnly={!!quote}
                 value={draft.newInitialRate}
                 onChange={(e) => setField('newInitialRate', e.target.value)}
               />
@@ -203,13 +364,14 @@ export function RefinancePlanner({ market, principal, years }: Props) {
                 min="0"
                 max={market === 'SG' ? 35 : 50}
                 step="1"
+                readOnly={!!quote}
                 value={draft.initialPeriodYears}
                 onChange={(e) => setField('initialPeriodYears', e.target.value)}
               />
             </div>
             <div>
               <label htmlFor={`${prefix}-thereafter`} className="field-label">
-                Thereafter rate (%)
+                {quote?.resets ? 'First reset rate (%)' : 'Thereafter rate (%)'}
               </label>
               <Input
                 id={`${prefix}-thereafter`}
@@ -217,14 +379,16 @@ export function RefinancePlanner({ market, principal, years }: Props) {
                 min="0"
                 max="30"
                 step="0.01"
+                readOnly={!!quote?.fields.newThereafterRate}
                 disabled={!showThereafter}
+                placeholder={quote?.fields.newThereafterRate === '' ? 'Required' : undefined}
                 value={draft.newThereafterRate}
                 onChange={(e) => setField('newThereafterRate', e.target.value)}
               />
             </div>
             <div>
               <label htmlFor={`${prefix}-addon`} className="field-label">
-                Rate add-on / stress (bps)
+                {quote ? 'Additional stress (bps)' : 'Rate add-on / stress (bps)'}
               </label>
               <Input
                 id={`${prefix}-addon`}
@@ -351,13 +515,12 @@ export function RefinancePlanner({ market, principal, years }: Props) {
                   <dt>Monthly payment change</dt>
                   <dd>
                     {signedMoney(plan.initialMonthlyDelta, market)}/mo
-                    {plan.next.hasRateReset && (
-                      <small>
-                        After Yr {draft.initialPeriodYears}:{' '}
-                        {marketMoney(plan.next.thereafterMonthly, market)}/mo (
-                        {signedMoney(plan.thereafterMonthlyDelta, market)})
+                    {plan.rateResets.map((reset) => (
+                      <small key={reset.month}>
+                        Month {reset.month} · {marketMoney(reset.monthly, market)}/mo (
+                        {signedMoney(reset.monthly - plan.current.initialMonthly, market)})
                       </small>
-                    )}
+                    ))}
                   </dd>
                 </div>
                 <div className="refi-kpi">
@@ -405,6 +568,11 @@ export function RefinancePlanner({ market, principal, years }: Props) {
                 </table>
               </div>
             </div>
+          ) : invalid ? null : quote && showThereafter && !draft.newThereafterRate ? (
+            <p role="alert" className="text-sm">
+              Enter the assumed thereafter rate to see your costs. The initial rate ends after year{' '}
+              {draft.initialPeriodYears}.
+            </p>
           ) : (
             <p className="text-sm" role="alert">
               Enter valid loan amount, tenure, horizon (whole years up to tenure), rates (0–30%) and
@@ -414,7 +582,7 @@ export function RefinancePlanner({ market, principal, years }: Props) {
 
           <p className="calc-footnote">
             {market === 'SG'
-              ? 'Illustrative amortisation model. Re-amortises after the initial period. Excludes CPF OA accrued interest, partial prepayments and partial rebate clawbacks. Confirm actual fees and subsidies with your lender.'
+              ? 'Illustrative amortisation model. Re-amortises at each rate reset. Excludes CPF OA accrued interest, partial prepayments and partial rebate clawbacks. Confirm actual fees and subsidies with your lender.'
               : 'Illustrative amortisation model. Re-amortises after any initial fixed period. Excludes Japanese mortgage tax credit (住宅ローン控除), bonus repayments and the 5-year / 125% variable payment rule. Confirm exact origination fees, registration taxes and Danshin terms with your lender.'}
           </p>
         </div>

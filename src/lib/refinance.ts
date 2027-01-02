@@ -9,6 +9,8 @@ export type RefinanceInput = {
   newInitialRate: number;
   initialPeriodYears: number;
   newThereafterRate: number;
+  // Later changes after the first reset, measured from loan origination.
+  additionalResets?: { afterYears: number; rate: number }[];
   rateAddonBps: number;
   upfrontFees: number;
   cashRebate: number;
@@ -104,6 +106,7 @@ export type RefinanceResult = {
   cashflowBreakEven: BreakEvenSummary;
   // First payment at the new effective rate; null if no actual reset.
   rateResetMonth: number | null;
+  rateResets: { month: number; fromRate: number; toRate: number; monthly: number }[];
   monthly: MonthlySavingPoint[];
   yearly: YearlyBreakdownRow[];
 };
@@ -128,35 +131,27 @@ function simulateSchedule(
   principal: number,
   totalMonths: number,
   initialRatePct: number,
-  resetAfterMonths: number,
-  thereafterRatePct: number,
-): {
-  initialMonthly: number;
-  thereafterMonthly: number;
-  hasRateReset: boolean;
-  points: MonthPoint[];
-} {
-  const hasReset =
-    resetAfterMonths > 0 &&
-    resetAfterMonths < totalMonths &&
-    Math.abs(thereafterRatePct - initialRatePct) > 1e-9;
-
+  schedule: { month: number; rate: number }[] = [],
+) {
+  const changes: RefinanceResult['rateResets'] = [];
+  let index = 0;
   let balance = principal;
   let activeRate = initialRatePct;
   let pmt = monthlyPayment(balance, activeRate, totalMonths);
   const initialMonthly = pmt;
-  let thereafterMonthly = pmt;
   let cumulativeInterest = 0;
   let cumulativePrincipal = 0;
   let cumulativeCashOutflow = 0;
   const points: MonthPoint[] = [];
 
   for (let m = 1; m <= totalMonths; m++) {
-    if (hasReset && m === resetAfterMonths + 1) {
-      activeRate = thereafterRatePct;
-      const remaining = totalMonths - m + 1;
-      pmt = monthlyPayment(balance, activeRate, remaining);
-      thereafterMonthly = pmt;
+    if (schedule[index]?.month === m) {
+      const rate = schedule[index++].rate;
+      if (Math.abs(rate - activeRate) > 1e-9) {
+        pmt = monthlyPayment(balance, rate, totalMonths - m + 1);
+        changes.push({ month: m, fromRate: activeRate, toRate: rate, monthly: pmt });
+        activeRate = rate;
+      }
     }
     const r = activeRate / 100 / 12;
     const interest = balance * r;
@@ -178,8 +173,9 @@ function simulateSchedule(
 
   return {
     initialMonthly,
-    thereafterMonthly,
-    hasRateReset: hasReset,
+    thereafterMonthly: changes[0]?.monthly ?? initialMonthly,
+    hasRateReset: changes.length > 0,
+    changes,
     points,
   };
 }
@@ -205,6 +201,16 @@ export function validateRefinanceInput(input: RefinanceInput): boolean {
   if (!Number.isInteger(input.years) || input.years < 1 || input.years > maxYears) return false;
   if (input.horizonYears < 1 || input.horizonYears > input.years) return false;
   if (input.initialPeriodYears < 0 || input.initialPeriodYears > input.years) return false;
+  if (input.additionalResets?.length) {
+    let after = input.initialPeriodYears;
+    if (!Number.isInteger(after) || after <= 0) return false;
+    for (const { afterYears, rate } of input.additionalResets) {
+      if (!Number.isInteger(afterYears) || afterYears <= after || afterYears >= input.years)
+        return false;
+      if (!Number.isFinite(rate) || rate < 0 || rate > 30) return false;
+      after = afterYears;
+    }
+  }
   if (input.currentRate < 0 || input.currentRate > 30) return false;
   if (input.newInitialRate < 0 || input.newInitialRate > 30) return false;
   if (input.newThereafterRate < 0 || input.newThereafterRate > 30) return false;
@@ -225,26 +231,19 @@ export function calculateRefinancePlan(input: RefinanceInput): RefinanceResult |
       : 0;
 
   const addonPct = input.rateAddonBps / 100;
-  const effectiveInitialRate = Math.max(0, Math.min(30, input.newInitialRate + addonPct));
+  const stressed = (rate: number) => Math.max(0, Math.min(30, rate + addonPct));
+  const effectiveInitialRate = stressed(input.newInitialRate);
   const effectiveThereafterRate =
-    resetAfterMonths > 0
-      ? Math.max(0, Math.min(30, input.newThereafterRate + addonPct))
-      : effectiveInitialRate;
+    resetAfterMonths > 0 ? stressed(input.newThereafterRate) : effectiveInitialRate;
+  const schedule = resetAfterMonths
+    ? [{ month: resetAfterMonths + 1, rate: effectiveThereafterRate }]
+    : [];
+  for (const reset of input.additionalResets ?? []) {
+    schedule.push({ month: reset.afterYears * 12 + 1, rate: stressed(reset.rate) });
+  }
 
-  const currentSim = simulateSchedule(
-    input.principal,
-    totalMonths,
-    input.currentRate,
-    0,
-    input.currentRate,
-  );
-  const nextSim = simulateSchedule(
-    input.principal,
-    totalMonths,
-    effectiveInitialRate,
-    resetAfterMonths,
-    effectiveThereafterRate,
-  );
+  const currentSim = simulateSchedule(input.principal, totalMonths, input.currentRate);
+  const nextSim = simulateSchedule(input.principal, totalMonths, effectiveInitialRate, schedule);
 
   const netSwitchingCost = input.upfrontFees + input.clawbackOrPenalty - input.cashRebate;
 
@@ -335,7 +334,8 @@ export function calculateRefinancePlan(input: RefinanceInput): RefinanceResult |
     cashflowBreakEvenMonth: cashflowBreakEven.firstBreakEvenMonth,
     interestBreakEven,
     cashflowBreakEven,
-    rateResetMonth: nextSim.hasRateReset ? resetAfterMonths + 1 : null,
+    rateResetMonth: nextSim.changes[0]?.month ?? null,
+    rateResets: nextSim.changes,
     monthly,
     yearly,
   };

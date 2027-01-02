@@ -5,6 +5,28 @@ term, then expand **Will refinancing break even?** The three-year examples are
 editable illustrations. The comparison runs in the browser and does not send
 the new inputs to a server or add them to the official rate feeds.
 
+## Start from a bank product
+
+Select **Estimate refinancing** on a supported SG or JP refinance offer.
+The planner opens with its source, observation date and rate schedule. It
+keeps the current loan, repricing assumptions and fees. Selecting a product
+clears extra rate stress and removes the sample SG rebate unless you edited
+it. Review fees, rebates, eligibility and early-exit charges for each product.
+Unknown lock-ins use your manual assumption (initially zero months). **Restore manual rates** detaches the
+product and restores your previous rate fields and lock period.
+
+- SG uses rows verified against a public snapshot or a direct source check.
+  Imported and community rates cannot supply a linked quote. Enable a recent
+  MAS fixing for SORA illustrations. Its selected stress is included once.
+  The planner shows each published rate step separately from the lock period.
+- JP uses current-month, recently observed refinance rates for matching
+  terms. The calculation uses the applied rate and any supported long-term
+  surcharge. Variable rates are held constant for illustration.
+- Where a post-fixed rate is missing, enter your own **Thereafter rate** to
+  see results. The planner labels this assumption separately. Future floating
+  rates and savings are uncertain. If a quote expires, its terms change or
+  your inputs no longer fit, the planner suppresses the linked estimate.
+
 ## Three choices on the same principal and term
 
 - **Stay** uses the current rate throughout. Past origination fees are sunk.

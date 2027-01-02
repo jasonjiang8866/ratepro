@@ -37,7 +37,8 @@ export function BreakEvenDetails({
         <small>No return to loss after recovery.</small>
       ) : null}
       <small>
-        Sustained to loan end: {sustained === null ? 'None' : monthLabel(sustained) + outside(sustained)}
+        Sustained to loan end:{' '}
+        {sustained === null ? 'None' : monthLabel(sustained) + outside(sustained)}
       </small>
     </span>
   );
@@ -58,7 +59,14 @@ const SERIES = [
 
 export function RefinanceSavings({ plan, market }: { plan: RefinanceResult; market: MarketCode }) {
   const [fullTerm, setFullTerm] = useState(false);
-  return <RefinanceSavingsView plan={plan} market={market} fullTerm={fullTerm} setFullTerm={setFullTerm} />;
+  return (
+    <RefinanceSavingsView
+      plan={plan}
+      market={market}
+      fullTerm={fullTerm}
+      setFullTerm={setFullTerm}
+    />
+  );
 }
 
 export function RefinanceSavingsView({
@@ -92,16 +100,21 @@ export function RefinanceSavingsView({
   const x = (month: number) => left + (month / end) * (right - left);
   const y = (value: number) => bottom - ((value / scale - min) / (max - min)) * (bottom - top);
   const line = (metric: Metric) =>
-    points.map((point, i) => `${i === 0 ? 'M' : 'L'}${x(point.month).toFixed(2)},${y(point[metric]).toFixed(2)}`).join(' ');
+    points
+      .map(
+        (point, i) =>
+          `${i === 0 ? 'M' : 'L'}${x(point.month).toFixed(2)},${y(point[metric]).toFixed(2)}`,
+      )
+      .join(' ');
   const summaries = [plan.interestBreakEven, plan.cashflowBreakEven];
-  const reset = plan.rateResetMonth;
+  const resets = plan.rateResets;
   const events = SERIES.flatMap((series, index) =>
     summaries[index].events.map((event) => ({ ...event, ...series })),
   ).sort((a, b) => a.month - b.month);
   const displayedEvents = events.filter((event) => event.month <= end);
   const timeline = [
     ...events.map((event) => ({ month: event.month, type: 'crossing' as const, event })),
-    ...(reset === null ? [] : [{ month: reset, type: 'reset' as const }]),
+    ...resets.map((reset) => ({ ...reset, type: 'reset' as const })),
   ].sort((a, b) => a.month - b.month);
   const xTicks = [...new Set([0, Math.round(end / 3), Math.round((end * 2) / 3), end])];
   const yTicks = [0, ...[rawMax, rawMin].filter((value) => Math.abs(y(value) - y(0)) > 17)];
@@ -110,8 +123,12 @@ export function RefinanceSavingsView({
   }
   const endPoint = points[points.length - 1];
   const horizonPoint = plan.monthly[plan.horizonMonths];
-  const cashStatus = isAtBreakEven(horizonPoint.cashFlowSaving) ? 'At or above break-even' : 'Below break-even';
-  const economicStatus = isAtBreakEven(horizonPoint.netEconomicSaving) ? 'At or above break-even' : 'Below break-even';
+  const cashStatus = isAtBreakEven(horizonPoint.cashFlowSaving)
+    ? 'At or above break-even'
+    : 'Below break-even';
+  const economicStatus = isAtBreakEven(horizonPoint.netEconomicSaving)
+    ? 'At or above break-even'
+    : 'Below break-even';
   const formatSigned = (value: number) =>
     `${value < 0 ? '−' : value > 0 ? '+' : ''}${marketMoney(Math.abs(value), market)}`;
 
@@ -131,70 +148,140 @@ export function RefinanceSavingsView({
       </div>
       <div className="refi-chart-legend">
         {SERIES.map((series) => (
-          <span key={series.metric}><i className={series.className} />{series.label}</span>
+          <span key={series.metric}>
+            <i className={series.className} />
+            {series.label}
+          </span>
         ))}
-        <span>○ Break-even</span><span>× Return to loss</span>
-        {reset !== null && <span><i className="refi-reset" />Rate reset</span>}
+        <span>○ Break-even</span>
+        <span>× Return to loss</span>
+        {resets.length > 0 && (
+          <span>
+            <i className="refi-reset" />
+            Rate reset
+          </span>
+        )}
       </div>
-      <svg className="refi-savings-svg" viewBox="0 0 340 200" role="img"
-        aria-label={`${currency} cumulative savings, months 0 to ${end}`}>
+      <svg
+        className="refi-savings-svg"
+        viewBox="0 0 340 200"
+        role="img"
+        aria-label={`${currency} cumulative savings, months 0 to ${end}`}
+      >
         <title>Economic and cash-flow savings after switching costs</title>
-        <desc>Solid line is economic saving; dashed line is cash-flow saving. Circles mark recovery, crosses mark return to loss, vertical dotted line marks the first payment at the reset rate. Exact events are listed below.</desc>
+        <desc>
+          Solid line is economic saving; dashed line is cash-flow saving. Circles mark recovery,
+          crosses mark return to loss, vertical dotted lines mark each change of rate. Exact events
+          are listed below.
+        </desc>
         {yTicks.map((value) => (
           <g key={value}>
-            <line className={value === 0 ? 'refi-zero' : 'refi-gridline'} x1={left} x2={right} y1={y(value)} y2={y(value)} />
-            <text x={left - 6} y={y(value) + 3} textAnchor="end">{axisMoney(value)}</text>
+            <line
+              className={value === 0 ? 'refi-zero' : 'refi-gridline'}
+              x1={left}
+              x2={right}
+              y1={y(value)}
+              y2={y(value)}
+            />
+            <text x={left - 6} y={y(value) + 3} textAnchor="end">
+              {axisMoney(value)}
+            </text>
           </g>
         ))}
         {xTicks.map((month) => (
-          <text key={month} x={x(month)} y={bottom + 16} textAnchor="middle">M{month}</text>
+          <text key={month} x={x(month)} y={bottom + 16} textAnchor="middle">
+            M{month}
+          </text>
         ))}
-        {reset !== null && reset <= end && (
-          <line className="refi-reset" data-rate-reset-month={reset} x1={x(reset)} x2={x(reset)} y1={top} y2={bottom}>
-            <title>{`Rate reset: ${monthLabel(reset)}`}</title>
-          </line>
-        )}
+        {resets
+          .filter((r) => r.month <= end)
+          .map(({ month: reset }) => (
+            <line
+              key={reset}
+              className="refi-reset"
+              data-rate-reset-month={reset}
+              x1={x(reset)}
+              x2={x(reset)}
+              y1={top}
+              y2={bottom}
+            >
+              <title>{`Rate reset: ${monthLabel(reset)}`}</title>
+            </line>
+          ))}
         {SERIES.map((series) => (
-          <path key={series.metric} className={series.className} d={line(series.metric)} fill="none" />
+          <path
+            key={series.metric}
+            className={series.className}
+            d={line(series.metric)}
+            fill="none"
+          />
         ))}
         {displayedEvents.map((event) => {
           const cx = x(event.month);
           const cy = y(points[event.month][event.metric]);
           const label = `${event.label}: ${event.kind === 'break-even' ? 'Break-even' : 'Return to loss'}, ${monthLabel(event.month)}`;
           return (
-            <g key={`${event.metric}-${event.month}`} className={event.className} data-event={event.kind} data-month={event.month} data-metric={event.metric}>
+            <g
+              key={`${event.metric}-${event.month}`}
+              className={event.className}
+              data-event={event.kind}
+              data-month={event.month}
+              data-metric={event.metric}
+            >
               <title>{label}</title>
               {event.kind === 'break-even' ? (
                 <circle className="refi-recovery" cx={cx} cy={cy} r={3.5} />
               ) : (
-                <path className="refi-reversal" d={`M${cx - 4},${cy - 4} l8,8 M${cx - 4},${cy + 4} l8,-8`} fill="none" />
+                <path
+                  className="refi-reversal"
+                  d={`M${cx - 4},${cy - 4} l8,8 M${cx - 4},${cy + 4} l8,-8`}
+                  fill="none"
+                />
               )}
             </g>
           );
         })}
       </svg>
       <div className="refi-chart-end">
-        <span>At month {end} · Economic <strong>{formatSigned(endPoint.netEconomicSaving)}</strong></span>
-        <span>Cash flow <strong>{formatSigned(endPoint.cashFlowSaving)}</strong></span>
+        <span>
+          At month {end} · Economic <strong>{formatSigned(endPoint.netEconomicSaving)}</strong>
+        </span>
+        <span>
+          Cash flow <strong>{formatSigned(endPoint.cashFlowSaving)}</strong>
+        </span>
       </div>
       <div className="refi-chart-horizon-status">
-        Evaluation horizon (Month {plan.horizonMonths}): Economic — {economicStatus}; cash flow — {cashStatus}.
+        Evaluation horizon (Month {plan.horizonMonths}): Economic — {economicStatus}; cash flow —{' '}
+        {cashStatus}.
       </div>
       <ul className="refi-chart-events" aria-label="Loan-term savings events">
-        {timeline.map((item) => item.type === 'reset' ? (
-          <li key="rate-reset">
-            <strong>{monthLabel(item.month)} · Rate reset</strong>{' '}
-            {Number(plan.effectiveInitialRate.toFixed(4))}% → {Number(plan.effectiveThereafterRate.toFixed(4))}%
-            {item.month > end ? ' (outside chart)' : ''}
-          </li>
-        ) : (
-          <li key={`${item.event.metric}-${item.month}`} className={item.event.kind === 'return-to-loss' ? 'refi-loss-note' : undefined}>
-            <strong>{monthLabel(item.month)} · {item.event.kind === 'break-even' ? 'Break-even' : 'Return to loss'}</strong> — {item.event.label}{item.month > end ? ' (outside chart)' : ''}
-          </li>
-        ))}
+        {timeline.map((item) =>
+          item.type === 'reset' ? (
+            <li key={`rate-reset-${item.month}`}>
+              <strong>{monthLabel(item.month)} · Rate reset</strong>{' '}
+              {Number(item.fromRate.toFixed(4))}% → {Number(item.toRate.toFixed(4))}%
+              {item.month > end ? ' (outside chart)' : ''}
+            </li>
+          ) : (
+            <li
+              key={`${item.event.metric}-${item.month}`}
+              className={item.event.kind === 'return-to-loss' ? 'refi-loss-note' : undefined}
+            >
+              <strong>
+                {monthLabel(item.month)} ·{' '}
+                {item.event.kind === 'break-even' ? 'Break-even' : 'Return to loss'}
+              </strong>{' '}
+              — {item.event.label}
+              {item.month > end ? ' (outside chart)' : ''}
+            </li>
+          ),
+        )}
         {events.length === 0 && <li>No break-even during the modeled loan term.</li>}
       </ul>
-      <small className="refi-chart-disclaimer">Amounts are rounded for display; events use unrounded monthly values. Sustained means non-negative through the modeled loan term, not a guarantee of future rates.</small>
+      <small className="refi-chart-disclaimer">
+        Amounts are rounded for display; events use unrounded monthly values. Sustained means
+        non-negative through the modeled loan term, not a guarantee of future rates.
+      </small>
     </figure>
   );
 }

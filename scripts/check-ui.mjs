@@ -2,6 +2,7 @@ import { chromium } from 'playwright';
 import { spawn } from 'node:child_process';
 import { mkdirSync, readFileSync, readdirSync } from 'node:fs';
 import assert from 'node:assert/strict';
+import { checkRefinanceOffers } from '../tests/refinance-offer-ui.mjs';
 const corpus = ['insights', 'promotions'].flatMap((folder) =>
   readdirSync(`content/${folder}`)
     .filter((file) => file.endsWith('.json'))
@@ -960,6 +961,7 @@ try {
   await page.goto(`${base}/?market=UNKNOWN#/home`);
   await page.getByText('THE SINGAPORE HOME LOAN JOURNAL', { exact: true }).waitFor();
   assert.deepEqual(errors, [], 'No runtime errors');
+  await checkRefinanceOffers(browser, base);
   console.log(
     'Homepage UI checks passed: navigation, filters, deep links, directory, sources, mobile, themes and overflow.',
   );

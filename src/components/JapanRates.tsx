@@ -15,6 +15,8 @@ import {
   type JpComparisonItem,
   type JpPurpose,
 } from '../lib/japan-comparison';
+import { RefinanceAction } from './RefinanceAction';
+import type { OfferResult, RefinanceQuote } from '../lib/refinance-offer';
 import { RateStructure } from './MortgageVisuals';
 
 export function useJapanFeed(enabled: boolean) {
@@ -49,12 +51,16 @@ export function JapanRates({
   error,
   sourcesOnly = false,
   onUseRate,
+  resolveOffer,
+  onRefinance,
 }: {
   now: Date;
   feed: JpFeed;
   error: boolean;
   sourcesOnly?: boolean;
   onUseRate?: (item: JpComparisonItem) => void;
+  resolveOffer?: (id: string) => OfferResult;
+  onRefinance?: (quote: RefinanceQuote) => void;
 }) {
   const [purpose, setPurpose] = useState<JpPurpose>('Purchase');
   const [selected, setSelected] = useState<string[]>([]);
@@ -153,14 +159,23 @@ export function JapanRates({
         const scenarioButton = (rate: JpObservation['rates'][number]) =>
           observation &&
           onUseRate && (
-            <button
-              type="button"
-              className="text-link jp-scenario-action"
-              aria-label={`Use ${source.name} ${rate.label} ${rate.purpose} in calculator`}
-              onClick={() => onUseRate({ source, observation, rate })}
-            >
-              Use in calculator
-            </button>
+            <>
+              <button
+                type="button"
+                className="text-link jp-scenario-action"
+                aria-label={`Use ${source.name} ${rate.label} ${rate.purpose} in calculator`}
+                onClick={() => onUseRate({ source, observation, rate })}
+              >
+                Use in calculator
+              </button>
+              {rate.purpose === 'Refinance' && resolveOffer && onRefinance && (
+                <RefinanceAction
+                  label={source.name + ' ' + rate.label + ' ' + rate.term}
+                  result={resolveOffer(rate.id)}
+                  onUse={onRefinance}
+                />
+              )}
+            </>
           );
         return (
           <article className="watch-card jp-bank-card" key={source.id}>

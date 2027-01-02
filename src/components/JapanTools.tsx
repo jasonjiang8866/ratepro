@@ -7,7 +7,9 @@ import { editorialStatus } from '../lib/editorial';
 import { payment } from '../lib/data';
 import { defaultJapanScenario, scenarioFromJapanRate } from '../lib/japan-scenario';
 import { ScenarioCalculator } from './ScenarioCalculator';
-import { RefinancePlanner } from './RefinancePlanner';
+import { RefinancePlanner, type RefinanceActions } from './RefinancePlanner';
+import { jpRefinanceOffer, type OfferResult } from '../lib/refinance-offer';
+import { japanComparisonItems } from '../lib/japan-comparison';
 import { JapanRates, useJapanFeed } from './JapanRates';
 import { JapanMonthlyDiff } from './JapanMonthlyDiff';
 import { JapanBenchmarkBar } from './JapanBenchmarkBar';
@@ -33,6 +35,13 @@ export function JapanTools({ tab, now }: { tab: string; now: Date }) {
   const [lang, setLang] = useState<'en' | 'ja'>(readInitialLang);
   const bankData = useJapanFeed(tab !== 'History');
   const calculator = useRef<HTMLElement>(null);
+  const planner = useRef<RefinanceActions>(null);
+  function refinanceOffer(id: string): OfferResult {
+    const [item] = japanComparisonItems(bankData.feed, [id], 'Refinance');
+    return item
+      ? jpRefinanceOffer(item, Number(principal), Number(years), now)
+      : { ok: false, reason: 'This rate is no longer available.' };
+  }
   const [scenario, setScenario] = useState<{ rate: string; note?: string }>();
   const { rate, note } = scenario ?? defaultJapanScenario(bankData.feed, now);
 
@@ -153,7 +162,13 @@ export function JapanTools({ tab, now }: { tab: string; now: Date }) {
             setYears={setYears}
             setRate={(value) => setScenario({ rate: value })}
           />
-          <RefinancePlanner market="JP" principal={principal} years={years} />
+          <RefinancePlanner
+            ref={planner}
+            resolveOffer={refinanceOffer}
+            market="JP"
+            principal={principal}
+            years={years}
+          />
           <JapanBorrowingTools principal={principal} years={years} lang={lang} />
         </div>
         <div className="jp-rate-list">
@@ -161,6 +176,8 @@ export function JapanTools({ tab, now }: { tab: string; now: Date }) {
           <JapanRates
             now={now}
             {...bankData}
+            resolveOffer={refinanceOffer}
+            onRefinance={(quote) => planner.current?.select(quote)}
             onUseRate={(item) => {
               setScenario(scenarioFromJapanRate(item));
               calculator.current?.focus({ preventScroll: true });

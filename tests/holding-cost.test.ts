@@ -119,3 +119,62 @@ describe('Same-balance holding cost', () => {
     });
   });
 });
+
+describe('Published multi-period offers', () => {
+  const staged: RefinanceInput = {
+    ...loan,
+    years: 6,
+    horizonYears: 6,
+    newInitialRate: 0,
+    initialPeriodYears: 2,
+    newThereafterRate: 6,
+    additionalResets: [{ afterYears: 3, rate: 0 }],
+  };
+
+  it('recalculates payments on the outstanding balance at both boundaries', () => {
+    const { plan, costs } = calculateHoldingCosts(staged, 0, 800);
+    // 24 payments at 0%, then twelve at 6%. The final 36 payments have zero interest.
+    const monthly = (80000 * 0.005) / (1 - 1.005 ** -48);
+    const balance = 80000 * 1.005 ** 12 - (monthly * (1.005 ** 12 - 1)) / 0.005;
+    expect(plan?.rateResets.map((r) => r.month)).toEqual([25, 37]);
+    expect(plan?.rateResets[0].monthly).toBeCloseTo(monthly, 6);
+    expect(plan?.rateResets[1].monthly).toBeCloseTo(balance / 36, 6);
+    expect(plan?.monthly[24].netEconomicSaving).toBeCloseTo(-600, 6);
+    expect(plan?.monthly[25].netEconomicSaving).toBeCloseTo(-1000, 6);
+    expect(plan?.monthly[36].netEconomicSaving).toBeCloseTo(plan!.monthly[72].netEconomicSaving, 6);
+    expect(costs?.refinance.interest).toBeCloseTo(12 * monthly + balance - 80000, 6);
+    expect(costs?.refinance.endingBalance).toBe(0);
+    expect(costs?.reprice.interest).toBe(0);
+    expect(costs?.reprice.total).toBe(800);
+  });
+
+  it('applies extra stress once to each stage and skips unchanged rates', () => {
+    const { plan } = calculateHoldingCosts({ ...staged, rateAddonBps: 50 }, 0, 0);
+    expect(plan?.rateResets.map((r) => [r.fromRate, r.toRate])).toEqual([
+      [0.5, 6.5],
+      [6.5, 0.5],
+    ]);
+    const flat = calculateHoldingCosts({ ...staged, newInitialRate: 6 }, 0, 0).plan;
+    expect(flat?.rateResetMonth).toBe(37);
+    expect(flat?.rateResets).toHaveLength(1);
+  });
+
+  it('does not flatten invalid, unordered or out-of-term stages', () => {
+    for (const additionalResets of [
+      [{ afterYears: 2, rate: 2 }],
+      [
+        { afterYears: 3, rate: 2 },
+        { afterYears: 3, rate: 3 },
+      ],
+      [
+        { afterYears: 4, rate: 2 },
+        { afterYears: 3, rate: 3 },
+      ],
+      [{ afterYears: 6, rate: 2 }],
+      [{ afterYears: 3.5, rate: 2 }],
+      [{ afterYears: 3, rate: NaN }],
+      [{ afterYears: 3, rate: 31 }],
+    ])
+      expect(calculateHoldingCosts({ ...staged, additionalResets }, 0, 0).plan).toBeNull();
+  });
+});

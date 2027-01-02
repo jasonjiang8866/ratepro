@@ -1,4 +1,11 @@
-import { SOURCES, FeedSchema, type Cache, type Feed, type SourceStatus } from './schema';
+import {
+  SOURCES,
+  FeedSchema,
+  type Cache,
+  type Feed,
+  type Offer,
+  type SourceStatus,
+} from './schema';
 import { mergeFeed, MAX_BYTES, REFRESH_INTERVAL } from './data';
 import { browserPage, parsers } from './parsers';
 export async function fetchText(
@@ -80,6 +87,8 @@ export async function synchronize(
   force = false,
   fetcher: typeof fetch = fetch,
   onSnapshot?: (cache: Cache) => void,
+  // Only validated source rows, never the mixed cache or a shared import.
+  onVerified?: (offers: Offer[], directSources?: Set<string>) => void,
 ): Promise<{ cache: Cache; message: string }> {
   const now = new Date().toISOString();
   if (!force && cache.lastAttempt && Date.now() - Date.parse(cache.lastAttempt) < REFRESH_INTERVAL)
@@ -102,6 +111,7 @@ export async function synchronize(
         : {}),
     };
     feedOK = true;
+    onVerified?.(feed.offers);
     // Render and persist the same-origin snapshot before slow cross-origin requests finish.
     onSnapshot?.(next);
   } catch {
@@ -150,6 +160,8 @@ export async function synchronize(
     sources: results.map((r) => r.status),
   };
   next = { ...mergeFeed(next, direct, now), lastAttempt: now, browserSources: direct.sources };
+  const read = new Set(direct.sources.filter((s) => s.status === 'ok').map((s) => s.sourceId));
+  if (read.size) onVerified?.(FeedSchema.parse(direct).offers, read);
   const count = results.filter((r) => r.status.status === 'ok').length;
   return {
     cache: next,

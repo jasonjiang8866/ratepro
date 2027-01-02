@@ -117,7 +117,7 @@ export function HoldingCostComparison({ market, months, terms, setTerms, costs }
         </div>
       )}
       {costs ? (
-        <div className="holding-result" aria-live="polite">
+        <div className="holding-result" tabIndex={-1} aria-live="polite">
           <span className="eyebrow">
             {months / 12}-YEAR COST · {terms.payOff ? 'FULL PAYOFF' : 'CONTINUE PAYMENTS'}
           </span>
