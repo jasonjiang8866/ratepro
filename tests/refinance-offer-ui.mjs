@@ -24,6 +24,12 @@ export async function checkRefinanceOffers(browser, base) {
     smbc.publicationMonth = stale.slice(0, 7);
     jp.generatedAt = mufg.observedAt = observedAt;
     mufg.publicationMonth = new Date(at.getTime() + 9 * 3600000).toISOString().slice(0, 7);
+    const docomo = jp.observations.find((o) => o.sourceId === 'jp-docomo-smtb');
+    const flat = jp.observations.find((o) => o.sourceId === 'jp-flat35');
+    for (const row of [docomo, flat]) {
+      row.observedAt = observedAt;
+      row.publicationMonth = mufg.publicationMonth;
+    }
     const feeds = new Map([
       ['/data/rates.json', sg],
       ['/data/rates-jp.json', jp],
@@ -197,9 +203,121 @@ export async function checkRefinanceOffers(browser, base) {
     await planner.locator('.holding-result').waitFor();
     await page.setViewportSize({ width: 320, height: 850 });
     await checkLayout('jp-linked-mobile');
+    await checkDocomoLtv(page, docomo, planner, linked, checkLayout, noResults);
     assert.deepEqual(errors, []);
     console.log('Refinance offers passed for SG and JP');
   } finally {
     await context.close();
   }
+}
+
+// Start in table mode at 320 px and finish in card mode at 1440 px.
+async function checkDocomoLtv(page, docomo, planner, linked, checkLayout, noResults) {
+  await linked.getByText('Restore manual rates').click();
+  await page.locator('#jp-refi-new-init').fill('3.14');
+  const bank = (name) =>
+    page.locator('.jp-bank-card').filter({ has: page.getByText(name, { exact: true }) });
+  const openRates = async (card) =>
+    card
+      .locator('summary')
+      .filter({ hasText: /^Refinance ·/ })
+      .click();
+  const card = bank('DOCOMO SMTB Net Bank');
+  await openRates(card);
+  const price = card.getByLabel('Property price (JPY)');
+  const amount = page.locator('#jp-principal');
+  const years = page.locator('#jp-years');
+  const initial = page.locator('#jp-refi-new-init');
+  const scenario = page.locator('#jp-rate');
+  const estimate = card.locator('.offer-estimate');
+  const use = card.locator('.jp-scenario-action');
+  const rows = docomo.rates.filter((r) => r.purpose === 'Refinance');
+  const checkMatch = async (index) => {
+    const count = index === null ? 0 : 1;
+    assert.equal(await estimate.count(), count);
+    assert.equal(await use.count(), count);
+    assert.equal(await card.locator('.docomo-match').count(), count);
+    if (count) assert((await estimate.getAttribute('aria-label')).endsWith(rows[index].term));
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  };
+  await years.fill('25');
+  await checkMatch(null);
+  assert.match(await card.locator('output').innerText(), /property price/);
+  await price.fill('40,000,000');
+  for (const [balance, index] of [
+    [32000000, 0],
+    [32000001, 1],
+    [36000000, 1],
+    [36000001, 2],
+    [40000000, 2],
+    [40000001, 3],
+  ]) {
+    await amount.fill(String(balance));
+    await checkMatch(index);
+  }
+  await amount.fill('30000000');
+  await price.fill('32,000,000');
+  await checkMatch(2);
+  await use.click();
+  assert.equal(await scenario.inputValue(), rows[2].annualRate.toFixed(3));
+  await estimate.click();
+  assert.match(await linked.innerText(), /LTV 93.75%/);
+  assert.equal(await initial.inputValue(), String(rows[2].annualRate));
+  await checkLayout('docomo-mobile');
+  const interest = planner.locator('[data-choice="refinance"] p');
+  const before = await interest.innerText();
+  await linked.getByLabel('Balance (JPY)').fill('31000000');
+  assert.equal(await amount.inputValue(), '31,000,000');
+  assert.notEqual(await interest.innerText(), before);
+  assert.equal(await page.locator('#jp-refi-fees').inputValue(), '682000');
+  await amount.fill('32000001');
+  await noResults();
+  assert.match(await linked.getByRole('alert').innerText(), /LTV >100%/);
+  assert.equal(await initial.inputValue(), '');
+  assert.equal(await scenario.inputValue(), '');
+  assert.equal(await page.locator('.scenario-calculator .payment strong').innerText(), '—');
+  await checkLayout('docomo-crossed-mobile');
+  await checkMatch(3);
+  await amount.fill('30000000');
+  assert.equal(await interest.innerText(), before);
+  for (const raw of ['', '0', '-1', '32,00,000', '32000000.5']) {
+    await linked.getByLabel('Property price (JPY)').fill(raw);
+    await noResults();
+    await checkMatch(null);
+  }
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.getByRole('group', { name: 'Rate display' }).getByText('Cards').click();
+  await price.fill('37500000');
+  await noResults();
+  await checkMatch(0);
+  await price.fill('32000000');
+  await price.blur();
+  await checkMatch(2);
+  assert.equal(await interest.innerText(), before);
+  await card.screenshot({ path: 'test-results/homepage/docomo-cards-desktop.png' });
+  await checkLayout('docomo-desktop');
+  await years.fill('36');
+  await noResults();
+  await estimate.click();
+  const premium = docomo.conditions.match(
+    /Terms over 35 and up to 40 years add ([0-9.]+) percentage points/,
+  );
+  const rate = rows[2].annualRate + Number(premium[1]);
+  assert.equal(await initial.inputValue(), String(Number(rate.toFixed(6))));
+  assert.equal(await scenario.inputValue(), rate.toFixed(3));
+  assert.equal(await page.locator('#jp-refi-addon').inputValue(), '0');
+  await checkLayout('docomo-premium-desktop');
+  await linked.getByText('Restore manual rates').click();
+  assert.equal(await initial.inputValue(), '3.14');
+  await scenario.fill('2.7');
+  await years.fill('25');
+  await price.fill('25000000');
+  assert.equal(await scenario.inputValue(), '2.7');
+  const jhf = bank('JHF Flat 35');
+  await openRates(jhf);
+  await jhf.locator('.offer-estimate').click();
+  assert.match(await linked.innerText(), /regardless of LTV/);
+  await price.clear();
+  await planner.locator('.holding-result').waitFor();
+  await checkLayout('flat35-refinance-desktop');
 }

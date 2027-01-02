@@ -1,5 +1,6 @@
 import { marketDay } from './markets';
 import { effectiveStageRate, isSoraStale, soraRateForTenor, type SoraFixing } from './benchmarks';
+import { docomoRefinanceTier } from './docomo-ltv';
 import type { JpComparisonItem } from './japan-comparison';
 import { JP_SOURCES, japanMonth, jpFreshness } from './japan-rates';
 import type { MarketRefinanceDefaults } from './refinance';
@@ -117,7 +118,12 @@ export function sgRefinanceOffer(
       changes.push({ afterYears: starts[i] - 1, rate });
   }
   const note = ['Observed ' + singaporeDay(Date.parse(offer.observedAt)) + ' SGT'];
-  if (offer.sourceId === 'dbs-hdb') note.push('CPF-OA held constant for illustration');
+  if (offer.sourceId === 'dbs-hdb') {
+    note.push('CPF-OA held constant for illustration');
+    note.push(
+      'Check the LTV and age-at-maturity limits with DBS. This estimate does not verify them',
+    );
+  }
   if (manualAfter)
     note.push(
       'Your all-in assumption applies after year ' + manualAfter + ' for ' + stages.at(-1)!.formula,
@@ -156,7 +162,7 @@ export function sgRefinanceOffer(
 
 // MUFG and JHF quote inclusive bands. SMBC's lower boundary is exclusive.
 function matchesTerm(term: string, years: number) {
-  const inclusive = term.match(/^(\d+)~(\d+)年(?: · LTV ≤90% rule)?$/);
+  const inclusive = term.match(/^(\d+)~(\d+)年$/);
   if (inclusive) return years >= Number(inclusive[1]) && years <= Number(inclusive[2]);
   const exclusive = term.match(/^(\d+)年超(\d+)年以内$/);
   return !!exclusive && years > Number(exclusive[1]) && years <= Number(exclusive[2]);
@@ -167,6 +173,7 @@ export function jpRefinanceOffer(
   principal: number,
   years: number,
   now: Date,
+  propertyPrice?: number,
 ): OfferResult {
   const source = JP_SOURCES.find((s) => s.id === observation.sourceId);
   if (
@@ -212,7 +219,19 @@ export function jpRefinanceOffer(
     )
       return reject('Check the published loan range and increment.');
   }
-  if (rate.kind === 'Full-term fixed' && !matchesTerm(rate.term, years))
+  const flat = source.id === 'jp-flat35';
+  if (source.id === 'jp-docomo-smtb') {
+    const tier = docomoRefinanceTier(observation, principal, propertyPrice);
+    if (!tier.ok) return reject(tier.reason);
+    if (rate.term !== tier.term)
+      return reject('Outside this band. LTV ' + tier.display + ' matches ' + tier.term + '.');
+  } else if (flat) {
+    // JHF uses the ≤90% rate for refinancing regardless of the actual LTV.
+    if (rate.kind !== 'Full-term fixed' || !rate.term.endsWith(' · LTV ≤90% rule'))
+      return reject('Confirm the Flat 35 refinancing rule.');
+  } else if (/LTV/i.test(rate.term)) return reject('Confirm this product’s LTV requirements.');
+  const term = flat ? rate.term.replace(/ · LTV ≤90% rule$/, '') : rate.term;
+  if (rate.kind === 'Full-term fixed' && !matchesTerm(term, years))
     return reject('Outside this term band.');
   const initial = rate.kind === 'Initial fixed' ? Number(rate.term.match(/^(\d+)年$/)?.[1]) : 0;
   if (rate.kind === 'Initial fixed' && (!initial || initial > years))
@@ -223,6 +242,11 @@ export function jpRefinanceOffer(
     'Published ' + observation.publicationMonth,
     'Observed ' + marketDay(new Date(observation.observedAt), 'JP') + ' JST',
   ];
+  if (flat) note.push('Refinancing uses the ≤90% rate regardless of LTV');
+  if (source.id === 'jp-docomo-smtb')
+    note.push(
+      'LTV band matched. Confirm the property price with DOCOMO. Insurance and underwriting may raise the rate at drawdown',
+    );
   let applied = rate.annualRate;
   if (initial && initial < years) note.push('Your rate assumption applies after year ' + initial);
   if (rate.kind === 'Variable') note.push('Variable rate held constant for illustration');

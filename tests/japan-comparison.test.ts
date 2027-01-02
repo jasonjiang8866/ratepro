@@ -62,6 +62,16 @@ describe('Japan comparison contracts', () => {
     });
   });
 
+  it('distinguishes a headline illustration from a validated refinance estimate', () => {
+    const [buy] = japanComparisonItems(
+      feed,
+      ['jp-docomo-smtb-purchase-variable-ltv80'],
+      'Purchase',
+    );
+    const [refi] = japanComparisonItems(feed, ['jp-au-jibun-refinance-variable'], 'Refinance');
+    expect(scenarioFromJapanRate(buy).note).toContain('Check LTV');
+    expect(scenarioFromJapanRate(refi).note).toContain('longer-term surcharge');
+  });
   it('labels the DOCOMO consultation minimum when comparing equal LTV tiers with au Jibun', () => {
     const items = japanComparisonItems(
       feed,

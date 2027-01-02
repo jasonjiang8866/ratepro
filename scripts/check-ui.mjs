@@ -289,7 +289,8 @@ try {
     await comparison.getByLabel('Refinance lock (months)').fill('37');
     await comparison.getByLabel('Rebate clawback (months)').fill('37');
     assert.match(await refinance.innerText(), /Exit fee [^0-9]*[1-9]/);
-    if (currency === 'SGD') assert.match(await refinance.innerText(), /Rebate returned [^0-9]*2,000/);
+    if (currency === 'SGD')
+      assert.match(await refinance.innerText(), /Rebate returned [^0-9]*2,000/);
     const costDetails = () => refinance.locator('b, .holding-delta, p').allTextContents();
     const exitCost = await costDetails();
     if (currency === 'SGD') assert.equal(await reprice.getAttribute('data-lowest'), 'true');
@@ -366,7 +367,9 @@ try {
   await sgRefi.getByLabel('Thereafter rate (%)', { exact: true }).fill('2.8');
   const oldExit = sgRefi.getByLabel('Old loan exit today (SGD)');
   await oldExit.fill('500');
-  await sgRefi.getByRole('button', { name: 'Refinance (S$2.5k · S$2k rebate)', exact: true }).click();
+  await sgRefi
+    .getByRole('button', { name: 'Refinance (S$2.5k · S$2k rebate)', exact: true })
+    .click();
   assert.equal(await oldExit.inputValue(), '500');
   await sgRefi.getByLabel('Reprice fees (SGD)').fill('1500');
   await sgRefi.getByRole('button', { name: 'Reprice (S$800 fee)', exact: true }).click();
@@ -550,7 +553,8 @@ try {
   const rateDisclosure = (card) =>
     card.locator('summary').filter({ hasText: /^(Purchase|Refinance) · \d+ published rates$/ });
   await rateDisclosure(docomo).click();
-  const docomoRates = jpFeed.observations.find((o) => o.sourceId === 'jp-docomo-smtb').rates;
+  const docomoObservation = jpFeed.observations.find((o) => o.sourceId === 'jp-docomo-smtb');
+  const docomoRates = docomoObservation.rates;
   const docomoPurchase = docomoRates.find((r) => r.purpose === 'Purchase' && r.term === 'LTV ≤80%');
   const docomoButton = (row) =>
     docomo.getByRole('button', {
@@ -597,12 +601,22 @@ try {
   const docomoRefinance = docomoRates.find(
     (r) => r.purpose === 'Refinance' && r.term === 'LTV ≤80%',
   );
-  await docomoButton(docomoRefinance).click();
-  assert.equal(await scenarioRate.inputValue(), docomoRefinance.annualRate.toFixed(3));
-  assert.match(
-    await calculator.locator('.scenario-rate-note').innerText(),
-    /DOCOMO SMTB Net Bank.*Refinance/,
-  );
+  assert.equal(await docomoButton(docomoRefinance).count(), 0);
+  await docomo.getByLabel('Property price (JPY)').fill('37500000');
+  if (
+    docomoObservation.publicationMonth === tokyoMonth &&
+    +scenarioTime - Date.parse(docomoObservation.observedAt) <= 48 * 3600000
+  ) {
+    await docomoButton(docomoRefinance).click();
+    assert.equal(await scenarioRate.inputValue(), docomoRefinance.annualRate.toFixed(3));
+    assert.match(
+      await calculator.locator('.scenario-rate-note').innerText(),
+      /DOCOMO SMTB Net Bank.*Refinance/,
+    );
+  } else {
+    assert.equal(await docomoButton(docomoRefinance).count(), 0);
+    assert.match(await docomo.innerText(), /Check the latest publication/);
+  }
   await calculator.getByLabel('Tenure (years)').fill('25');
   await scenarioRate.fill('2.7');
   assert.equal(await calculator.locator('.scenario-rate-note').count(), 0);

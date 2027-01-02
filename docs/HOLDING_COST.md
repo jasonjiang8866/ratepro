@@ -27,6 +27,37 @@ product and restores your previous rate fields and lock period.
   rates and savings are uncertain. If a quote expires, its terms change or
   your inputs no longer fit, the planner suppresses the linked estimate.
 
+## Check the Japanese refinancing tier
+
+In **Refinance**, expand DOCOMO SMTB and enter **Property price (JPY)** in whole
+yen. Use the [bank's definition](https://www.netbk.co.jp/contents/lineup/home-loan/real/kinri/)
+of purchase price plus qualifying construction costs, excluding fees. Confirm
+the amount with the lender. The illustration assumes the refinanced amount
+equals the outstanding balance, with no extra borrowing or financed fees.
+
+Both calculator actions require a matching tier. Since January 2027 the
+upper limits are 80%, 90% and 100%, each inclusive. Balances above the
+property price use the fourth tier. Comparisons use the full amounts before
+display rounding. An absent price, ambiguous schedule or out-of-band balance
+blocks the linked estimate. An edit within the band updates payments and
+fees. When a different band or term premium applies, select the current offer
+again in the planner. The published rate includes the LTV adjustment already.
+The planner adds the applicable term premium once. Underwriting and insurance
+may increase the actual rate.
+
+For example, ¥30 million over 25 years against a ¥32 million property gives
+93.75% LTV. In the [January schedule](https://www.netbk.co.jp/contents/company/info/2026/1207_003047.html),
+the applicable minimum is 2.25%. A ¥40 million price gives 75% and 1.75%.
+Holding each rate constant over 36 payments gives ¥1,934,990 and ¥1,500,470
+of interest, respectively. This difference excludes fees.
+
+[JHF refinancing](https://www.flat35.com/loan/lineup/flat35/conditions/rate.html)
+uses the ≤90% rate even at a higher LTV. Its maturity band and publication
+date still apply. au Jibun's purchase LTV surcharge stays separate from its
+refinance schedule. For SG, [DBS HDB](https://www.dbs.com.sg/personal/loans/home-loans/hdb-loan)
+also ties tenure to age and LTV. The planner shows a reminder and checks the
+overall 30-year limit. It cannot verify the borrower's age or the DBS tier.
+
 ## Three choices on the same principal and term
 
 - **Stay** uses the current rate throughout. Past origination fees are sunk.
@@ -80,6 +111,6 @@ and [MUFG cost guide](https://www.bk.mufg.jp/kariru/jutaku/column/020/index.html
 provide background on the decisions and fees. Presets do not represent a live
 offer or an eligibility determination.
 
-Run `npm test -- tests/holding-cost.test.ts` for the cost identities and
+Run `npm test -- tests/holding-cost.test.ts tests/refinance-offer.test.ts` for the cost identities and
 boundary cases. Run `npm run build` and `npm run test:ui` for both market
 journeys, including error recovery and the early-payoff controls.

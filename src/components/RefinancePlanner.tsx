@@ -1,4 +1,4 @@
-import { useImperativeHandle, useRef, useState, type Ref } from 'react';
+import { useImperativeHandle, useRef, useState, type ReactNode, type Ref } from 'react';
 import type { OfferResult, RefinanceQuote } from '../lib/refinance-offer';
 import { marketInfo, marketMoney, type MarketCode } from '../lib/markets';
 import {
@@ -15,6 +15,7 @@ export type RefinanceActions = { select: (quote: RefinanceQuote) => void };
 type Props = {
   ref: Ref<RefinanceActions>;
   resolveOffer: (id: string) => OfferResult;
+  offerInputs?: (id: string) => ReactNode;
   market: MarketCode;
   principal: string;
   years: string;
@@ -31,7 +32,14 @@ function parseField(raw: string): number {
   return Number(raw.replaceAll(',', ''));
 }
 
-export function RefinancePlanner({ market, principal, years, ref, resolveOffer }: Props) {
+export function RefinancePlanner({
+  market,
+  principal,
+  years,
+  ref,
+  resolveOffer,
+  offerInputs,
+}: Props) {
   const currency = marketInfo(market).currency;
   const principalNum = parseField(principal);
   const yearsNum = parseField(years);
@@ -164,6 +172,7 @@ export function RefinancePlanner({ market, principal, years, ref, resolveOffer }
             <div className="linked-rate" data-linked-offer={quote.id}>
               <div className="eyebrow">Refinance scenario · {currency}</div>
               <strong>{quote.title}</strong>
+              {offerInputs?.(quote.id)}
               {invalid ? (
                 <p role="alert">
                   {latest && !latest.ok ? latest.reason : 'The terms or benchmark changed.'} Select
@@ -350,7 +359,7 @@ export function RefinancePlanner({ market, principal, years, ref, resolveOffer }
                 max="30"
                 step="0.01"
                 readOnly={!!quote}
-                value={draft.newInitialRate}
+                value={invalid ? '' : draft.newInitialRate}
                 onChange={(e) => setField('newInitialRate', e.target.value)}
               />
             </div>
@@ -382,7 +391,7 @@ export function RefinancePlanner({ market, principal, years, ref, resolveOffer }
                 readOnly={!!quote?.fields.newThereafterRate}
                 disabled={!showThereafter}
                 placeholder={quote?.fields.newThereafterRate === '' ? 'Required' : undefined}
-                value={draft.newThereafterRate}
+                value={invalid && quote?.fields.newThereafterRate ? '' : draft.newThereafterRate}
                 onChange={(e) => setField('newThereafterRate', e.target.value)}
               />
             </div>

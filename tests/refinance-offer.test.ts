@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { SoraFixing } from '../src/lib/benchmarks';
+import { docomoLtv, propertyPriceYen } from '../src/lib/docomo-ltv';
+import { calculateRefinancePlan } from '../src/lib/refinance';
 import { JP_SOURCES } from '../src/lib/japan-rates';
 import type { JpComparisonItem } from '../src/lib/japan-comparison';
 import { jpRefinanceOffer, sgRefinanceOffer, type OfferResult } from '../src/lib/refinance-offer';
@@ -104,6 +106,8 @@ describe('SG refinance offer mapping', () => {
       { afterYears: 5, rate: 2.4 },
     ]);
     expect(quote(sgRefinanceOffer(cpf, 200000, 5, now)).resets).toBeUndefined();
+    expect(quote(sgRefinanceOffer(cpf, 200000, 30, now)).note).toMatch(/LTV and age/);
+    expect(sgRefinanceOffer(cpf, 200000, 31, now).ok).toBe(false);
   });
   it('rejects unknown coverage, gaps, partial schedules, unverified, future, expired or out-of-tier inputs', () => {
     const patches: Partial<Offer>[] = [
@@ -175,7 +179,8 @@ describe('JP refinance offer mapping', () => {
     expect(map(fixed, 2).ok).toBe(false);
   });
   it('checks both inclusive and exclusive boundaries for Japanese full-term rates', () => {
-    const term = (band: string) => jp({ term: band, kind: 'Full-term fixed' });
+    const term = (band: string) =>
+      jp({ term: band, kind: 'Full-term fixed' }, band.includes('LTV') ? 'jp-flat35' : 'jp-mufg');
     for (const [band, low, high] of [
       ['21~25年', 21, 25],
       ['10年超15年以内', 11, 15],
@@ -199,25 +204,32 @@ describe('JP refinance offer mapping', () => {
     expect(jpRefinanceOffer(item, 5000001, 25, now).ok).toBe(false);
     expect(jpRefinanceOffer(item, 5000000, 25, now).ok).toBe(true);
   });
-  it('uses only unambiguous refinance premiums for longer terms', () => {
-    const item = jp(
-      {},
-      'jp-docomo-smtb',
-      'Terms over 35 and up to 40 years add 0.07 percentage points. Terms over 40 and up to 50 years add 0.15 percentage points.',
-    );
-    expect([35, 36, 40, 41].map((y) => quote(map(item, y)).fields.newInitialRate)).toEqual([
-      '1.5',
-      '1.57',
-      '1.57',
-      '1.65',
-    ]);
+  it('keeps the JHF ≤90% refinance rate for every LTV and still checks maturity and freshness', () => {
+    const fixed = { term: '21~35年 · LTV ≤90% rule', kind: 'Full-term fixed' } as const;
+    const flat = jp(fixed, 'jp-flat35');
+    for (const price of [undefined, 40000000, 30000000, 25000000]) {
+      const result = quote(jpRefinanceOffer(flat, 30000000, 25, now, price));
+      expect(result.fields.newInitialRate).toBe('1.5');
+      expect(result.note).toMatch(/regardless of LTV/);
+    }
+    expect(map(flat, 20).ok).toBe(false);
+    expect(map(flat, 36).ok).toBe(false);
+    expect(map(jp(fixed, 'jp-mufg')).ok).toBe(false);
+    flat.observation.publicationMonth = '2026-12';
+    expect(map(flat).ok).toBe(false);
+  });
+  it('keeps purchase-only LTV surcharges out of au Jibun refinancing', () => {
     expect(map(jp({}, 'jp-au-jibun'), 36).ok).toBe(false);
     const au = jp(
       {},
       'jp-au-jibun',
-      'Borrowing for 35 years and 1 month or longer adds 0.1 percentage points to the refinance rate.',
+      'The published purchase rate covers borrowing up to 80% of the property price. Above 80%, add 0.045 percentage points. Borrowing for 35 years and 1 month or longer adds 0.1 percentage points to the refinance rate.',
     );
     expect(quote(map(au, 36)).fields.newInitialRate).toBe('1.6');
+    expect(quote(jpRefinanceOffer(au, 30000000, 35, now, 25000000)).fields.newInitialRate).toBe(
+      '1.5',
+    );
+    expect(map(jp({ term: 'LTV ≤80%' }, 'jp-au-jibun')).ok).toBe(false);
   });
   it('rejects a purchase, changed row, mismatched source, prior month, future or overdue publication', () => {
     expect(map(jp({ purpose: 'Purchase' })).ok).toBe(false);
@@ -232,5 +244,162 @@ describe('JP refinance offer mapping', () => {
     ]) {
       expect(map({ ...item, observation: { ...item.observation, ...patch } }).ok).toBe(false);
     }
+  });
+});
+
+const premiums =
+  'Terms over 35 and up to 40 years add 0.07 percentage points. Terms over 40 and up to 50 years add 0.15 percentage points.';
+
+function docomo(index: number, conditions = premiums) {
+  const item = jp({}, 'jp-docomo-smtb', conditions);
+  item.observation.rates = (
+    [
+      ['80', 'LTV ≤80%', 1.75],
+      ['80-90', '80% < LTV ≤90%', 2],
+      ['90-100', '90% < LTV ≤100%', 2.25],
+      ['-over100', 'LTV >100%', 2.5],
+    ] as const
+  ).map(([slug, term, annualRate]) => ({
+    ...item.rate,
+    id: 'jp-docomo-smtb-refinance-variable-ltv' + slug,
+    term,
+    annualRate,
+  }));
+  item.rate = item.observation.rates[index];
+  return item;
+}
+
+describe('DOCOMO refinance LTV', () => {
+  const mapped = (balance: number, price?: number, years = 25) =>
+    [0, 1, 2, 3].map((i) => jpRefinanceOffer(docomo(i), balance, years, now, price));
+  it.each([
+    [31999999, 0],
+    [32000000, 0],
+    [32000001, 1],
+    [35999999, 1],
+    [36000000, 1],
+    [36000001, 2],
+    [39999999, 2],
+    [40000000, 2],
+    [40000001, 3],
+  ])('matches exactly one tier at ¥%i against ¥40m', (balance, index) => {
+    const results = mapped(balance, 40000000);
+    expect(results.map((r) => r.ok)).toEqual([0, 1, 2, 3].map((i) => i === index));
+    expect(quote(results[index]).fields.newInitialRate).toBe(['1.75', '2', '2.25', '2.5'][index]);
+  });
+  it('distinguishes near-boundary display values and handles grouped yen without guessing', () => {
+    expect(propertyPriceYen(' 32,000,000 ')).toBe(32000000);
+    for (const raw of ['', '32,00,000', '￥32000000', '3.2e7', '-1', '1.5', 'Infinity'])
+      expect(propertyPriceYen(raw)).toBeNaN();
+    for (const percent of [80, 90, 100]) {
+      const balance = 400000 * percent;
+      expect(docomoLtv(balance - 1, 40000000)).toMatchObject({
+        display: 'just below ' + percent + '%',
+      });
+      expect(docomoLtv(balance, 40000000)).toMatchObject({ display: percent + '%' });
+      expect(docomoLtv(balance + 1, 40000000)).toMatchObject({
+        display: 'just above ' + percent + '%',
+      });
+    }
+  });
+  it('blocks every band on absent, invalid or fractional yen inputs', () => {
+    for (const price of [undefined, 0, -1, NaN, Infinity, 40000000.5, Number.MAX_SAFE_INTEGER + 1])
+      expect(mapped(30000000, price).every((r) => !r.ok)).toBe(true);
+    for (const balance of [0, -1, NaN, Infinity, 1e9 + 1, 32000000.1])
+      expect(mapped(balance, 40000000).every((r) => !r.ok)).toBe(true);
+  });
+  it('keeps the quote stable within a band and invalidates it on either input crossing it', () => {
+    const selected = quote(mapped(30000000, 32000000)[2]);
+    expect(quote(mapped(31000000, 32000000)[2])).toEqual(selected);
+    expect(quote(mapped(30000000, 31000000)[2])).toEqual(selected);
+    expect(mapped(32000001, 32000000)[2]).toMatchObject({
+      ok: false,
+      reason: expect.stringContaining('LTV >100%'),
+    });
+    expect(mapped(30000000, 37500000)[2].ok).toBe(false);
+    expect(mapped(30000000)[2].ok).toBe(false);
+  });
+  it.each([
+    [35, 0],
+    [36, 0.07],
+    [40, 0.07],
+    [41, 0.15],
+    [50, 0.15],
+  ])('applies the %i-year premium once, after choosing the published tier', (years, premium) => {
+    for (const [index, price] of [40000000, 35000000, 32000000, 28000000].entries()) {
+      const results = mapped(30000000, price, years);
+      expect(results.filter((r) => r.ok)).toHaveLength(1);
+      const fields = quote(results[index]).fields;
+      expect(Number(fields.newInitialRate)).toBeCloseTo(docomo(index).rate.annualRate + premium, 8);
+      expect(fields.newThereafterRate).toBe(fields.newInitialRate);
+      expect(fields.rateAddonBps).toBe('0');
+    }
+  });
+  it('refuses unknown, incomplete or contradictory data and ambiguous premiums', () => {
+    const resolve = (item: JpComparisonItem) => jpRefinanceOffer(item, 30000000, 36, now, 32000000);
+    for (const conditions of ['No premium terms.', premiums + ' ' + premiums])
+      expect(resolve(docomo(2, conditions))).toMatchObject({
+        ok: false,
+        reason: expect.stringContaining('long-term'),
+      });
+    expect(mapped(30000000, 32000000, 51).some((r) => r.ok)).toBe(false);
+    for (const mutate of [
+      (rows: JpRate[]) => rows.pop(),
+      (rows: JpRate[]) => rows.push({ ...rows[2], id: rows[2].id + '-extra' }),
+      (rows: JpRate[]) => (rows[2].term = 'LTV ≤100%'),
+      (rows: JpRate[]) => (rows[1].term = rows[2].term),
+      (rows: JpRate[]) => (rows[0].id = 'jp-docomo-smtb-unknown'),
+      (rows: JpRate[]) => (rows[2].purpose = 'Purchase' as const),
+    ]) {
+      const item = docomo(2);
+      mutate(item.observation.rates);
+      expect(resolve(item).ok).toBe(false);
+    }
+    const item = docomo(2);
+    item.rate.annualRate = 2.315;
+    item.observation.rates.reverse();
+    item.observation.rates.unshift({
+      ...item.rate,
+      id: 'jp-docomo-smtb-purchase-variable-ltv90-100',
+      purpose: 'Purchase',
+      annualRate: 1,
+    });
+    expect(quote(resolve(item)).fields.newInitialRate).toBe('2.385');
+  });
+  it('honours the two-band layout only for a current pre-January publication', () => {
+    const item = docomo(3);
+    Object.assign(item.rate, {
+      term: 'LTV >80%',
+      id: 'jp-docomo-smtb-refinance-variable-ltv-over80',
+    });
+    item.observation.rates = [item.observation.rates[0], item.rate];
+    expect(jpRefinanceOffer(item, 30000000, 25, now, 32000000).ok).toBe(false);
+    const dec = new Date('2026-12-04T00:00:00Z');
+    Object.assign(item.observation, { publicationMonth: '2026-12', observedAt: dec.toISOString() });
+    expect(jpRefinanceOffer(item, 30000000, 25, dec, 32000000).ok).toBe(true);
+    expect(jpRefinanceOffer(item, 30000000, 25, dec, 37500000).ok).toBe(false);
+    expect(jpRefinanceOffer(item, 30000000, 25, now, 32000000).ok).toBe(false);
+  });
+  it('reproduces the 36-payment interest gap using the two correctly matched quotes', () => {
+    const initial = (price: number, index: number) =>
+      Number(quote(mapped(30000000, price)[index]).fields.newInitialRate);
+    const rate = initial(32000000, 2);
+    const plan = calculateRefinancePlan({
+      market: 'JP',
+      principal: 30000000,
+      years: 25,
+      horizonYears: 3,
+      currentRate: initial(40000000, 0),
+      newInitialRate: rate,
+      newThereafterRate: rate,
+      initialPeriodYears: 0,
+      rateAddonBps: 0,
+      upfrontFees: 0,
+      cashRebate: 0,
+      clawbackOrPenalty: 0,
+    });
+    expect(plan?.current.horizonInterest).toBeCloseTo(1500469.67, 2);
+    expect(plan?.next.horizonInterest).toBeCloseTo(1934989.88, 2);
+    expect(plan?.horizonInterestSaved).toBeCloseTo(-434520.21, 2);
   });
 });
