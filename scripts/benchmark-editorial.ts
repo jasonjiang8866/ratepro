@@ -47,6 +47,7 @@ try {
           'src',
           'config',
           'scripts',
+          'collectors/sg/runpod',
           'tests',
           'public',
           'content',
