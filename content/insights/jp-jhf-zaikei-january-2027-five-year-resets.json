@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "market": "JP",
+  "slug": "jp-jhf-zaikei-january-2027-five-year-resets",
+  "category": "market",
+  "title": "JHF’s January Zaikei table: which rate applies on your fifth anniversary?",
+  "summary": "For eligible Zaikei mortgages signed in March–May 2022, the five-year reset ranges from 2.66% to 3.10% depending on insurance. The contract date determines when it starts.",
+  "reportDate": "2027-01-02",
+  "edition": "update",
+  "eventKey": "jp-zaikei-jhf-2027-01-repayment-table",
+  "supersedes": null,
+  "effectiveFrom": "2027-01-01",
+  "effectiveUntil": "2027-01-31",
+  "takeaways": [
+    {
+      "text": "Find the application date first, then the loan agreement date and insurance category. The January table covers existing Zaikei borrowers. It gives no new Flat 35 quote.",
+      "sourceIds": ["notice", "rates"]
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Three dates to check",
+      "kind": "fact",
+      "text": "JHF published its repayment update on 1 January 2027. For the table below, the application must have been made on or after 1 October 2020. The original contract rate applies until the fifth anniversary of the loan agreement. Earlier applicants should use the separate guidance on JHF’s notice page. January identifies this edition of the table. It does not move everyone’s reset to January.",
+      "sourceIds": ["notice", "rates"]
+    },
+    {
+      "heading": "Agreements signed from 1 December 2021 to 28 February 2022",
+      "kind": "fact",
+      "text": "The annual rates at the five-year reset are 2.73% without group credit life cover, 2.93% with standard JHF cover, 3.11% with Duet joint cover and 3.17% with three-major-illness cover. A January 2022 agreement reaches this reset in January 2027.",
+      "sourceIds": ["rates"]
+    },
+    {
+      "heading": "Agreements signed from 1 March to 31 May 2022",
+      "kind": "fact",
+      "text": "The corresponding rates are 2.66% without cover, 2.86% with standard cover, 3.04% with Duet and 3.10% with three-major-illness cover. For example, a borrower who signed on 15 March 2022 with standard cover moves to 2.86% on 15 March 2027. The two rows describe different contracts, so their difference does not measure a cut for one borrower.",
+      "sourceIds": ["rates"]
+    },
+    {
+      "heading": "June contracts need a later table",
+      "kind": "fact",
+      "text": "For an agreement signed on 2 June 2022, JHF illustrates the original rate through 1 June 2027. It expects to post the rate applicable from 2 June around the end of March. Check the repayment schedule sent by the servicing institution, usually about 60 days before the first payment at the revised rate.",
+      "sourceIds": ["rates", "notice"]
+    },
+    {
+      "heading": "How the payment can change",
+      "kind": "fact",
+      "text": "Zaikei uses successive five-year fixed periods. JHF’s October 2026 general guide sets no ceiling or floor on the interest rate at review. For level principal-and-interest payments it generally limits the revised instalment to 150% of the previous amount. Unpaid interest can carry forward, and borrowers can request a higher payment in that situation. Equal-principal repayments have no such payment ceiling. Confirm which provisions apply to your signed agreement.",
+      "sourceIds": ["guide"]
+    },
+    {
+      "heading": "Before making an extra payment",
+      "kind": "fact",
+      "text": "The guide describes fee-free full or partial prepayment through the servicing institution with at least one month’s notice. Partial payments fall on a scheduled payment date and generally start at JPY 1 million, or JPY 100,000 through the online service 住・My Note. Verify eligibility and the submission deadline with the servicer.",
+      "sourceIds": ["guide"]
+    },
+    {
+      "heading": "What to compare",
+      "kind": "analysis",
+      "text": "Ask for a revised schedule showing the interest allocation, principal outstanding and first debit after the reset. A payment limit can delay principal reduction. The reset table alone cannot establish a new borrower’s eligibility, loan-to-value limit, origination costs or refinancing savings.",
+      "sourceIds": ["guide", "rates"]
+    }
+  ],
+  "sources": [
+    {
+      "id": "notice",
+      "publisher": "Japan Housing Finance Agency",
+      "title": "財形住宅融資をご返済中の方の適用金利改定情報",
+      "url": "https://www.jhf.go.jp/hensai/zaikei_kaitei.html",
+      "checkedAt": "2027-01-02T01:58:04Z",
+      "documentDate": "2027-01-01"
+    },
+    {
+      "id": "rates",
+      "publisher": "Japan Housing Finance Agency",
+      "title": "令和9年1月現在の金利（令和2年10月1日以降に財形住宅融資をお申し込みの方）",
+      "url": "https://www.jhf.go.jp/files/topics/5261_ext_99_1.pdf",
+      "checkedAt": "2027-01-02T01:58:34Z",
+      "documentDate": null
+    },
+    {
+      "id": "guide",
+      "publisher": "Japan Housing Finance Agency",
+      "title": "財形住宅融資のご案内（2026年10月作成、7–9・46ページ）",
+      "url": "https://www.jhf.go.jp/files/topics/6198_ext_99_0.pdf",
+      "checkedAt": "2027-01-02T02:00:14Z",
+      "documentDate": null
+    }
+  ],
+  "package": null
+}
