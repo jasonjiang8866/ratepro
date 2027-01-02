@@ -1,20 +1,16 @@
 import { load } from 'cheerio';
-import { CPF_RELEASE, OfferSchema, singaporeDay } from '../src/lib/schema';
+import { cpfReleaseAt, OfferSchema } from '../src/lib/schema';
 import { parseHdbQuarter } from './hdb-askgov';
 
-// A dated public announcement, not a rolling API. Expiry is checked before GET.
-export function cpfReleaseCurrent(at: string) {
-  const day = singaporeDay(Date.parse(at));
-  return day >= CPF_RELEASE.effectiveFrom && day <= CPF_RELEASE.effectiveUntil;
-}
-
 export function parseCpfRelease(html: string, at: string) {
+  const release = cpfReleaseAt(Date.parse(at));
+  if (!release) throw Error('CPF release quarter does not cover observation date');
   const $ = load(html);
   $('script,style,noscript').remove();
   const text = $('body').text().replace(/\s+/g, ' ').trim();
   if (
     $('h1').length !== 1 ||
-    $('h1').text().trim() !== CPF_RELEASE.title ||
+    $('h1').text().trim() !== release.title ||
     !text.includes('A Singapore Government Agency Website') ||
     !/\bCPF Board\b/.test(text)
   )
@@ -23,9 +19,12 @@ export function parseCpfRelease(html: string, at: string) {
     .toArray()
     .map((p) => $(p).text().trim())
     .filter((t) => /^\d{1,2} [A-Za-z]+ \d{4}$/.test(t));
-  if (dates.length !== 1 || dates[0] !== '22 September 2026')
+  const expectedDate = new Intl.DateTimeFormat('en-GB', {
+    dateStyle: 'long',
+    timeZone: 'UTC',
+  }).format(new Date(release.documentDate));
+  if (dates.length !== 1 || dates[0] !== expectedDate)
     throw Error('CPF release publication date changed');
-  if (!cpfReleaseCurrent(at)) throw Error('CPF release quarter does not cover observation date');
   const period = '(\\d{1,2} [A-Za-z]+) to (\\d{1,2} [A-Za-z]+) (\\d{4})';
   const oa = [
     ...text.matchAll(
@@ -85,15 +84,15 @@ export function parseCpfRelease(html: string, at: string) {
     at,
   );
   if (
-    offer.effectiveFrom !== CPF_RELEASE.effectiveFrom ||
-    offer.effectiveUntil !== CPF_RELEASE.effectiveUntil
+    offer.effectiveFrom !== release.effectiveFrom ||
+    offer.effectiveUntil !== release.effectiveUntil
   )
     throw Error('CPF release configured quarter mismatch');
   return [
     OfferSchema.parse({
       ...offer,
-      documentDate: CPF_RELEASE.documentDate,
-      evidenceSourceId: CPF_RELEASE.id,
+      documentDate: release.documentDate,
+      evidenceSourceId: release.id,
     }),
   ];
 }

@@ -6,7 +6,7 @@ import {
   FeedSchema,
   SOURCES,
   HDB_FALLBACK,
-  CPF_RELEASE,
+  cpfReleaseAt,
   fallbackFor,
   type Feed,
   type SourceStatus,
@@ -18,7 +18,7 @@ import { parseCiti, pdfText } from './citi';
 import { curlFetch } from './curl-fetch';
 import { maybankFetch } from './maybank-transport';
 import { parseHdbAskGov } from './hdb-askgov';
-import { cpfReleaseCurrent, parseCpfRelease } from './cpf-release';
+import { parseCpfRelease } from './cpf-release';
 import { reportHealth, validateCollectedGroup } from './source-health';
 
 function failure(error: unknown, attempts: number, phase: 'parse' | 'document') {
@@ -107,16 +107,17 @@ export async function collect(
           );
           parsed = parseHdbAskGov(nodePage(new TextDecoder().decode(bytes)), at);
         } catch (fallbackError) {
-          if (!cpfReleaseCurrent(at)) throw fallbackError;
+          const release = cpfReleaseAt(Date.parse(at));
+          if (!release) throw fallbackError;
           fallbackFailures = [
             { sourceId: HDB_FALLBACK.id, ...failure(fallbackError, attempts, phase) },
           ];
-          fallbackSourceId = CPF_RELEASE.id;
+          fallbackSourceId = release.id;
           attempts = 1;
           const bytes = await retrieve(
-            CPF_RELEASE.url,
+            release.url,
             fetcher,
-            CPF_RELEASE.collectionTimeoutMs,
+            release.collectionTimeoutMs,
             (n) => {
               attempts = n;
             },

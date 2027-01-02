@@ -43,6 +43,20 @@ function feed(at = day1): Feed {
     sources: [{ sourceId: 'dbs-hdb', status: 'ok', attemptedAt: at, successAt: at, message: 'ok' }],
   };
 }
+it('does not relabel retained UOB observations or mint new IDs after the URL migration', () => {
+  const old = { ...sg.offers.find((o) => o.sourceId === 'uob-sora')! };
+  delete old.evidenceSourceId;
+  const raw = { ...sg, offers: [old], sources: [] };
+  const legacy: Record<string, string> = { ...sgUrls, 'uob-sora': sgUrls['uob-sora-page'] };
+  delete legacy['uob-sora-page'];
+  const observation = (urls: Record<string, string>) =>
+    normalize(raw, 'SG', provenance(sg.generatedAt), urls).find((r) => r.type === 'observation')!;
+  expect(observation(sgUrls)).toEqual(observation(legacy));
+  expect(observation(sgUrls).evidenceUrl).toMatch(/about-sora\.page$/);
+  old.evidenceSourceId = 'uob-sora';
+  expect(observation(sgUrls).evidenceUrl).toMatch(/about-sora\.html$/);
+});
+
 function records(...feeds: Feed[]) {
   return [
     ...new Map(

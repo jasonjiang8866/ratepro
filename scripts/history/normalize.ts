@@ -224,7 +224,12 @@ export function normalize(
         {
           observedAt,
           method,
-          evidenceUrl: url(evidenceSourceId ?? sourceId),
+          // Earlier Git revisions carry the .page address directly. On newer
+          // revisions a retained, untagged UOB quote still belongs to that page.
+          evidenceUrl:
+            sourceId === 'uob-sora' && !evidenceSourceId && urls['uob-sora-page']
+              ? url('uob-sora-page')
+              : url(evidenceSourceId ?? sourceId),
           effectiveFrom: o.effectiveFrom ?? null,
           effectiveUntil: o.effectiveUntil ?? null,
           publicationMonth: null,

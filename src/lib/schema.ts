@@ -51,6 +51,38 @@ export const StageSchema = z
     )
       ctx.addIssue({ code: 'custom', message: 'Benchmark formula mismatch' });
   });
+// Preserve the original ID and URL for archived 2026 Q4 observations. Each new
+// release gets a distinct literal ID/URL for the history backfill reader.
+export const CPF_RELEASE = {
+  id: 'cpf-release',
+  name: 'CPF Board · Quarterly announcement',
+  url: 'https://www.cpf.gov.sg/member/infohub/news/news-releases/government-extends-4-per-cent-interest-rate-floor-on-special-medisave-and-retirement-account-monies-until-31-december-2027',
+  title:
+    'Government extends 4% interest rate floor on Special, MediSave and Retirement Account monies until 31 December 2027',
+  documentDate: '2026-09-22',
+  effectiveFrom: '2026-10-01',
+  effectiveUntil: '2026-12-31',
+  collectionTimeoutMs: 12000,
+} as const;
+const cpfReleases = [
+  CPF_RELEASE,
+  {
+    id: 'cpf-release-2027-q1',
+    name: 'CPF Board · Quarterly announcement',
+    url: 'https://www.cpf.gov.sg/member/infohub/news/news-releases/cpf-interest-rates-from-1-january-to-31-march-2027-and-basic-healthcare-sum-for-2027',
+    title: 'CPF interest rates from 1 January to 31 March 2027 and Basic Healthcare Sum for 2027',
+    documentDate: '2026-12-15',
+    effectiveFrom: '2027-01-01',
+    effectiveUntil: '2027-03-31',
+    collectionTimeoutMs: 12000,
+  },
+] as const;
+const cpfReleaseIds = cpfReleases.map((release) => release.id);
+export function cpfReleaseAt(now: number) {
+  const day = singaporeDay(now);
+  const matches = cpfReleases.filter((r) => r.effectiveFrom <= day && day <= r.effectiveUntil);
+  return matches.length === 1 ? matches[0] : undefined;
+}
 export const OfferSchema = z
   .object({
     id: z.string().regex(/^[a-z0-9-]{1,80}$/),
@@ -69,7 +101,7 @@ export const OfferSchema = z
     minRelationshipBalance: z.number().min(0).max(100000000).optional(),
     rateFloor: z.number().min(0).max(30).optional(),
     documentDate: day.optional(),
-    evidenceSourceId: z.enum(['cpf-askgov', 'cpf-board', 'cpf-release']).optional(),
+    evidenceSourceId: z.enum(['cpf-askgov', 'cpf-board', 'uob-sora', ...cpfReleaseIds]).optional(),
     terms: z.string().min(1).max(2000),
     observedAt: date,
     effectiveUntil: day.optional(),
@@ -78,6 +110,11 @@ export const OfferSchema = z
   })
   .strict()
   .superRefine((offer, ctx) => {
+    if (offer.evidenceSourceId === 'uob-sora') {
+      if (offer.sourceId !== 'uob-sora' || offer.id !== 'uob-sora-3m')
+        ctx.addIssue({ code: 'custom', message: 'UOB evidence requires the UOB SORA product' });
+      return;
+    }
     if (
       offer.evidenceSourceId &&
       (offer.sourceId !== 'hdb' ||
@@ -110,7 +147,7 @@ export const SourceStatusSchema = z
     failureKind: FailureKind.optional(),
     httpStatus: z.number().int().min(100).max(599).optional(),
     attempts: z.number().int().min(1).max(2).optional(),
-    fallbackSourceId: z.enum(['cpf-askgov', 'cpf-release']).optional(),
+    fallbackSourceId: z.enum(['cpf-askgov', ...cpfReleaseIds]).optional(),
     fallbackFailures: z
       .array(SourceFailureSchema.extend({ sourceId: z.literal('cpf-askgov') }).strict())
       .max(1)
@@ -190,7 +227,7 @@ export const SOURCES = [
   {
     id: 'uob-sora',
     name: 'UOB · Published SORA package',
-    url: 'https://www.uob.com.sg/personal/borrow/property-loans/about-sora.page',
+    url: 'https://www.uob.com.sg/personal/borrow/property-loans/about-sora.html',
   },
   {
     id: 'sbi',
@@ -237,29 +274,26 @@ export const HDB_FALLBACK = {
   url: 'https://ask.gov.sg/cpf/questions/cm2s5b54c005r12kzrep7aayw',
   collectionTimeoutMs: 30000,
 } as const;
-export const CPF_RELEASE = {
-  id: 'cpf-release',
-  name: 'CPF Board · Quarterly announcement',
-  url: 'https://www.cpf.gov.sg/member/infohub/news/news-releases/government-extends-4-per-cent-interest-rate-floor-on-special-medisave-and-retirement-account-monies-until-31-december-2027',
-  title:
-    'Government extends 4% interest rate floor on Special, MediSave and Retirement Account monies until 31 December 2027',
-  documentDate: '2026-09-22',
-  effectiveFrom: '2026-10-01',
-  effectiveUntil: '2026-12-31',
-  collectionTimeoutMs: 12000,
-} as const;
 export function fallbackFor(id: SourceStatus['fallbackSourceId']) {
-  return id === CPF_RELEASE.id ? CPF_RELEASE : HDB_FALLBACK;
+  return cpfReleases.find((release) => release.id === id) ?? HDB_FALLBACK;
 }
 export const CPF_BOARD = {
   id: 'cpf-board',
   name: 'CPF Board · HDB quarterly rate',
   url: 'https://www.cpf.gov.sg/service/article/how-are-cpf-interest-rates-determined',
 } as const;
+// Previously collected offers had no explicit UOB evidence id. Their original
+// page must remain attributable even when the first fetch after migration fails.
+export const UOB_LEGACY = {
+  id: 'uob-sora-page',
+  name: 'UOB · Published SORA package',
+  url: 'https://www.uob.com.sg/personal/borrow/property-loans/about-sora.page',
+} as const;
 export function evidenceFor(offer: Offer) {
-  if (offer.evidenceSourceId === HDB_FALLBACK.id) return HDB_FALLBACK;
+  if (offer.evidenceSourceId === 'uob-sora') return sourceFor('uob-sora');
+  if (offer.sourceId === 'uob-sora' && !offer.evidenceSourceId) return UOB_LEGACY;
   if (offer.evidenceSourceId === CPF_BOARD.id) return CPF_BOARD;
-  if (offer.evidenceSourceId === CPF_RELEASE.id) return CPF_RELEASE;
+  if (offer.evidenceSourceId) return fallbackFor(offer.evidenceSourceId);
   return sourceFor(offer.sourceId);
 }
 export function emptyCache(): Cache {

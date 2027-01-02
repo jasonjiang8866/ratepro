@@ -69,7 +69,7 @@ import {
   freshnessWarning,
   evidenceFor,
   HDB_FALLBACK,
-  CPF_RELEASE,
+  cpfReleaseAt,
   fallbackFor,
   type Cache,
   type Offer,
@@ -253,6 +253,7 @@ function MarketApp({
   const [message, setMessage] = useState('Checking for published updates…');
   const [busy, setBusy] = useState(false);
   const [clock, setClock] = useState(Date.now);
+  const cpfRelease = cpfReleaseAt(clock);
   const [route, setRoute] = useState(window.location.hash);
   const tab =
     route === '#/macro'
@@ -921,7 +922,7 @@ function MarketApp({
                             </p>
                           </div>
                         )}
-                        {o.evidenceSourceId === 'cpf-release' && o.documentDate && (
+                        {o.sourceId === 'hdb' && o.evidenceSourceId && o.documentDate && (
                           <p className="text-sm mt-3">
                             Official announcement published {date(o.documentDate)}.
                           </p>
@@ -932,7 +933,7 @@ function MarketApp({
                             availability.
                           </p>
                         )}
-                        {o.evidenceSourceId && (
+                        {o.sourceId === 'hdb' && o.evidenceSourceId && (
                           <p className="text-sm mt-3">
                             Evidence: {evidenceFor(o).name}. Published quarter ends{' '}
                             {o.effectiveUntil && date(o.effectiveUntil)}.
@@ -1138,15 +1139,17 @@ function MarketApp({
                           >
                             Official fallback: CPF / AskGov <ArrowUpRight size={14} />
                           </a>
-                          <a
-                            className="source-link"
-                            href={CPF_RELEASE.url}
-                            target="_blank"
-                            rel="noreferrer"
-                          >
-                            Official dated fallback: CPF quarterly announcement{' '}
-                            <ArrowUpRight size={14} />
-                          </a>
+                          {cpfRelease && (
+                            <a
+                              className="source-link"
+                              href={cpfRelease.url}
+                              target="_blank"
+                              rel="noreferrer"
+                            >
+                              Official dated fallback: CPF quarterly announcement{' '}
+                              <ArrowUpRight size={14} />
+                            </a>
+                          )}
                           {status?.fallbackFailures?.map((failure) => (
                             <p key={failure.sourceId}>
                               CPF / AskGov failed: {failure.message} · {failure.attempts}{' '}
