@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 1,
+  "reportDate": "2027-01-01",
+  "edition": "update",
+  "supersedes": null,
+  "effectiveFrom": "2027-01-01",
+  "market": "SG",
+  "slug": "sg-dbs-posb-hdb-refinance-reward-january-2027",
+  "eventKey": "sg-dbs-celebration-hdb-refinance-2027-01",
+  "category": "package",
+  "title": "DBS and POSB offer S$2,150 for qualifying HDB refinancing from S$250,000",
+  "summary": "The January and February campaign covers the three-year CPF-OA HDB loan. Both application and acceptance must fall inside the window. A separate 36-month recovery period starts at disbursement.",
+  "effectiveUntil": "2027-02-28",
+  "takeaways": [
+    {
+      "text": "The loan starts at S$100,000, but the cash reward requires at least S$250,000. Direct applications and third-party referrals can qualify.",
+      "sourceIds": ["terms", "loan"]
+    },
+    {
+      "text": "The bank pays S$2,000 plus a S$150 bonus on disbursement. Cancellation or recall, even in part, can put the reward at risk.",
+      "sourceIds": ["terms", "campaign"]
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Who qualifies",
+      "kind": "fact",
+      "text": "Refinance an existing HDB flat loan from HDB or another financial institution into the DBS/POSB 3-Year CPF-OA HDB Loan. Submit the application and accept the Letter of Offer from 1 January through 28 February 2027, inclusive. Buying a flat or repricing an existing DBS loan does not meet this test. The terms exclude DBS employees, staff loans and bridging loans. They specify no wealth tier or maximum principal.",
+      "sourceIds": ["terms", "campaign"]
+    },
+    {
+      "heading": "A lower entry threshold and a smaller reward at S$300,000",
+      "kind": "fact",
+      "text": "The previous personal banking campaign ended on 31 December 2026. It required a direct application and paid S$2,300 at S$300,000 of qualifying HDB refinancing. The new campaign allows referrals and starts S$50,000 lower. At S$300,000 the new total is S$150 lower. Neither campaign PDF gives a separate publication date.",
+      "sourceIds": ["previous", "terms"]
+    },
+    {
+      "heading": "How the interest rate changes",
+      "kind": "fact",
+      "text": "The bank subtracts 0.62 percentage points from the CPF Ordinary Account rate in years 1–3, 0.30 in years 4–5 and 0.10 thereafter. At the 2.50% OA rate for January–March 2027, those formulas illustrate 1.88%, 2.20% and 2.40% per year. The three-year commitment does not freeze the OA rate. HDB’s concessionary rate is 2.60% for that quarter.",
+      "sourceIds": ["loan", "cpf"]
+    },
+    {
+      "heading": "Tenure and switching",
+      "kind": "fact",
+      "text": "DBS lists a maximum of 25 years at 75% loan-to-value when age plus tenure is at most 65, and 30 years at 55% when it exceeds 65. It advertises no early repayment fees, a fee waiver on sale during lock-in and one free package switch after three years. MoneySense says borrowers cannot refinance a bank loan back into an HDB loan.",
+      "sourceIds": ["loan", "guide"]
+    },
+    {
+      "heading": "What DBS can recover",
+      "kind": "fact",
+      "text": "Approval and disbursement are required. DBS/POSB credits the servicing account at disbursement. For 36 months from that date, full or partial recall or cancellation can trigger recovery. Failure to meet other conditions can also lead to a debit for the reward value from a DBS/POSB account. The bank prohibits combining the promotion with other offers and can change or withdraw it.",
+      "sourceIds": ["terms", "campaign"]
+    },
+    {
+      "heading": "Check the net saving before signing",
+      "kind": "analysis",
+      "text": "Ask for a written breakdown of existing lender exit costs and the new legal and valuation charges. DBS mentions subsidies without establishing their amounts or whether they can accompany this reward. Count them only after written confirmation. Ask how a sale, partial payment or early switch affects the reward separately from any loan fee waiver.",
+      "sourceIds": ["loan", "terms", "guide"]
+    }
+  ],
+  "sources": [
+    {
+      "id": "terms",
+      "publisher": "DBS Bank",
+      "title": "Celebration HDB Refinance Cash Reward Promotion terms",
+      "url": "https://www.dbs.com.sg/iwov-resources/media/pdf/loans/promotions/home-loan-celebration-campaign-tnc.pdf",
+      "checkedAt": "2027-01-01T02:03:38Z",
+      "documentDate": null
+    },
+    {
+      "id": "campaign",
+      "publisher": "DBS Bank",
+      "title": "Exciting Rewards with a DBS HDB Home Loan",
+      "url": "https://www.dbs.com.sg/personal/loans/promotion/home-loan-promo",
+      "checkedAt": "2027-01-01T02:03:21Z",
+      "documentDate": null
+    },
+    {
+      "id": "loan",
+      "publisher": "DBS Bank",
+      "title": "DBS HDB Loan and 3-Year CPF-OA schedule",
+      "url": "https://www.dbs.com.sg/personal/loans/home-loans/hdb-loan",
+      "checkedAt": "2027-01-01T02:04:06Z",
+      "documentDate": null
+    },
+    {
+      "id": "previous",
+      "publisher": "DBS Bank",
+      "title": "Home Rewards Campaign, July–December 2026, personal banking HDB table",
+      "url": "https://www.dbs.com.sg/iwov-resources/media/pdf/loans/promotions/tr-home-loan-promo-tnc.pdf",
+      "checkedAt": "2027-01-01T02:03:38Z",
+      "documentDate": null
+    },
+    {
+      "id": "cpf",
+      "publisher": "Central Provident Fund Board",
+      "title": "CPF interest rates from 1 January to 31 March 2027 and Basic Healthcare Sum for 2027",
+      "url": "https://www.cpf.gov.sg/member/infohub/news/news-releases/cpf-interest-rates-from-1-january-to-31-march-2027-and-basic-healthcare-sum-for-2027",
+      "checkedAt": "2027-01-01T02:02:32Z",
+      "documentDate": "2026-12-15"
+    },
+    {
+      "id": "guide",
+      "publisher": "MoneySense",
+      "title": "How home loans work",
+      "url": "https://www.moneysense.gov.sg/how-home-loans-work/",
+      "checkedAt": "2027-01-01T02:04:59Z",
+      "documentDate": "2026-09-28"
+    }
+  ],
+  "package": {
+    "lender": "DBS / POSB",
+    "eligibility": "HDB refinancing from HDB or another lender into the 3-Year CPF-OA HDB Loan, minimum S$250,000. Direct and referred applications qualify subject to approval and exclusions.",
+    "conditions": "Apply and accept the offer during the campaign. S$2,150 payable at disbursement with a 36-month clawback. No stacking with other offers.",
+    "expiry": "2027-02-28",
+    "sourceIds": ["terms", "loan", "campaign"]
+  }
+}

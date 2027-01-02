@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 1,
+  "reportDate": "2027-01-01",
+  "edition": "update",
+  "supersedes": null,
+  "effectiveFrom": "2027-01-01",
+  "market": "JP",
+  "slug": "jp-mufg-january-2027-mortgage-rates",
+  "eventKey": "jp-mufg-drawdown-rates-2027-01",
+  "category": "market",
+  "title": "MUFG’s January mortgages: what happens after ten years at 3.43%?",
+  "summary": "For January drawdowns, MUFG shows 3.43% fixed for ten years and 4.12% fixed for the full 31–35 years. The first option resets against a future rate. Variable pricing differs for purchases and refinancing.",
+  "effectiveUntil": "2027-01-31",
+  "takeaways": [
+    {
+      "text": "For a 35-year loan, fixing the first ten years leaves 25 years exposed to later pricing. The follow-on discount is 1.55 percentage points off the then-current posted rate.",
+      "sourceIds": ["rates", "sheet"]
+    },
+    {
+      "text": "January variable rates are 1.445% for purchases and 1.495% for refinancing. MUFG will announce its February benchmark on 29 January.",
+      "sourceIds": ["rates", "reset"]
+    }
+  ],
+  "sections": [
+    {
+      "heading": "January funding determines the illustration",
+      "kind": "fact",
+      "text": "MUFG’s 1 January schedule covers yen loans drawn in January 2027. Its posted variable rate is 3.625% per year. The purchase discount is 2.18 percentage points and the refinance discount is 2.13 points. On this plan the discount lasts until payoff, including after switching to fixed pricing. Approval and the rate offered depend on the bank’s assessment.",
+      "sourceIds": ["rates"]
+    },
+    {
+      "heading": "Initial fixed periods for either purpose",
+      "kind": "fact",
+      "text": "MUFG lists 2.74% for three years, 3.43% for ten and 4.20% for twenty. Borrowers cannot change rate type during that period. At expiry the loan moves to variable pricing unless the borrower arranges another fixed period. The discount from the applicable posted rate at that time is 1.80 percentage points after three years and 1.55 points after ten or twenty.",
+      "sourceIds": ["rates", "sheet"]
+    },
+    {
+      "heading": "Full-term fixed rates",
+      "kind": "fact",
+      "text": "For purchases and refinancing alike, the January annual rates are 3.92% for 21–25 years, 4.04% for 26–30, 4.12% for 31–35 and 4.17% for 36–40. This choice is made at drawdown and cannot be switched later.",
+      "sourceIds": ["rates", "sheet"]
+    },
+    {
+      "heading": "Variable interest and monthly payments",
+      "kind": "fact",
+      "text": "MUFG’s product sheet describes a monthly review on the first, with a changed rate applying the day after the following month’s repayment date. For existing loans, check the contract. The February review first affects April instalments for monthly reviews, while the April review affects July instalments for twice-yearly reviews. MUFG’s five-year payment reviews and 125% ceiling apply to level principal-and-interest variable payments. They do not cap the rate or cover equal-principal repayments. Unpaid interest can accumulate.",
+      "sourceIds": ["sheet", "reset", "faq"]
+    },
+    {
+      "heading": "Eligibility and size",
+      "kind": "fact",
+      "text": "The advertised courses generally require Japanese citizenship or Japanese permanent residence, group credit life insurance eligibility, at least one year with the same employer, qualifying salary deposits at MUFG and use or planned use of Main Bank Plus and MUFG Direct. Borrow from age 18 through the 70th birthday and repay by the 80th. The purchase scope covers a home for the borrower’s own use. Refinancing an existing MUFG mortgage is excluded. Non-resident access and a universal loan-to-value threshold are unconfirmed.",
+      "sourceIds": ["rates", "sheet"]
+    },
+    {
+      "heading": "Costs in yen",
+      "kind": "fact",
+      "text": "The general range is JPY 5 million to 300 million over 2–40 years, subject to income, collateral and term limits. Paired loans have caps of JPY 200 million each and JPY 400 million combined. MUFG charges 2.2% upfront with no guarantee fee and pays the standard group insurance premium. Its October fee table lists partial prepayment at zero online or JPY 16,500 in branch, and early payoff at JPY 16,500 online or JPY 33,000 in branch.",
+      "sourceIds": ["rates", "sheet"]
+    },
+    {
+      "heading": "Compare the balance at year ten",
+      "kind": "analysis",
+      "text": "On a 35-year term, the initial ten-year rate starts 0.69 percentage points below the full-term rate. Ask for the principal still due in year ten and repayment examples using several future posted rates less the 1.55-point discount. Check current transaction fees and mortgage registration costs before comparing totals. January’s figures give no assurance of February pricing.",
+      "sourceIds": ["rates", "sheet", "reset"]
+    }
+  ],
+  "sources": [
+    {
+      "id": "rates",
+      "publisher": "MUFG Bank",
+      "title": "住宅ローン金利（2027年1月1日現在）",
+      "url": "https://www.bk.mufg.jp/kariru/jutaku/yuuguu/",
+      "checkedAt": "2027-01-01T02:02:57Z",
+      "documentDate": "2027-01-01"
+    },
+    {
+      "id": "sheet",
+      "publisher": "MUFG Bank",
+      "title": "住宅ローン商品説明書（2026年10月1日現在）",
+      "url": "https://www.bk.mufg.jp/kariru/jutaku/shouhin/jloan/pdf/jl_setsumei_02.pdf",
+      "checkedAt": "2027-01-01T02:03:21Z",
+      "documentDate": "2026-10-01"
+    },
+    {
+      "id": "reset",
+      "publisher": "MUFG Bank",
+      "title": "住宅ローンの変動金利の基準金利見直しについて",
+      "url": "https://www.bk.mufg.jp/info/hendoukinri6.html",
+      "checkedAt": "2027-01-01T02:02:57Z",
+      "documentDate": "2026-12-19"
+    },
+    {
+      "id": "faq",
+      "publisher": "MUFG Bank",
+      "title": "住宅ローンの5年ルール・125%ルールについて知りたい。",
+      "url": "https://faq01.bk.mufg.jp/faq/show/5787?site_domain=default",
+      "checkedAt": "2027-01-01T02:02:57Z",
+      "documentDate": "2026-10-01"
+    }
+  ],
+  "package": null
+}
