@@ -32,17 +32,23 @@ globalThis.fetch = async (url) => {
   return Object.defineProperty(response, 'url', { value: url });
 };
 process.on('exit', () => {
-  assert.equal(calls.length, 4);
-  assert.equal(new Set(calls).size, 4);
+  const expected = process.env.RATEPRO_TARGET === "all" ? 4 : 1;
+  assert.equal(calls.length, expected);
+  assert.equal(new Set(calls).size, expected);
 });
 """
 
 
 class InteropTests(unittest.TestCase):
     def test_boot_capture_and_decrypt_multiple_frames(self):
+        for target in ("all", "maybank", "sbi"):
+            with self.subTest(target=target):
+                self.round_trip(target)
+
+    def round_trip(self, target):
         name, sha = "ratepro-sg-cpu-12345", "b" * 40
         receiver = Receiver(name, sha, trial.WORKER_HASH)
-        pod = trial.spec(name, sha, {"flavor": "cpu3c", "dc": "US-CA-2"}, receiver.recipient)
+        pod = trial.spec(name, sha, {"flavor": "cpu3c", "dc": "US-CA-2"}, receiver.recipient, target)
         # Enough deterministic, poorly compressible data to force multiple frames.
         body = b"<html>synthetic-only:" + base64.b64encode(random.Random(1).randbytes(6000)) + b"</html>"
         with TemporaryDirectory() as directory:
@@ -72,6 +78,7 @@ class InteropTests(unittest.TestCase):
         payloads = [raw for line in lines if (raw := receiver.feed(line)) is not None]
         self.assertEqual(len(payloads), 1)
         entries = json.loads(payloads[0])["entries"]
-        self.assertEqual([item["source"] for item in entries], ["sbi", "maybank", "dbs-hdb", "dbs-green"])
+        expected = ["sbi", "maybank", "dbs-hdb", "dbs-green"] if target == "all" else [target]
+        self.assertEqual([item["source"] for item in entries], expected)
         for item in entries:
             self.assertEqual(base64.b64decode(item["documentBase64"], validate=True), body)

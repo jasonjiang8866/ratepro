@@ -66,7 +66,7 @@ it('preserves denials and emits no private text or hashes of rejected pages', as
   expect(await verify()).toEqual({
     status: 'failed',
     entries: [
-      { source: 'sbi', status: 'failed', reason: 'evidence-rejected' },
+      { source: 'sbi', status: 'failed', reason: 'private-or-restricted', detail: 'contact-or-id' },
       { source: 'maybank', status: 'failed', reason: 'http', httpStatus: 403 },
       { source: 'dbs-hdb', status: 'failed', reason: 'timeout' },
       { source: 'dbs-green', status: 'failed', reason: 'evidence-rejected' },
@@ -82,8 +82,8 @@ it('reports partial success when the retained group is newer or the page is rest
     status: 'partial',
     entries: [
       { products: 3 },
-      { reason: 'evidence-rejected' },
-      { reason: 'evidence-rejected' },
+      { reason: 'private-or-restricted' },
+      { reason: 'not-current' },
       { products: 1 },
     ],
   });
@@ -134,4 +134,47 @@ it('rejects reversed, future, stale or overlong request windows and future feed 
   await expect(
     verifyCapture(path, start, end, JSON.stringify({ ...JSON.parse(base), generatedAt: end })),
   ).rejects.toThrow('Invalid capture window');
+});
+
+it('reports only fixed SBI rule names, never the rejected values or markup', async () => {
+  const cases = [
+    [
+      html[0] + '<input type="password" value="synthetic-token">',
+      'private-or-restricted',
+      'private-fields',
+    ],
+    [html[0] + '<p>synthetic@example.invalid</p>', 'private-or-restricted', 'contact-or-id'],
+    ['<p>Verify you are human</p>', 'private-or-restricted', 'restricted-page'],
+    ['<link rel="canonical" href="https://example.invalid/private">', 'source-url'],
+    ['<p>unrecognized page</p>', 'parse', 'headings'],
+    [html[0].replace('Minimum loan amount', 'Missing'), 'parse', 'minimum'],
+    [html[0].replace('3M Compounded SORA Package', 'Missing'), 'parse', 'table'],
+    [html[0].replace('3M Comp SORA + 0.50%', 'value'), 'parse', 'sora-formula'],
+    [html[0].replace('Minimum SGD', 'Missing'), 'parse', 'fixed-minimum'],
+    [html[0].replaceAll('2.25% Fixed', 'Missing'), 'parse', 'fixed-rate'],
+  ];
+  for (const [body, reason, detail] of cases) {
+    await write([page(0, body)]);
+    expect(await verifyCapture(path, start, end, base, { target: 'sbi' })).toEqual({
+      status: 'failed',
+      entries: [{ source: 'sbi', status: 'failed', reason, ...(detail ? { detail } : {}) }],
+    });
+  }
+  await write([{ source: 'sbi', reason: 'http', httpStatus: 403 }]);
+  expect(await verifyCapture(path, start, end, base, { target: 'sbi' })).toEqual({
+    status: 'failed',
+    entries: [{ source: 'sbi', status: 'failed', reason: 'http', httpStatus: 403 }],
+  });
+});
+
+it('rejects extra or substituted pages and ignores any unsolicited diagnostic field', async () => {
+  for (const rows of [entries, [page(1)], [{ ...page(0), detail: 'synthetic' }]]) {
+    await write(rows);
+    await expect(verifyCapture(path, start, end, base, { target: 'sbi' })).rejects.toThrow();
+  }
+  await write([page(0)]);
+  expect(await verifyCapture(path, start, end, base, { target: 'sbi' })).toMatchObject({
+    status: 'ready',
+    entries: [{ source: 'sbi', products: 3 }],
+  });
 });

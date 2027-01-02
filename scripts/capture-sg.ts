@@ -6,6 +6,7 @@ import { FeedSchema, singaporeDay } from '../src/lib/schema';
 import { fetchBytes, RetrievalError } from '../src/lib/sync';
 import { sha256 } from './cpf-browser';
 import { REPO } from './maybank-job';
+import { rejectionCode } from './review-rejection';
 import { readCandidate, writeCandidate } from './capture-candidate';
 
 const sources = ['sbi', 'maybank'] as const;
@@ -17,48 +18,6 @@ const snapshot = z.object({
     .transform((text) => text.replace(/\r?\n/g, ''))
     .pipe(z.base64()),
 });
-
-// Only exact, known validation errors receive a more specific public code.
-// Never forward thrown text, rejected fields, URL values or an HTML excerpt.
-function rejectionCode(error: unknown) {
-  if (error instanceof z.ZodError) return 'parse';
-  if (!(error instanceof Error)) return 'evidence-rejected';
-  switch (error.message) {
-    case 'Invalid URL':
-    case 'Official page URL does not match the selected source':
-      return 'source-url';
-    case 'Possible private or restricted content; obtain a clean public source':
-      return 'private-or-restricted';
-    case 'Observation cannot be in the future':
-    case 'Evidence is older than seven days; obtain a new observation':
-    case 'Observation must be newer than the retained source':
-    case 'Published period has expired before review':
-    case 'Source document date regressed; retained previous observation':
-      return 'not-current';
-    case 'Product IDs changed; requires a separate parser/schema review':
-    case 'Incomplete or inconsistent supported product group':
-      return 'product-group';
-    case 'SBI package scope or headings changed':
-    case 'SBI minimum loan missing or ambiguous':
-    case 'SBI table missing, duplicated or changed':
-    case 'SBI SORA tenor or formula changed':
-    case 'SBI fixed minimum loan changed':
-    case 'SBI fixed rate missing':
-    case 'Expected rate table changed; retained previous data':
-    case 'Expected one unambiguous package table':
-    case 'Unrecognised SORA formula; retained previous data':
-    case 'Lock-in period changed':
-    case 'Rate schedule changed':
-    case 'SORA tenor or refresh period changed':
-    case 'Maybank eligibility text changed':
-    case 'Maybank minimum loan conditions missing or ambiguous':
-    case 'Fixed rate missing or replaced by a formula':
-    case 'Maybank BUC conversion terms changed':
-      return 'parse';
-    default:
-      return 'evidence-rejected';
-  }
-}
 
 async function github(path: string, fetcher: typeof fetch) {
   const bytes = await fetchBytes('https://api.github.com/repos/' + REPO + path, fetcher);

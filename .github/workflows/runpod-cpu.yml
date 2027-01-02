@@ -1,5 +1,5 @@
 name: RunPod CPU source trial
-run-name: SG CPU ${{ inputs.mode }} @ ${{ github.sha }}
+run-name: SG CPU ${{ inputs.mode }} ${{ inputs.target }} @ ${{ github.sha }}
 
 on:
   workflow_dispatch:
@@ -10,6 +10,16 @@ on:
         type: choice
         options: [preflight, trial]
         default: preflight
+      target:
+        description: Maybank fallback for review, SBI diagnostic, or all four diagnostics
+        required: true
+        type: choice
+        options: [maybank, sbi, all]
+        default: maybank
+      review_public_key:
+        description: Maybank trial only. Public SPKI base64 from local keygen. Never paste a private key.
+        required: false
+        type: string
       expected_sha:
         description: Exact reviewed main commit (40 hex characters)
         required: true
@@ -48,6 +58,8 @@ jobs:
         env:
           RUNPOD: ${{ secrets.RUNPOD }}
           MODE: ${{ inputs.mode }}
+          TARGET: ${{ inputs.target }}
+          REVIEW_PUBLIC_KEY: ${{ inputs.review_public_key }}
           EXPECTED_SHA: ${{ inputs.expected_sha }}
           CONFIRM_PAID: ${{ inputs.confirm_paid }}
         run: /usr/bin/python3 -I collectors/sg/runpod/trial.py "$MODE"
@@ -58,6 +70,9 @@ jobs:
         run: /usr/bin/python3 -I collectors/sg/runpod/trial.py sweep
       - name: Validate against the reviewed public snapshot without credentials
         if: inputs.mode == 'trial'
+        env:
+          TARGET: ${{ inputs.target }}
+          REVIEW_PUBLIC_KEY: ${{ inputs.review_public_key }}
         run: |
           set -euo pipefail
           folder="$RUNNER_TEMP/ratepro-private"
@@ -68,9 +83,6 @@ jobs:
           cat "$folder/report.json"
           sha256sum "$folder/report.json"
           node -e 'const r=require(process.argv[1]); if(r.status!=="ready")process.exitCode=1' "$folder/report.json"
-      - name: Erase transient responses
-        if: always() && inputs.mode == 'trial'
-        run: rm -f -- "$RUNNER_TEMP/ratepro-private/input" "$RUNNER_TEMP/ratepro-private/bounds"
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         if: always() && inputs.mode == 'trial'
         with:
@@ -78,6 +90,20 @@ jobs:
           path: ${{ runner.temp }}/ratepro-private/report.json
           if-no-files-found: warn
           retention-days: 3
+      - name: Retain only sealed evidence for offline Maybank review
+        if: success() && inputs.mode == 'trial' && inputs.target == 'maybank'
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: maybank-review-${{ github.run_id }}
+          path: ${{ runner.temp }}/ratepro-private/maybank.rp1
+          if-no-files-found: error
+          retention-days: 1
+          compression-level: 0
+      - name: Erase transient responses and review package
+        if: always() && inputs.mode == 'trial'
+        run: |
+          folder="$RUNNER_TEMP/ratepro-private"
+          rm -f -- "$folder/input" "$folder/bounds" "$folder/maybank.rp1"
   verify-removal:
     needs: probe
     if: >-

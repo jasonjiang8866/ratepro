@@ -1,29 +1,116 @@
 # One-off Singapore source check on a RunPod CPU Pod
 
 [RunPod CPU source trial](https://github.com/jasonjiang8866/ratepro/actions/workflows/runpod-cpu.yml)
-is manual and owner-only. It tests one anonymous read per public page (SBI,
-Maybank, DBS HDB and DBS Green). It has no schedule or repository write permission.
-The existing collectors, snapshots and manual publication process are unchanged.
+is manual and owner-only. No schedule, repository write permission, data update
+or automatic promotion is attached to this workflow.
+
+| Target              | One anonymous request per listed page     | Output                                                               |
+| ------------------- | ----------------------------------------- | -------------------------------------------------------------------- |
+| `maybank` (default) | Maybank after an eligible primary failure | Diagnostic and, only on success, encrypted evidence for human review |
+| `sbi`               | SBI home loans                            | Diagnostic only                                                      |
+| `all`               | SBI, Maybank, DBS HDB and DBS Green       | Diagnostic only, subject to the same Maybank gate                    |
+
+## Check eligibility
+
+Run `/usr/bin/python3 -I collectors/sg/runpod/trial.py plan` on the reviewed
+main checkout. This local snapshot check needs no credential or network.
+`eligible` requires all of the following.
+
+- The latest Maybank status records two attempts ending in a timeout, network
+  error or HTTP 408, 500, 502, 503 or 504. Stop on other failures, including
+  denials, challenges, 429, redirects and parser changes.
+- The failure is less than 24 hours old and precedes or matches the snapshot
+  time. All six expected products are present. No retained observation or
+  recorded success reaches or postdates that failure.
+
+The workflow also checks the current public main SHA and absence of open
+same-repository `data/maybank-*` PRs before allocation and after cleanup.
+An unavailable or truncated listing blocks recovery. If the base changes,
+discard the attempt. The ordinary SG collector and standalone Maybank job keep
+their existing behavior. There is no automatic retry or second dispatch.
 
 ## Run
 
-1. Review the full commit on main and check CI. Use the existing Actions secret
-   `RUNPOD` for the RunPod API key. Never enter a key as an input.
-   Preflight needs only `catalog:read` and `pods:read`. A paid trial also needs
-   `pods:write` to create and delete the Pod. The controller does not read
-   account limits, balances or billing history. It checks the cost of this run
-   only. The previous monthly limit variable has no effect.
-2. Choose main and paste the reviewed 40-character commit in `expected_sha`.
-   The default `preflight` reads availability and prices without creating a Pod.
-   It does not reserve capacity. A trial repeats all preflight checks.
-3. Only with a fresh spending authorization, choose `trial` and check
-   `confirm_paid`. A dispatch allows a single creation request. A rerun cannot
-   create a Pod. Do not dispatch a second time to recover an uncertain result.
-4. Inspect both cleanup logs, then the JSON summary and its checksum.
-   `ready` requires all four source groups. A partial result or denial fails
-   the job and keeps the sanitized per-source report available for three days.
-   No raw documents, quote details, environment variables or tokens go into
-   the artifact. This diagnostic cannot publish or refresh an observation.
+1. Review the full commit on main and check CI. The existing Actions secret
+   `RUNPOD` holds the provider API key. Preflight needs only `catalog:read`
+   and `pods:read`. A paid trial also needs `pods:write` to create and delete
+   the Pod. The controller checks only this run's cost. It does not read the
+   account balance, monthly limits or billing history.
+2. Choose main, the target and the reviewed 40-character `expected_sha`.
+   The default `preflight` stops on an ineligible snapshot or checks
+   availability and prices without reserving capacity. Read the decision in
+   the log. The key is optional for a Maybank preflight.
+3. For a Maybank trial, run the following locally from a trusted, clean
+   Linux checkout with the lockfile dependencies installed. Keep the new
+   `reviewer.pem` under the ignored `review-output/` directory. Copy only the
+   printed `review_public_key` value to the input of that name. Treat workflow
+   inputs as public. Never paste a private key or token. Leave this field
+   empty for `sbi` and `all`.
+
+   ```sh
+   node --import tsx collectors/sg/runpod/review.ts keygen
+   ```
+
+4. Only with fresh spending authorization, select `trial` and check
+   `confirm_paid`. All preflight checks repeat. A dispatch allows one creation
+   request. Rerunning a job cannot create a Pod. Avoid a second dispatch
+   after an uncertain result.
+5. Check both cleanup logs and the JSON report. `ready` means every requested
+   group validated. A partial result or denial fails the job. The sanitized
+   summary is retained for three days. Neither a successful job nor a
+   `pending-review` result approves any rates.
+
+## Offline Maybank review
+
+Only a successful `maybank` verification seals the original HTML, capture
+time, document hash and snapshot hash to the reviewer's public key. The
+credential-free verifier uses a new AES-256-GCM key, wrapped with RSA-OAEP
+SHA-256. The authentication context includes the run ID and revision.
+The Pod never receives the review key. Assume the encrypted artifact can be
+copied even though GitHub retention is set to one day.
+
+1. Confirm the exact successful owner dispatch and removal checks. From its
+   verification log record `review.sha256` and the numeric run ID. This hash
+   identifies `maybank.rp1` inside the ZIP. The ZIP digest, page hash and
+   candidate approval hash serve different purposes. Anyone can encrypt
+   to the public key, so obtain the expected hash independently of the download.
+2. Extract only `maybank.rp1` from `maybank-review-<run id>` into a private
+   location outside the web root. In the clean checkout at the exact run
+   revision, use the locally held key.
+
+   ```sh
+   node --import tsx collectors/sg/runpod/review.ts open \
+     '<keyFile from keygen>' '/private/path/maybank.rp1' \
+     '<review.sha256 from the Actions log>' '<numeric run id>'
+   ```
+
+3. The command checks the digest, context, snapshot, freshness and all six
+   schedules again. It writes only `official.html`, `candidate.json` and
+   `review.md` to a new private directory. Inspect HTML as untrusted text
+   without executing it. Verify the official source, observation time and
+   each term independently. A valid package cannot authenticate the bank.
+4. Follow [explicit human review and staging](../../../docs/REVIEW.md#explicit-review-and-staging)
+   with the reviewed **candidate** hash and a separate `data/maybank-*` PR.
+   Recheck the current base before staging. Never overwrite a newer snapshot.
+   Keep collector failures visible. Keep keys, original HTML and encrypted
+   packages out of Git and the published site. Retire the key and local
+   evidence securely when the review retention period ends.
+
+## SBI diagnostics
+
+A response such as HTTP 403 is reported with its status and no body.
+For a rejected 200 page, the verifier returns only a fixed reason. A more
+specific `detail` can identify the affected rule.
+
+- `private-or-restricted` distinguishes `private-fields`, `contact-or-id` and
+  `restricted-page`. Stop and verify anonymous public availability. Keep
+  privacy checks intact and never edit a response to make it pass.
+- `parse` can identify `headings`, `minimum`, `table`, `sora-formula`,
+  `fixed-minimum`, `fixed-rate` or `schema`. Check the public publication
+  before proposing parser changes.
+- Other reasons include `source-url`, `not-current` and `product-group`.
+  Unknown errors remain `evidence-rejected`. No rejected value, page hash,
+  HTML fragment or exception message is returned for a rejected page.
 
 ## Boundaries
 
@@ -70,9 +157,9 @@ The existing collectors, snapshots and manual publication process are unchanged.
    chunk, conflicting frame, wrong context or invalid tag prevents validation.
 4. The runner authenticates the envelope before bounded decompression. An
    encrypted document is still untrusted. The offline verifier checks the full
-   source set, observation times and parser evidence within the final two
-   minutes before receipt, bounded by the run start. It publishes only a
-   diagnostic summary in the workflow. No plaintext page enters an artifact.
+   requested source set, observation times and parser evidence within the final two
+   minutes before receipt, bounded by the run start. Only the separate Maybank
+   review path can retain sealed evidence. No plaintext page enters an artifact.
 
 ## Local checks
 
@@ -83,7 +170,7 @@ synthetic fetch function and passes only the generated Pod environment.
 
 ```sh
 /usr/bin/python3 -I -B -m unittest discover -s collectors/sg/runpod -p 'test_*.py'
-npm test -- tests/runpod-worker.test.ts tests/runpod-verify.test.ts
+npm test -- tests/runpod*.test.ts tests/review-file.test.ts tests/capture-sg.test.ts
 actionlint .github/workflows/checks.yml .github/workflows/runpod-cpu.yml
 ```
 

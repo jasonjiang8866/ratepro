@@ -28,7 +28,7 @@ CATALOG = [("GET", "/catalog/cpus"), ("GET", "/catalog/datacenters")]
 DISPATCH = dict(GITHUB_RUN_ID="12345", GITHUB_SHA=SHA, GITHUB_REPOSITORY="jasonjiang8866/ratepro",
                 GITHUB_REF="refs/heads/main", GITHUB_ACTOR="jasonjiang8866", GITHUB_RUN_ATTEMPT="1",
                 GITHUB_EVENT_NAME="workflow_dispatch", EXPECTED_SHA=SHA, RUNPOD="fake",
-                CONFIRM_PAID="true", MONTH_LIMIT="stale-value")
+                CONFIRM_PAID="true", TARGET="sbi", MONTH_LIMIT="stale-value")
 
 
 class FakeApi:
@@ -154,7 +154,7 @@ class TrialTests(unittest.TestCase):
         self.assertIn("stopAt", request)
         env = request["env"]
         self.assertEqual(set(env), {
-            "RATEPRO_JS", "RATEPRO_RUN", "RATEPRO_SHA", "RATEPRO_WORKER", "RATEPRO_RECIPIENT"
+            "RATEPRO_JS", "RATEPRO_RUN", "RATEPRO_SHA", "RATEPRO_WORKER", "RATEPRO_RECIPIENT", "RATEPRO_TARGET"
         })
         self.assertEqual(env["RATEPRO_RECIPIENT"], RECIPIENT)
         worker = gzip.decompress(base64.b64decode(env["RATEPRO_JS"]))
@@ -274,6 +274,7 @@ class TrialTests(unittest.TestCase):
         request = trial.spec(NAME, SHA, offer, RECIPIENT)
         for change in [{"ports": ["8080/http"]}, {"ports": ["22/tcp"]}, {"gpu": {"count": 1}},
                        {"cost": 1}, {"mounts": {"persistent": {"size": 2}}},
+                       {"env": {**request["env"], "RATEPRO_TARGET": "sbi"}},
                        {"env": {**request["env"], "RATEPRO_RECIPIENT": "wrong"}}]:
             with self.subTest(change=change):
                 pod = {**self.pod(), **change}
@@ -467,6 +468,7 @@ class TrialTests(unittest.TestCase):
               patch.object(trial, "emit")):
             for change in [{"GITHUB_REF": "refs/heads/dev"}, {"GITHUB_ACTOR": "unexpected"},
                            {"GITHUB_RUN_ATTEMPT": "2"}, {"GITHUB_EVENT_NAME": "push"},
+                           {"TARGET": "invalid"}, {"REVIEW_PUBLIC_KEY": "unused"},
                            {"CONFIRM_PAID": "false"}, {"EXPECTED_SHA": "0" * 40}, {"RUNPOD": ""}]:
                 with self.subTest(change=change), patch.dict(os.environ, change):
                     with self.assertRaises(trial.Error):
