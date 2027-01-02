@@ -1,31 +1,17 @@
 import { useEffect, useState } from 'react';
+import { JpFeedSchema, type JpFeed } from '../lib/japan-rates';
+import { getMarketSpec } from '../lib/market-spec';
+import { FeedSchema, type Feed } from '../lib/schema';
+import { sourceAudits } from '../lib/source-freshness';
+import { fetchText } from '../lib/sync';
+import './source-health.css';
 import {
   OpenHealthSchema,
   buildDateRangeDiff,
   historyDates,
   parseCsv,
   type OpenHealth,
-  type SourceHealth,
 } from '../lib/open-data-health';
-
-function fmtDate(iso: string | null, market: 'SG' | 'JP'): string {
-  if (!iso) return 'Not recorded';
-  return new Intl.DateTimeFormat('en-GB', {
-    day: 'numeric',
-    month: 'short',
-    year: 'numeric',
-    timeZone: market === 'JP' ? 'Asia/Tokyo' : 'Asia/Singapore',
-  }).format(new Date(iso));
-}
-
-function fmtShortDay(ymd: string): string {
-  const [y, m, d] = ymd.split('-').map(Number);
-  return new Intl.DateTimeFormat('en-GB', {
-    day: 'numeric',
-    month: 'short',
-    timeZone: 'UTC',
-  }).format(new Date(Date.UTC(y, m - 1, d)));
-}
 
 function fmtBps(bps: number): string {
   if (bps > 0) return `+${bps} bps`;
@@ -33,18 +19,28 @@ function fmtBps(bps: number): string {
   return '0 bps';
 }
 
-function statusBadgeLabel(source: SourceHealth): string {
-  if (source.latestStatus === 'ok') return 'Direct OK';
-  if (source.latestStatus === 'fallback') return 'Official fallback';
-  if (source.latestStatus === 'error') return 'Scheduled error';
-  return 'No runs';
-}
+const outcomes = {
+  ok: 'Direct read',
+  fallback: 'Official fallback',
+  error: 'Read failed',
+  unknown: 'No runs',
+};
 
 export function DataTransparencyPanel({ market }: { market: 'SG' | 'JP' }) {
-  const [health, setHealth] = useState<OpenHealth>();
-  const [healthError, setHealthError] = useState('');
-  const [retryHealth, setRetryHealth] = useState(0);
+  return <MarketAudit key={market} market={market} />;
+}
 
+function MarketAudit({ market }: { market: 'SG' | 'JP' }) {
+  const { endpoints, timeZone, timeZoneLabel } = getMarketSpec(market);
+  const format = new Intl.DateTimeFormat('en-GB', {
+    dateStyle: 'medium',
+    timeStyle: 'short',
+    timeZone,
+  });
+  const timestamp = (iso?: string | null) =>
+    iso ? <time dateTime={iso}>{format.format(new Date(iso))}</time> : 'Not recorded';
+  const [audit, setAudit] = useState<{ health?: OpenHealth; snapshot?: Feed | JpFeed }>();
+  const [retryHealth, setRetryHealth] = useState(0);
   const [diffOpen, setDiffOpen] = useState(false);
   const [historyRows, setHistoryRows] = useState<Record<string, string>[]>();
   const [historyError, setHistoryError] = useState('');
@@ -55,29 +51,35 @@ export function DataTransparencyPanel({ market }: { market: 'SG' | 'JP' }) {
 
   useEffect(() => {
     const controller = new AbortController();
-    setHealthError('');
-    fetch('/data/open/v1/health.json', { signal: controller.signal })
-      .then((res) => {
-        if (!res.ok) throw Error(`Collector health unavailable (${res.status})`);
-        return res.json();
-      })
-      .then((raw) => {
-        const parsed = OpenHealthSchema.parse(raw);
-        if (!controller.signal.aborted) setHealth(parsed);
-      })
-      .catch((err) => {
-        if (!controller.signal.aborted)
-          setHealthError(err instanceof Error ? err.message : 'Unable to load collector health');
-      });
+    const read = (path: string) =>
+      fetchText(path, (url, options) =>
+        fetch(url, {
+          ...options,
+          signal: options?.signal
+            ? AbortSignal.any([controller.signal, options.signal])
+            : controller.signal,
+        }),
+      ).then((text) => JSON.parse(text));
+    Promise.allSettled([
+      read(endpoints.health).then((data) => OpenHealthSchema.parse(data)),
+      read(endpoints.rates).then((data) =>
+        market === 'SG' ? FeedSchema.parse(data) : JpFeedSchema.parse(data),
+      ),
+    ]).then(([health, snapshot]) => {
+      if (!controller.signal.aborted)
+        setAudit({
+          health: health.status === 'fulfilled' ? health.value : undefined,
+          snapshot: snapshot.status === 'fulfilled' ? snapshot.value : undefined,
+        });
+    });
     return () => controller.abort();
-  }, [retryHealth]);
+  }, [market, endpoints, retryHealth]);
 
   useEffect(() => {
     if (!diffOpen || historyRows) return;
     const controller = new AbortController();
     setHistoryError('');
-    const slug = market.toLowerCase();
-    fetch(`/data/open/v1/${slug}-history.csv`, { signal: controller.signal })
+    fetch(endpoints.openHistoryCsv, { signal: controller.signal })
       .then((res) => {
         if (!res.ok) throw Error(`Historical CSV unavailable (${res.status})`);
         return res.text();
@@ -103,10 +105,14 @@ export function DataTransparencyPanel({ market }: { market: 'SG' | 'JP' }) {
           );
       });
     return () => controller.abort();
-  }, [diffOpen, historyRows, market, retryHistory]);
+  }, [diffOpen, historyRows, endpoints, retryHistory]);
 
   const label = market === 'SG' ? 'Singapore' : 'Japan';
-  const marketHealth = health?.markets[market];
+  const health = audit?.health;
+  const cards = sourceAudits(market, health?.markets[market].sources, audit?.snapshot, new Date());
+  const missingReads = cards.filter((c) => c.outcome === 'unknown').length;
+  const reviews = cards.filter((c) => c.freshness.state === 'review').length;
+  const unknown = cards.filter((c) => c.freshness.state === 'unknown').length;
   const dates = historyRows ? historyDates(historyRows) : [];
   const diff = historyRows && dateA && dateB ? buildDateRangeDiff(historyRows, dateA, dateB) : null;
 
@@ -118,117 +124,179 @@ export function DataTransparencyPanel({ market }: { market: 'SG' | 'JP' }) {
       <div className="open-data-head">
         <div>
           <div className="eyebrow">DATA TRANSPARENCY · 30-DAY AUDIT</div>
-          <h2>Collector health &amp; rate-sheet audit ({label})</h2>
+          <h2>Source checks &amp; rate freshness</h2>
           <p className="calc-footnote">
-            Built directly from immutable collection attempt logs. Missing days are marked as no
-            run, never interpolated; official fallbacks and external verified captures are shown
-            separately from scheduled GitHub runs.
+            A successful read can still return older rates. Independent captures update observations
+            only. All times in {timeZoneLabel}.
           </p>
         </div>
         <div className="open-data-meta-links">
-          <a
-            className="text-link"
-            href="/data/open/v1/health.json"
-            target="_blank"
-            rel="noreferrer"
-          >
+          <a className="text-link" href={endpoints.health} target="_blank" rel="noreferrer">
             health.json ↗
           </a>
         </div>
       </div>
-
-      {healthError && (
+      {!audit && <p role="status">Loading source checks…</p>}
+      {audit && (!health || !audit.snapshot) && (
         <p role="alert">
-          {healthError}.{' '}
-          <button type="button" onClick={() => setRetryHealth((n) => n + 1)}>
+          {!health && '30-day audit unavailable. '}
+          {!audit.snapshot && 'Rate snapshot unavailable. '}
+          <button
+            type="button"
+            className="text-link"
+            onClick={() => {
+              setAudit(undefined);
+              setRetryHealth((n) => n + 1);
+            }}
+          >
             Retry
           </button>
         </p>
       )}
 
-      {!marketHealth && !healthError && <p role="status">Loading 30-day collector audit…</p>}
-
-      {marketHealth && health && (
+      {(health || audit?.snapshot) && (
         <>
-          <div className="health-legend" aria-label="Collector status legend">
-            <span>
-              <i className="health-dot health-dot-ok" aria-hidden="true" /> Direct OK
-            </span>
-            <span>
-              <i className="health-dot health-dot-fallback" aria-hidden="true" /> Official fallback
-            </span>
-            <span>
-              <i className="health-dot health-dot-error" aria-hidden="true" /> Collector error
-            </span>
-            <span>
-              <i className="health-dot health-dot-no-run" aria-hidden="true" /> No run recorded
-            </span>
-            <span className="health-window-label">
-              Window: {fmtShortDay(health.windowStart)} – {fmtShortDay(health.windowEnd)}
-            </span>
+          <div className="audit-overview">
+            <div>
+              <span>Latest scheduled reads</span>
+              <strong>
+                {cards.filter((c) => c.outcome === 'ok').length} direct ·{' '}
+                {cards.filter((c) => c.outcome === 'fallback').length} fallback ·{' '}
+                {cards.filter((c) => c.outcome === 'error').length} failed
+                {missingReads > 0 && ' · ' + missingReads + ' unknown'}
+              </strong>
+            </div>
+            <div>
+              <span>Rates by source</span>
+              <strong>
+                {cards.length - reviews - unknown} recent · {reviews} to review
+                {unknown > 0 && ' · ' + unknown + ' unknown'}
+              </strong>
+            </div>
           </div>
-
+          {health && (
+            <div className="health-legend" aria-label="Collector status legend">
+              <span>
+                <i className="health-dot health-dot-ok" aria-hidden="true" /> Direct
+              </span>
+              <span>
+                <i className="health-dot health-dot-fallback" aria-hidden="true" /> Official
+                fallback
+              </span>
+              <span>
+                <i className="health-dot health-dot-error" aria-hidden="true" /> Failed
+              </span>
+              <span>
+                <i className="health-dot health-dot-no-run" aria-hidden="true" /> No recorded run
+              </span>
+              <span className="health-window-label">
+                {health.windowStart} – {health.windowEnd}
+              </span>
+            </div>
+          )}
           <div className="health-grid">
-            {marketHealth.sources.map((source) => {
-              const pct =
-                source.windowAttempts > 0
-                  ? Math.round((source.windowSuccesses / source.windowAttempts) * 100)
-                  : null;
-              const externalCaptureNewer =
-                source.lastObservationAt &&
-                (!source.lastSuccess ||
-                  Date.parse(source.lastObservationAt) > Date.parse(source.lastSuccess));
-              return (
-                <article className="watch-card health-card" key={source.sourceId}>
+            {cards.map(
+              ({
+                id,
+                name,
+                outcome,
+                attempt,
+                success,
+                failures,
+                fallback,
+                source,
+                observedAt,
+                reviewed,
+                independent,
+                freshness,
+                message,
+              }) => (
+                <article className="watch-card health-card" key={id} data-source={id}>
                   <div className="health-card-head">
+                    <h3 title={id}>{name}</h3>
+                    <span className={`health-badge health-badge-${outcome}`}>
+                      {outcomes[outcome]}
+                    </span>
+                  </div>
+                  <dl className="audit-dates">
                     <div>
-                      <h3>{source.name}</h3>
-                      <span className="health-source-id">{source.sourceId}</span>
+                      <dt>Last attempt</dt>
+                      <dd>{timestamp(attempt)}</dd>
                     </div>
-                    <span className={`health-badge health-badge-${source.latestStatus}`}>
-                      {statusBadgeLabel(source)}
-                    </span>
-                  </div>
-
-                  <div
-                    className="health-strip"
-                    role="img"
-                    aria-label={`${source.name}: ${source.windowSuccesses} of ${source.windowAttempts} runs succeeded in the last 30 days (${source.windowFallbacks} via official fallback, ${source.windowErrors} failed)`}
-                  >
-                    {source.daily.map((day) => (
-                      <span
-                        key={day.date}
-                        className={`health-bar health-bar-${day.status}`}
-                        title={`${day.date}: ${day.status === 'no-run' ? 'No recorded run' : `${day.status} (${day.successes}/${day.attempts} ok${day.fallbackSourceId ? ` via ${day.fallbackSourceId}` : ''})`}`}
-                      />
-                    ))}
-                  </div>
-
-                  <div className="health-stats-row">
+                    {outcome === 'error' && (
+                      <div>
+                        <dt>Last success</dt>
+                        <dd>{timestamp(success)}</dd>
+                      </div>
+                    )}
+                    {fallback && outcome === 'fallback' && (
+                      <div>
+                        <dt>Via</dt>
+                        <dd>
+                          {fallback === 'cpf-askgov'
+                            ? 'CPF / AskGov'
+                            : fallback.startsWith('cpf-release')
+                              ? 'CPF Board release'
+                              : fallback}
+                        </dd>
+                      </div>
+                    )}
+                  </dl>
+                  {source && (
+                    <div>
+                      <div
+                        className="health-strip"
+                        role="img"
+                        aria-label={`${name}, ${source.windowSuccesses} of ${source.windowAttempts} scheduled runs succeeded in 30 days`}
+                      >
+                        {source.daily.map((day) => (
+                          <span
+                            key={day.date}
+                            className={`health-bar health-bar-${day.status}`}
+                            title={`${day.date} · ${day.status === 'no-run' ? 'No recorded run' : day.status + ' · ' + day.successes + '/' + day.attempts + ' successful'}`}
+                          />
+                        ))}
+                      </div>
+                      <div className="health-stats-row">
+                        <span>
+                          {source.windowAttempts
+                            ? `${Math.round((100 * source.windowSuccesses) / source.windowAttempts)}% OK (${source.windowSuccesses}/${source.windowAttempts})`
+                            : 'No runs in 30 days'}
+                        </span>
+                        {failures ? (
+                          <strong className="audit-failures">
+                            {failures.count}
+                            {failures.lowerBound && '+'} failed in a row
+                          </strong>
+                        ) : (
+                          <span>{source.observations.toLocaleString('en-GB')} observations</span>
+                        )}
+                      </div>
+                    </div>
+                  )}
+                  <div className="audit-quote" data-state={freshness.state}>
+                    <strong>{freshness.label}</strong>
+                    {freshness.detail && <span>{freshness.detail}</span>}
                     <span>
-                      30d uptime:{' '}
-                      <strong>
-                        {pct === null
-                          ? 'No runs'
-                          : `${pct}% (${source.windowSuccesses}/${source.windowAttempts})`}
-                      </strong>
-                    </span>
-                    <span>
-                      Total obs: <strong>{source.observations.toLocaleString()}</strong>
+                      {reviewed
+                        ? 'Reviewed file'
+                        : independent
+                          ? 'Independent capture'
+                          : 'Last observation'}{' '}
+                      · {timestamp(observedAt)}
                     </span>
                   </div>
-
-                  <p className="health-meta-line">
-                    Last observation: {fmtDate(source.lastObservationAt, market)}
-                    {externalCaptureNewer && ' (verified external capture)'}
-                    {source.latestFallbackSourceId &&
-                      ` · Fallback: ${source.latestFallbackSourceId}`}
-                  </p>
-                  {source.latestMessage && <p className="health-message">{source.latestMessage}</p>}
+                  {message && outcome === 'error' && <p className="health-message">{message}</p>}
                 </article>
-              );
-            })}
+              ),
+            )}
           </div>
+          {health && (
+            <p className="calc-footnote">
+              Each bar shows the last result that day. Streaks skip days without a run. A + marks a
+              minimum count.
+            </p>
+          )}
         </>
       )}
 

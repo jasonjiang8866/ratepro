@@ -5,13 +5,21 @@ export const markets = config as ((typeof config)[number] & { code: MarketCode }
 export const marketInfo = (code: MarketCode) => markets.find((m) => m.code === code)!;
 export const isMarket = (value: unknown): value is MarketCode =>
   MARKET_CODES.some((m) => m === value);
+// Calendar generation checks many articles on every day. Cache only the
+// formatter per market so each call still uses the supplied instant.
+const dayFormats = new Map(
+  markets.map(({ code, timeZone }) => [
+    code,
+    new Intl.DateTimeFormat('en-CA', {
+      timeZone,
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+    }),
+  ]),
+);
 export function marketDay(now: Date, market: MarketCode) {
-  return new Intl.DateTimeFormat('en-CA', {
-    timeZone: marketInfo(market).timeZone,
-    year: 'numeric',
-    month: '2-digit',
-    day: '2-digit',
-  }).format(now);
+  return dayFormats.get(market)!.format(now);
 }
 export function resolveMarket(
   search: string,

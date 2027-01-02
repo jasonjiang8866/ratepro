@@ -192,6 +192,21 @@ The Citi collector needs `pdftotext` (`sudo apt-get install poppler-utils` on Ub
 only builds the static app and does not need it. Citi PDF data uses the published
 snapshot in browsers. UOB uses standard `curl`, available on GitHub Ubuntu. Maybank uses Node fetch with the Singapore English locale. External captures do not change scheduled health.
 
+### Source freshness and review
+
+In **Sources**, compare the latest scheduled result with the latest published
+observation and its effective dates (SG) or publication month (JP). The 30-day
+strip counts collector runs. A lower bound is shown when daily totals cannot
+resolve an exact failure streak. A new independently reviewed observation
+does not erase scheduled failures. Missing feeds are reported independently.
+Run `npm run test:ui` after building to exercise both markets and retry paths.
+
+For SBI and Maybank, [local review](docs/REVIEW.md) accepts complete evidence
+from the public page only. On a network with ordinary access, `npm run capture:sbi`
+can prepare the three SBI schedules for review from a single fresh request.
+After review, `stage --with-exports` also produces a
+candidate data bundle under `review-output/`. This never updates the live feed.
+
 ### Extend sources
 
 1. Add an exact official URL and source ID to `src/lib/schema.ts` and the CSP allowlist in `public/_headers`.
