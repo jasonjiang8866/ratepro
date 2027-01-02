@@ -99,8 +99,8 @@ copied even though GitHub retention is set to one day.
 ## SBI diagnostics
 
 A response such as HTTP 403 is reported with its status and no body.
-For a rejected 200 page, the verifier returns only a fixed reason. A more
-specific `detail` can identify the affected rule.
+For rejected HTML the verifier reports a fixed reason. The optional
+`detail` identifies the affected check.
 
 - `private-or-restricted` distinguishes `private-fields`, `contact-or-id` and
   `restricted-page`. Stop and verify anonymous public availability. Keep
@@ -111,6 +111,35 @@ specific `detail` can identify the affected rule.
 - Other reasons include `source-url`, `not-current` and `product-group`.
   Unknown errors remain `evidence-rejected`. No rejected value, page hash,
   HTML fragment or exception message is returned for a rejected page.
+
+### Reading the SBI measurements
+
+After the existing source and privacy checks, the runner adds `diagnostics`
+to an SBI entry on success or a recognized parser failure (except `schema`).
+`pageBytes` measures the returned HTML bytes before text decoding. `tableCount`
+counts the HTML tables seen by the same page reader as the parser. Comments,
+scripts, styles and noscript content are excluded from the text checks.
+
+The six booleans in `diagnostics.rules` are evaluated independently, including
+when several phrases are absent. They use the same case, punctuation and
+whitespace normalization as the strict parser.
+
+| Flag                   | Required wording covers                                             |
+| ---------------------- | ------------------------------------------------------------------- |
+| `propertyScope`        | Private and HDB properties                                          |
+| `purchaseAndRefinance` | New purchases and refinancing                                       |
+| `bucEligibility`       | Construction eligibility limited to the three-year floating package |
+| `floating2y`           | Two-year floating heading                                           |
+| `floating3y`           | Three-year floating heading                                         |
+| `fixed2y`              | Two-year fixed heading                                              |
+
+One false flag can indicate a wording change. Zero tables and no matching
+phrases mean the expected product structure was absent from the parsed HTML.
+These measurements alone cannot identify a challenge page or a bank policy.
+The worker cannot supply its own diagnostics. The runner omits measurements
+on transport failures, restricted pages, conflicting URLs and unclassified
+errors. Never infer rates or relax validation from these flags. An
+unvalidated result still fails the job and only the sanitized report survives.
 
 ## Boundaries
 

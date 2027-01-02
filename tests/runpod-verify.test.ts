@@ -18,6 +18,19 @@ const page = (i: number, text = html[i]) => ({
   observedAt,
   documentBase64: Buffer.from(text).toString('base64'),
 });
+const sbiMarkers = {
+  propertyScope: 'Applicable for both',
+  purchaseAndRefinance: 'Promotional packages available',
+  bucEligibility: 'Building under Construction',
+  floating2y: '1.1) Floating Rate',
+  floating3y: '1.2) Floating Rate',
+  fixed2y: '2) FixedRate Package',
+};
+const flags = (present: boolean) =>
+  Object.fromEntries(Object.keys(sbiMarkers).map((key) => [key, present]));
+const metrics = (body: string, tableCount: number, rules: Record<string, boolean>) => ({
+  diagnostics: { pageBytes: Buffer.byteLength(body), tableCount, rules },
+});
 const entries = sources.map((_, i) => page(i));
 let dir: string, path: string;
 const write = (rows: unknown[]) =>
@@ -37,7 +50,7 @@ afterEach(async () => {
   await rm(dir, { recursive: true, force: true });
 });
 
-it('checks all four original HTML documents and projects only counts and local hashes', async () => {
+it('checks all four documents and limits the extra diagnostics to SBI', async () => {
   vi.stubGlobal('fetch', () => {
     throw Error('Unexpected network request');
   });
@@ -49,6 +62,7 @@ it('checks all four original HTML documents and projects only counts and local h
         status: 'validated',
         products: [3, 6, 1, 1][i],
         sha256: createHash('sha256').update(html[i]).digest('hex'),
+        ...(source === 'sbi' ? metrics(html[i], 3, flags(true)) : {}),
       })),
     });
   } finally {
@@ -136,7 +150,7 @@ it('rejects reversed, future, stale or overlong request windows and future feed 
   ).rejects.toThrow('Invalid capture window');
 });
 
-it('reports only fixed SBI rule names, never the rejected values or markup', async () => {
+it('withholds measurements on privacy and source rejections and never echoes HTML', async () => {
   const cases = [
     [
       html[0] + '<input type="password" value="synthetic-token">',
@@ -144,6 +158,12 @@ it('reports only fixed SBI rule names, never the rejected values or markup', asy
       'private-fields',
     ],
     [html[0] + '<p>synthetic@example.invalid</p>', 'private-or-restricted', 'contact-or-id'],
+    [
+      '<input type="password" value="synthetic"><table></table>',
+      'private-or-restricted',
+      'private-fields',
+    ],
+    ['<p>9000 0000</p><table></table>', 'private-or-restricted', 'contact-or-id'],
     ['<p>Verify you are human</p>', 'private-or-restricted', 'restricted-page'],
     ['<link rel="canonical" href="https://example.invalid/private">', 'source-url'],
     ['<p>unrecognized page</p>', 'parse', 'headings'],
@@ -157,7 +177,19 @@ it('reports only fixed SBI rule names, never the rejected values or markup', asy
     await write([page(0, body)]);
     expect(await verifyCapture(path, start, end, base, { target: 'sbi' })).toEqual({
       status: 'failed',
-      entries: [{ source: 'sbi', status: 'failed', reason, ...(detail ? { detail } : {}) }],
+      entries: [
+        {
+          source: 'sbi',
+          status: 'failed',
+          reason,
+          ...(detail ? { detail } : {}),
+          ...(reason === 'parse'
+            ? detail === 'headings'
+              ? metrics(body, 0, flags(false))
+              : metrics(body, 3, flags(true))
+            : {}),
+        },
+      ],
     });
   }
   await write([{ source: 'sbi', reason: 'http', httpStatus: 403 }]);
@@ -167,8 +199,13 @@ it('reports only fixed SBI rule names, never the rejected values or markup', asy
   });
 });
 
-it('rejects extra or substituted pages and ignores any unsolicited diagnostic field', async () => {
-  for (const rows of [entries, [page(1)], [{ ...page(0), detail: 'synthetic' }]]) {
+it('rejects extra or substituted pages and unsolicited diagnostic fields', async () => {
+  for (const rows of [
+    entries,
+    [page(1)],
+    [{ ...page(0), detail: 'synthetic' }],
+    [{ ...page(0), diagnostics: { pageBytes: 1, tableCount: 900, rules: flags(true) } }],
+  ]) {
     await write(rows);
     await expect(verifyCapture(path, start, end, base, { target: 'sbi' })).rejects.toThrow();
   }
@@ -176,5 +213,90 @@ it('rejects extra or substituted pages and ignores any unsolicited diagnostic fi
   expect(await verifyCapture(path, start, end, base, { target: 'sbi' })).toMatchObject({
     status: 'ready',
     entries: [{ source: 'sbi', products: 3 }],
+  });
+});
+
+it('checks all six SBI rules independently against the actual review result for every subset', async () => {
+  const markers = Object.entries(sbiMarkers);
+  for (let missing = 0; missing < 64; missing++) {
+    let body = html[0];
+    const rules = flags(true);
+    for (const [index, [key, fragment]] of markers.entries()) {
+      if (missing & (1 << index)) {
+        rules[key] = false;
+        body = body.replace(fragment, 'synthetic missing marker');
+      }
+    }
+    await write([page(0, body)]);
+    const result = await verifyCapture(path, start, end, base, { target: 'sbi' });
+    expect(result, 'missing mask ' + missing).toEqual({
+      status: missing ? 'failed' : 'ready',
+      entries: [
+        {
+          source: 'sbi',
+          ...metrics(body, 3, rules),
+          ...(missing
+            ? { status: 'failed', reason: 'parse', detail: 'headings' }
+            : {
+                status: 'validated',
+                products: 3,
+                sha256: createHash('sha256').update(body).digest('hex'),
+              }),
+        },
+      ],
+    });
+  }
+}, 15000);
+
+it('counts HTML bytes and parsed tables, excluding comments and scripts from rule matching', async () => {
+  const body =
+    '<p>合成样本</p><table></table><!--<table></table>--><script><table></table></script>' +
+    '<script>Applicable for both private and HDB properties</script>' +
+    '<p>1.2) Floating  Rate : 3years lock-in floating package :</p>';
+  expect(body.length).toBeLessThan(Buffer.byteLength(body));
+  await write([page(0, body)]);
+  expect(await verifyCapture(path, start, end, base, { target: 'sbi' })).toEqual({
+    status: 'failed',
+    entries: [
+      {
+        source: 'sbi',
+        status: 'failed',
+        reason: 'parse',
+        detail: 'headings',
+        ...metrics(body, 1, { ...flags(false), floating3y: true }),
+      },
+    ],
+  });
+});
+
+it('keeps the strict fixed package wording and reports that mismatch alone', async () => {
+  const body = html[0].replace('FixedRate Package', 'Fixed Rate Package');
+  await write([page(0, body)]);
+  expect(await verifyCapture(path, start, end, base, { target: 'sbi' })).toEqual({
+    status: 'failed',
+    entries: [
+      {
+        source: 'sbi',
+        status: 'failed',
+        reason: 'parse',
+        detail: 'headings',
+        ...metrics(body, 3, { ...flags(true), fixed2y: false }),
+      },
+    ],
+  });
+});
+
+it('never emits SBI measurements for transport failures or undecodable input', async () => {
+  for (const reason of ['network', 'timeout', 'response']) {
+    await write([{ source: 'sbi', reason }]);
+    expect(await verifyCapture(path, start, end, base, { target: 'sbi' })).toEqual({
+      status: 'failed',
+      entries: [{ source: 'sbi', status: 'failed', reason }],
+    });
+  }
+  await write([{ ...page(0), documentBase64: Buffer.from([0xff]).toString('base64') }]);
+  expect(await verifyCapture(path, start, end, base, { target: 'sbi' })).toEqual({
+    status: 'failed',
+    entries: [{ source: 'sbi', status: 'failed', reason: 'evidence-rejected' }],
   });
 });
