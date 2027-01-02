@@ -1,11 +1,12 @@
 import { useState } from 'react';
 import { marketInfo, marketMoney, type MarketCode } from '../lib/markets';
 import {
-  calculateRefinancePlan,
   defaultRefinanceDraft,
   isAtBreakEven,
   type MarketRefinanceDefaults,
 } from '../lib/refinance';
+import { calculateHoldingCosts } from '../lib/holding-cost';
+import { defaultTerms, exitTerms, HoldingCostComparison } from './HoldingCostComparison';
 import { Input } from './ui/input';
 import { BreakEvenDetails, RefinanceSavings } from './RefinanceSavings';
 
@@ -42,25 +43,34 @@ export function RefinancePlanner({ market, principal, years }: Props) {
       ? Math.min(yearsNum, parseField(draft.horizonYears))
       : parseField(draft.horizonYears);
 
-  const plan = calculateRefinancePlan({
-    market,
-    principal: principalNum,
-    years: yearsNum,
-    horizonYears: clampedHorizon,
-    currentRate: parseField(draft.currentRate),
-    newInitialRate: parseField(draft.newInitialRate),
-    initialPeriodYears: parseField(draft.initialPeriodYears),
-    newThereafterRate: parseField(draft.newThereafterRate),
-    rateAddonBps: parseField(draft.rateAddonBps),
-    upfrontFees: parseField(draft.upfrontFees),
-    cashRebate: parseField(draft.cashRebate),
-    clawbackOrPenalty: parseField(draft.clawbackOrPenalty),
-  });
+  const [usePercentageFee, setUsePercentageFee] = useState(market === 'JP');
+  const upfrontFees =
+    usePercentageFee && Number.isFinite(principalNum) && principalNum > 0
+      ? defaultRefinanceDraft('JP', principalNum).upfrontFees
+      : draft.upfrontFees;
+  const [terms, setTerms] = useState(() => defaultTerms(market));
+  const { plan, costs } = calculateHoldingCosts(
+    {
+      market,
+      principal: principalNum,
+      years: yearsNum,
+      horizonYears: clampedHorizon,
+      currentRate: parseField(draft.currentRate),
+      newInitialRate: parseField(draft.newInitialRate),
+      initialPeriodYears: parseField(draft.initialPeriodYears),
+      newThereafterRate: parseField(draft.newThereafterRate),
+      rateAddonBps: parseField(draft.rateAddonBps),
+      upfrontFees: parseField(upfrontFees),
+      cashRebate: parseField(draft.cashRebate),
+      clawbackOrPenalty: parseField(draft.clawbackOrPenalty),
+    },
+    parseField(terms.repriceRate),
+    parseField(terms.repriceFee),
+    exitTerms(terms),
+  );
 
   const prefix = market === 'SG' ? 'sg-refi' : 'jp-refi';
   const showThereafter = parseField(draft.initialPeriodYears) > 0;
-  const safePrincipal =
-    Number.isFinite(principalNum) && principalNum > 0 ? principalNum : 30_000_000;
 
   return (
     <section
@@ -73,15 +83,17 @@ export function RefinancePlanner({ market, principal, years }: Props) {
           <strong>Will refinancing break even?</strong>
           <small>
             {market === 'SG'
-              ? 'Model lock-in resets, legal/valuation fees, subsidies & break-even month'
-              : 'Model 2.2% upfront fee vs guarantee-in-rate, Danshin riders & reset shock'}
+              ? 'Compare staying, repricing and refinancing with fees, rebates and lock-ins'
+              : 'Compare borrowing costs, Danshin riders and a rate reset with staying or repricing'}
           </small>
         </summary>
 
         <div className="refi-body">
           <p className="calc-footnote">
-            Uses your loan amount and tenure above. Adjust rates and fees to test whether interest
-            savings outweigh switching costs.
+            Use your outstanding balance and remaining term above. These examples are editable.
+            Include legal and valuation costs in refinance fees. Enter any penalty and subsidy
+            repayment due for switching today under “Old loan exit today”. Fees added to the loan
+            are outside this model.
           </p>
 
           <div
@@ -93,14 +105,7 @@ export function RefinancePlanner({ market, principal, years }: Props) {
               <>
                 <button
                   type="button"
-                  onClick={() =>
-                    setDraft((d) => ({
-                      ...d,
-                      upfrontFees: '800',
-                      cashRebate: '0',
-                      clawbackOrPenalty: '0',
-                    }))
-                  }
+                  onClick={() => setTerms((t) => ({ ...t, repriceFee: '800' }))}
                 >
                   Reprice (S$800 fee)
                 </button>
@@ -111,7 +116,6 @@ export function RefinancePlanner({ market, principal, years }: Props) {
                       ...d,
                       upfrontFees: '2500',
                       cashRebate: '2000',
-                      clawbackOrPenalty: '0',
                     }))
                   }
                 >
@@ -133,25 +137,20 @@ export function RefinancePlanner({ market, principal, years }: Props) {
               <>
                 <button
                   type="button"
-                  onClick={() =>
-                    setDraft((d) => ({
-                      ...d,
-                      upfrontFees: String(Math.round(safePrincipal * 0.022)),
-                      rateAddonBps: '0',
-                    }))
-                  }
+                  aria-pressed={usePercentageFee}
+                  onClick={() => {
+                    setUsePercentageFee(true);
+                    setField('rateAddonBps', '0');
+                  }}
                 >
                   2.2% upfront fee
                 </button>
                 <button
                   type="button"
-                  onClick={() =>
-                    setDraft((d) => ({
-                      ...d,
-                      upfrontFees: '55000',
-                      rateAddonBps: '20',
-                    }))
-                  }
+                  onClick={() => {
+                    setUsePercentageFee(false);
+                    setDraft((d) => ({ ...d, upfrontFees: '55000', rateAddonBps: '20' }));
+                  }}
                 >
                   Guarantee-in-rate (+20 bps)
                 </button>
@@ -253,15 +252,18 @@ export function RefinancePlanner({ market, principal, years }: Props) {
             </div>
             <div>
               <label htmlFor={`${prefix}-fees`} className="field-label">
-                Upfront fees ({currency})
+                Refinance fees ({currency})
               </label>
               <Input
                 id={`${prefix}-fees`}
                 type="number"
                 min="0"
                 step={market === 'SG' ? '100' : '10000'}
-                value={draft.upfrontFees}
-                onChange={(e) => setField('upfrontFees', e.target.value)}
+                value={upfrontFees}
+                onChange={(e) => {
+                  setUsePercentageFee(false);
+                  setField('upfrontFees', e.target.value);
+                }}
               />
             </div>
             <div>
@@ -279,7 +281,7 @@ export function RefinancePlanner({ market, principal, years }: Props) {
             </div>
             <div>
               <label htmlFor={`${prefix}-penalty`} className="field-label">
-                Penalty / clawback ({currency})
+                Old loan exit today ({currency})
               </label>
               <Input
                 id={`${prefix}-penalty`}
@@ -292,8 +294,18 @@ export function RefinancePlanner({ market, principal, years }: Props) {
             </div>
           </div>
 
+          {plan && (
+            <HoldingCostComparison
+              market={market}
+              months={plan.horizonMonths}
+              terms={terms}
+              setTerms={setTerms}
+              costs={costs}
+            />
+          )}
           {plan ? (
             <div className="refi-results" aria-live="polite">
+              <span className="eyebrow">Refinance vs stay · without early payoff</span>
               <div
                 className={
                   isAtBreakEven(plan.horizonNetEconomicSaving)
@@ -311,8 +323,8 @@ export function RefinancePlanner({ market, principal, years }: Props) {
                   isAtBreakEven(-plan.horizonNetEconomicSaving)
                     ? 'Interest savings match the net switching cost over the evaluation horizon.'
                     : plan.horizonNetEconomicSaving > 0
-                    ? `Interest saved (${marketMoney(plan.horizonInterestSaved, market)}) exceeds net switching cost (${marketMoney(plan.netSwitchingCost, market)}).`
-                    : `Switching cost or higher rate outweighs interest savings over ${plan.horizonYears} ${plan.horizonYears === 1 ? 'year' : 'years'}.`}
+                      ? `Interest saved (${marketMoney(plan.horizonInterestSaved, market)}) exceeds net switching cost (${marketMoney(plan.netSwitchingCost, market)}).`
+                      : `Switching cost or higher rate outweighs interest savings over ${plan.horizonYears} ${plan.horizonYears === 1 ? 'year' : 'years'}.`}
                 </small>
               </div>
 
@@ -320,13 +332,19 @@ export function RefinancePlanner({ market, principal, years }: Props) {
                 <div className="refi-kpi">
                   <dt>Economic break-even (loan term)</dt>
                   <dd>
-                    <BreakEvenDetails summary={plan.interestBreakEven} horizonMonths={plan.horizonMonths} />
+                    <BreakEvenDetails
+                      summary={plan.interestBreakEven}
+                      horizonMonths={plan.horizonMonths}
+                    />
                   </dd>
                 </div>
                 <div className="refi-kpi">
                   <dt>Cash-flow break-even (loan term)</dt>
                   <dd>
-                    <BreakEvenDetails summary={plan.cashflowBreakEven} horizonMonths={plan.horizonMonths} />
+                    <BreakEvenDetails
+                      summary={plan.cashflowBreakEven}
+                      horizonMonths={plan.horizonMonths}
+                    />
                   </dd>
                 </div>
                 <div className="refi-kpi">
@@ -389,14 +407,14 @@ export function RefinancePlanner({ market, principal, years }: Props) {
             </div>
           ) : (
             <p className="text-sm" role="alert">
-              Enter valid loan amount, tenure, horizon (1–tenure years), rates (0–30%) and
+              Enter valid loan amount, tenure, horizon (whole years up to tenure), rates (0–30%) and
               non-negative fees to calculate break-even.
             </p>
           )}
 
           <p className="calc-footnote">
             {market === 'SG'
-              ? 'Illustrative amortisation model. Re-amortises after the initial period. Excludes CPF OA accrued interest, partial prepayments and bank-specific legal clawback periods. Confirm actual fees and subsidies with your lender.'
+              ? 'Illustrative amortisation model. Re-amortises after the initial period. Excludes CPF OA accrued interest, partial prepayments and partial rebate clawbacks. Confirm actual fees and subsidies with your lender.'
               : 'Illustrative amortisation model. Re-amortises after any initial fixed period. Excludes Japanese mortgage tax credit (住宅ローン控除), bonus repayments and the 5-year / 125% variable payment rule. Confirm exact origination fees, registration taxes and Danshin terms with your lender.'}
           </p>
         </div>

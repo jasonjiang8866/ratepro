@@ -275,11 +275,53 @@ try {
   await page.getByLabel('Loan amount (S$)', { exact: true }).fill('750000');
   assert.match(await sgRing.getAttribute('aria-label'), /principal \$750,000/);
   await page.getByLabel('Loan amount (S$)', { exact: true }).fill('500000');
+  const checkHoldingCosts = async (planner, currency) => {
+    const comparison = planner.getByRole('region', { name: currency + ' holding costs' });
+    const refinance = comparison.locator('[data-choice="refinance"]');
+    const reprice = comparison.locator('[data-choice="reprice"]');
+    assert.equal(await comparison.locator('[data-choice]').count(), 3);
+    assert.ok(await comparison.locator('[data-lowest="true"]').count());
+    const before = await refinance.innerText();
+    const payoff = comparison.getByRole('checkbox', { name: 'Repay in full after month 36' });
+    await payoff.check();
+    await comparison.getByLabel('Refinance penalty (%)').fill('1.5');
+    await comparison.getByLabel('Refinance lock (months)').fill('37');
+    await comparison.getByLabel('Rebate clawback (months)').fill('37');
+    assert.match(await refinance.innerText(), /Exit fee [^0-9]*[1-9]/);
+    if (currency === 'SGD') assert.match(await refinance.innerText(), /Rebate returned [^0-9]*2,000/);
+    const costDetails = () => refinance.locator('b, .holding-delta, p').allTextContents();
+    const exitCost = await costDetails();
+    if (currency === 'SGD') assert.equal(await reprice.getAttribute('data-lowest'), 'true');
+    const other = await reprice.innerText();
+    const fee = comparison.getByLabel('Reprice fees (' + currency + ')');
+    const initialFee = await fee.inputValue();
+    await fee.fill('12345');
+    assert.notEqual(await reprice.innerText(), other);
+    assert.deepEqual(await costDetails(), exitCost);
+    if (currency === 'SGD') assert.equal(await refinance.getAttribute('data-lowest'), 'true');
+    await fee.fill(initialFee);
+    await fits();
+    await comparison.screenshot({ path: 'test-results/homepage/' + currency + '-payoff.png' });
+    await comparison.getByLabel('Refinance lock (months)').fill('36');
+    await comparison.getByLabel('Rebate clawback (months)').fill('36');
+    assert.match(await refinance.innerText(), /Exit fee [^0-9]*0 .*Rebate returned [^0-9]*0/);
+    await comparison.getByLabel('Stay lock (months)').fill('3.5');
+    await comparison.getByRole('alert').waitFor();
+    assert.equal(await comparison.locator('[data-choice]').count(), 0);
+    await payoff.uncheck();
+    assert.equal(await refinance.innerText(), before);
+    await page.setViewportSize({ width: 1440, height: 1000 });
+    await fits();
+    await comparison.screenshot({ path: 'test-results/homepage/' + currency + '-costs.png' });
+    await page.setViewportSize({ width: 320, height: 844 });
+  };
+
   // Verify SG total-cost & refinance break-even planner at 320px and 1440px.
   const sgRefi = page.getByRole('region', {
     name: 'SGD total-cost and refinance break-even planner',
   });
   await sgRefi.locator('summary').click();
+  await checkHoldingCosts(sgRefi, 'SGD');
   assert.match(await sgRefi.innerText(), /Month 2/);
   await sgRefi.getByLabel('Thereafter rate (%)', { exact: true }).fill('5');
   const sgSavings = sgRefi.getByRole('img', { name: 'SGD cumulative savings, months 0 to 36' });
@@ -321,7 +363,15 @@ try {
   await sgRefi.getByLabel('Thereafter rate (%)', { exact: true }).fill('');
   assert.equal(await sgRefi.locator('.refi-savings').count(), 0);
   await sgRefi.getByLabel('Thereafter rate (%)', { exact: true }).fill('2.8');
+  const oldExit = sgRefi.getByLabel('Old loan exit today (SGD)');
+  await oldExit.fill('500');
+  await sgRefi.getByRole('button', { name: 'Refinance (S$2.5k · S$2k rebate)', exact: true }).click();
+  assert.equal(await oldExit.inputValue(), '500');
+  await sgRefi.getByLabel('Reprice fees (SGD)').fill('1500');
   await sgRefi.getByRole('button', { name: 'Reprice (S$800 fee)', exact: true }).click();
+  assert.equal(await sgRefi.getByLabel('Reprice fees (SGD)').inputValue(), '800');
+  assert.equal(await sgRefi.getByLabel('Refinance fees (SGD)').inputValue(), '2500');
+  assert.equal(await oldExit.inputValue(), '500');
   assert.match(await sgRefi.innerText(), /\$800/);
   await fits();
   await page.setViewportSize({ width: 1440, height: 1000 });
@@ -704,6 +754,16 @@ try {
     name: 'JPY total-cost and refinance break-even planner',
   });
   await jpRefi.locator('summary').click();
+  const jpAmount = page.getByLabel('Loan amount (JPY)');
+  const jpFee = jpRefi.getByLabel('Refinance fees (JPY)');
+  await jpAmount.fill('40000000');
+  assert.equal(await jpFee.inputValue(), '880000');
+  await jpFee.fill('72000');
+  await jpAmount.fill('30000000');
+  assert.equal(await jpFee.inputValue(), '72000');
+  await jpRefi.getByRole('button', { name: '2.2% upfront fee' }).click();
+  assert.equal(await jpFee.inputValue(), '660000');
+  await checkHoldingCosts(jpRefi, 'JPY');
   assert.match(await jpRefi.innerText(), /[¥￥]660,000/);
   await jpRefi.getByRole('button', { name: 'Flat 35 Duet (+18 bps)', exact: true }).click();
   assert.equal(await jpRefi.getByLabel('Rate add-on / stress (bps)').inputValue(), '18');

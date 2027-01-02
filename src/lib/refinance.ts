@@ -382,7 +382,7 @@ export function defaultRefinanceDraft(
   }
   const safePrincipal = Number.isFinite(principal) && principal > 0 ? principal : 30_000_000;
   return {
-    horizonYears: '5',
+    horizonYears: '3',
     currentRate: '2.00',
     newInitialRate: '1.445',
     initialPeriodYears: '0',
