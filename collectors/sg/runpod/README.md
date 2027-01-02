@@ -8,10 +8,11 @@ The existing collectors, snapshots and manual publication process are unchanged.
 ## Run
 
 1. Review the full commit on main and check CI. Use the existing Actions secret
-   `RUNPOD` for the RunPod API key. Never enter a key as an input. An optional
-   private monthly ceiling can be configured via `RUNPOD_MONTH_LIMIT_USD` in
-   repository variables. The controller needs inventory, catalog, account limit
-   and billing reads plus Pod creation and deletion for a paid run.
+   `RUNPOD` for the RunPod API key. Never enter a key as an input.
+   Preflight needs only `catalog:read` and `pods:read`. A paid trial also needs
+   `pods:write` to create and delete the Pod. The controller does not read
+   account limits, balances or billing history. It checks the cost of this run
+   only. The previous monthly limit variable has no effect.
 2. Choose main and paste the reviewed 40-character commit in `expected_sha`.
    The default `preflight` reads availability and prices without creating a Pod.
    It does not reserve capacity. A trial repeats all preflight checks.
@@ -41,7 +42,9 @@ The existing collectors, snapshots and manual publication process are unchanged.
 - The process exits after six minutes with termination on exit and no restart.
   An independent provider stop is set for eight minutes after submission.
   The controller deletes on exit, including lost replies, and checks paginated
-  inventory. An always-run cleanup step and a fresh runner check again.
+  inventory. If the creation response is lost, the controller checks for a
+  delayed allocation three times without creating another Pod. An always-run
+  cleanup step and a fresh runner check again.
   A stop is insufficient evidence of deletion. If interrupted, verify the
   exact `ratepro-sg-cpu-<run id>` Pod, revision and worker hash in the console.
   Delete only a confirmed leftover from this trial, then verify absence.
@@ -75,8 +78,6 @@ permissions nor retries a denial.
 | ------------------------- | ------------------- |
 | inventory, pod-status     | pods:read           |
 | cpu-catalog, disk-catalog | catalog:read        |
-| account-limits            | account:read        |
-| balance, monthly-usage    | billing:read        |
 | create, delete            | pods:write          |
 
 An HTML denial alone does not identify which permission is missing. A denied

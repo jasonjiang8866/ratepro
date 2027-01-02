@@ -24,6 +24,11 @@ SHA = "b" * 40
 NAME = "ratepro-sg-cpu-12345"
 GRANT = "a" * 64
 DC = "US-CA-2"
+CATALOG = [("GET", "/catalog/cpus"), ("GET", "/catalog/datacenters")]
+DISPATCH = dict(GITHUB_RUN_ID="12345", GITHUB_SHA=SHA, GITHUB_REPOSITORY="jasonjiang8866/ratepro",
+                GITHUB_REF="refs/heads/main", GITHUB_ACTOR="jasonjiang8866", GITHUB_RUN_ATTEMPT="1",
+                GITHUB_EVENT_NAME="workflow_dispatch", EXPECTED_SHA=SHA, RUNPOD="fake",
+                CONFIRM_PAID="true", MONTH_LIMIT="stale-value")
 
 
 class FakeApi:
@@ -40,15 +45,14 @@ class FakeApi:
             "dataCenters": [{"id": DC, "availability": "HIGH"}],
         }
         self.disk = 0.10
-        self.balance = 5
-        self.limit = 80
-        self.spend = 10
+        self.calls = []
         self.pods = []
         self.deleted = []
         self.pages = []
 
     def __call__(self, path, method="GET", body=None, key=None):
         url = urlsplit(path)
+        self.calls.append((method, url.path))
         params = parse_qs(url.query)
         if method == "DELETE" and url.path.startswith("/pods/"):
             pod_id = url.path.removeprefix("/pods/")
@@ -75,22 +79,32 @@ class FakeApi:
             return {"cpus": [self.flavor]}
         if url.path == "/catalog/datacenters":
             return {"dataCenters": [{"id": DC, "podDiskPrice": {"containerDiskPerGbMonth": self.disk}}]}
-        if url.path == "/account/limits":
-            return {"spendRate": {"limit": self.limit, "current": 0}}
-        if url.path == "/billing/balance":
-            return {"billingMode": "PREPAID", "balanceAmount": self.balance}
-        if url.path == "/billing":
-            return {"metadata": {"totals": {"totalAmount": self.spend}}}
         raise AssertionError(f"Unexpected API path {url.path}")
 
 
 class DiagnosticTests(unittest.TestCase):
+    def test_private_routes_are_rejected_before_transport(self):
+        with patch.dict(os.environ, {"RUNPOD": "fake"}), patch.object(trial, "request") as send:
+            for path in ("/account", "/account/limits", "/billing/balance", "/billing?lastN=1"):
+                with self.subTest(path=path), self.assertRaises(trial.Error):
+                    trial.api(path)
+            send.assert_not_called()
+
+    def test_invalid_methods_and_paths_never_reach_transport(self):
+        with patch.dict(os.environ, {"RUNPOD": "fake"}), patch.object(trial, "request") as send:
+            for method, path in [
+                ("POST", "/catalog/cpus"), ("DELETE", "/catalog/datacenters"),
+                ("DELETE", "/pods"), ("POST", "/pods/abc123"), ("PATCH", "/pods/abc123"),
+                ("GET", "/pods/"), ("DELETE", "/pods/abc123/start"), ("GET", "/pods/../account"),
+            ]:
+                with self.subTest(method=method, path=path), self.assertRaises(trial.Error):
+                    trial.api(path, method)
+            send.assert_not_called()
+
     def test_private_denial_has_fixed_labels_only(self):
         for path, stage in [
             ("/pods?cursor=private", "inventory"), ("/catalog/cpus", "cpu-catalog"),
-            ("/catalog/datacenters", "disk-catalog"), ("/account/limits", "account-limits"),
-            ("/billing/balance", "balance"), ("/billing?startTime=private", "monthly-usage"),
-            ("/pods/private", "pod-status"),
+            ("/catalog/datacenters", "disk-catalog"), ("/pods/private", "pod-status"),
         ]:
             for mime, category in [("text/html", "html"), ("application/problem+json", "json")]:
                 with self.subTest(path=path, mime=mime), patch.dict(os.environ, {"RUNPOD": "secret"}), patch.object(trial, "build_opener") as fake:
@@ -111,7 +125,11 @@ class TrialTests(unittest.TestCase):
     def setUp(self):
         self.api = FakeApi()
         self.enterContext(patch("time.sleep"))
-        self.enterContext(patch.dict(os.environ, {"MONTH_LIMIT": ""}))
+        self.enterContext(patch.dict(os.environ, DISPATCH, clear=True))
+        self.enterContext(patch.object(trial.signal, "alarm"))
+        self.enterContext(patch.object(trial.signal, "signal"))
+        old = os.umask(0o077)
+        self.addCleanup(os.umask, old)
         self.enterContext(patch.object(trial, "request", side_effect=AssertionError("Network forbidden")))
 
     def test_minimum_cpu_spec_and_no_raw_grant(self):
@@ -153,19 +171,18 @@ class TrialTests(unittest.TestCase):
         with self.assertRaises(trial.Error):
             trial.quote(self.api)
 
-    def test_reject_insufficient_balance(self):
-        self.api.balance = 0
-        with self.assertRaises(trial.Error):
+    def test_quote_reads_only_catalog_even_with_stale_limit(self):
+        trial.quote(self.api)
+        self.assertEqual(self.api.calls, CATALOG)
+
+    def test_reject_cost_over_trial_cap(self):
+        with patch.object(trial, "CAP", 0.015), self.assertRaisesRegex(trial.Error, "over-budget"):
             trial.quote(self.api)
 
-    def test_reject_insufficient_account_hourly_and_monthly_headroom(self):
-        self.api.limit = 0.06
-        with self.assertRaisesRegex(trial.Error, "account-rate"):
-            trial.quote(self.api)
-        self.api.limit = 80
-        with patch.dict(os.environ, {"MONTH_LIMIT": "10.10"}):
-            with self.assertRaisesRegex(trial.Error, "month-headroom"):
-                trial.quote(self.api)
+    def test_preflight_reads_only_inventory_and_catalog(self):
+        with patch.object(trial, "api", self.api), patch.object(trial, "emit"):
+            trial.main("preflight")
+        self.assertEqual(self.api.calls, [("GET", "/pods"), *CATALOG])
 
     def test_reject_wrong_cpu_size_and_missing_capacity(self):
         for change in [
@@ -218,6 +235,22 @@ class TrialTests(unittest.TestCase):
         self.assertEqual(self.api.pods, [other])
         self.assertGreaterEqual(self.api.pages.count(None), 2)
 
+    def test_cleanup_verifies_success_after_fifth_delete(self):
+        self.api.pods = [self.pod()]
+        deletes = []
+
+        def slow_delete(path, method="GET", body=None, key=None):
+            if method == "DELETE":
+                deletes.append(path)
+                if len(deletes) < 5:
+                    return {}
+            return self.api(path, method, body, key)
+
+        trial.cleanup(slow_delete, NAME, SHA, "pod12345")
+        self.assertEqual(deletes, ["/pods/pod12345"] * 5)
+        self.assertEqual(self.api.pods, [])
+        self.assertEqual(self.api.calls[-2:], [("DELETE", "/pods/pod12345"), ("GET", "/pods")])
+
     def test_duplicate_owned_pods_are_ambiguous(self):
         self.api.pods = [self.pod(), self.pod("secondpod")]
         with self.assertRaises(trial.Error):
@@ -260,20 +293,40 @@ class TrialTests(unittest.TestCase):
                 raise trial.Error("transport")
             return self.api(path, method, body, key)
 
-        with patch.object(trial.signal, "alarm"), patch.object(trial, "emit"):
+        with patch.object(trial, "emit"):
             with self.assertRaisesRegex(trial.Error, "transport"):
                 trial.launch(lost_response, NAME, SHA, trial.quote(self.api), None)
         self.assertEqual(creates, [NAME])
         self.assertEqual(self.api.deleted, ["pod12345"])
         self.assertEqual(self.api.pods, [])
 
+    def test_lost_create_appears_only_on_third_inventory(self):
+        creates = []
+
+        def delayed_inventory(path, method="GET", body=None, key=None):
+            if method == "POST":
+                creates.append((path, key))
+                self.api.pods.append({**body, "id": "pod12345", "status": "PROVISIONING"})
+                raise trial.Error("transport")
+            if method == "GET" and path == "/pods" and len(self.api.pages) < 2:
+                self.api.pages.append(None)
+                return {"pods": [], "pagination": {"hasNextPage": False, "nextCursor": None}}
+            return self.api(path, method, body, key)
+
+        with patch.object(trial, "emit"), self.assertRaisesRegex(trial.Error, "transport"):
+            trial.launch(delayed_inventory, NAME, SHA, trial.quote(self.api), None)
+        self.assertEqual(creates, [("/pods", NAME)])
+        self.assertGreaterEqual(len(self.api.pages), 4)
+        self.assertEqual(self.api.deleted, ["pod12345"])
+        self.assertEqual(self.api.pods, [])
+
     def test_worker_transfer_and_cleanup(self):
         calls = []
-        offer = trial.quote(self.api)
 
         def simulated(path, method="GET", body=None, key=None):
             if method == "POST":
                 self.assertEqual(key, NAME)
+                self.api.calls.append((method, path))
                 p = {**body, "status": "RUNNING", "id": "abc123", "cost": 0.06, "dataCenterId": DC}
                 self.api.pods = [p]
                 return p
@@ -288,28 +341,27 @@ class TrialTests(unittest.TestCase):
             self.assertEqual(headers, {"Authorization": "Bearer " + GRANT})
             return 200, b'{"entries":[]}'
 
-        old = os.umask(0o077)
-        self.addCleanup(os.umask, old)
-        with (TemporaryDirectory() as directory, patch.object(trial.signal, "alarm"),
+        with (TemporaryDirectory() as directory, patch.dict(os.environ, {"RUNNER_TEMP": directory}),
+              patch.object(trial, "api", simulated),
               patch.object(trial, "request", local_request),
               patch.object(trial.secrets, "token_hex", return_value=GRANT),
               patch.object(trial, "emit") as output):
-            trial.launch(simulated, NAME, SHA, offer, Path(directory))
+            trial.main("trial")
+            self.assertEqual(self.api.calls, [
+                ("GET", "/pods"), *CATALOG, ("POST", "/pods"), ("GET", "/pods/abc123"),
+                ("GET", "/pods"), ("DELETE", "/pods/abc123"), ("GET", "/pods"),
+            ])
             self.assertEqual(calls, ["GET", "POST"])
-            self.assertEqual(os.stat(Path(directory, "input")).st_mode & 0o777, 0o600)
-            self.assertEqual(len(Path(directory, "bounds").read_text().splitlines()), 2)
+            private = Path(directory, "ratepro-private")
+            self.assertEqual(os.stat(private / "input").st_mode & 0o777, 0o600)
+            self.assertEqual(len((private / "bounds").read_text().splitlines()), 2)
             self.assertEqual(self.api.deleted, ["abc123"])
             self.assertNotIn(GRANT, str(output.call_args_list))
             self.assertNotIn("entries", str(output.call_args_list))
 
     def test_dispatch_fails_closed(self):
-        env = dict(GITHUB_RUN_ID="12345", GITHUB_SHA=SHA, GITHUB_REPOSITORY="jasonjiang8866/ratepro",
-                   GITHUB_REF="refs/heads/main", GITHUB_ACTOR="jasonjiang8866", GITHUB_RUN_ATTEMPT="1",
-                   GITHUB_EVENT_NAME="workflow_dispatch", EXPECTED_SHA=SHA, RUNPOD="fake", CONFIRM_PAID="true")
-        with (patch.dict(os.environ, env, clear=True), patch.object(trial, "api", self.api),
-              patch.object(trial, "launch") as launch, patch.object(trial, "emit"),
-              patch.object(trial.signal, "signal"), patch.object(trial.signal, "alarm")):
-            trial.main("preflight")
+        with (patch.object(trial, "api", self.api), patch.object(trial, "launch") as launch,
+              patch.object(trial, "emit")):
             for change in [{"GITHUB_REF": "refs/heads/dev"}, {"GITHUB_ACTOR": "unexpected"},
                            {"GITHUB_RUN_ATTEMPT": "2"}, {"GITHUB_EVENT_NAME": "push"},
                            {"CONFIRM_PAID": "false"}, {"EXPECTED_SHA": "0" * 40}, {"RUNPOD": ""}]:
