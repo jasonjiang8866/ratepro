@@ -44,7 +44,6 @@ jobs:
       - name: Check inventory and quote, then run only if confirmed
         env:
           RUNPOD: ${{ secrets.RUNPOD }}
-          MONTH_LIMIT: ${{ vars.RUNPOD_MONTH_LIMIT_USD }}
           MODE: ${{ inputs.mode }}
           EXPECTED_SHA: ${{ inputs.expected_sha }}
           CONFIRM_PAID: ${{ inputs.confirm_paid }}

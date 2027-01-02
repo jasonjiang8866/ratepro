@@ -21,6 +21,7 @@ IMAGE = "docker.io/library/node@sha256:3f85f6ebae3420802287ac84c5d8f12390b5b594d
 PREFIX = "ratepro-sg-cpu-"
 DISK = 5
 CAP = 0.10
+WINDOW_MINUTES = 15
 API = "https://api.runpod.io/v2"
 WORKER = (HERE / "worker.mjs").read_bytes()
 WORKER_HASH = hashlib.sha256(WORKER).hexdigest()
@@ -73,19 +74,16 @@ def request(url, method, headers, body=None, timeout=12, limit=12_000_000):
 
 
 def api(path, method="GET", body=None, key=None):
-    # Map only known routes to fixed labels. Never print a URL, cursor, Pod
-    # environment, response body or billing information.
-    route = path.partition("?")[0]
+    # Reject unrelated operations before loading the secret or sending a request.
+    route, sep, _ = path.partition("?")
     stage = {
-        "/pods": "inventory" if method == "GET" else "create",
-        "/catalog/cpus": "cpu-catalog",
-        "/catalog/datacenters": "disk-catalog",
-        "/account/limits": "account-limits",
-        "/billing/balance": "balance",
-        "/billing": "monthly-usage",
-    }.get(route)
-    if route.startswith("/pods/"):
-        stage = "delete" if method == "DELETE" else "pod-status"
+        ("GET", "/pods"): "inventory",
+        ("POST", "/pods"): "create",
+        ("GET", "/catalog/cpus"): "cpu-catalog",
+        ("GET", "/catalog/datacenters"): "disk-catalog",
+    }.get((method, route))
+    if not sep and re.fullmatch(r"/pods/[a-zA-Z0-9_-]{3,64}", route):
+        stage = {"GET": "pod-status", "DELETE": "delete"}.get(method)
     require(stage is not None, "unknown-api-path")
     headers = {"Authorization": "Bearer " + os.environ["RUNPOD"],
                "Accept": "application/json", "User-Agent": "ratepro-actions/1.0"}
@@ -135,22 +133,8 @@ def quote(api):
             choices.append((loc != "US-CA-2", dc["availability"] != "HIGH", total, loc, cpu["id"], rate))
     require(choices, "no-eligible-cpu")
     _, _, hourly, dc, flavor, compute = min(choices)
-    maximum = math.ceil(hourly * 0.25 * 1000000) / 1000000
+    maximum = math.ceil(hourly * WINDOW_MINUTES / 60 * 1_000_000) / 1_000_000
     require(maximum <= CAP, "over-budget")
-    # Account data never leaves this process. Allow for existing spend during cleanup.
-    limits = api("/account/limits")["spendRate"]
-    projected = amount(limits["current"]) + hourly
-    require(limits["limit"] is None or projected <= amount(limits["limit"]), "account-rate")
-    funds = api("/billing/balance")
-    if funds.get("billingMode") != "POSTPAID":
-        require(amount(funds["balanceAmount"]) >= CAP + projected * 0.25, "account-headroom")
-    # Optional private, repository-specific stricter monthly ceiling.
-    month = os.getenv("MONTH_LIMIT")
-    if month:
-        start = now().replace(day=1, hour=0, minute=0, second=0)
-        usage = api("/billing?" + urlencode({"startTime": stamp(start), "bucketSize": "day"}))
-        spent = amount(usage["metadata"]["totals"]["totalAmount"])
-        require(spent + CAP + projected * 0.25 <= amount(float(month)), "month-headroom")
     return dict(flavor=flavor, dc=dc, compute=compute, hourly=hourly, maxEstimateUSD=maximum)
 
 
@@ -204,15 +188,23 @@ def owned(pod, name, sha, pod_id=None):
 def cleanup(api, name, sha, pod_id=None):
     # Do not apply the pricing checks to teardown. A malformed or overpriced
     # allocation must still be deleted, but only on exact ownership evidence.
-    for _ in range(5):
+    checks = 0
+    deletes = 0
+    while True:
         matches = [p for p in inventory(api) if p["name"] == name or (pod_id and p["id"] == pod_id)]
         if not matches:
-            return
+            # A lost create response can precede visibility in the inventory.
+            checks += 1
+            if pod_id is not None or checks >= 3:
+                return
+            time.sleep(5)
+            continue
         require(len(matches) == 1 and owned(matches[0], name, sha, pod_id), "ownership-mismatch")
+        require(deletes < 5, "cleanup-unverified")
         pod_id = matches[0]["id"]
         api("/pods/" + pod_id, "DELETE")
+        deletes += 1
         time.sleep(3)
-    raise Error("cleanup-unverified")
 
 
 def validate(pod, payload, offer, pod_id):
