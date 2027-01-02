@@ -4,7 +4,9 @@ import { JpFeedSchema } from '../src/lib/japan-rates';
 import { japanComparisonItems, japanComparisonWarnings } from '../src/lib/japan-comparison';
 import { defaultJapanScenario, scenarioFromJapanRate } from '../src/lib/japan-scenario';
 
+// Isolate each warning from staggered publication dates in the daily feed.
 const feed = JpFeedSchema.parse(published);
+for (const observation of feed.observations) observation.publicationMonth = '2026-12';
 const purchase = feed.observations.flatMap((o) => o.rates.filter((r) => r.purpose === 'Purchase'));
 const mufg = purchase.find((r) => r.id.startsWith('jp-mufg') && r.kind === 'Variable')!;
 const smbc = purchase.find((r) => r.id.startsWith('jp-smbc') && r.kind === 'Variable')!;
@@ -71,6 +73,15 @@ describe('Japan comparison contracts', () => {
       expect.stringContaining('minimum for its consultation channel'),
     ]);
     expect(scenarioFromJapanRate(items[0]).note).toContain('LTV ≤80%');
+  });
+
+  it('keeps the basis warning when only one bank has crossed the JST year boundary', () => {
+    const items = structuredClone(japanComparisonItems(feed, [mufg.id, smbc.id], 'Purchase'));
+    items[0].observation.publicationMonth = '2027-01';
+    expect(japanComparisonWarnings(items)).toEqual([
+      expect.stringContaining('Different rate bases'),
+      expect.stringContaining('Different publication months'),
+    ]);
   });
 
   it('flags fixed-period and publication-month differences independently of rate basis', () => {

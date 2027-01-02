@@ -9,7 +9,11 @@ import {
   summarizeBankGroup,
 } from '../src/lib/japan-diff';
 
+// A newer change intentionally makes the old before/after pair unknowable.
 const jpIndex = AnalyticsIndexSchema.parse(
+  JSON.parse(readFileSync('tests/fixtures/open-data/jp-analytics.json', 'utf8')),
+);
+const published = AnalyticsIndexSchema.parse(
   JSON.parse(readFileSync('public/data/analytics/v1/JP/index.json', 'utf8')),
 );
 
@@ -75,10 +79,30 @@ describe('Japan monthly rate-day diff', () => {
     expect(olderRow.after).toBeNull();
   });
 
+  it('keeps the old delta but hides superseded values across the Tokyo year boundary', () => {
+    const next = structuredClone(jpIndex);
+    const productId = 'jp-mufg-purchase-initial-fixed-10';
+    const event = next.recentEvents.find((e) => e.productId === productId)!;
+    next.products.find((p) => p.productId === productId)!.latest = 3.43;
+    next.recentEvents.push({
+      ...event,
+      id: 'b'.repeat(64),
+      at: '2026-12-31T15:00:00Z',
+      delta: -0.16,
+    });
+    const { days } = buildJapanRateDayDiffs(next, 'Purchase');
+    expect(days.map((d) => d.date)).toEqual(['2027-01-01', '2026-12-01']);
+    const [current, older] = days.map((day) =>
+      day.groups.flatMap((g) => g.rows).find((r) => r.productId === productId),
+    );
+    expect(current).toMatchObject({ before: 3.59, after: 3.43, deltaBps: -16 });
+    expect(older).toMatchObject({ before: null, after: null, deltaBps: -30 });
+  });
+
   it('reports newly tracked sources with zero rate-change events as baseline sources', () => {
     const initialCoverage = {
-      ...jpIndex,
-      products: jpIndex.products.filter((p) => ['jp-flat35', 'jp-au-jibun'].includes(p.sourceId)),
+      ...published,
+      products: published.products.filter((p) => ['jp-flat35', 'jp-au-jibun'].includes(p.sourceId)),
       recentEvents: [],
     };
     const { baselineSources } = buildJapanRateDayDiffs(initialCoverage, 'Purchase');
