@@ -127,6 +127,8 @@ export async function checkRefinanceOffers(browser, base) {
     assert.equal(await page.locator('#sg-refi-new-init').inputValue(), '4.321');
     assert.equal(await page.locator('#sg-refi-addon').inputValue(), '12');
 
+    await checkDbsHdb(page, planner, linked, checkLayout, noResults);
+
     // The ordinary cache retains withdrawn products. The planner must drop them.
     await uob.locator('.offer-estimate').click();
     feeds.set('/data/rates.json', {
@@ -162,6 +164,9 @@ export async function checkRefinanceOffers(browser, base) {
     );
     await page.reload();
     await fixed.getByText(/Refresh to verify/).waitFor();
+    const dbs = page.locator('[data-offer-id="dbs-hdb-cpf-oa"]');
+    assert.equal(await dbs.getByLabel('Borrower age (years)').inputValue(), '');
+    assert.equal(await dbs.getByLabel('HDB valuation (S$)').inputValue(), '');
     assert.equal(await fixed.locator('.offer-estimate').count(), 0);
 
     await page.setViewportSize({ width: 1440, height: 1000 });
@@ -320,4 +325,90 @@ async function checkDocomoLtv(page, docomo, planner, linked, checkLayout, noResu
   await price.clear();
   await planner.locator('.holding-result').waitFor();
   await checkLayout('flat35-refinance-desktop');
+}
+
+async function checkDbsHdb(page, planner, linked, checkLayout, noResults) {
+  const card = page.locator('[data-offer-id="dbs-hdb-cpf-oa"]');
+  const action = card.locator('.offer-estimate');
+  const age = card.getByLabel('Borrower age (years)');
+  const value = card.getByLabel('HDB valuation (S$)');
+  const balance = page.locator('#loan');
+  const term = page.locator('#tenure');
+  const initial = page.locator('#sg-refi-new-init');
+  const checkComparison = async (pattern) => {
+    await card.getByRole('checkbox', { name: 'Compare' }).check();
+    await page.getByRole('button', { name: 'Compare packages' }).click();
+    const monthly = page.getByRole('dialog').getByRole('row', { name: /Monthly estimate/ });
+    assert.match(await monthly.innerText(), pattern);
+    await page.keyboard.press('Escape');
+    await page.getByRole('button', { name: 'Clear comparison' }).click();
+  };
+  const blocked = async (pattern) => {
+    await noResults();
+    assert.equal(await action.count(), 0);
+    assert.equal(await initial.inputValue(), '');
+    assert.match(await linked.getByRole('alert').innerText(), pattern);
+  };
+  const active = async (pattern) => {
+    await planner.locator('.holding-result').waitFor();
+    assert.equal(await action.count(), 1);
+    assert.match(await linked.locator('output').innerText(), pattern);
+    assert.equal(await linked.locator('.linked-steps b').count(), 3);
+  };
+  await balance.fill('300000');
+  assert.equal(await action.count(), 0);
+  await age.fill('40');
+  assert.equal(await action.count(), 0);
+  await value.fill('400,000');
+  await action.click();
+  await active(/Age 65 at maturity .* LTV 75%/);
+  await checkLayout('dbs-hdb-mobile');
+  await balance.fill('300000.01');
+  await blocked(/75% limit/);
+  assert.match(await linked.innerText(), /just above 75%/);
+  await balance.fill('300000');
+  await linked.getByLabel('Borrower age (years)').fill('41');
+  assert.equal(await age.inputValue(), '41');
+  await blocked(/55% limit/);
+  await checkLayout('dbs-hdb-ineligible-mobile');
+  await checkComparison(/55% limit/);
+  await balance.fill('220000');
+  await active(/Age 66 at maturity .* LTV 55%/);
+  await balance.fill('220000.01');
+  await blocked(/55% limit/);
+  await balance.fill('220000');
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await term.fill('30');
+  await age.fill('35');
+  await blocked(/up to 25 years/);
+  await age.fill('36');
+  await active(/Age 66 at maturity .* LTV 55%/);
+  await checkComparison(/\$[0-9]/);
+  await checkLayout('dbs-hdb-desktop');
+  await term.fill('31');
+  await blocked(/30 years/);
+  await term.fill('25');
+  await age.fill('41');
+  await linked.getByLabel('HDB valuation (S$)').fill('399999.99');
+  assert.equal(await value.inputValue(), '399999.99');
+  await blocked(/55% limit/);
+  for (const raw of ['', '0', '-1', '4e5', '4,00,000', '400000.001']) {
+    await value.fill(raw);
+    await blocked(/valuation/);
+  }
+  await value.fill('412345.67');
+  await value.blur();
+  await active(/Age 66 at maturity/);
+  assert.equal(await value.inputValue(), '412,345.67');
+  assert(
+    !(await page.evaluate(() =>
+      /412,?345[.]67/.test(JSON.stringify([localStorage, sessionStorage, location.href])),
+    )),
+  );
+  await age.clear();
+  await blocked(/borrower age/);
+  await linked.getByText('Restore manual rates').click();
+  assert.equal(await initial.inputValue(), '4.321');
+  await balance.fill('500000');
+  await page.setViewportSize({ width: 320, height: 850 });
 }

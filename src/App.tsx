@@ -26,6 +26,8 @@ import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
 import { ScenarioCalculator } from '@/components/ScenarioCalculator';
 import { RefinancePlanner, type RefinanceActions } from '@/components/RefinancePlanner';
+import { DbsHdbInputs } from '@/components/DbsHdbInputs';
+import { DBS_HDB_ID, parseDbsHdbInputs, knownDbsHdbTerms } from '@/lib/dbs-hdb';
 import { RefinanceAction } from '@/components/RefinanceAction';
 import { sgRefinanceOffer, type OfferResult } from '@/lib/refinance-offer';
 import { SgBorrowingTools } from '@/components/SgBorrowingTools';
@@ -308,6 +310,7 @@ function MarketApp({
   );
   const [principal, setPrincipal] = useState('500000');
   const [years, setYears] = useState('25');
+  const [dbsProfile, setDbsProfile] = useState({ age: '', valuation: '' });
   const planner = useRef<RefinanceActions>(null);
   const [verified, setVerified] = useState<Offer[]>();
   const [calcRate, setCalcRate] = useState('2.6');
@@ -440,6 +443,15 @@ function MarketApp({
     };
   }, [market, tab, busy, verified, cache.lastAttempt, cache.snapshotGeneratedAt]);
   const activeFixing = applySora && sora ? sora.latest : null;
+  // Keep the two personal inputs in memory only, separate from preferences and feeds.
+  const dbsInputs = (
+    <DbsHdbInputs
+      profile={dbsProfile}
+      setProfile={setDbsProfile}
+      principal={Number(principal)}
+      years={Number(years)}
+    />
+  );
   function refinanceOffer(id: string): OfferResult {
     const row = cache.offers.find((o) => o.id === id);
     if (construction === 'Under construction')
@@ -457,6 +469,7 @@ function MarketApp({
       new Date(clock),
       activeFixing,
       stressBps,
+      parseDbsHdbInputs(dbsProfile.age, dbsProfile.valuation),
     );
   }
   const offers = cache.offers
@@ -1036,6 +1049,7 @@ function MarketApp({
                             SGT. Future variable rates are not guaranteed.
                           </p>
                         </details>
+                        {o.purpose.includes('Refinance') && knownDbsHdbTerms(o) && dbsInputs}
                         {o.purpose.includes('Refinance') && (
                           <RefinanceAction
                             label={o.bank + ' ' + o.name}
@@ -1103,6 +1117,7 @@ function MarketApp({
               <RefinancePlanner
                 ref={planner}
                 resolveOffer={refinanceOffer}
+                offerInputs={(id) => (id === DBS_HDB_ID ? dbsInputs : null)}
                 market="SG"
                 principal={principal}
                 years={years}
@@ -1488,6 +1503,13 @@ function MarketApp({
                             activeFixing,
                             stressBps,
                           );
+                          if (
+                            label === 'Monthly estimate' &&
+                            (o.sourceId === 'dbs-hdb' || o.id === DBS_HDB_ID)
+                          ) {
+                            const result = refinanceOffer(o.id);
+                            if (!result.ok) return <td key={o.id}>{result.reason}</td>;
+                          }
                           const pay = offerPaymentWithBenchmark(
                             o,
                             Number(principal),

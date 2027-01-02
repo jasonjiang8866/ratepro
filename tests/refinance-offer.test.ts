@@ -1,11 +1,13 @@
 import { describe, expect, it } from 'vitest';
+import feed from './fixtures/feed.json';
+import { dbsHdbLimits, parseDbsHdbInputs } from '../src/lib/dbs-hdb';
 import type { SoraFixing } from '../src/lib/benchmarks';
 import { docomoLtv, propertyPriceYen } from '../src/lib/docomo-ltv';
 import { calculateRefinancePlan } from '../src/lib/refinance';
 import { JP_SOURCES } from '../src/lib/japan-rates';
 import type { JpComparisonItem } from '../src/lib/japan-comparison';
 import { jpRefinanceOffer, sgRefinanceOffer, type OfferResult } from '../src/lib/refinance-offer';
-import { soraFormula, type Offer } from '../src/lib/schema';
+import { OfferSchema, soraFormula, type Offer } from '../src/lib/schema';
 
 const now = new Date('2027-01-02T00:00:00Z');
 const observedAt = now.toISOString();
@@ -44,6 +46,10 @@ const sg: Offer = {
   terms: 'Minimum tenure 5 years.',
   stages: [sora('Year 1 to Year 3', 0.7), sora('Thereafter', 1)],
 };
+const cpf = { ...OfferSchema.parse(feed.offers.find((o) => o.sourceId === 'dbs-hdb')), observedAt };
+const dbsQuote = (balance: number, years: number, age: number, valuation: number, offer = cpf) =>
+  sgRefinanceOffer(offer, balance, years, now, null, 0, { age, valuation });
+
 describe('SG refinance offer mapping', () => {
   it('requires opt-in, matches tenor, applies the stress and floor once, and separates lock from repricing', () => {
     expect(sgRefinanceOffer(sg, 100000, 25, now).ok).toBe(false);
@@ -90,24 +96,11 @@ describe('SG refinance offer mapping', () => {
       { afterYears: 2, rate: 2.8 },
       { afterYears: 3, rate: 3 },
     ]);
-    const cpf: Offer = {
-      ...sg,
-      bank: 'DBS',
-      sourceId: 'dbs-hdb',
-      terms: 'CPF-OA',
-      stages: [
-        { label: 'Years 1–3', rate: 1.88, formula: 'A' },
-        { label: 'Years 4–5', rate: 2.2, formula: 'B' },
-        { label: 'Thereafter', rate: 2.4, formula: 'C' },
-      ],
-    };
-    expect(quote(sgRefinanceOffer(cpf, 200000, 25, now)).resets).toEqual([
+    expect(quote(dbsQuote(200000, 25, 40, 400000)).resets).toEqual([
       { afterYears: 3, rate: 2.2 },
       { afterYears: 5, rate: 2.4 },
     ]);
-    expect(quote(sgRefinanceOffer(cpf, 200000, 5, now)).resets).toBeUndefined();
-    expect(quote(sgRefinanceOffer(cpf, 200000, 30, now)).note).toMatch(/LTV and age/);
-    expect(sgRefinanceOffer(cpf, 200000, 31, now).ok).toBe(false);
+    expect(quote(dbsQuote(200000, 5, 40, 400000)).resets).toBeUndefined();
   });
   it('rejects unknown coverage, gaps, partial schedules, unverified, future, expired or out-of-tier inputs', () => {
     const patches: Partial<Offer>[] = [
@@ -401,5 +394,72 @@ describe('DOCOMO refinance LTV', () => {
     expect(plan?.current.horizonInterest).toBeCloseTo(1500469.67, 2);
     expect(plan?.next.horizonInterest).toBeCloseTo(1934989.88, 2);
     expect(plan?.horizonInterestSaved).toBeCloseTo(-434520.21, 2);
+  });
+});
+
+describe('DBS HDB CPF-OA age, tenure and valuation', () => {
+  it.each([
+    [40, 25, 299999.99, true],
+    [40, 25, 300000, true],
+    [40, 25, 300000.01, false],
+    [41, 25, 219999.99, true],
+    [41, 25, 220000, true],
+    [41, 25, 220000.01, false],
+    [39, 26, 220000, false],
+    [40, 26, 220000, true],
+    [35, 30, 220000, false],
+    [36, 30, 220000, true],
+    [36, 30, 220000.01, false],
+    [36, 31, 200000, false],
+    [40, 25, 99999.99, false],
+    [40, 25, 100000, true],
+  ])('checks age %i plus %i years and S$%f on S$400k', (age, years, amount, accepted) => {
+    expect(dbsQuote(amount, years, age, 400000).ok).toBe(accepted);
+  });
+  it('checks the exact cap before rounding and rechecks both amounts and age', () => {
+    const mapped = (age: number, valuation: number) => dbsQuote(300000, 25, age, valuation);
+    const first = quote(mapped(40, 400000));
+    expect(first.note).toContain('Confirm refinancing eligibility');
+    expect(quote(mapped(39, 400000.01))).toEqual(first);
+    expect(mapped(40, 399999.99).ok).toBe(false);
+    expect(mapped(41, 400000).ok).toBe(false);
+    expect(quote(mapped(41, 600000))).toEqual(first);
+    expect(dbsHdbLimits(300000.01, 25, { age: 40, valuation: 400000 }).summary).toContain(
+      'just above 75%',
+    );
+    expect(dbsHdbLimits(219999.99, 25, { age: 41, valuation: 400000 }).summary).toContain(
+      'just below 55%',
+    );
+    expect(dbsQuote(300000.001, 25, 40, 400000).ok).toBe(false);
+    expect(dbsQuote(300000, 25.1, 40, 600000).ok).toBe(false);
+  });
+  it('never guesses missing, malformed or unsafe personal inputs', () => {
+    expect(sgRefinanceOffer(cpf, 200000, 25, now).ok).toBe(false);
+    expect(parseDbsHdbInputs(' 40 ', ' 400,000.01 ')).toEqual({ age: 40, valuation: 400000.01 });
+    for (const age of [NaN, Infinity, -1, 0, 17, 40.5, 121])
+      expect(dbsQuote(200000, 25, age, 400000).ok).toBe(false);
+    for (const valuation of [NaN, Infinity, -1, 0, 400000.001, Number.MAX_SAFE_INTEGER])
+      expect(dbsQuote(200000, 25, 40, valuation).ok).toBe(false);
+    for (const raw of ['', '4e1', '40.0', '-40', '+40'])
+      expect(parseDbsHdbInputs(raw, '400000').age).toBeNaN();
+    for (const raw of ['', '-400000', '400,00', '4e5', '400000.001', 'S$400000'])
+      expect(parseDbsHdbInputs('40', raw).valuation).toBeNaN();
+  });
+  it('cannot borrow these limits from an unknown, changed, stale or imported row', () => {
+    for (const patch of [
+      { terms: 'CPF-OA' },
+      { terms: cpf.terms.replace('75%', '80%') },
+      { terms: cpf.terms.replace('> 65', '≥ 65') },
+      { terms: cpf.terms + ' ' + cpf.terms },
+      { id: 'dbs-hdb-unverified' },
+      { property: 'Private' as const },
+      { sourceId: 'dbs-green' as const },
+      { observedAt: '2026-12-01T00:00:00Z' },
+      { method: 'imported' as const },
+    ])
+      expect(dbsQuote(200000, 25, 40, 400000, { ...cpf, ...patch }).ok).toBe(false);
+    expect(sgRefinanceOffer(sg, 200000, 25, now, fixing, 0, { age: NaN, valuation: 0 })).toEqual(
+      sgRefinanceOffer(sg, 200000, 25, now, fixing),
+    );
   });
 });

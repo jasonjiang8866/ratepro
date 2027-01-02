@@ -1,5 +1,6 @@
 import { marketDay } from './markets';
 import { effectiveStageRate, isSoraStale, soraRateForTenor, type SoraFixing } from './benchmarks';
+import { DBS_HDB_ID, dbsHdbLimits, knownDbsHdbTerms, type DbsHdbInputs } from './dbs-hdb';
 import { docomoRefinanceTier } from './docomo-ltv';
 import type { JpComparisonItem } from './japan-comparison';
 import { JP_SOURCES, japanMonth, jpFreshness } from './japan-rates';
@@ -63,6 +64,7 @@ export function sgRefinanceOffer(
   now: Date,
   fixing: SoraFixing | null = null,
   stressBps = 0,
+  dbs?: DbsHdbInputs,
 ): OfferResult {
   if (offer.method === 'imported') return reject('Imported rate. Use a verified source.');
   if (!offer.purpose.includes('Refinance') || !['Completed', 'Any'].includes(offer.construction))
@@ -85,7 +87,12 @@ export function sgRefinanceOffer(
   const minimum = offer.terms.match(/Minimum tenure (\d+) years\./);
   if (minimum && years < Number(minimum[1]))
     return reject('Minimum term is ' + minimum[1] + ' years.');
-  if (offer.sourceId === 'dbs-hdb' && years > 30) return reject('Check the HDB loan term.');
+  if (offer.sourceId === 'dbs-hdb' || offer.id === DBS_HDB_ID) {
+    if (!knownDbsHdbTerms(offer))
+      return reject('Confirm the current DBS HDB age, tenure and LTV terms.');
+    const check = dbsHdbLimits(principal, years, dbs);
+    if (!check.ok) return reject(check.reason);
+  }
   const starts = startYears(offer.stages);
   if (!starts?.length) return reject('Unsupported rate schedule.');
   const stages = offer.stages.filter((_, i) => starts[i] <= years);
@@ -121,7 +128,7 @@ export function sgRefinanceOffer(
   if (offer.sourceId === 'dbs-hdb') {
     note.push('CPF-OA held constant for illustration');
     note.push(
-      'Check the LTV and age-at-maturity limits with DBS. This estimate does not verify them',
+      'Within the published age, tenure and LTV limits for this illustration. Confirm refinancing eligibility with DBS',
     );
   }
   if (manualAfter)

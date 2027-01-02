@@ -54,9 +54,33 @@ of interest, respectively. This difference excludes fees.
 [JHF refinancing](https://www.flat35.com/loan/lineup/flat35/conditions/rate.html)
 uses the ≤90% rate even at a higher LTV. Its maturity band and publication
 date still apply. au Jibun's purchase LTV surcharge stays separate from its
-refinance schedule. For SG, [DBS HDB](https://www.dbs.com.sg/personal/loans/home-loans/hdb-loan)
-also ties tenure to age and LTV. The planner shows a reminder and checks the
-overall 30-year limit. It cannot verify the borrower's age or the DBS tier.
+refinance schedule.
+
+## Check a DBS HDB refinance
+
+For the [DBS CPF-OA HDB package](https://www.dbs.com.sg/personal/loans/home-loans/hdb-loan),
+use the outstanding balance and proposed remaining term in the SG calculator.
+Enter the current borrower's age in completed years and the HDB valuation
+accepted by DBS. These inputs start empty and stay in memory only. The
+illustration assumes one adult borrower, no extra borrowing and a loan
+equal to the balance. The age input range of 18–120 is a data-entry check.
+
+| Current age plus proposed term | Maximum term | Maximum balance / valuation |
+| ------------------------------ | -----------: | --------------------------: |
+| Up to and including 65         |     25 years |                         75% |
+| Above 65                       |     30 years |                         55% |
+
+For S$400,000 of valuation over 25 years, age 40 allows a balance up to
+S$300,000 in this illustration. At age 41 the ceiling falls to S$220,000.
+The check uses cents before rounding percentages. A 26-year term ending
+at age 65 matches neither published row. Check it with DBS.
+
+Recheck the product card, comparison and linked plan on every edit. Missing
+inputs or unrecognised terms suppress the product estimate. The published
+schedule stays visible. Both rows use the same CPF-OA rate steps and lock.
+The check does not determine loan approval. Confirm joint-borrower age,
+prior tenure, valuation, any refinancing exceptions and other requirements
+with DBS.
 
 ## Three choices on the same principal and term
 

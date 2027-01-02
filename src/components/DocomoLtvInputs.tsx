@@ -18,9 +18,9 @@ export function DocomoLtvInputs({
   const yen = propertyPriceYen(price);
   const ltv = docomoLtv(Number(principal), yen);
   return (
-    <fieldset className="docomo-ltv">
+    <fieldset className="refinance-ltv">
       <legend>Loan-to-value (LTV)</legend>
-      <div className="docomo-amounts">
+      <div className="ltv-amounts">
         <div>
           <label className="field-label" htmlFor={id + '-balance'}>
             Balance (JPY)
@@ -41,7 +41,10 @@ export function DocomoLtvInputs({
             aria-invalid={price !== '' && (!Number.isSafeInteger(yen) || yen <= 0)}
             value={price}
             onChange={(e) => setPrice(e.target.value)}
-            onBlur={() => {
+            data-property-input="jp"
+            onBlur={(event) => {
+              // Formatting both copies during focus transfer can undo a select-all edit.
+              if (event.relatedTarget?.matches('[data-property-input="jp"]')) return;
               if (Number.isSafeInteger(yen) && yen > 0) setPrice(yen.toLocaleString('en-US'));
             }}
           />
