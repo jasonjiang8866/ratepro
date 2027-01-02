@@ -210,7 +210,9 @@
             "enum": [
               "cpf-askgov",
               "cpf-board",
-              "cpf-release"
+              "uob-sora",
+              "cpf-release",
+              "cpf-release-2027-q1"
             ]
           },
           "terms": {
@@ -325,7 +327,8 @@
             "type": "string",
             "enum": [
               "cpf-askgov",
-              "cpf-release"
+              "cpf-release",
+              "cpf-release-2027-q1"
             ]
           },
           "fallbackFailures": {

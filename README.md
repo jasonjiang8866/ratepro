@@ -49,17 +49,18 @@ bundling. See [the editorial contract](docs/editorial-policy.md) for scheduled-t
 permissions, JSON examples, date semantics, deduplication and draft-PR review.
 Editorial checks never renew rate observation timestamps or modify the rate feed.
 
-## SG collection recovery — 10 November 2026
+## SG collection recovery
 
-See [the current engineering investigation](docs/SG_RECOVERY_20261110.md) for
-per-source evidence and validation limits. HDB now tries its primary page, then
-CPF / AskGov, then a separately published CPF quarterly announcement. The dated
-announcement is eligible only through 31 December 2026 (Singapore time); its
-2027 title refers to SMRA policy, not the HDB mortgage period. Both earlier
-failures remain visible. Successful extraction records the actual evidence URL,
-publication date and quarter. Failure preserves the previous observation.
-Older v1 feeds remain readable; exports using the new optional `cpf-release`
-provenance / `fallbackFailures` require this updated application.
+HDB tries its primary page, CPF / AskGov and then the CPF Board announcement
+for the observation's Singapore calendar quarter. The [2026 Q4 investigation](docs/SG_RECOVERY_20261110.md)
+uses `cpf-release`. The [2027 Q1 announcement](https://www.cpf.gov.sg/member/infohub/news/news-releases/cpf-interest-rates-from-1-january-to-31-march-2027-and-basic-healthcare-sum-for-2027)
+uses `cpf-release-2027-q1` through 31 March 2027. Only one matching release
+may be selected. Missing, expired or inconsistent publications cannot refresh
+an offer. Failures and the original evidence remain available.
+
+UOB now uses its direct [SORA schedule](https://www.uob.com.sg/personal/borrow/property-loans/about-sora.html).
+The collector rejects redirects. Older observations keep their original `.page` evidence.
+The current `.html` parser marks new observations with `evidenceSourceId: uob-sora`.
 
 ## Retrieval recovery tools (draft)
 
@@ -173,7 +174,7 @@ inferred from a reviewed snapshot. Existing caches migrate on their next refresh
 unknown channel-specific timestamps display “Not recorded”.
 
 Source health CI has independent `stable` (DBS/SC), `experimental`
-(Maybank), `expanded` (UOB/Citi) and `hdb` (primary plus fallback) jobs, with separate artifacts and genuine failure results. No
+(Maybank), `expanded` (UOB/Citi/SBI) and `hdb` (primary plus fallback) jobs, with separate artifacts and genuine failure results. No
 `continue-on-error` is used. `npm run verify:sources -- stable` or `-- experimental`
 runs one group; the default checks all sources including HDB. The daily collector
 still attempts all sources and retains failed-source observations. Use
@@ -189,9 +190,7 @@ The research record below is historical; successful tests or previews do not est
 The Citi collector needs `pdftotext` (`sudo apt-get install poppler-utils` on Ubuntu/Debian,
 `brew install poppler` on macOS). GitHub collection jobs install it; Cloudflare
 only builds the static app and does not need it. Citi PDF data uses the published
-snapshot in browsers. UOB and Maybank use standard `curl`, available on GitHub Ubuntu. Maybank alone
-uses HTTPS with HTTP/1.1 after a diagnosed HTTP/2 stream error, but GitHub
-requests still time out and its experimental check remains failed.
+snapshot in browsers. UOB uses standard `curl`, available on GitHub Ubuntu. Maybank uses Node fetch with the Singapore English locale. External captures do not change scheduled health.
 
 ### Extend sources
 

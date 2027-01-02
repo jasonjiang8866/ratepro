@@ -4,7 +4,7 @@ import { parseUobSora } from '../src/lib/parsers';
 import { nodePage, collect } from '../scripts/collect';
 import { parseCiti, pdfText } from '../scripts/citi';
 import { retrieve } from '../scripts/retrieval';
-import { FeedSchema } from '../src/lib/schema';
+import { FeedSchema, evidenceFor, sourceFor, OfferSchema } from '../src/lib/schema';
 import { matchesProperty, offerPayment } from '../src/lib/data';
 import seed from './fixtures/feed.json';
 const at = '2026-10-31T12:00:00.000Z';
@@ -19,6 +19,30 @@ describe('expanded official schedules', () => {
     expect(o.terms).toContain('direct-to-bank');
     expect(o.construction).toBe('Completed');
     expect(offerPayment(o, 500000, 25)).toBeNull();
+  });
+  it('requests only the canonical UOB page and preserves legacy evidence on a redirect', async () => {
+    const current = 'https://www.uob.com.sg/personal/borrow/property-loans/about-sora.html';
+    const old = { ...parseUobSora(nodePage(uob), at, 'collector')[0] };
+    delete old.evidenceSourceId;
+    const previous = FeedSchema.parse({ ...seed, offers: [...seed.offers, old] });
+    const now = '2027-01-02T00:00:00Z';
+    const redirect = vi
+      .fn()
+      .mockResolvedValue(
+        new Response(null, { status: 302, headers: { Location: 'https://example.invalid/' } }),
+      );
+    const retained = await collect(previous, redirect, now, ['uob-sora']);
+    expect(redirect).toHaveBeenCalledTimes(1);
+    expect(redirect.mock.calls[0][0]).toBe(current);
+    expect(retained.sources[0].status).toBe('error');
+    expect(retained.offers).toEqual(previous.offers);
+    expect(evidenceFor(old).url).toBe(current.replace('.html', '.page'));
+    const next = await collect(previous, async () => new Response(uob), now, ['uob-sora']);
+    const fresh = next.offers.find((o) => o.sourceId === 'uob-sora')!;
+    expect(fresh.observedAt).toBe(now);
+    expect(evidenceFor(fresh).url).toBe(current);
+    expect(sourceFor('uob-sora').url).toBe(current);
+    expect(OfferSchema.safeParse({ ...fresh, sourceId: 'dbs-hdb' }).success).toBe(false);
   });
   it('rejects missing UOB rows, duplicates and changed eligibility', () => {
     for (const html of [

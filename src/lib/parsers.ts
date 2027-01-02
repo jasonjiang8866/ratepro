@@ -375,6 +375,7 @@ export function parseUobSora(page: Page, at: string, method: Offer['method']): O
     OfferSchema.parse({
       id: 'uob-sora-3m',
       sourceId: 'uob-sora',
+      evidenceSourceId: 'uob-sora',
       bank: 'UOB',
       name: '3M SORA · new direct-to-bank customers',
       property: 'HDB / Private',

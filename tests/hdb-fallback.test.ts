@@ -140,7 +140,7 @@ describe('HDB primary → official fallback → retained observation', () => {
       primaryFailure: { httpStatus: 403 },
     });
   });
-  it('does not renew an expired quarter or retry its parser; preserves last success', async () => {
+  it('rejects expired AskGov and release data at rollover and preserves the prior success', async () => {
     const retained = FeedSchema.parse({
       ...previous,
       offers: [parse()],
@@ -157,14 +157,28 @@ describe('HDB primary → official fallback → retained observation', () => {
     const fetcher = vi
       .fn()
       .mockResolvedValueOnce(new Response('Forbidden', { status: 403 }))
-      .mockResolvedValueOnce(new Response(html));
+      .mockResolvedValueOnce(new Response(html))
+      .mockResolvedValueOnce(
+        new Response(readFileSync(new URL('fixtures/cpf-release.html', import.meta.url), 'utf8')),
+      );
     const result = await collect(retained, fetcher, '2026-12-31T16:00:00.000Z', ['hdb'], pause);
-    expect(fetcher).toHaveBeenCalledTimes(2);
+    expect(fetcher).toHaveBeenCalledTimes(3);
     expect(result.offers).toEqual(retained.offers);
     expect(result.sources[0]).toMatchObject({
       status: 'error',
       failureKind: 'parse',
+      fallbackSourceId: 'cpf-release-2027-q1',
       attempts: 1,
+      successAt: at,
+    });
+    // No configured announcement after Q1. Never request an expired release.
+    const denied = vi.fn().mockImplementation(async () => new Response('denied', { status: 403 }));
+    const expired = await collect(retained, denied, '2027-03-31T16:00:00Z', ['hdb'], pause);
+    expect(denied).toHaveBeenCalledTimes(2);
+    expect(expired.offers).toEqual(retained.offers);
+    expect(expired.sources[0]).toMatchObject({
+      status: 'error',
+      fallbackSourceId: 'cpf-askgov',
       successAt: at,
     });
   });
