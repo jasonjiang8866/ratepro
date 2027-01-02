@@ -321,6 +321,79 @@ class TrialTests(unittest.TestCase):
         self.assertEqual(self.api.deleted, ["pod12345"])
         self.assertEqual(self.api.pods, [])
 
+    def test_startup_timeout_reports_validated_state_without_proxy_or_capture(self):
+        offer = trial.quote(self.api)
+        for state, dc in [("PROVISIONING", None), ("STARTING", DC), ("RUNNING", None)]:
+            pod = {**self.pod(), "status": state, "dataCenterId": dc}
+            self.api.pods = [pod]
+            with (self.subTest(state=state), patch.object(trial, "emit") as output,
+                  patch.object(trial, "request") as send,
+                  patch.object(trial.time, "monotonic", side_effect=[0, 5])):
+                with self.assertRaisesRegex(trial.Error, "startup-timeout"):
+                    trial.collect(self.api, pod["id"], pod, offer, GRANT, 5, None)
+                send.assert_not_called()
+                output.assert_called_once_with(phase="readiness", polls=1, lastState=state,
+                                               placed=dc == DC, healthChecks=0, lastHealth="not-attempted")
+
+    def test_health_timeout_reports_only_safe_categories_and_never_posts(self):
+        offer = trial.quote(self.api)
+        pod = self.pod()
+        self.api.pods = [pod]
+        for response, category in [
+            ((503, b"private"), "http-503"),
+            ((200, b"private"), "invalid-json"),
+            ((200, b'{"message":"private"}'), "unexpected-payload"),
+            (trial.Error("private"), "transport"),
+            (trial.Error("oversized"), "oversized"),
+        ]:
+            with (self.subTest(category=category), patch.object(trial, "emit") as output,
+                  patch.object(trial, "request", side_effect=[(502, b"private"), response]) as send,
+                  patch.object(trial.time, "monotonic", side_effect=[0, 5, 10])):
+                with self.assertRaisesRegex(trial.Error, "startup-timeout"):
+                    trial.collect(self.api, pod["id"], pod, offer, GRANT, 10, None)
+                self.assertEqual([call.args[1:] for call in send.call_args_list], [("GET", {}), ("GET", {})])
+                output.assert_called_once_with(phase="readiness", polls=2, lastState="RUNNING",
+                                               placed=True, healthChecks=2, lastHealth=category)
+
+    def test_interrupt_during_health_check_goes_straight_to_cleanup(self):
+        offer = trial.quote(self.api)
+
+        def simulated(path, method="GET", body=None, key=None):
+            if method == "POST":
+                self.api.pods = [{**body, "status": "RUNNING", "id": "pod123", "cost": 0.06, "dataCenterId": DC}]
+                return self.api.pods[0]
+            return self.api(path, method, body, key)
+
+        with (patch.object(trial, "request", side_effect=lambda *a, **kw: trial.stop()) as send,
+              patch.object(trial.time, "monotonic", side_effect=[0, 0, 1]),
+              patch.object(trial, "emit") as output, self.assertRaisesRegex(trial.Error, "interrupted")):
+            trial.launch(simulated, NAME, SHA, offer, None)
+        send.assert_called_once()
+        self.assertEqual(send.call_args.args[1:], ("GET", {}))
+        self.assertEqual(self.api.deleted, ["pod123"])
+        self.assertEqual([c.kwargs["phase"] for c in output.call_args_list], ["created", "cleanup"])
+
+    def test_timeout_still_cleans_up_without_a_second_create(self):
+        offer = trial.quote(self.api)
+        creates = []
+
+        def simulated(path, method="GET", body=None, key=None):
+            if method == "POST":
+                creates.append((path, key))
+                pod = {**body, "status": "STARTING", "id": "pod123", "cost": 0.06, "dataCenterId": DC}
+                self.api.pods = [pod]
+                return pod
+            return self.api(path, method, body, key)
+
+        with (patch.object(trial.time, "monotonic", side_effect=[0, 0, 225, 270, 275]),
+              patch.object(trial, "emit") as output, self.assertRaisesRegex(trial.Error, "startup-timeout")):
+            trial.launch(simulated, NAME, SHA, offer, None)
+        self.assertEqual(creates, [("/pods", NAME)])
+        self.assertEqual(self.api.deleted, ["pod123"])
+        self.assertEqual(self.api.pods, [])
+        self.assertEqual([c.kwargs["phase"] for c in output.call_args_list], ["created", "readiness", "cleanup"])
+        self.assertEqual(output.call_args_list[1].kwargs["polls"], 2)
+
     def test_worker_transfer_and_cleanup(self):
         calls = []
 

@@ -22,6 +22,9 @@ PREFIX = "ratepro-sg-cpu-"
 DISK = 5
 CAP = 0.10
 WINDOW_MINUTES = 15
+STARTUP_SECONDS = 270
+# Allow for the last status/health requests and capture before the 360 s worker exit.
+ACTIVE_SECONDS = STARTUP_SECONDS + 80
 API = "https://api.runpod.io/v2"
 WORKER = (HERE / "worker.mjs").read_bytes()
 WORKER_HASH = hashlib.sha256(WORKER).hexdigest()
@@ -224,18 +227,35 @@ def validate(pod, payload, offer, pod_id):
 def collect(api, pod_id, payload, offer, grant, deadline, folder):
     require(re.fullmatch("[a-z0-9-]{3,55}", pod_id), "invalid-proxy-id")
     url = "https://" + pod_id + "-8080.proxy.runpod.net"
+    polls = checks = 0
+    state, placed, health = "not-polled", False, "not-attempted"
     while time.monotonic() < deadline:
         pod = api("/pods/" + pod_id)
         validate(pod, payload, offer, pod_id)
-        if pod["status"] == "RUNNING" and pod["dataCenterId"] == offer["dc"]:
+        # Only record values after validate() enforces the state allowlist.
+        polls += 1
+        state, placed = pod["status"], pod["dataCenterId"] == offer["dc"]
+        if state == "RUNNING" and placed:
+            checks += 1
             try:
                 code, raw = request(url + "/health", "GET", {}, timeout=5, limit=4096)
-                if code == 200 and json.loads(raw) == {"ready": True}:
+                if code != 200:
+                    health = f"http-{code}" if type(code) is int and 100 <= code <= 599 else "invalid-status"
+                elif json.loads(raw) == {"ready": True}:
                     break
-            except (Error, ValueError):
-                pass
+                else:
+                    health = "unexpected-payload"
+            except Error as exc:
+                if str(exc) == "interrupted":
+                    raise
+                health = "oversized" if str(exc) == "oversized" else "transport"
+            except (ValueError, RecursionError):
+                health = "invalid-json"
         time.sleep(5)
     else:
+        # Never log the proxy URL, headers, response body or exception text.
+        emit(phase="readiness", polls=polls, lastState=state, placed=placed,
+             healthChecks=checks, lastHealth=health)
         raise Error("startup-timeout")
     start = stamp(now())
     code, raw = request(url + "/capture", "POST", {"Authorization": "Bearer " + grant},
@@ -259,7 +279,7 @@ def launch(api, name, sha, offer, folder):
         pod_id = pod["id"]
         emit(phase="created", pod=pod_id, stopAt=payload["stopAt"])
         validate(pod, payload, offer, pod_id)
-        collect(api, pod_id, payload, offer, grant, start + 225, folder)
+        collect(api, pod_id, payload, offer, grant, start + STARTUP_SECONDS, folder)
     finally:
         signal.alarm(90)
         if pod_id is None:
@@ -306,7 +326,7 @@ def main(mode):
                 "paid-consent")
         folder = Path(os.environ["RUNNER_TEMP"]) / "ratepro-private"
         folder.mkdir(mode=0o700)
-        signal.alarm(330)
+        signal.alarm(ACTIVE_SECONDS)
         launch(api, name, sha, offer, folder)
 
 

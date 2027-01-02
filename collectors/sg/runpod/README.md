@@ -34,7 +34,7 @@ The existing collectors, snapshots and manual publication process are unchanged.
   the disk. With a conservative 28-day month this is at most USD 0.015187 for
   15 minutes. The trial ceiling is USD 0.10 including cleanup. This estimate
   is a guard in the controller, not a provider billing guarantee.
-- The controller waits up to 225 seconds for readiness. It sends a random
+- The controller allows 270 seconds for readiness. It sends a random
   one-use bearer grant to the Pod over HTTPS. Only its digest is in the Pod.
   The official Node 22 Bookworm slim Linux amd64 image is pinned by digest.
   Only the reviewed worker is embedded. Bank requests never follow redirects
@@ -82,3 +82,21 @@ permissions nor retries a denial.
 
 An HTML denial alone does not identify which permission is missing. A denied
 preflight does not create a Pod.
+
+## Diagnosing a startup timeout
+
+If the 270-second readiness window expires the controller emits a single
+`readiness` event before cleanup. `lastState` and `placed` describe the last
+validated Pod response. `healthChecks` counts requests to the worker.
+
+- Zero checks means the controller never observed a running Pod at the
+  requested location. Check `polls` and `lastState` before investigating HTTP.
+- A positive count means the controller tried the HTTP proxy. `lastHealth`
+  reports only the final HTTP status or a fixed error category. A failure
+  here occurs before any bank request.
+
+An interruption during a health check triggers cleanup immediately. The
+controller allows up to 350 seconds for startup and capture together, then
+reserves 90 seconds for cleanup before the eight-minute provider stop.
+Review both inventory checks even after a timeout. A timeout does not
+authorize a second launch.
