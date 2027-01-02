@@ -3,10 +3,17 @@
   <id>https://isuperloan.com/data/open/v1/feeds/sg-changes.xml</id>
   <title>RatePro Singapore — Observed Home Loan Rate Changes</title>
   <subtitle>Publicly observed Singapore home loan rate and SORA spread changes from official bank and statutory sources.</subtitle>
-  <updated>2026-12-24T01:27:22.037Z</updated>
+  <updated>2027-01-02T01:26:21.403Z</updated>
   <link rel="self" type="application/atom+xml" href="https://isuperloan.com/data/open/v1/feeds/sg-changes.xml"/>
   <link rel="alternate" type="text/html" href="https://isuperloan.com/?market=SG#/trends"/>
   <author><name>RatePro Open Data</name></author>
+  <entry>
+    <id>urn:ratepro:event:SG:fff2d599185c63cd1409771103b645867c56fe1c6d254e84c071def07fbc30ee</id>
+    <title>HDB · HDB concessionary loan: terms updated</title>
+    <updated>2027-01-02T01:26:21.403Z</updated>
+    <link rel="alternate" type="text/html" href="https://isuperloan.com/?market=SG#/trends"/>
+    <summary type="text">Market: SG · Kind: terms-change · Rate basis: published-rate · Latest observed rate: 2.600% · Observed: 2027-01-02T01:26:21.403Z</summary>
+  </entry>
   <entry>
     <id>urn:ratepro:event:SG:fe5e4e0f1714e2830ac9cbc98a4c09335c71329ac98150dfe1ce6d83140ce0be</id>
     <title>DBS · 3-Year CPF-OA HDB Loan: +10 bps</title>

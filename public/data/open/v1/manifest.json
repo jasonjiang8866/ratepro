@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "siteUrl": "https://isuperloan.com",
-  "generatedAt": "2027-01-01T04:38:54.039Z",
+  "generatedAt": "2027-01-02T01:27:32.746Z",
   "license": "Public factual observations (CC0-1.0 for RatePro compilation; verify product terms with original official institutions)",
   "llmsTxt": "/llms.txt",
   "llmsFullTxt": "/llms-full.txt",
@@ -31,9 +31,9 @@
       "description": "Flat table of validated Singapore bank and HDB observations. SORA spread-only packages keep initial_rate_pct empty so spreads are never mixed with all-in rates.",
       "path": "/data/open/v1/sg-rates.csv",
       "rows": 23,
-      "bytes": 9275,
-      "sha256": "700c0adb8a049bb11b445d086c9b620267a4bed7cd8474b75a27cffe3c43d71f",
-      "updatedAt": "2027-01-01T04:38:54.039Z"
+      "bytes": 9237,
+      "sha256": "b74dbdf2591f160c7ea0101b3f0ee928a08501264610a7cb5aa5655f1965c20c",
+      "updatedAt": "2027-01-02T01:26:21.403Z"
     },
     {
       "id": "sg-rates-json",
@@ -43,9 +43,9 @@
       "description": "Structured JSON export of validated Singapore mortgage packages with full stage summaries, lock-in, loan size, and official evidence URLs.",
       "path": "/data/open/v1/sg-rates.json",
       "rows": 23,
-      "bytes": 23705,
-      "sha256": "13fc9ecd5b094a14b757ecb0595e0d6579b4df8ebb1ff171251e4200854d1af6",
-      "updatedAt": "2027-01-01T04:38:54.039Z"
+      "bytes": 23667,
+      "sha256": "4dc35f095c12fc4960bc5e62ebf3b79930775b06696f52a9abf5ee358a69a63d",
+      "updatedAt": "2027-01-02T01:26:21.403Z"
     },
     {
       "id": "sg-sora-csv",
@@ -57,7 +57,7 @@
       "rows": 41,
       "bytes": 5024,
       "sha256": "129435e9385b9846f4d9102af6a596a845df9abf7c8a304250b0bf46d0c59b78",
-      "updatedAt": "2027-01-01T01:27:37.956Z"
+      "updatedAt": "2027-01-02T01:27:29.610Z"
     },
     {
       "id": "sg-sora-json",
@@ -68,8 +68,8 @@
       "path": "/data/open/v1/sg-sora.json",
       "rows": 41,
       "bytes": 12638,
-      "sha256": "24469a01180d02c686b3e02bd54b264e18b7c2ec9c301d3a75171133e97d7714",
-      "updatedAt": "2027-01-01T01:27:37.956Z"
+      "sha256": "20fefec4a4d8710b65dd706fe662dfcbf9451e3582622171f927ee214df1edd2",
+      "updatedAt": "2027-01-02T01:27:29.610Z"
     },
     {
       "id": "sg-changes-csv",
@@ -78,10 +78,10 @@
       "title": "Singapore observed rate changes (CSV)",
       "description": "Recorded rate and spread change events derived from Singapore’s immutable observation ledger.",
       "path": "/data/open/v1/sg-changes.csv",
-      "rows": 4,
-      "bytes": 941,
-      "sha256": "7b029c111452bebccf5a276e02855aa13918adf0bc46e0d3754b0e7c505de509",
-      "updatedAt": "2027-01-01T01:27:40.731Z"
+      "rows": 5,
+      "bytes": 1142,
+      "sha256": "045d759e3f46a41314343db0f0cf5a857ab688f05980a3789292f25f419172af",
+      "updatedAt": "2027-01-02T01:27:32.746Z"
     },
     {
       "id": "sg-changes-atom",
@@ -90,10 +90,10 @@
       "title": "Singapore rate changes feed (Atom XML)",
       "description": "Subscribe to observed Singapore mortgage rate and SORA spread changes in any RSS/Atom reader.",
       "path": "/data/open/v1/feeds/sg-changes.xml",
-      "rows": 4,
-      "bytes": 2742,
-      "sha256": "454828abe12ce1a458d73bd7f942ee235f8ddaad59dcdcfbe4c5b6370aea78f2",
-      "updatedAt": "2026-12-24T01:27:22.037Z"
+      "rows": 5,
+      "bytes": 3236,
+      "sha256": "399393c7430cbc6fc4886566d794925f9ba6850832548adf03506945551ba7aa",
+      "updatedAt": "2027-01-02T01:26:21.403Z"
     },
     {
       "id": "jp-rates-csv",

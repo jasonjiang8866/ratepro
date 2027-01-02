@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2027-01-01T01:45:21.878Z",
+  "generatedAt": "2027-01-02T01:27:32.746Z",
   "datasets": [
     {
       "id": "sg-history-csv",
@@ -9,10 +9,10 @@
       "title": "Singapore full observation history (CSV)",
       "description": "Complete immutable observation time series across all tracked Singapore mortgage products, preserving basis separation and evidence URLs.",
       "path": "/data/open/v1/sg-history.csv",
-      "rows": 880,
-      "bytes": 188847,
-      "sha256": "fbefa9882215f99b534624d306f24ece3b927b70301d608de9b8c795e6feb987",
-      "updatedAt": "2027-01-01T01:27:40.731Z"
+      "rows": 900,
+      "bytes": 193115,
+      "sha256": "61c3ae55f4f99cdc55a99fde4de75afb85fc42cf5852135681284a1b46feb038",
+      "updatedAt": "2027-01-02T01:27:32.746Z"
     },
     {
       "id": "jp-history-csv",

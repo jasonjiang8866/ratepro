@@ -5,7 +5,7 @@
   "description": "Publicly observed residential mortgage rate schedules, official benchmark fixings, and change events for Singapore (SGD) and Japan (JPY).",
   "homepage": "https://isuperloan.com",
   "version": "1.0.0",
-  "created": "2027-01-01T04:38:54.039Z",
+  "created": "2027-01-02T01:27:32.746Z",
   "licenses": [
     {
       "name": "CC0-1.0",
@@ -32,8 +32,8 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
-      "bytes": 9275,
-      "hash": "sha256:700c0adb8a049bb11b445d086c9b620267a4bed7cd8474b75a27cffe3c43d71f",
+      "bytes": 9237,
+      "hash": "sha256:b74dbdf2591f160c7ea0101b3f0ee928a08501264610a7cb5aa5655f1965c20c",
       "schema": {
         "fields": [
           {
@@ -147,8 +147,8 @@
       "format": "json",
       "mediatype": "application/json",
       "encoding": "utf-8",
-      "bytes": 23705,
-      "hash": "sha256:13fc9ecd5b094a14b757ecb0595e0d6579b4df8ebb1ff171251e4200854d1af6"
+      "bytes": 23667,
+      "hash": "sha256:4dc35f095c12fc4960bc5e62ebf3b79930775b06696f52a9abf5ee358a69a63d"
     },
     {
       "name": "sg-sora-csv",
@@ -202,7 +202,7 @@
       "mediatype": "application/json",
       "encoding": "utf-8",
       "bytes": 12638,
-      "hash": "sha256:24469a01180d02c686b3e02bd54b264e18b7c2ec9c301d3a75171133e97d7714"
+      "hash": "sha256:20fefec4a4d8710b65dd706fe662dfcbf9451e3582622171f927ee214df1edd2"
     },
     {
       "name": "sg-changes-csv",
@@ -212,8 +212,8 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
-      "bytes": 941,
-      "hash": "sha256:7b029c111452bebccf5a276e02855aa13918adf0bc46e0d3754b0e7c505de509",
+      "bytes": 1142,
+      "hash": "sha256:045d759e3f46a41314343db0f0cf5a857ab688f05980a3789292f25f419172af",
       "schema": {
         "fields": [
           {
@@ -283,8 +283,8 @@
       "format": "atom",
       "mediatype": "application/atom+xml",
       "encoding": "utf-8",
-      "bytes": 2742,
-      "hash": "sha256:454828abe12ce1a458d73bd7f942ee235f8ddaad59dcdcfbe4c5b6370aea78f2"
+      "bytes": 3236,
+      "hash": "sha256:399393c7430cbc6fc4886566d794925f9ba6850832548adf03506945551ba7aa"
     },
     {
       "name": "jp-rates-csv",
