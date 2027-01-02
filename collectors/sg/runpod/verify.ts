@@ -5,6 +5,7 @@ import { z } from 'zod';
 import { prepareReview } from '../../../scripts/review-file';
 import { rejectionDiagnostic } from '../../../scripts/review-rejection';
 import { boundedInput } from './input';
+import { sbiDiagnostics } from './sbi-diagnostics';
 import { sealCandidate, type ReviewTarget } from './review';
 import { MAX_BYTES } from '../../../src/lib/data';
 import { FeedSchema } from '../../../src/lib/schema';
@@ -125,7 +126,13 @@ export async function verifyCapture(
         now,
       });
     } catch (error) {
-      entries.push({ source, status: 'failed', ...rejectionDiagnostic(source, error) });
+      const failure = rejectionDiagnostic(source, error);
+      entries.push({
+        source,
+        status: 'failed',
+        ...failure,
+        ...sbiDiagnostics(source, document, failure),
+      });
       continue;
     }
     // A sealing failure must fail the whole handoff, never report "ready".
@@ -136,6 +143,7 @@ export async function verifyCapture(
       status: 'validated',
       products: candidate.offers.length,
       sha256: candidate.documentSha256,
+      ...sbiDiagnostics(source, document, 'validated'),
     });
     validated++;
   }
