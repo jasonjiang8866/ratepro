@@ -82,3 +82,18 @@ permissions nor retries a denial.
 
 An HTML denial alone does not identify which permission is missing. A denied
 preflight does not create a Pod.
+
+## Diagnosing a startup timeout
+
+After the 225-second readiness window the controller emits a single
+`readiness` event before cleanup. `lastState` and `placed` describe the last
+validated Pod response. `healthChecks` counts requests to the worker.
+
+- Zero checks means the controller never observed a running Pod at the
+  requested location. Check `polls` and `lastState` before investigating HTTP.
+- A positive count means the controller tried the HTTP proxy. `lastHealth`
+  reports only the final HTTP status or a fixed error category. A failure
+  here occurs before any bank request.
+
+Review both inventory checks even after a timeout. A timeout does not
+authorize a second launch.

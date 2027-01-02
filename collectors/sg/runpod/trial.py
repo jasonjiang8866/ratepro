@@ -224,18 +224,33 @@ def validate(pod, payload, offer, pod_id):
 def collect(api, pod_id, payload, offer, grant, deadline, folder):
     require(re.fullmatch("[a-z0-9-]{3,55}", pod_id), "invalid-proxy-id")
     url = "https://" + pod_id + "-8080.proxy.runpod.net"
+    polls = checks = 0
+    state, placed, health = "not-polled", False, "not-attempted"
     while time.monotonic() < deadline:
         pod = api("/pods/" + pod_id)
         validate(pod, payload, offer, pod_id)
-        if pod["status"] == "RUNNING" and pod["dataCenterId"] == offer["dc"]:
+        # Only record values after validate() enforces the state allowlist.
+        polls += 1
+        state, placed = pod["status"], pod["dataCenterId"] == offer["dc"]
+        if state == "RUNNING" and placed:
+            checks += 1
             try:
                 code, raw = request(url + "/health", "GET", {}, timeout=5, limit=4096)
-                if code == 200 and json.loads(raw) == {"ready": True}:
+                if code != 200:
+                    health = f"http-{code}" if type(code) is int and 100 <= code <= 599 else "invalid-status"
+                elif json.loads(raw) == {"ready": True}:
                     break
-            except (Error, ValueError):
-                pass
+                else:
+                    health = "unexpected-payload"
+            except Error as exc:
+                health = "oversized" if str(exc) == "oversized" else "transport"
+            except (ValueError, RecursionError):
+                health = "invalid-json"
         time.sleep(5)
     else:
+        # Never log the proxy URL, headers, response body or exception text.
+        emit(phase="readiness", polls=polls, lastState=state, placed=placed,
+             healthChecks=checks, lastHealth=health)
         raise Error("startup-timeout")
     start = stamp(now())
     code, raw = request(url + "/capture", "POST", {"Authorization": "Bearer " + grant},
