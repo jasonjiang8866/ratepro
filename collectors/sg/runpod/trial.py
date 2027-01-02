@@ -61,14 +61,34 @@ def request(url, method, headers, body=None, timeout=12, limit=12_000_000):
             require(len(data) <= limit, "oversized")
             return response.status, data
     except HTTPError as exc:
-        exc.close()
-        return exc.code, b""
+        # Discard error text. A fixed code distinguishes an API refusal from
+        # an HTML gateway response without logging account or proxy details.
+        with exc:
+            kind = exc.headers.get_content_type()
+            if kind in ("application/problem+json", "application/json"):
+                return exc.code, b"json"
+            return exc.code, b"html" if kind == "text/html" else b"other"
     except OSError:
         raise Error("transport") from None
 
 
 def api(path, method="GET", body=None, key=None):
-    headers = {"Authorization": "Bearer " + os.environ["RUNPOD"], "Accept": "application/json"}
+    # Map only known routes to fixed labels. Never print a URL, cursor, Pod
+    # environment, response body or billing information.
+    route = path.partition("?")[0]
+    stage = {
+        "/pods": "inventory" if method == "GET" else "create",
+        "/catalog/cpus": "cpu-catalog",
+        "/catalog/datacenters": "disk-catalog",
+        "/account/limits": "account-limits",
+        "/billing/balance": "balance",
+        "/billing": "monthly-usage",
+    }.get(route)
+    if route.startswith("/pods/"):
+        stage = "delete" if method == "DELETE" else "pod-status"
+    require(stage is not None, "unknown-api-path")
+    headers = {"Authorization": "Bearer " + os.environ["RUNPOD"],
+               "Accept": "application/json", "User-Agent": "ratepro-actions/1.0"}
     if key:
         headers["Idempotency-Key"] = key
     if body is not None:
@@ -76,8 +96,13 @@ def api(path, method="GET", body=None, key=None):
     status, data = request(API + path, method, headers, json.dumps(body).encode() if body else None)
     if method == "DELETE" and status in (204, 404):
         return {}
-    require(status == (201 if method == "POST" else 200), "api-" + str(status))
-    return json.loads(data)
+    if status != (201 if method == "POST" else 200):
+        kind = "json" if data == b"json" else "html" if data == b"html" else "other"
+        raise Error(f"{stage}-http-{status}-{kind}")
+    try:
+        return json.loads(data)
+    except (UnicodeError, ValueError):
+        raise Error(stage + "-bad-response") from None
 
 
 def amount(value):

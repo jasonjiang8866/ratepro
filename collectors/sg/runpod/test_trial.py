@@ -1,6 +1,9 @@
 """Offline Runpod v2 contract tests. No credentials or paid resources required."""
 
 import base64
+from email.message import Message
+from io import BytesIO
+from urllib.error import HTTPError
 import gzip
 import hashlib
 import json
@@ -79,6 +82,29 @@ class FakeApi:
         if url.path == "/billing":
             return {"metadata": {"totals": {"totalAmount": self.spend}}}
         raise AssertionError(f"Unexpected API path {url.path}")
+
+
+class DiagnosticTests(unittest.TestCase):
+    def test_private_denial_has_fixed_labels_only(self):
+        for path, stage in [
+            ("/pods?cursor=private", "inventory"), ("/catalog/cpus", "cpu-catalog"),
+            ("/catalog/datacenters", "disk-catalog"), ("/account/limits", "account-limits"),
+            ("/billing/balance", "balance"), ("/billing?startTime=private", "monthly-usage"),
+            ("/pods/private", "pod-status"),
+        ]:
+            for mime, category in [("text/html", "html"), ("application/problem+json", "json")]:
+                with self.subTest(path=path, mime=mime), patch.dict(os.environ, {"RUNPOD": "secret"}), patch.object(trial, "build_opener") as fake:
+                    headers = Message()
+                    headers["Content-Type"] = mime
+                    fake.return_value.open.side_effect = HTTPError(
+                        "private", 403, "forbidden", headers, BytesIO(b"secret account detail")
+                    )
+                    with self.assertRaises(trial.Error) as ctx:
+                        trial.api(path)
+                    self.assertEqual(str(ctx.exception), f"{stage}-http-403-{category}")
+                    self.assertEqual(fake.return_value.open.call_count, 1)
+                    req = fake.return_value.open.call_args[0][0]
+                    self.assertEqual(req.get_header("User-agent"), "ratepro-actions/1.0")
 
 
 class TrialTests(unittest.TestCase):

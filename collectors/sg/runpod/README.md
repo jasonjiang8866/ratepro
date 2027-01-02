@@ -63,3 +63,21 @@ actionlint .github/workflows/runpod-cpu.yml
 See the [RunPod API v2](https://docs.runpod.io/api-reference-v2/overview),
 [CPU catalog](https://docs.runpod.io/api-reference-v2/catalog/list-cpu-types)
 and [Pod creation schema](https://docs.runpod.io/api-reference-v2/pods/create-a-pod).
+
+## Diagnosing a denied preflight
+
+A refusal reports a fixed stage, HTTP status and response format. For example,
+`inventory-http-403-json` identifies the Pod list request. Check the key's
+existing access for the affected stage. The controller neither changes
+permissions nor retries a denial.
+
+| Stage                     | RunPod API v2 scope |
+| ------------------------- | ------------------- |
+| inventory, pod-status     | pods:read           |
+| cpu-catalog, disk-catalog | catalog:read        |
+| account-limits            | account:read        |
+| balance, monthly-usage    | billing:read        |
+| create, delete            | pods:write          |
+
+An HTML denial alone does not identify which permission is missing. A denied
+preflight does not create a Pod.
