@@ -51,14 +51,24 @@ try {
       await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
       'No viewport overflow',
     );
+  const sgIndex = JSON.parse(readFileSync('public/data/analytics/v1/SG/index.json', 'utf8'));
+  const at = new Date(sgIndex.generatedAt);
+  await page.clock.setFixedTime(at);
   await page.goto(base + '/?market=SG#/trends');
   await page.getByRole('heading', { name: 'Mortgage rate trends.' }).waitFor();
   await page.getByRole('group', { name: 'Mortgage rate trend chart' }).waitFor();
   assert.equal(requests.filter((u) => u.endsWith('/index.json')).length, 1);
-  assert.equal(
-    requests.filter((u) => /\/\d{4}\.json$/.test(u)).length,
-    1,
-    'Only selected product is loaded',
+  // A one-month window can span two annual shards, still for one product only.
+  const selected = await page.getByLabel('Trend product', { exact: true }).inputValue();
+  const firstYear = at.getUTCFullYear() - Number(at.getUTCMonth() === 0);
+  const years = sgIndex.products
+    .find((p) => p.productId === selected)
+    .years.filter((y) => y >= firstYear && y <= at.getUTCFullYear());
+  assert.ok(years.length);
+  assert.deepEqual(
+    requests.filter((u) => /\/\d{4}\.json$/.test(u)).sort(),
+    years.map((y) => base + '/data/analytics/v1/SG/' + selected + '/' + y + '.json').sort(),
+    'Only selected product and years in range are loaded',
   );
   await page.getByLabel('Trend bank', { exact: true }).selectOption('Maybank');
   await page.getByLabel('Trend product', { exact: true }).selectOption('maybank-fixed-2y');
@@ -69,7 +79,7 @@ try {
   const circles = page.locator('.trend-chart circle');
   await circles.first().focus();
   await page.keyboard.press('Enter');
-  assert.match(await page.locator('.trend-point').innerText(), /Observed 2026/);
+  assert.match(await page.locator('.trend-point').innerText(), /Observed 20\d{2}-\d{2}-\d{2}T/);
   await page.getByRole('link', { name: 'Published terms ↗', exact: true }).waitFor();
   for (const range of ['1M', '3M', '6M', '1Y', 'All']) {
     await page.getByRole('button', { name: range, exact: true }).click();
@@ -141,7 +151,7 @@ try {
   await failure.getByRole('group', { name: 'Mortgage rate trend chart' }).waitFor();
   await failure.close();
   const missing = await context.newPage();
-  await missing.route('**/data/analytics/v1/SG/*/2026.json', (r) =>
+  await missing.route('**/data/analytics/v1/SG/*/*.json', (r) =>
     r.fulfill({
       status: 200,
       contentType: 'application/json',
@@ -149,7 +159,7 @@ try {
         schemaVersion: 1,
         market: 'SG',
         productId: r.request().url().split('/').at(-2),
-        year: 2026,
+        year: Number(r.request().url().split('/').at(-1).slice(0, 4)),
         points: [],
       }),
     }),
