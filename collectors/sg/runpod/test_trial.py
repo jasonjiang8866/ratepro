@@ -96,6 +96,7 @@ class DiagnosticTests(unittest.TestCase):
                 ("POST", "/catalog/cpus"), ("DELETE", "/catalog/datacenters"),
                 ("DELETE", "/pods"), ("POST", "/pods/abc123"), ("PATCH", "/pods/abc123"),
                 ("GET", "/pods/"), ("DELETE", "/pods/abc123/start"), ("GET", "/pods/../account"),
+                ("DELETE", "/pods/abc123?force=true"),
             ]:
                 with self.subTest(method=method, path=path), self.assertRaises(trial.Error):
                     trial.api(path, method)
@@ -302,15 +303,15 @@ class TrialTests(unittest.TestCase):
 
     def test_lost_create_appears_only_on_third_inventory(self):
         creates = []
+        pending = []
 
         def delayed_inventory(path, method="GET", body=None, key=None):
             if method == "POST":
                 creates.append((path, key))
-                self.api.pods.append({**body, "id": "pod12345", "status": "PROVISIONING"})
+                pending.append({**body, "id": "pod12345", "status": "PROVISIONING"})
                 raise trial.Error("transport")
-            if method == "GET" and path == "/pods" and len(self.api.pages) < 2:
-                self.api.pages.append(None)
-                return {"pods": [], "pagination": {"hasNextPage": False, "nextCursor": None}}
+            if method == "GET" and path == "/pods" and len(self.api.pages) == 2:
+                self.api.pods.append(pending.pop())
             return self.api(path, method, body, key)
 
         with patch.object(trial, "emit"), self.assertRaisesRegex(trial.Error, "transport"):
