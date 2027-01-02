@@ -432,7 +432,8 @@ try {
   await page.screenshot({ path: 'test-results/homepage/japan-mobile-light.png', fullPage: true });
   const jpFeed = JSON.parse(readFileSync('public/data/rates-jp.json', 'utf8'));
   const flat35 = jpFeed.observations.find((o) => o.sourceId === 'jp-flat35');
-  await page.clock.setFixedTime(new Date(flat35.observedAt));
+  const scenarioTime = new Date(jpFeed.generatedAt);
+  await page.clock.setFixedTime(scenarioTime);
   await page.reload();
   await page.getByText('THE JAPAN HOME LOAN JOURNAL', { exact: true }).waitFor();
   await page.getByRole('link', { name: 'Compare rates', exact: true }).click();
@@ -465,10 +466,20 @@ try {
       path: `test-results/homepage/japan-initial-scenario-${viewport.width}.png`,
     });
   }
-  assert.equal((await scenarioRate.inputValue()) + '%', expectedFlat35);
+  // A freshly fetched December sheet is still a previous-month sheet in January.
+  const tokyoMonth = new Intl.DateTimeFormat('sv-SE', {
+    year: 'numeric',
+    month: '2-digit',
+    timeZone: 'Asia/Tokyo',
+  }).format(scenarioTime);
+  const currentFlat =
+    flat35.publicationMonth === tokyoMonth &&
+    +scenarioTime - Date.parse(flat35.observedAt) <= 48 * 3600000;
+  const expectedStart = currentFlat ? expectedFlat35 : '2.00%';
+  assert.equal((await scenarioRate.inputValue()) + '%', expectedStart);
   assert.match(
     await calculator.locator('.scenario-rate-note').innerText(),
-    /JHF Flat 35.*LTV ≤90%/,
+    currentFlat ? /JHF Flat 35.*LTV ≤90%/ : /Illustrative starting rate/,
   );
   const monthlyYen = (amount, annualRate, years) => {
     const r = annualRate / 1200;
@@ -478,7 +489,7 @@ try {
   };
   assert.equal(
     await calculator.locator('.payment strong').innerText(),
-    monthlyYen(30000000, parseFloat(expectedFlat35), 35),
+    monthlyYen(30000000, parseFloat(expectedStart), 35),
   );
   const docomo = page
     .locator('.jp-bank-card')
@@ -758,8 +769,32 @@ try {
   const jpDiff = page.getByRole('region', { name: 'Japan monthly rate-day changes' });
   await jpDiff.getByText(/Latest rate-day moves/).waitFor();
   assert.equal(await page.locator('.community-panel').count(), 0);
-  assert.match(await jpDiff.innerText(), /\+25 bps/);
-  assert.match(await jpDiff.innerText(), /JHF Flat 35/);
+  // Check every purchase change on the latest Tokyo rate day, including its sign.
+  const jpIndex = JSON.parse(readFileSync('public/data/analytics/v1/JP/index.json', 'utf8'));
+  const purchaseIds = new Set(
+    jpIndex.products.filter((p) => p.name.endsWith('· Purchase')).map((p) => p.productId),
+  );
+  const movements = jpIndex.recentEvents.filter(
+    (e) =>
+      purchaseIds.has(e.productId) &&
+      e.delta !== null &&
+      ['rate-up', 'rate-down', 'rate-change'].includes(e.kind),
+  );
+  const day = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Tokyo' });
+  const latest = day.format(Math.max(...movements.map((e) => Date.parse(e.at))));
+  const expectedBps = movements
+    .filter((e) => day.format(Date.parse(e.at)) === latest)
+    .map((e) => Math.round(e.delta * 100));
+  const shownBps = (await jpDiff.locator('.jp-diff-pill').allTextContents()).map((text) =>
+    Number(text.match(/([+−]?\d+) bps/)[1].replace('−', '-')),
+  );
+  assert.deepEqual(shownBps.sort(), expectedBps.sort());
+  if (
+    !jpIndex.recentEvents.some(
+      (e) => e.productId.startsWith('jp-flat35-') && e.kind.startsWith('rate-'),
+    )
+  )
+    assert.match(await jpDiff.innerText(), /JHF Flat 35/);
   await jpDiff.getByRole('button', { name: 'Refinance', exact: true }).click();
   assert.match(await jpDiff.innerText(), /Refinance/);
   await fits();
