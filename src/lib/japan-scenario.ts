@@ -3,9 +3,17 @@ import { jpFreshness, type JpFeed } from './japan-rates';
 
 export function scenarioFromJapanRate({ source, rate, observation }: JpComparisonItem) {
   const term = rate.term === 'Variable' ? rate.kind : `${rate.kind} · ${rate.term}`;
+  const caution =
+    rate.purpose === 'Purchase' && rate.term.includes('LTV')
+      ? ' · Purchase illustration only. Check LTV and applicable surcharges.'
+      : source.id === 'jp-au-jibun' && rate.purpose === 'Refinance'
+        ? ' · Base rate only. Use Estimate refinancing for the longer-term surcharge.'
+        : '';
   return {
     rate: rate.annualRate.toFixed(3),
-    note: `${source.name} · ${rate.purpose} · ${term} · ${source.basis} · ${observation.publicationMonth}`,
+    note:
+      `${source.name} · ${rate.purpose} · ${term} · ${source.basis} · ${observation.publicationMonth}` +
+      caution,
   };
 }
 

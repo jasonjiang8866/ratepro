@@ -25,7 +25,11 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
 import { ScenarioCalculator } from '@/components/ScenarioCalculator';
-import { RefinancePlanner } from '@/components/RefinancePlanner';
+import { RefinancePlanner, type RefinanceActions } from '@/components/RefinancePlanner';
+import { DbsHdbInputs } from '@/components/DbsHdbInputs';
+import { DBS_HDB_ID, parseDbsHdbInputs, knownDbsHdbTerms } from '@/lib/dbs-hdb';
+import { RefinanceAction } from '@/components/RefinanceAction';
+import { sgRefinanceOffer, type OfferResult } from '@/lib/refinance-offer';
 import { SgBorrowingTools } from '@/components/SgBorrowingTools';
 import { GlossaryDrawer } from '@/components/GlossaryDrawer';
 import { Card, CardContent } from '@/components/ui/card';
@@ -60,6 +64,7 @@ import {
 import { SoraBenchmarkBar } from '@/components/SoraBenchmarkBar';
 import {
   CacheSchema,
+  FeedSchema,
   SOURCES,
   REFERENCE_SOURCES,
   banks,
@@ -305,6 +310,9 @@ function MarketApp({
   );
   const [principal, setPrincipal] = useState('500000');
   const [years, setYears] = useState('25');
+  const [dbsProfile, setDbsProfile] = useState({ age: '', valuation: '' });
+  const planner = useRef<RefinanceActions>(null);
+  const [verified, setVerified] = useState<Offer[]>();
   const [calcRate, setCalcRate] = useState('2.6');
   const [sora, setSora] = useState<SoraBenchmark | null>(null);
   const [applySora, setApplySora] = useState(false);
@@ -334,7 +342,21 @@ function MarketApp({
         });
         persist(mergeCheckEvidence(merged, updated));
       };
-      const result = await synchronize(current.current, force, fetch, commitRefresh);
+      const result = await synchronize(
+        current.current,
+        force,
+        fetch,
+        commitRefresh,
+        (rows, directSources) => {
+          setClock(Date.now());
+          setVerified((prior) => {
+            // The mixed cache retains old products. A fresh snapshot replaces
+            // the entire verified set, a direct read only its successful sources.
+            if (!directSources) return rows;
+            return [...(prior ?? []).filter((o) => !directSources.has(o.sourceId)), ...rows];
+          });
+        },
+      );
       commitRefresh(result.cache);
       setMessage(result.message);
     } catch {
@@ -400,7 +422,56 @@ function MarketApp({
     window.addEventListener('storage', changed);
     return () => window.removeEventListener('storage', changed);
   }, []);
+  // A throttled or offline visit can still verify an exact match against the
+  // bundled public snapshot. A method flag in localStorage is not provenance.
+  useEffect(() => {
+    if (market !== 'SG' || tab !== 'Rates' || verified || busy || !cache.lastAttempt) return;
+    let ignore = false;
+    import('../public/data/rates.json')
+      .then(({ default: data }) => FeedSchema.parse(data))
+      .then(({ offers, generatedAt }) => {
+        const newerSnapshot =
+          cache.snapshotGeneratedAt &&
+          Date.parse(cache.snapshotGeneratedAt) > Date.parse(generatedAt);
+        if (!ignore) setVerified((prior) => prior ?? (newerSnapshot ? [] : offers));
+      })
+      .catch(() => {
+        if (!ignore) setVerified([]);
+      });
+    return () => {
+      ignore = true;
+    };
+  }, [market, tab, busy, verified, cache.lastAttempt, cache.snapshotGeneratedAt]);
   const activeFixing = applySora && sora ? sora.latest : null;
+  // Keep the two personal inputs in memory only, separate from preferences and feeds.
+  const dbsInputs = (
+    <DbsHdbInputs
+      profile={dbsProfile}
+      setProfile={setDbsProfile}
+      principal={Number(principal)}
+      years={Number(years)}
+    />
+  );
+  function refinanceOffer(id: string): OfferResult {
+    const row = cache.offers.find((o) => o.id === id);
+    if (construction === 'Under construction')
+      return { ok: false, reason: 'Estimate available for completed properties only.' };
+    const trusted = verified?.find((o) => o.id === id);
+    if (!trusted || JSON.stringify(trusted) !== JSON.stringify(row))
+      return {
+        ok: false,
+        reason: verified ? 'Refresh to verify the source rate.' : 'Verifying the source rate…',
+      };
+    return sgRefinanceOffer(
+      trusted,
+      Number(principal),
+      Number(years),
+      new Date(clock),
+      activeFixing,
+      stressBps,
+      parseDbsHdbInputs(dbsProfile.age, dbsProfile.valuation),
+    );
+  }
   const offers = cache.offers
     .filter(
       (o) =>
@@ -794,7 +865,7 @@ function MarketApp({
                 {offers.map((o) => {
                   const initialEff = effectiveStageRate(o.stages[0], o, activeFixing, stressBps);
                   return (
-                    <Card key={o.id} className="offer-card">
+                    <Card key={o.id} className="offer-card" data-offer-id={o.id}>
                       <CardContent className="p-5 sm:p-6">
                         <div className="flex items-start gap-3">
                           <div className={cn('bank-mark', o.bank === 'HDB' ? 'hdb' : 'dbs')}>
@@ -978,6 +1049,14 @@ function MarketApp({
                             SGT. Future variable rates are not guaranteed.
                           </p>
                         </details>
+                        {o.purpose.includes('Refinance') && knownDbsHdbTerms(o) && dbsInputs}
+                        {o.purpose.includes('Refinance') && (
+                          <RefinanceAction
+                            label={o.bank + ' ' + o.name}
+                            result={refinanceOffer(o.id)}
+                            onUse={(quote) => planner.current?.select(quote)}
+                          />
+                        )}
                         <div className="offer-footer">
                           <label className="compare-check">
                             <input
@@ -1035,7 +1114,14 @@ function MarketApp({
                 setYears={setYears}
                 setRate={setCalcRate}
               />
-              <RefinancePlanner market="SG" principal={principal} years={years} />
+              <RefinancePlanner
+                ref={planner}
+                resolveOffer={refinanceOffer}
+                offerInputs={(id) => (id === DBS_HDB_ID ? dbsInputs : null)}
+                market="SG"
+                principal={principal}
+                years={years}
+              />
               <SgBorrowingTools principal={principal} years={years} rate={calcRate} />
               <div className="how-it-works">
                 <CircleHelp size={19} />
@@ -1417,6 +1503,13 @@ function MarketApp({
                             activeFixing,
                             stressBps,
                           );
+                          if (
+                            label === 'Monthly estimate' &&
+                            (o.sourceId === 'dbs-hdb' || o.id === DBS_HDB_ID)
+                          ) {
+                            const result = refinanceOffer(o.id);
+                            if (!result.ok) return <td key={o.id}>{result.reason}</td>;
+                          }
                           const pay = offerPaymentWithBenchmark(
                             o,
                             Number(principal),

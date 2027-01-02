@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import published from '../../public/data/rates-jp.json';
 import {
   JP_SOURCES,
@@ -15,6 +15,8 @@ import {
   type JpComparisonItem,
   type JpPurpose,
 } from '../lib/japan-comparison';
+import { RefinanceAction } from './RefinanceAction';
+import type { OfferResult, RefinanceQuote } from '../lib/refinance-offer';
 import { RateStructure } from './MortgageVisuals';
 
 export function useJapanFeed(enabled: boolean) {
@@ -49,12 +51,18 @@ export function JapanRates({
   error,
   sourcesOnly = false,
   onUseRate,
+  resolveOffer,
+  onRefinance,
+  docomoInputs,
 }: {
   now: Date;
   feed: JpFeed;
   error: boolean;
   sourcesOnly?: boolean;
   onUseRate?: (item: JpComparisonItem) => void;
+  resolveOffer?: (id: string) => OfferResult;
+  onRefinance?: (quote: RefinanceQuote) => void;
+  docomoInputs?: ReactNode;
 }) {
   const [purpose, setPurpose] = useState<JpPurpose>('Purchase');
   const [selected, setSelected] = useState<string[]>([]);
@@ -150,18 +158,37 @@ export function JapanRates({
             (r) => r.purpose === purpose && (kind === 'All' || r.kind === kind),
           ) ?? [];
         const hasReference = observation?.rates.some((rate) => rate.referenceRate !== null);
-        const scenarioButton = (rate: JpObservation['rates'][number]) =>
-          observation &&
-          onUseRate && (
-            <button
-              type="button"
-              className="text-link jp-scenario-action"
-              aria-label={`Use ${source.name} ${rate.label} ${rate.purpose} in calculator`}
-              onClick={() => onUseRate({ source, observation, rate })}
-            >
-              Use in calculator
-            </button>
+        const docomoRefinance = source.id === 'jp-docomo-smtb' && purpose === 'Refinance';
+        const scenarioButton = (rate: JpObservation['rates'][number]) => {
+          if (!observation || !onUseRate) return null;
+          const result = rate.purpose === 'Refinance' ? resolveOffer?.(rate.id) : undefined;
+          return (
+            <>
+              {docomoRefinance && result?.ok && (
+                <span className="docomo-match">
+                  LTV match · {result.quote.fields.newInitialRate}% for your term
+                </span>
+              )}
+              {(!docomoRefinance || result?.ok) && (
+                <button
+                  type="button"
+                  className="text-link jp-scenario-action"
+                  aria-label={`Use ${source.name} ${rate.label} ${rate.purpose} in calculator`}
+                  onClick={() => onUseRate({ source, observation, rate })}
+                >
+                  Use in calculator
+                </button>
+              )}
+              {result && onRefinance && (
+                <RefinanceAction
+                  label={source.name + ' ' + rate.label + ' ' + rate.term}
+                  result={result}
+                  onUse={onRefinance}
+                />
+              )}
+            </>
           );
+        };
         return (
           <article className="watch-card jp-bank-card" key={source.id}>
             <div className="visual-bank-heading">
@@ -204,6 +231,7 @@ export function JapanRates({
                 <summary>
                   {purpose} · {visibleRates.length} published rates
                 </summary>
+                {docomoRefinance && visibleRates.length > 0 && docomoInputs}
                 {!visibleRates.length && (
                   <p>No published rates match this type and borrowing purpose.</p>
                 )}

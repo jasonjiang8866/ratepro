@@ -1,0 +1,159 @@
+.offer-estimate,
+.offer-unavailable {
+  display: flex;
+  align-items: center;
+  width: fit-content;
+  max-width: 100%;
+  gap: 0.4rem;
+  margin-top: 0.75rem;
+  line-height: 1.4;
+  font-size: 0.76rem;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+.offer-estimate {
+  color: var(--foreground);
+  font-weight: 650;
+  background: var(--secondary);
+  border: 1px solid var(--border);
+  padding: 0.55rem 0.75rem;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.offer-estimate svg {
+  flex-shrink: 0;
+}
+.offer-estimate:is(:hover, :focus-visible) {
+  border-color: var(--primary);
+}
+.offer-unavailable {
+  color: var(--muted);
+}
+.refi-summary {
+  scroll-margin-top: 5.75rem;
+}
+.linked-rate {
+  display: grid;
+  min-width: 0;
+  padding: 0.85rem;
+  gap: 0.5rem;
+  font-size: 0.83rem;
+  line-height: 1.45;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--primary);
+  border-radius: 0.65rem;
+  background: var(--secondary);
+  overflow-wrap: anywhere;
+}
+.refinance-planner .linked-rate p {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+.linked-steps,
+.linked-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  align-items: center;
+}
+.linked-steps span {
+  background: var(--card);
+  border-radius: 0.45rem;
+  padding: 0.3rem 0.45rem;
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+.linked-steps b {
+  display: block;
+  font-size: 0.92rem;
+}
+.linked-actions {
+  justify-content: space-between;
+  font-weight: 600;
+  font-size: 0.75rem;
+}
+.linked-actions a,
+.linked-actions button {
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.linked-rate [role='alert'] {
+  font-weight: 600;
+}
+.refinance-planner input[readonly] {
+  background: var(--secondary);
+}
+.linked-saving {
+  display: grid;
+  gap: 0.15rem;
+  padding: 0.6rem;
+  background: var(--card);
+  border-radius: 0.45rem;
+  text-align: left;
+  cursor: pointer;
+  font-size: 0.78rem;
+}
+.linked-saving b {
+  font-size: 1.2rem;
+  font-variant-numeric: tabular-nums;
+}
+.linked-steps button {
+  display: block;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.refinance-ltv {
+  min-width: 0;
+  margin-top: 0.85rem;
+  padding: 0.85rem;
+  border-radius: 0.6rem;
+  border: 1px solid var(--border);
+  background: var(--card);
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+.refinance-ltv legend {
+  padding-inline: 0.3rem;
+  font-weight: 650;
+}
+.ltv-amounts {
+  display: grid;
+  gap: 0.65rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr));
+}
+.refinance-ltv .field-label {
+  font-size: 0.75rem;
+  margin: 0 0 0.3rem;
+  color: var(--foreground);
+}
+.refinance-ltv output,
+.refinance-ltv small {
+  display: block;
+  margin-top: 0.5rem;
+}
+.refinance-ltv output {
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+.refinance-ltv small {
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.docomo-match {
+  display: block;
+  font-size: 0.78rem;
+  margin-top: 0.6rem;
+  font-weight: 650;
+  white-space: normal;
+  color: var(--foreground);
+}
+.visual-rate-card:has(.docomo-match) {
+  border-color: var(--primary);
+  background: var(--secondary);
+}
