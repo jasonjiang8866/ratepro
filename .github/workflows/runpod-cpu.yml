@@ -1,0 +1,98 @@
+name: RunPod CPU source trial
+run-name: SG CPU ${{ inputs.mode }} @ ${{ github.sha }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Read-only preflight or one CPU trial
+        required: true
+        type: choice
+        options: [preflight, trial]
+        default: preflight
+      expected_sha:
+        description: Exact reviewed main commit (40 hex characters)
+        required: true
+        type: string
+      confirm_paid:
+        description: Authorize one CPU Pod, USD 0.10 and 15 min including cleanup
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ratepro-sg-runpod-cpu
+  cancel-in-progress: false
+
+jobs:
+  probe:
+    if: >-
+      github.repository == 'jasonjiang8866/ratepro' &&
+      github.ref == 'refs/heads/main' && github.actor == github.repository_owner &&
+      github.run_attempt == '1' && github.sha == inputs.expected_sha &&
+      (inputs.mode == 'preflight' || (inputs.mode == 'trial' && inputs.confirm_paid))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Test the controller without credentials
+        run: python3 -B -m unittest discover -s collectors/sg/runpod -p 'test_*.py'
+      - name: Check inventory and quote, then run only if confirmed
+        env:
+          RUNPOD: ${{ secrets.RUNPOD }}
+          MONTH_LIMIT: ${{ vars.RUNPOD_MONTH_LIMIT_USD }}
+          MODE: ${{ inputs.mode }}
+          EXPECTED_SHA: ${{ inputs.expected_sha }}
+          CONFIRM_PAID: ${{ inputs.confirm_paid }}
+        run: python3 -I collectors/sg/runpod/trial.py "$MODE"
+      - name: Repeat the ownership and removal check
+        if: always() && inputs.mode == 'trial'
+        env:
+          RUNPOD: ${{ secrets.RUNPOD }}
+        run: python3 -I collectors/sg/runpod/trial.py sweep
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        if: inputs.mode == 'trial'
+        with:
+          node-version: '22'
+      - name: Validate against the reviewed public snapshot without credentials
+        if: inputs.mode == 'trial'
+        run: |
+          set -euo pipefail
+          folder="$RUNNER_TEMP/ratepro-private"
+          trap 'rm -f -- "$folder/input" "$folder/bounds"' EXIT
+          npm ci --ignore-scripts --no-audit --no-fund
+          mapfile -t bounds < "$folder/bounds"
+          node --import tsx collectors/sg/runpod/verify.ts "$folder/input" "${bounds[@]}" > "$folder/report.json"
+          cat "$folder/report.json"
+          sha256sum "$folder/report.json"
+          node -e 'const r=require(process.argv[1]); if(r.status!=="ready")process.exitCode=1' "$folder/report.json"
+      - name: Erase transient responses
+        if: always() && inputs.mode == 'trial'
+        run: rm -f -- "$RUNNER_TEMP/ratepro-private/input" "$RUNNER_TEMP/ratepro-private/bounds"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        if: always() && inputs.mode == 'trial'
+        with:
+          name: sg-cpu-report-${{ github.run_id }}
+          path: ${{ runner.temp }}/ratepro-private/report.json
+          if-no-files-found: warn
+          retention-days: 3
+  verify-removal:
+    needs: probe
+    if: >-
+      always() && needs.probe.result != 'skipped' && inputs.mode == 'trial' &&
+      github.repository == 'jasonjiang8866/ratepro' && github.ref == 'refs/heads/main' &&
+      github.actor == github.repository_owner && inputs.confirm_paid && github.sha == inputs.expected_sha
+    timeout-minutes: 3
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Independently verify inventory for this run only
+        env:
+          RUNPOD: ${{ secrets.RUNPOD }}
+        run: python3 -I collectors/sg/runpod/trial.py sweep
