@@ -11,7 +11,7 @@ import os
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 from urllib.parse import parse_qs, urlsplit
 
 if __package__:
@@ -22,7 +22,7 @@ else:
 
 SHA = "b" * 40
 NAME = "ratepro-sg-cpu-12345"
-GRANT = "a" * 64
+RECIPIENT = "opaque-test-public-key"
 DC = "US-CA-2"
 CATALOG = [("GET", "/catalog/cpus"), ("GET", "/catalog/datacenters")]
 DISPATCH = dict(GITHUB_RUN_ID="12345", GITHUB_SHA=SHA, GITHUB_REPOSITORY="jasonjiang8866/ratepro",
@@ -133,18 +133,18 @@ class TrialTests(unittest.TestCase):
         self.addCleanup(os.umask, old)
         self.enterContext(patch.object(trial, "request", side_effect=AssertionError("Network forbidden")))
 
-    def test_minimum_cpu_spec_and_no_raw_grant(self):
+    def test_minimum_cpu_spec_without_ports_or_credentials(self):
         offer = trial.quote(self.api)
         self.assertEqual(offer["flavor"], "cpu3c")
         self.assertEqual(offer["dc"], DC)
         self.assertEqual(offer["compute"], 0.06)
         self.assertAlmostEqual(offer["hourly"], 0.06 + 5 * 0.10 / (28 * 24))
         self.assertEqual(offer["maxEstimateUSD"], 0.015187)
-        request = trial.spec(NAME, SHA, offer, GRANT)
+        request = trial.spec(NAME, SHA, offer, RECIPIENT)
         self.assertEqual(request["cpu"], {"id": "cpu3c", "vcpuCount": 2})
         self.assertEqual(request["dataCenterIds"], [DC])
         self.assertEqual(request["disk"], 5)
-        self.assertEqual(request["ports"], ["8080/http"])
+        self.assertEqual(request["ports"], [])
         self.assertNotIn("gpu", request)
         self.assertFalse(request.get("mounts"))
         self.assertFalse(request.get("startSsh"))
@@ -152,12 +152,11 @@ class TrialTests(unittest.TestCase):
         self.assertRegex(request["image"], r"@sha256:[0-9a-f]{64}$")
         self.assertEqual(request["restarts"], {"policy": "NEVER", "terminateOnExit": True})
         self.assertIn("stopAt", request)
-        self.assertNotIn(GRANT, json.dumps(request))
         env = request["env"]
         self.assertEqual(set(env), {
-            "RATEPRO_JS", "RATEPRO_RUN", "RATEPRO_SHA", "RATEPRO_WORKER", "RATEPRO_GRANT_SHA256"
+            "RATEPRO_JS", "RATEPRO_RUN", "RATEPRO_SHA", "RATEPRO_WORKER", "RATEPRO_RECIPIENT"
         })
-        self.assertEqual(env["RATEPRO_GRANT_SHA256"], hashlib.sha256(GRANT.encode()).hexdigest())
+        self.assertEqual(env["RATEPRO_RECIPIENT"], RECIPIENT)
         worker = gzip.decompress(base64.b64decode(env["RATEPRO_JS"]))
         self.assertEqual(worker, trial.WORKER)
         self.assertEqual(hashlib.sha256(worker).hexdigest(), env["RATEPRO_WORKER"])
@@ -220,7 +219,7 @@ class TrialTests(unittest.TestCase):
             trial.inventory(lambda path: page)
 
     def pod(self, pod_id="pod12345", name=NAME, sha=SHA):
-        spec = trial.spec(name, sha, trial.quote(self.api), GRANT)
+        spec = trial.spec(name, sha, trial.quote(self.api), RECIPIENT)
         return {**spec, "id": pod_id, "status": "RUNNING", "dataCenterId": DC, "cost": 0.06}
 
     def test_no_owned_pod(self):
@@ -272,8 +271,10 @@ class TrialTests(unittest.TestCase):
 
     def test_unexpected_gpu_or_rate_is_rejected_but_owned_pod_is_deleted(self):
         offer = trial.quote(self.api)
-        request = trial.spec(NAME, SHA, offer, GRANT)
-        for change in [{"gpu": {"count": 1}}, {"cost": 1}, {"mounts": {"persistent": {"size": 2}}}]:
+        request = trial.spec(NAME, SHA, offer, RECIPIENT)
+        for change in [{"ports": ["8080/http"]}, {"ports": ["22/tcp"]}, {"gpu": {"count": 1}},
+                       {"cost": 1}, {"mounts": {"persistent": {"size": 2}}},
+                       {"env": {**request["env"], "RATEPRO_RECIPIENT": "wrong"}}]:
             with self.subTest(change=change):
                 pod = {**self.pod(), **change}
                 self.api.pods = [pod]
@@ -321,41 +322,81 @@ class TrialTests(unittest.TestCase):
         self.assertEqual(self.api.deleted, ["pod12345"])
         self.assertEqual(self.api.pods, [])
 
-    def test_startup_timeout_reports_validated_state_without_proxy_or_capture(self):
+    def test_timeout_requires_validated_running_state_and_placement(self):
         offer = trial.quote(self.api)
         for state, dc in [("PROVISIONING", None), ("STARTING", DC), ("RUNNING", None)]:
             pod = {**self.pod(), "status": state, "dataCenterId": dc}
             self.api.pods = [pod]
+            receiver = Mock(started=False, count=0)
             with (self.subTest(state=state), patch.object(trial, "emit") as output,
-                  patch.object(trial, "request") as send,
+                  patch.object(trial, "receive") as read,
                   patch.object(trial.time, "monotonic", side_effect=[0, 5])):
                 with self.assertRaisesRegex(trial.Error, "startup-timeout"):
-                    trial.collect(self.api, pod["id"], pod, offer, GRANT, 5, None)
-                send.assert_not_called()
-                output.assert_called_once_with(phase="readiness", polls=1, lastState=state,
-                                               placed=dc == DC, healthChecks=0, lastHealth="not-attempted")
+                    trial.collect(self.api, pod["id"], pod, offer, receiver, 5, None, trial.now())
+                read.assert_not_called()
+                output.assert_called_once_with(phase="return-timeout", polls=1, lastState=state,
+                                               placed=dc == DC, streams=0, started=False, chunks=0)
 
-    def test_health_timeout_reports_only_safe_categories_and_never_posts(self):
+    def test_only_exact_pod_log_endpoint_and_container_events_are_accepted(self):
+        events = BytesIO(b": keepalive\n\nid: 123\n"
+                         b'data: {"source":"system","line":"RP1-ERROR"}\n\n'
+                         b'data: {"source":"container","line":"RP1-START"}\r\n\r\n'
+                         b'data: {"source":"container","line":"opaque"}\n\n')
+        events.status = 200
+        events.headers = Message()
+        events.headers["Content-Type"] = "text/event-stream; charset=utf-8"
+        receiver = Mock()
+        receiver.feed.side_effect = [None, b"verified"]
+        with patch.object(trial, "build_opener") as fake:
+            fake.return_value.open.return_value = events
+            for invalid in ("../private", "abc?x=1", "abc/logs"):
+                with self.assertRaisesRegex(trial.Error, "invalid-log-id"):
+                    trial.receive(invalid, receiver, float("inf"))
+            fake.assert_not_called()
+            self.assertEqual(trial.receive("abc123", receiver, float("inf")), b"verified")
+            req = fake.return_value.open.call_args.args[0]
+            self.assertEqual(req.full_url, "https://api.runpod.io/v2/pods/abc123/logs?source=container&tail=5000")
+            self.assertEqual(req.get_method(), "GET")
+            self.assertEqual(req.get_header("Authorization"), "Bearer fake")
+            self.assertIs(fake.call_args.args[0], trial.NoRedirect)
+            self.assertEqual([c.args[0] for c in receiver.feed.call_args_list], ["RP1-START", "opaque"])
+
+    def test_incomplete_or_heartbeat_only_stream_yields_to_backfill(self):
+        receiver = Mock(count=1)
+        receiver.feed.return_value = None
+        stream = BytesIO(b'data: {"source":"container","line":"RP1-DONE"}\n: heartbeat\n')
+        self.assertIsNone(trial.read_events(stream, receiver, float("inf")))
+        self.assertEqual(stream.read(), b": heartbeat\n")
+        heartbeats = BytesIO(b": one\n: two\n")
+        with patch.object(trial.time, "monotonic", side_effect=[0, 1, 46]):
+            self.assertIsNone(trial.read_events(heartbeats, receiver, 270))
+        self.assertEqual(heartbeats.read(), b": two\n")
+
+    def test_log_stream_rejects_redirects_denials_and_unbounded_input(self):
+        for status in (302, 401, 403, 429):
+            with patch.object(trial, "build_opener") as fake:
+                fake.return_value.open.side_effect = HTTPError(
+                    "private", status, "private", Message(), BytesIO(b"private"))
+                with self.assertRaisesRegex(trial.Error, f"^logs-http-{status}$"):
+                    trial.receive("abc123", Mock(), float("inf"))
+                fake.return_value.open.assert_called_once()
+        for invalid in [b"data: private", b"data: " + b"x" * 16_384]:
+            with self.assertRaisesRegex(trial.Error, "^log-event-(invalid|too-large)$"):
+                trial.read_events(BytesIO(invalid), Mock(), float("inf"))
+
+    def test_missing_result_is_not_an_empty_success(self):
         offer = trial.quote(self.api)
         pod = self.pod()
         self.api.pods = [pod]
-        for response, category in [
-            ((503, b"private"), "http-503"),
-            ((200, b"private"), "invalid-json"),
-            ((200, b'{"message":"private"}'), "unexpected-payload"),
-            (trial.Error("private"), "transport"),
-            (trial.Error("oversized"), "oversized"),
-        ]:
-            with (self.subTest(category=category), patch.object(trial, "emit") as output,
-                  patch.object(trial, "request", side_effect=[(502, b"private"), response]) as send,
-                  patch.object(trial.time, "monotonic", side_effect=[0, 5, 10])):
-                with self.assertRaisesRegex(trial.Error, "startup-timeout"):
-                    trial.collect(self.api, pod["id"], pod, offer, GRANT, 10, None)
-                self.assertEqual([call.args[1:] for call in send.call_args_list], [("GET", {}), ("GET", {})])
-                output.assert_called_once_with(phase="readiness", polls=2, lastState="RUNNING",
-                                               placed=True, healthChecks=2, lastHealth=category)
+        receiver = Mock(started=True, count=2)
+        with (patch.object(trial, "emit") as output, patch.object(trial, "receive", return_value=None),
+              patch.object(trial.time, "monotonic", side_effect=[0, 5])):
+            with self.assertRaisesRegex(trial.Error, "incomplete-return"):
+                trial.collect(self.api, pod["id"], pod, offer, receiver, 5, None, trial.now())
+            output.assert_called_once_with(phase="return-timeout", polls=1, lastState="RUNNING",
+                                           placed=True, streams=1, started=True, chunks=2)
 
-    def test_interrupt_during_health_check_goes_straight_to_cleanup(self):
+    def test_interrupt_during_log_read_goes_straight_to_cleanup(self):
         offer = trial.quote(self.api)
 
         def simulated(path, method="GET", body=None, key=None):
@@ -364,12 +405,11 @@ class TrialTests(unittest.TestCase):
                 return self.api.pods[0]
             return self.api(path, method, body, key)
 
-        with (patch.object(trial, "request", side_effect=lambda *a, **kw: trial.stop()) as send,
+        with (patch.object(trial, "receive", side_effect=trial.stop) as send,
               patch.object(trial.time, "monotonic", side_effect=[0, 0, 1]),
               patch.object(trial, "emit") as output, self.assertRaisesRegex(trial.Error, "interrupted")):
             trial.launch(simulated, NAME, SHA, offer, None)
         send.assert_called_once()
-        self.assertEqual(send.call_args.args[1:], ("GET", {}))
         self.assertEqual(self.api.deleted, ["pod123"])
         self.assertEqual([c.kwargs["phase"] for c in output.call_args_list], ["created", "cleanup"])
 
@@ -391,12 +431,10 @@ class TrialTests(unittest.TestCase):
         self.assertEqual(creates, [("/pods", NAME)])
         self.assertEqual(self.api.deleted, ["pod123"])
         self.assertEqual(self.api.pods, [])
-        self.assertEqual([c.kwargs["phase"] for c in output.call_args_list], ["created", "readiness", "cleanup"])
+        self.assertEqual([c.kwargs["phase"] for c in output.call_args_list], ["created", "return-timeout", "cleanup"])
         self.assertEqual(output.call_args_list[1].kwargs["polls"], 2)
 
-    def test_worker_transfer_and_cleanup(self):
-        calls = []
-
+    def test_log_reconnect_and_cleanup_without_new_create(self):
         def simulated(path, method="GET", body=None, key=None):
             if method == "POST":
                 self.assertEqual(key, NAME)
@@ -406,31 +444,22 @@ class TrialTests(unittest.TestCase):
                 return p
             return self.api(path, method, body, key)
 
-        def local_request(url, method, headers, *args, **kwargs):
-            calls.append(method)
-            self.assertTrue(url.startswith("https://abc123-8080.proxy.runpod.net/"))
-            if method == "GET":
-                self.assertEqual(headers, {})
-                return 200, b'{"ready":true}'
-            self.assertEqual(headers, {"Authorization": "Bearer " + GRANT})
-            return 200, b'{"entries":[]}'
-
         with (TemporaryDirectory() as directory, patch.dict(os.environ, {"RUNNER_TEMP": directory}),
               patch.object(trial, "api", simulated),
-              patch.object(trial, "request", local_request),
-              patch.object(trial.secrets, "token_hex", return_value=GRANT),
+              patch.object(trial, "receive", side_effect=[None, b'{"entries":[]}']) as receive,
               patch.object(trial, "emit") as output):
             trial.main("trial")
             self.assertEqual(self.api.calls, [
                 ("GET", "/pods"), *CATALOG, ("POST", "/pods"), ("GET", "/pods/abc123"),
-                ("GET", "/pods"), ("DELETE", "/pods/abc123"), ("GET", "/pods"),
+                ("GET", "/pods/abc123"), ("GET", "/pods"), ("DELETE", "/pods/abc123"), ("GET", "/pods"),
             ])
-            self.assertEqual(calls, ["GET", "POST"])
+            self.assertEqual(receive.call_count, 2)
+            self.assertIs(receive.call_args_list[0].args[1], receive.call_args_list[1].args[1])
             private = Path(directory, "ratepro-private")
             self.assertEqual(os.stat(private / "input").st_mode & 0o777, 0o600)
             self.assertEqual(len((private / "bounds").read_text().splitlines()), 2)
             self.assertEqual(self.api.deleted, ["abc123"])
-            self.assertNotIn(GRANT, str(output.call_args_list))
+            self.assertNotIn(receive.call_args.args[1].recipient, str(output.call_args_list))
             self.assertNotIn("entries", str(output.call_args_list))
 
     def test_dispatch_fails_closed(self):
