@@ -1,0 +1,80 @@
+.transparency-panel .open-data-head h2 {
+  font-size: 1.35rem;
+  font-weight: 650;
+}
+.transparency-panel .health-dot-no-run,
+.transparency-panel .health-bar-no-run {
+  background: color-mix(in srgb, var(--foreground) 35%, transparent);
+}
+.audit-overview {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+  gap: 1rem;
+  margin: 1rem 0;
+  padding: 1rem 1.2rem;
+  background: var(--secondary);
+  border-radius: 0.6rem;
+}
+.audit-overview span {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-size: 0.74rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.audit-overview strong {
+  font:
+    500 1.15rem/1.3 Georgia,
+    serif;
+}
+.health-grid .health-card {
+  padding: 1rem;
+  grid-template-rows: auto auto auto 1fr;
+  align-content: start;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+.health-card .health-card-head {
+  flex-wrap: wrap;
+}
+.health-card .health-card-head h3 {
+  font-weight: 650;
+  letter-spacing: 0;
+}
+.audit-dates > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 0.3rem;
+  font-size: 0.79rem;
+}
+.audit-dates dt,
+.audit-quote span {
+  color: color-mix(in srgb, var(--muted) 74%, var(--foreground));
+}
+.audit-quote {
+  align-self: start;
+  display: grid;
+  gap: 0.18rem;
+  padding-top: 0.7rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.76rem;
+}
+.audit-quote strong {
+  font-size: 0.9rem;
+}
+.audit-quote[data-state='review'] strong {
+  color: #92400e;
+}
+.dark .audit-quote[data-state='review'] strong {
+  color: #fcd34d;
+}
+.audit-failures {
+  color: #9f1239;
+}
+.dark .audit-failures {
+  color: #fda4af;
+}
+.transparency-panel .health-grid + p {
+  margin-top: 0.75rem;
+}

@@ -38,7 +38,7 @@ export function networkErrorCode(error: unknown): string {
 
 // Derived public files that must stay byte-identical to what public/data/rates.json generates
 // (enforced by tests/open-data.test.ts in CI). Inputs are read from the same immutable base commit.
-const OPEN_DATA_INPUTS = {
+export const OPEN_DATA_INPUTS = {
   sgSora: 'public/data/benchmarks/v1/SG/sora.json',
   jpFeed: 'public/data/rates-jp.json',
   sgAnalytics: 'public/data/analytics/v1/SG/index.json',

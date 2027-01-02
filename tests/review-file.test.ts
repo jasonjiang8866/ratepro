@@ -1,11 +1,12 @@
 import { it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { prepareReview, stageReview, reviewMarkdown } from '../scripts/review-file';
+import { normalize, sourceUrls } from '../scripts/history/normalize';
 import { sha256 } from '../scripts/cpf-browser';
-import { FeedSchema, evidenceFor, CPF_BOARD } from '../src/lib/schema';
-import { mkdtemp, mkdir, writeFile, readFile, rm } from 'node:fs/promises';
+import { FeedSchema, evidenceFor, CPF_BOARD, sourceFor } from '../src/lib/schema';
+import { mkdtemp, mkdir, writeFile, readFile, rm, symlink } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { fileURLToPath } from 'node:url';
@@ -144,6 +145,121 @@ it('extracts all six Maybank products atomically as reviewed, without inventing 
   }
 });
 
+it.each(['sbi', 'maybank'] as const)(
+  'replays reviewed %s observations without a scheduled success',
+  async (source) => {
+    const document = readFileSync(new URL('fixtures/' + source + '.html', import.meta.url));
+    const prior = FeedSchema.parse(JSON.parse(base));
+    const { offers } = await prepareReview({ ...input, document, source });
+    const previous = JSON.stringify({
+      ...prior,
+      offers: [...prior.offers, ...offers.map((o) => ({ ...o, observedAt: prior.generatedAt }))],
+      sources: [
+        { sourceId: source, status: 'error', message: 'HTTP 403', attemptedAt: prior.generatedAt },
+      ],
+    });
+    const candidate = await prepareReview({ ...input, document, source, base: previous });
+    const candidateText = JSON.stringify(candidate);
+    const { feed, review } = await stageReview({
+      ...(await ready()),
+      document,
+      base: previous,
+      candidateText,
+      approvedSha256: sha256(candidateText),
+    });
+    expect(feed.sources).toEqual(JSON.parse(previous).sources);
+    expect(feed.offers.filter((o) => o.sourceId !== source)).toEqual(prior.offers);
+    expect(review.stagedFeedSha256).toBe(sha256(JSON.stringify(feed, null, 2) + '\n'));
+    const records = normalize(
+      feed,
+      'SG',
+      {
+        mode: 'git-backfill',
+        importedAt: feed.generatedAt,
+        feedGeneratedAt: feed.generatedAt,
+        feedPath: 'public/data/rates.json',
+        feedSha256: review.stagedFeedSha256,
+        commit: 'a'.repeat(40),
+        committedAt: feed.generatedAt,
+        runUrl: null,
+      },
+      sourceUrls(readFileSync('src/lib/schema.ts', 'utf8')),
+    );
+    const actual = records.filter((r) => r.type === 'observation' && r.sourceId === source);
+    expect(actual).toHaveLength(source === 'sbi' ? 3 : 6);
+    for (const row of actual)
+      expect(row).toMatchObject({
+        observedAt,
+        method: 'reviewed',
+        evidenceUrl: sourceFor(source).url,
+      });
+    expect(records.filter((r) => r.type === 'attempt')).toMatchObject([
+      { sourceId: source, status: 'error' },
+    ]);
+  },
+);
+
+it('accepts the SBI public contact footer but checks other fields even inside it', async () => {
+  const html = readFileSync(new URL('fixtures/sbi.html', import.meta.url), 'utf8');
+  const withFooter = (extra = '') =>
+    prepareReview({
+      ...input,
+      source: 'sbi',
+      document: Buffer.from(
+        html +
+          '<footer><a href="mailto:loans@sbising.com">loans@sbising.com</a>' +
+          '<p>Call +65 6228 1116 or 1800-724 7464</p>' +
+          '<p>Email contactus@sbising.com, helpdesk@sbising.com or homeloan@sbising.com</p>' +
+          extra +
+          '</footer>',
+      ),
+    });
+  const candidate = await withFooter();
+  expect(candidate.offers).toHaveLength(3);
+  expect(JSON.stringify(candidate)).not.toContain('sbising.com');
+  for (const marker of [
+    'private@sbising.com',
+    'loans@sbising.com.example.invalid',
+    '9000 0000',
+    'Authorization: Bearer synthetic',
+    'S0000000Z',
+  ])
+    await expect(withFooter(marker)).rejects.toThrow('Possible private');
+});
+
+it('rejects mixed, incomplete or private SBI evidence before staging', async () => {
+  const html = readFileSync(new URL('fixtures/sbi.html', import.meta.url), 'utf8');
+  const prepare = (text: string) =>
+    prepareReview({ ...input, source: 'sbi', document: Buffer.from(text) });
+  await expect(prepare(html.replace('2.25% Fixed', 'ask the bank'))).rejects.toThrow();
+  await expect(
+    prepare(readFileSync(new URL('fixtures/maybank.html', import.meta.url), 'utf8')),
+  ).rejects.toThrow();
+  await expect(
+    prepare('<link rel="canonical" href="https://example.invalid/">' + html),
+  ).rejects.toThrow('URL');
+  for (const marker of [
+    'Set-Cookie: synthetic',
+    '<input name="csrf_token" value="synthetic">',
+    'S0000000Z',
+    'test@example.invalid',
+    '<p>９０００ ００００</p>',
+    '<p>Access denied</p>',
+  ])
+    await expect(prepare(html + marker)).rejects.toThrow('Possible private');
+});
+
+it('rejects an approved candidate with impossible preparation time', async () => {
+  const valid = await ready();
+  const candidateText = JSON.stringify({
+    ...JSON.parse(valid.candidateText),
+    preparedAt: '2026-10-30T12:00:00Z',
+  });
+  await expect(
+    stageReview({ ...valid, candidateText, approvedSha256: sha256(candidateText) }),
+  ).rejects.toThrow('predates');
+});
+
 it('runs the real CLI prepare/stage path in isolation and refuses production output paths', async () => {
   const cwd = await mkdtemp(join(tmpdir(), 'ratepro-review-'));
   const run = (args: string[]) =>
@@ -166,6 +282,16 @@ it('runs the real CLI prepare/stage path in isolation and refuses production out
       sources: [],
     });
     await writeFile(join(cwd, 'public/data/rates.json'), empty);
+    for (const [name, dest] of Object.entries({
+      'sg-sora.json': 'benchmarks/v1/SG/sora.json',
+      'rates-jp.json': 'rates-jp.json',
+      'jp-analytics.json': 'analytics/v1/JP/index.json',
+      'sg-analytics.json': 'analytics/v1/SG/index.json',
+    })) {
+      const path = join(cwd, 'public/data', dest);
+      await mkdir(dirname(path), { recursive: true });
+      await writeFile(path, readFileSync(new URL('fixtures/open-data/' + name, import.meta.url)));
+    }
     await writeFile(
       join(cwd, 'official.html'),
       readFileSync(new URL('fixtures/maybank.html', import.meta.url)),
@@ -183,6 +309,11 @@ it('runs the real CLI prepare/stage path in isolation and refuses production out
     await expect(run(['prepare', ...options, '--out', 'public/data'])).rejects.toThrow(
       'inside review-output',
     );
+    await symlink(join(cwd, 'public'), join(cwd, 'review-output/redirect'), 'dir');
+    await expect(
+      run(['prepare', ...options, '--out', 'review-output/redirect/new']),
+    ).rejects.toThrow('symlinks');
+    await expect(readFile(join(cwd, 'public/new'))).rejects.toMatchObject({ code: 'ENOENT' });
     await run(['prepare', ...options, '--out', 'review-output/candidate']);
     const candidateText = await readFile(
       join(cwd, 'review-output/candidate/candidate.json'),
@@ -200,11 +331,22 @@ it('runs the real CLI prepare/stage path in isolation and refuses production out
       'Synthetic test',
       '--out',
       'review-output/staged',
+      '--with-exports',
     ]);
     expect(await readFile(join(cwd, 'public/data/rates.json'), 'utf8')).toBe(empty);
     const staged = JSON.parse(await readFile(join(cwd, 'review-output/staged/rates.json'), 'utf8'));
     expect(staged.offers).toHaveLength(6);
     expect(staged.sources).toEqual([]);
+    const stagedRoot = join(cwd, 'review-output/staged/open-data/data/open/v1');
+    const exported = await readFile(join(stagedRoot, 'sg-rates.json'), 'utf8');
+    expect(JSON.parse(exported).rows).toHaveLength(6);
+    const manifest = JSON.parse(await readFile(join(stagedRoot, 'manifest.json'), 'utf8'));
+    expect(manifest.datasets).toContainEqual(
+      expect.objectContaining({ id: 'sg-rates-json', sha256: sha256(exported) }),
+    );
+    await expect(readFile(join(cwd, 'public/data/open/v1/manifest.json'))).rejects.toMatchObject({
+      code: 'ENOENT',
+    });
   } finally {
     await rm(cwd, { recursive: true, force: true });
   }

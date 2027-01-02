@@ -1,7 +1,8 @@
 import { readFile, mkdir, writeFile, stat, realpath } from 'node:fs/promises';
-import { resolve, relative, isAbsolute } from 'node:path';
+import { dirname, resolve, relative, isAbsolute, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
+import { load } from 'cheerio';
 import { z } from 'zod';
 import {
   FeedSchema,
@@ -19,6 +20,9 @@ import { nodePage } from './collect';
 import { parseCiti, pdfText } from './citi';
 import { parseHdbAskGov } from './hdb-askgov';
 import { CPF_URL, parseCpfBoard, sha256 } from './cpf-browser';
+import { validateCollectedGroup } from './source-health';
+import { generateOpenDataBundle } from './build-open-data';
+import { OPEN_DATA_INPUTS, OPEN_DATA_PREFIXES } from './maybank-job';
 
 const ReviewSource = z.enum([...sourceIds, 'cpf-askgov', 'cpf-board']);
 type ReviewSource = z.infer<typeof ReviewSource>;
@@ -58,6 +62,45 @@ function validObservation(at: string, now: string) {
   if (Date.parse(now) - Date.parse(at) > 7 * 86400000)
     throw Error('Evidence is older than seven days; obtain a new observation');
 }
+
+// Tripwires only. No raw HTML, headers or rejected values go into review artifacts.
+function checkOfficialPage(html: string, source: 'sbi' | 'maybank') {
+  const url = sourceFor(source).url;
+  const $ = load(html);
+  for (const tag of $('link[rel~="canonical"], meta[property="og:url"]').toArray()) {
+    const ref = $(tag).attr(tag.name === 'link' ? 'href' : 'content');
+    if (!ref || new URL(ref, url).href !== url)
+      throw Error('Official page URL does not match the selected source');
+  }
+  $('script,style,noscript').remove();
+  $('p,li,a,td,th,br,div').append(' ');
+  const normalize = (value: string) => value.normalize('NFKC').replace(/\p{Cf}/gu, '');
+  const body = normalize($('body').text());
+  const text = normalize(html) + '\n' + body;
+  // Exact public contacts on SBI's home-loan, mortgage FAQ and contact pages.
+  // Never skip a footer, a whole bank domain, or other fields on the same line.
+  const contacts =
+    source === 'sbi'
+      ? text.replace(
+          /(?<![\w.+-])(?:loans|homeloan|contactus|helpdesk)@sbising\.com(?![\w.-])/gi,
+          '',
+        )
+      : text;
+  const phones = source === 'sbi' ? body.replace(/\b6228[\s-]?111[36]\b/g, '') : body;
+  if (
+    /\b(?:authorization|set-cookie|cookie|session[_-]?id|jsessionid|access[_-]?token|csrf[_-]?token|password|account[_ -]?number|nric)\b["']?\s*[:=]/i.test(
+      text,
+    ) ||
+    /<input\b[^>]*\b(?:type|name)\s*=\s*["']?(?:password|csrf[_-]?token|access[_-]?token|session[_-]?id)\b/i.test(
+      text,
+    ) ||
+    /\b[STFGM]\d{7}[A-Z]\b/i.test(text) ||
+    /\b[\w.+-]{1,64}@[\w.-]{1,200}\.[a-z]{2,}\b/i.test(contacts) ||
+    /\b[3689]\d{3}[\s-]?\d{4}\b/.test(phones) ||
+    /\b(?:access denied|verify you are human|sign out|log out)\b/i.test(body)
+  )
+    throw Error('Possible private or restricted content; obtain a clean public source');
+}
 export async function prepareReview(input: {
   source: ReviewSource;
   format: ReviewCandidate['format'];
@@ -82,6 +125,7 @@ export async function prepareReview(input: {
       throw Error('Unsupported source/document format');
     const page =
       input.format === 'rendered-json' ? RenderedPage.parse(JSON.parse(text)) : nodePage(text);
+    if (source === 'sbi' || source === 'maybank') checkOfficialPage(text, source);
     if (source === 'cpf-board')
       offers = [
         { ...parseCpfBoard(page, CPF_URL, input.observedAt), evidenceSourceId: CPF_BOARD.id },
@@ -91,7 +135,7 @@ export async function prepareReview(input: {
   }
   offers = offers.map((offer) => OfferSchema.parse({ ...offer, method: 'reviewed' }));
   const old = previous.offers.filter((offer) => offer.sourceId === info.sourceId);
-  if (offers.some((offer) => offer.sourceId !== info.sourceId)) throw Error('Wrong source group');
+  validateCollectedGroup(info.sourceId, offers, previous);
   if (
     old.length &&
     JSON.stringify(old.map((o) => o.id).sort()) !== JSON.stringify(offers.map((o) => o.id).sort())
@@ -139,6 +183,8 @@ export async function stageReview(input: {
     .parse(input.reviewer);
   if (Date.parse(candidate.preparedAt) > Date.parse(input.now))
     throw Error('Preparation time is in the future');
+  if (Date.parse(candidate.preparedAt) < Date.parse(candidate.observedAt))
+    throw Error('Preparation predates the observation');
   if (candidate.baseSha256 !== sha256(input.base))
     throw Error('Base snapshot changed; prepare and review again');
   if (candidate.documentSha256 !== sha256(input.document)) throw Error('Evidence file changed');
@@ -156,6 +202,8 @@ export async function stageReview(input: {
   )
     throw Error('Candidate differs from strict evidence extraction');
   const previous = FeedSchema.parse(JSON.parse(input.base));
+  if (Date.parse(input.now) < Date.parse(previous.generatedAt))
+    throw Error('Review predates the base snapshot');
   const replacements = new Map(candidate.offers.map((offer) => [offer.id, offer]));
   const offers = previous.offers.map((offer) => {
     const next = replacements.get(offer.id);
@@ -173,6 +221,8 @@ export async function stageReview(input: {
       candidateSha256: input.approvedSha256,
       documentSha256: candidate.documentSha256,
       baseSha256: candidate.baseSha256,
+      stagedFeedSha256: sha256(JSON.stringify(feed, null, 2) + '\n'),
+      source: candidate.source,
       sourceUrl: candidate.sourceUrl,
       observedAt: candidate.observedAt,
       note: 'Human attestation; not publisher authentication. Collector statuses remain unchanged.',
@@ -196,7 +246,9 @@ export function reviewMarkdown(candidate: ReviewCandidate, base: Feed, candidate
 }
 
 async function boundedRead(path: string) {
-  const size = (await stat(path)).size;
+  const info = await stat(path);
+  if (!info.isFile()) throw Error('Expected a regular file');
+  const size = info.size;
   if (size > MAX_BYTES) throw Error('Input exceeds 2 MB');
   const bytes = await readFile(path);
   if (bytes.length > MAX_BYTES) throw Error('Input exceeds 2 MB');
@@ -210,10 +262,38 @@ async function outputDirectory(out: string) {
   if (allowed !== resolve(root, 'review-output')) throw Error('Staging root cannot be a symlink');
   const target = resolve(out);
   const rel = relative(allowed, target);
-  if (rel.startsWith('..') || isAbsolute(rel)) throw Error('Output must be inside review-output');
-  await mkdir(target, { recursive: true });
-  if ((await realpath(target)) !== target) throw Error('Output cannot use symlinks');
+  if (!rel || rel.startsWith('..') || isAbsolute(rel))
+    throw Error('Output must be inside review-output');
+  let parent = allowed;
+  for (const part of rel.split(sep)) {
+    parent = resolve(parent, part);
+    await mkdir(parent, { recursive: true });
+    if ((await realpath(parent)) !== parent) throw Error('Output cannot use symlinks');
+  }
   return target;
+}
+
+// Reuse the same inputs and generator as the live Maybank job without invoking
+// its network, GitHub or submission paths. The ledger is ingested separately.
+async function stageExports(feed: Feed) {
+  const read = async (path: string) => JSON.parse((await boundedRead(path)).toString('utf8'));
+  const { files } = generateOpenDataBundle({
+    sgFeed: feed,
+    sgSora: await read(OPEN_DATA_INPUTS.sgSora),
+    jpFeed: await read(OPEN_DATA_INPUTS.jpFeed),
+    sgAnalytics: await read(OPEN_DATA_INPUTS.sgAnalytics),
+    jpAnalytics: await read(OPEN_DATA_INPUTS.jpAnalytics),
+  });
+  return Object.entries(files).map(([path, content]) => {
+    const file = 'public/' + path;
+    if (
+      file.includes('..') ||
+      file.includes('\\') ||
+      !OPEN_DATA_PREFIXES.some((p) => (p.endsWith('/') ? file.startsWith(p) : file === p))
+    )
+      throw Error('Unexpected derived open-data path');
+    return { path, content };
+  });
 }
 async function main() {
   const { values, positionals } = parseArgs({
@@ -227,6 +307,7 @@ async function main() {
       candidate: { type: 'string' },
       'approve-sha': { type: 'string' },
       reviewer: { type: 'string' },
+      'with-exports': { type: 'boolean' },
     },
   });
   const command = positionals[0];
@@ -237,7 +318,13 @@ async function main() {
     !values.out
   )
     throw Error('Use prepare or stage with --file and --out; see docs/REVIEW.md');
-  const document = await boundedRead(values.file);
+  if (values['with-exports'] && command !== 'stage')
+    throw Error('Exports require the explicit review and stage step');
+  const evidencePath = await realpath(values.file);
+  const first = relative(await realpath('.'), evidencePath).split(sep)[0];
+  if (first === 'public' || first === '.git')
+    throw Error('Evidence must be outside public and .git');
+  const document = await boundedRead(evidencePath);
   const base = (await boundedRead('public/data/rates.json')).toString('utf8');
   const now = new Date().toISOString();
   if (command === 'prepare') {
@@ -272,7 +359,19 @@ async function main() {
       reviewer: values.reviewer,
       now,
     });
+    const exports = values['with-exports'] ? await stageExports(result.feed) : [];
+    if (sha256(await boundedRead('public/data/rates.json')) !== result.review.baseSha256)
+      throw Error('Base snapshot changed during staging');
     const out = await outputDirectory(values.out);
+    if (exports.length) {
+      const root = resolve(out, 'open-data');
+      await mkdir(root);
+      for (const { path, content } of exports) {
+        const target = resolve(root, path);
+        await mkdir(dirname(target), { recursive: true });
+        await writeFile(target, content, { flag: 'wx' });
+      }
+    }
     await writeFile(resolve(out, 'rates.json'), JSON.stringify(result.feed, null, 2) + '\n', {
       flag: 'wx',
     });
