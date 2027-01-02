@@ -1,6 +1,6 @@
 # RatePro — Complete Open Data Snapshot (llms-full.txt)
 
-> Zero-hop machine-readable summary of RatePro’s verified Singapore (SGD) and Japan (JPY) home loan datasets. Updated 2027-01-02T01:27:32.746Z.
+> Zero-hop machine-readable summary of RatePro’s verified Singapore (SGD) and Japan (JPY) home loan datasets. Updated 2027-01-02T01:45:16.613Z.
 
 ## Mandatory Interpretation Rules
 
@@ -59,72 +59,82 @@
 
 | Institution | Purpose | Type | Term | Annual rate | Reference rate | Month | Observed |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| MUFG Bank | Purchase | Full-term fixed | 21~25年 | 3.920% | — | 2027-01 | 2027-01-01 |
-| MUFG Bank | Purchase | Full-term fixed | 26~30年 | 4.040% | — | 2027-01 | 2027-01-01 |
-| MUFG Bank | Purchase | Full-term fixed | 31~35年 | 4.120% | — | 2027-01 | 2027-01-01 |
-| MUFG Bank | Purchase | Full-term fixed | 36~40年 | 4.170% | — | 2027-01 | 2027-01-01 |
-| MUFG Bank | Purchase | Initial fixed | 10年 | 3.430% | 6.210% | 2027-01 | 2027-01-01 |
-| MUFG Bank | Purchase | Initial fixed | 20年 | 4.200% | 7.930% | 2027-01 | 2027-01-01 |
-| MUFG Bank | Purchase | Initial fixed | 3年 | 2.740% | 5.470% | 2027-01 | 2027-01-01 |
-| MUFG Bank | Purchase | Variable | Variable | 1.445% | 3.625% | 2027-01 | 2027-01-01 |
-| MUFG Bank | Refinance | Full-term fixed | 21~25年 | 3.920% | — | 2027-01 | 2027-01-01 |
-| MUFG Bank | Refinance | Full-term fixed | 26~30年 | 4.040% | — | 2027-01 | 2027-01-01 |
-| MUFG Bank | Refinance | Full-term fixed | 31~35年 | 4.120% | — | 2027-01 | 2027-01-01 |
-| MUFG Bank | Refinance | Full-term fixed | 36~40年 | 4.170% | — | 2027-01 | 2027-01-01 |
-| MUFG Bank | Refinance | Initial fixed | 10年 | 3.430% | 6.210% | 2027-01 | 2027-01-01 |
-| MUFG Bank | Refinance | Initial fixed | 20年 | 4.200% | 7.930% | 2027-01 | 2027-01-01 |
-| MUFG Bank | Refinance | Initial fixed | 3年 | 2.740% | 5.470% | 2027-01 | 2027-01-01 |
-| MUFG Bank | Refinance | Variable | Variable | 1.495% | 3.625% | 2027-01 | 2027-01-01 |
-| au Jibun Bank | Purchase | Variable | LTV ≤80% | 1.734% | 3.741% | 2027-01 | 2027-01-01 |
-| au Jibun Bank | Refinance | Variable | Variable | 1.779% | 3.741% | 2027-01 | 2027-01-01 |
-| DOCOMO SMTB Net Bank | Purchase | Variable | LTV >80% | 1.700% | 4.025% | 2026-12 | 2026-12-30 |
-| DOCOMO SMTB Net Bank | Purchase | Variable | LTV ≤80% | 1.600% | 4.025% | 2026-12 | 2026-12-30 |
-| DOCOMO SMTB Net Bank | Refinance | Variable | LTV >80% | 1.700% | 4.025% | 2026-12 | 2026-12-30 |
-| DOCOMO SMTB Net Bank | Refinance | Variable | LTV ≤80% | 1.600% | 4.025% | 2026-12 | 2026-12-30 |
+| MUFG Bank | Purchase | Full-term fixed | 21~25年 | 3.920% | — | 2027-01 | 2027-01-02 |
+| MUFG Bank | Purchase | Full-term fixed | 26~30年 | 4.040% | — | 2027-01 | 2027-01-02 |
+| MUFG Bank | Purchase | Full-term fixed | 31~35年 | 4.120% | — | 2027-01 | 2027-01-02 |
+| MUFG Bank | Purchase | Full-term fixed | 36~40年 | 4.170% | — | 2027-01 | 2027-01-02 |
+| MUFG Bank | Purchase | Initial fixed | 10年 | 3.430% | 6.210% | 2027-01 | 2027-01-02 |
+| MUFG Bank | Purchase | Initial fixed | 20年 | 4.200% | 7.930% | 2027-01 | 2027-01-02 |
+| MUFG Bank | Purchase | Initial fixed | 3年 | 2.740% | 5.470% | 2027-01 | 2027-01-02 |
+| MUFG Bank | Purchase | Variable | Variable | 1.445% | 3.625% | 2027-01 | 2027-01-02 |
+| MUFG Bank | Refinance | Full-term fixed | 21~25年 | 3.920% | — | 2027-01 | 2027-01-02 |
+| MUFG Bank | Refinance | Full-term fixed | 26~30年 | 4.040% | — | 2027-01 | 2027-01-02 |
+| MUFG Bank | Refinance | Full-term fixed | 31~35年 | 4.120% | — | 2027-01 | 2027-01-02 |
+| MUFG Bank | Refinance | Full-term fixed | 36~40年 | 4.170% | — | 2027-01 | 2027-01-02 |
+| MUFG Bank | Refinance | Initial fixed | 10年 | 3.430% | 6.210% | 2027-01 | 2027-01-02 |
+| MUFG Bank | Refinance | Initial fixed | 20年 | 4.200% | 7.930% | 2027-01 | 2027-01-02 |
+| MUFG Bank | Refinance | Initial fixed | 3年 | 2.740% | 5.470% | 2027-01 | 2027-01-02 |
+| MUFG Bank | Refinance | Variable | Variable | 1.495% | 3.625% | 2027-01 | 2027-01-02 |
+| au Jibun Bank | Purchase | Variable | LTV ≤80% | 1.734% | 3.741% | 2027-01 | 2027-01-02 |
+| au Jibun Bank | Refinance | Variable | Variable | 1.779% | 3.741% | 2027-01 | 2027-01-02 |
+| DOCOMO SMTB Net Bank | Purchase | Variable | LTV >100% | 2.500% | 4.275% | 2027-01 | 2027-01-02 |
+| DOCOMO SMTB Net Bank | Purchase | Variable | LTV ≤80% | 1.750% | 4.275% | 2027-01 | 2027-01-02 |
+| DOCOMO SMTB Net Bank | Purchase | Variable | 80% < LTV ≤90% | 2.000% | 4.275% | 2027-01 | 2027-01-02 |
+| DOCOMO SMTB Net Bank | Purchase | Variable | 90% < LTV ≤100% | 2.250% | 4.275% | 2027-01 | 2027-01-02 |
+| DOCOMO SMTB Net Bank | Refinance | Variable | LTV >100% | 2.500% | 4.275% | 2027-01 | 2027-01-02 |
+| DOCOMO SMTB Net Bank | Refinance | Variable | LTV ≤80% | 1.750% | 4.275% | 2027-01 | 2027-01-02 |
+| DOCOMO SMTB Net Bank | Refinance | Variable | 80% < LTV ≤90% | 2.000% | 4.275% | 2027-01 | 2027-01-02 |
+| DOCOMO SMTB Net Bank | Refinance | Variable | 90% < LTV ≤100% | 2.250% | 4.275% | 2027-01 | 2027-01-02 |
 
 ### Japan — Standard Rates (Before individual discounts)
 
 | Institution | Purpose | Type | Term | Annual rate | Reference rate | Month | Observed |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| SMBC | Purchase | Full-term fixed | 10年超15年以内 | 4.830% | — | 2026-12 | 2027-01-01 |
-| SMBC | Purchase | Full-term fixed | 15年超20年以内 | 4.960% | — | 2026-12 | 2027-01-01 |
-| SMBC | Purchase | Full-term fixed | 20年超35年以内 | 5.210% | — | 2026-12 | 2027-01-01 |
-| SMBC | Purchase | Full-term fixed | 35年超39年11ヵ月以内 | 5.240% | — | 2026-12 | 2027-01-01 |
-| SMBC | Purchase | Initial fixed | 10年 | 6.200% | — | 2026-12 | 2027-01-01 |
-| SMBC | Purchase | Initial fixed | 15年 | 6.500% | — | 2026-12 | 2027-01-01 |
-| SMBC | Purchase | Initial fixed | 2年 | 5.250% | — | 2026-12 | 2027-01-01 |
-| SMBC | Purchase | Initial fixed | 20年 | 6.700% | — | 2026-12 | 2027-01-01 |
-| SMBC | Purchase | Initial fixed | 3年 | 5.400% | — | 2026-12 | 2027-01-01 |
-| SMBC | Purchase | Initial fixed | 5年 | 5.700% | — | 2026-12 | 2027-01-01 |
-| SMBC | Purchase | Variable | Variable | 3.625% | — | 2026-12 | 2027-01-01 |
-| SMBC | Refinance | Full-term fixed | 10年超15年以内 | 4.000% | — | 2026-12 | 2027-01-01 |
-| SMBC | Refinance | Full-term fixed | 15年超20年以内 | 4.160% | — | 2026-12 | 2027-01-01 |
-| SMBC | Refinance | Full-term fixed | 20年超25年以内 | 4.270% | — | 2026-12 | 2027-01-01 |
-| SMBC | Refinance | Full-term fixed | 25年超30年以内 | 4.650% | — | 2026-12 | 2027-01-01 |
-| SMBC | Refinance | Full-term fixed | 30年超35年以内 | 4.690% | — | 2026-12 | 2027-01-01 |
-| SMBC | Refinance | Initial fixed | 10年 | 6.200% | — | 2026-12 | 2027-01-01 |
-| SMBC | Refinance | Initial fixed | 15年 | 6.500% | — | 2026-12 | 2027-01-01 |
-| SMBC | Refinance | Initial fixed | 2年 | 5.250% | — | 2026-12 | 2027-01-01 |
-| SMBC | Refinance | Initial fixed | 20年 | 6.700% | — | 2026-12 | 2027-01-01 |
-| SMBC | Refinance | Initial fixed | 3年 | 5.400% | — | 2026-12 | 2027-01-01 |
-| SMBC | Refinance | Initial fixed | 5年 | 5.700% | — | 2026-12 | 2027-01-01 |
-| SMBC | Refinance | Variable | Variable | 3.625% | — | 2026-12 | 2027-01-01 |
+| SMBC | Purchase | Full-term fixed | 10年超15年以内 | 4.830% | — | 2026-12 | 2027-01-02 |
+| SMBC | Purchase | Full-term fixed | 15年超20年以内 | 4.960% | — | 2026-12 | 2027-01-02 |
+| SMBC | Purchase | Full-term fixed | 20年超35年以内 | 5.210% | — | 2026-12 | 2027-01-02 |
+| SMBC | Purchase | Full-term fixed | 35年超39年11ヵ月以内 | 5.240% | — | 2026-12 | 2027-01-02 |
+| SMBC | Purchase | Initial fixed | 10年 | 6.200% | — | 2026-12 | 2027-01-02 |
+| SMBC | Purchase | Initial fixed | 15年 | 6.500% | — | 2026-12 | 2027-01-02 |
+| SMBC | Purchase | Initial fixed | 2年 | 5.250% | — | 2026-12 | 2027-01-02 |
+| SMBC | Purchase | Initial fixed | 20年 | 6.700% | — | 2026-12 | 2027-01-02 |
+| SMBC | Purchase | Initial fixed | 3年 | 5.400% | — | 2026-12 | 2027-01-02 |
+| SMBC | Purchase | Initial fixed | 5年 | 5.700% | — | 2026-12 | 2027-01-02 |
+| SMBC | Purchase | Variable | Variable | 3.625% | — | 2026-12 | 2027-01-02 |
+| SMBC | Refinance | Full-term fixed | 10年超15年以内 | 4.000% | — | 2026-12 | 2027-01-02 |
+| SMBC | Refinance | Full-term fixed | 15年超20年以内 | 4.160% | — | 2026-12 | 2027-01-02 |
+| SMBC | Refinance | Full-term fixed | 20年超25年以内 | 4.270% | — | 2026-12 | 2027-01-02 |
+| SMBC | Refinance | Full-term fixed | 25年超30年以内 | 4.650% | — | 2026-12 | 2027-01-02 |
+| SMBC | Refinance | Full-term fixed | 30年超35年以内 | 4.690% | — | 2026-12 | 2027-01-02 |
+| SMBC | Refinance | Initial fixed | 10年 | 6.200% | — | 2026-12 | 2027-01-02 |
+| SMBC | Refinance | Initial fixed | 15年 | 6.500% | — | 2026-12 | 2027-01-02 |
+| SMBC | Refinance | Initial fixed | 2年 | 5.250% | — | 2026-12 | 2027-01-02 |
+| SMBC | Refinance | Initial fixed | 20年 | 6.700% | — | 2026-12 | 2027-01-02 |
+| SMBC | Refinance | Initial fixed | 3年 | 5.400% | — | 2026-12 | 2027-01-02 |
+| SMBC | Refinance | Initial fixed | 5年 | 5.700% | — | 2026-12 | 2027-01-02 |
+| SMBC | Refinance | Variable | Variable | 3.625% | — | 2026-12 | 2027-01-02 |
 
 ### Japan — Most-Frequent Rates (JHF Flat 35 across participating lenders)
 
 | Institution | Purpose | Type | Term | Annual rate | Reference rate | Month | Observed |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| JHF Flat 35 | Purchase | Full-term fixed | 15~20年 · LTV ≤90% | 3.530% | — | 2026-12 | 2027-01-01 |
-| JHF Flat 35 | Purchase | Full-term fixed | 15~20年 · LTV >90% | 3.640% | — | 2026-12 | 2027-01-01 |
-| JHF Flat 35 | Purchase | Full-term fixed | 21~35年 · LTV ≤90% | 3.850% | — | 2026-12 | 2027-01-01 |
-| JHF Flat 35 | Purchase | Full-term fixed | 21~35年 · LTV >90% | 3.960% | — | 2026-12 | 2027-01-01 |
-| JHF Flat 35 | Purchase | Full-term fixed | 36~50年 · LTV ≤90% | 4.180% | — | 2026-12 | 2027-01-01 |
-| JHF Flat 35 | Purchase | Full-term fixed | 36~50年 · LTV >90% | 4.290% | — | 2026-12 | 2027-01-01 |
-| JHF Flat 35 | Refinance | Full-term fixed | 15~20年 · LTV ≤90% rule | 3.530% | — | 2026-12 | 2027-01-01 |
-| JHF Flat 35 | Refinance | Full-term fixed | 21~35年 · LTV ≤90% rule | 3.850% | — | 2026-12 | 2027-01-01 |
+| JHF Flat 35 | Purchase | Full-term fixed | 15~20年 · LTV ≤90% | 3.530% | — | 2026-12 | 2027-01-02 |
+| JHF Flat 35 | Purchase | Full-term fixed | 15~20年 · LTV >90% | 3.640% | — | 2026-12 | 2027-01-02 |
+| JHF Flat 35 | Purchase | Full-term fixed | 21~35年 · LTV ≤90% | 3.850% | — | 2026-12 | 2027-01-02 |
+| JHF Flat 35 | Purchase | Full-term fixed | 21~35年 · LTV >90% | 3.960% | — | 2026-12 | 2027-01-02 |
+| JHF Flat 35 | Purchase | Full-term fixed | 36~50年 · LTV ≤90% | 4.180% | — | 2026-12 | 2027-01-02 |
+| JHF Flat 35 | Purchase | Full-term fixed | 36~50年 · LTV >90% | 4.290% | — | 2026-12 | 2027-01-02 |
+| JHF Flat 35 | Refinance | Full-term fixed | 15~20年 · LTV ≤90% rule | 3.530% | — | 2026-12 | 2027-01-02 |
+| JHF Flat 35 | Refinance | Full-term fixed | 21~35年 · LTV ≤90% rule | 3.850% | — | 2026-12 | 2027-01-02 |
 
 ### Recent Japan Monthly Rate-Day Changes (Top 15)
 
+- 2027-01-02 · DOCOMO SMTB Net Bank · 変動金利（通期引下げ・80%超） · Purchase (applied-rate): not-tracked (latest 1.700%)
+- 2027-01-02 · DOCOMO SMTB Net Bank · 変動金利（通期引下げ・80%以下） · Purchase (applied-rate): terms-change (latest 1.750%)
+- 2027-01-02 · DOCOMO SMTB Net Bank · 変動金利（通期引下げ・80%以下） · Purchase (applied-rate): +15 bps (latest 1.750%)
+- 2027-01-02 · DOCOMO SMTB Net Bank · 変動金利（通期引下げ・80%超） · Refinance (applied-rate): not-tracked (latest 1.700%)
+- 2027-01-02 · DOCOMO SMTB Net Bank · 変動金利（通期引下げ・80%以下） · Refinance (applied-rate): +15 bps (latest 1.750%)
+- 2027-01-02 · DOCOMO SMTB Net Bank · 変動金利（通期引下げ・80%以下） · Refinance (applied-rate): terms-change (latest 1.750%)
 - 2027-01-01 · MUFG Bank · 全期間固定21~25年 · Purchase (applied-rate): -12 bps (latest 3.920%)
 - 2027-01-01 · MUFG Bank · 全期間固定26~30年 · Purchase (applied-rate): -11 bps (latest 4.040%)
 - 2027-01-01 · MUFG Bank · 全期間固定31~35年 · Purchase (applied-rate): -11 bps (latest 4.120%)
@@ -134,12 +144,6 @@
 - 2027-01-01 · MUFG Bank · 固定3年 · Purchase (applied-rate): -12 bps (latest 2.740%)
 - 2027-01-01 · MUFG Bank · 全期間固定21~25年 · Refinance (applied-rate): -12 bps (latest 3.920%)
 - 2027-01-01 · MUFG Bank · 全期間固定26~30年 · Refinance (applied-rate): -11 bps (latest 4.040%)
-- 2027-01-01 · MUFG Bank · 全期間固定31~35年 · Refinance (applied-rate): -11 bps (latest 4.120%)
-- 2027-01-01 · MUFG Bank · 全期間固定36~40年 · Refinance (applied-rate): -10 bps (latest 4.170%)
-- 2027-01-01 · MUFG Bank · 固定10年 · Refinance (applied-rate): -16 bps (latest 3.430%)
-- 2027-01-01 · MUFG Bank · 固定20年 · Refinance (applied-rate): -12 bps (latest 4.200%)
-- 2027-01-01 · MUFG Bank · 固定3年 · Refinance (applied-rate): -12 bps (latest 2.740%)
-- 2026-12-01 · MUFG Bank · 全期間固定21~25年 · Purchase (applied-rate): -29 bps (latest 3.920%)
 
 ## Canonical Open Data Endpoints
 

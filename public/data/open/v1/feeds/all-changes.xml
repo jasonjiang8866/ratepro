@@ -3,10 +3,52 @@
   <id>https://isuperloan.com/data/open/v1/feeds/all-changes.xml</id>
   <title>RatePro — Observed Home Loan Rate Changes (SG &amp; JP)</title>
   <subtitle>Combined chronological feed of publicly observed Singapore and Japan mortgage rate changes. Every entry is explicitly tagged with market and pricing basis.</subtitle>
-  <updated>2027-01-02T01:26:21.403Z</updated>
+  <updated>2027-01-02T01:45:10.243Z</updated>
   <link rel="self" type="application/atom+xml" href="https://isuperloan.com/data/open/v1/feeds/all-changes.xml"/>
   <link rel="alternate" type="text/html" href="https://isuperloan.com/#/home"/>
   <author><name>RatePro Open Data</name></author>
+  <entry>
+    <id>urn:ratepro:event:JP:07f5a999e94507b396e43ad7795e0458eb4b39c85ca274e5d29ca14703f439af</id>
+    <title>[JP] DOCOMO SMTB Net Bank · 変動金利（通期引下げ・80%超） · Purchase: not-tracked</title>
+    <updated>2027-01-02T01:45:10.243Z</updated>
+    <link rel="alternate" type="text/html" href="https://isuperloan.com/?market=JP#/history"/>
+    <summary type="text">Market: JP · Kind: not-tracked · Rate basis: applied-rate · Latest observed rate: 1.700% · Observed: 2027-01-02T01:45:10.243Z</summary>
+  </entry>
+  <entry>
+    <id>urn:ratepro:event:JP:aae7d44c3f4d6bdc52f4fcc773fb0a596fd573f47fedaaa061a9e066e99e564d</id>
+    <title>[JP] DOCOMO SMTB Net Bank · 変動金利（通期引下げ・80%以下） · Purchase: terms updated</title>
+    <updated>2027-01-02T01:45:10.243Z</updated>
+    <link rel="alternate" type="text/html" href="https://isuperloan.com/?market=JP#/history"/>
+    <summary type="text">Market: JP · Kind: terms-change · Rate basis: applied-rate · Latest observed rate: 1.750% · Observed: 2027-01-02T01:45:10.243Z</summary>
+  </entry>
+  <entry>
+    <id>urn:ratepro:event:JP:0b25978604da5b8c6573ed9b85b034aac6530a3fa6882a426dfe0ef84d304655</id>
+    <title>[JP] DOCOMO SMTB Net Bank · 変動金利（通期引下げ・80%以下） · Purchase: +15 bps</title>
+    <updated>2027-01-02T01:45:10.243Z</updated>
+    <link rel="alternate" type="text/html" href="https://isuperloan.com/?market=JP#/history"/>
+    <summary type="text">Market: JP · Kind: rate-up · Rate basis: applied-rate · Delta: +0.150 percentage points (+15 bps) · Latest observed rate: 1.750% · Observed: 2027-01-02T01:45:10.243Z</summary>
+  </entry>
+  <entry>
+    <id>urn:ratepro:event:JP:7d7b08217235b6a63d036161aa78ac99b47638d5dcd3f8549994177ff98f5a89</id>
+    <title>[JP] DOCOMO SMTB Net Bank · 変動金利（通期引下げ・80%超） · Refinance: not-tracked</title>
+    <updated>2027-01-02T01:45:10.243Z</updated>
+    <link rel="alternate" type="text/html" href="https://isuperloan.com/?market=JP#/history"/>
+    <summary type="text">Market: JP · Kind: not-tracked · Rate basis: applied-rate · Latest observed rate: 1.700% · Observed: 2027-01-02T01:45:10.243Z</summary>
+  </entry>
+  <entry>
+    <id>urn:ratepro:event:JP:f094413ce495410467e86397c834714acc27bf7c3f63dfd6afaadc91ab61dac5</id>
+    <title>[JP] DOCOMO SMTB Net Bank · 変動金利（通期引下げ・80%以下） · Refinance: +15 bps</title>
+    <updated>2027-01-02T01:45:10.243Z</updated>
+    <link rel="alternate" type="text/html" href="https://isuperloan.com/?market=JP#/history"/>
+    <summary type="text">Market: JP · Kind: rate-up · Rate basis: applied-rate · Delta: +0.150 percentage points (+15 bps) · Latest observed rate: 1.750% · Observed: 2027-01-02T01:45:10.243Z</summary>
+  </entry>
+  <entry>
+    <id>urn:ratepro:event:JP:87bffccee395d57b2c958d1528b1c3752a8238fba7586c3467f5e9591fc8d5b3</id>
+    <title>[JP] DOCOMO SMTB Net Bank · 変動金利（通期引下げ・80%以下） · Refinance: terms updated</title>
+    <updated>2027-01-02T01:45:10.243Z</updated>
+    <link rel="alternate" type="text/html" href="https://isuperloan.com/?market=JP#/history"/>
+    <summary type="text">Market: JP · Kind: terms-change · Rate basis: applied-rate · Latest observed rate: 1.750% · Observed: 2027-01-02T01:45:10.243Z</summary>
+  </entry>
   <entry>
     <id>urn:ratepro:event:SG:fff2d599185c63cd1409771103b645867c56fe1c6d254e84c071def07fbc30ee</id>
     <title>[SG] HDB · HDB concessionary loan: terms updated</title>
@@ -384,33 +426,5 @@
     <updated>2026-12-01T01:53:50.945Z</updated>
     <link rel="alternate" type="text/html" href="https://isuperloan.com/?market=JP#/history"/>
     <summary type="text">Market: JP · Kind: rate-down · Rate basis: standard-rate · Delta: -0.150 percentage points (-15 bps) · Latest observed rate: 5.400% · Observed: 2026-12-01T01:53:50.945Z</summary>
-  </entry>
-  <entry>
-    <id>urn:ratepro:event:JP:f22c8be8b202ec0920cf0f3a4feb24b5520d33883165f21988a97b97c1c0fae8</id>
-    <title>[JP] SMBC · 固定金利特約型5年 · Refinance: -15 bps</title>
-    <updated>2026-12-01T01:53:50.945Z</updated>
-    <link rel="alternate" type="text/html" href="https://isuperloan.com/?market=JP#/history"/>
-    <summary type="text">Market: JP · Kind: rate-down · Rate basis: standard-rate · Delta: -0.150 percentage points (-15 bps) · Latest observed rate: 5.700% · Observed: 2026-12-01T01:53:50.945Z</summary>
-  </entry>
-  <entry>
-    <id>urn:ratepro:event:JP:b9c1612a9dfd508ede5eeca786bade299c4ac392da82ee175524af1b00d853ca</id>
-    <title>[JP] SMBC · 変動金利型 · Refinance: +25 bps</title>
-    <updated>2026-12-01T01:53:50.945Z</updated>
-    <link rel="alternate" type="text/html" href="https://isuperloan.com/?market=JP#/history"/>
-    <summary type="text">Market: JP · Kind: rate-up · Rate basis: standard-rate · Delta: +0.250 percentage points (+25 bps) · Latest observed rate: 3.625% · Observed: 2026-12-01T01:53:50.945Z</summary>
-  </entry>
-  <entry>
-    <id>urn:ratepro:event:SG:b51fca0d65085ce3c156aa0b80bd0b99f61a4da7d44f4f7c3bb2a33dcdac9642</id>
-    <title>[SG] DBS · Green Home Loan · FHR6: +12 bps</title>
-    <updated>2026-11-20T01:26:08.957Z</updated>
-    <link rel="alternate" type="text/html" href="https://isuperloan.com/?market=SG#/trends"/>
-    <summary type="text">Market: SG · Kind: rate-up · Rate basis: published-rate · Delta: +0.120 percentage points (+12 bps) · Latest observed rate: 1.750% · Observed: 2026-11-20T01:26:08.957Z</summary>
-  </entry>
-  <entry>
-    <id>urn:ratepro:event:SG:55043117fc04e2dec4905944e6d2a2618d74295483e1fb16f34c168811c52779</id>
-    <title>[SG] HDB · HDB concessionary loan: terms updated</title>
-    <updated>2026-11-10T01:25:15.386Z</updated>
-    <link rel="alternate" type="text/html" href="https://isuperloan.com/?market=SG#/trends"/>
-    <summary type="text">Market: SG · Kind: terms-change · Rate basis: published-rate · Latest observed rate: 2.600% · Observed: 2026-11-10T01:25:15.386Z</summary>
   </entry>
 </feed>
